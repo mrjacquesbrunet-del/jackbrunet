@@ -18490,7 +18490,7 @@
   "components/home/DevotionalView.tsx:926",
   "components/home/Shop.tsx:24"
  ],
- "Le livre à 29,90 €, avec le carnet de méditation offert (valeur 9,90 €). Livraison : 10,90 €.": [
+ "Le livre à 29,90 €, avec le carnet de méditation offert (valeur 9,90 €). Livraison : 10,99 €.": [
   "components/home/Shop.tsx:87"
  ],
  "Le livre d'Ésaïe": [
@@ -20224,7 +20224,7 @@
  "Listes": [
   "components/audio/ListenScreen.tsx:1085"
  ],
- "Livraison : 10,90 € (livre et carnet)": [
+ "Livraison : 10,99 € (livre et carnet)": [
   "components/boutique/RhemaShowcase.tsx:788"
  ],
  "Livraison: le produit est expédié par l'éditeur à l'adresse indiquée lors de la commande ; les délais et frais de port sont précisés avant le paiement": [
