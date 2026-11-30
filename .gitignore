@@ -34,3 +34,8 @@ scratch-android/
 
 # Fichiers de travail temporaires (captures, scripts de session)
 scratchpad/
+
+# Clés privées : ne jamais publier
+*.p8
+*.p12
+*.pem
