@@ -56,6 +56,30 @@ function versReinitialisation(): boolean {
   }
 }
 
+/** Dernière erreur serveur (5xx) de l'authentification, telle que Supabase
+ * l'a renvoyée. La bibliothèque la remplace par « {} » (erreur « réseau »),
+ * alors qu'elle dit tout : « Error sending recovery email », « Database error
+ * saving new user »… Lue par lib/auth-erreurs. */
+export let derniereErreurServeurAuth: { code?: string; message?: string; at: number } | null = null;
+
+const fetchAvecErreurs: typeof fetch = async (input, init) => {
+  const res = await fetch(input, init);
+  try {
+    const adresse = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    if (res.status >= 500 && adresse.includes("/auth/v1/")) {
+      const corps = await res.clone().json().catch(() => null);
+      derniereErreurServeurAuth = {
+        code: typeof corps?.error_code === "string" ? corps.error_code : typeof corps?.code === "string" ? corps.code : undefined,
+        message: String(corps?.msg ?? corps?.message ?? corps?.error_description ?? corps?.error ?? `HTTP ${res.status}`).slice(0, 300),
+        at: Date.now(),
+      };
+    }
+  } catch {
+    /* lecture best-effort */
+  }
+  return res;
+};
+
 export function getSupabase(): SupabaseClient | null {
   if (!isSupabaseConfigured) return null;
   if (!client) {
@@ -67,6 +91,7 @@ export function getSupabase(): SupabaseClient | null {
           autoRefreshToken: true,
           detectSessionInUrl: !redirige,
         },
+        global: { fetch: fetchAvecErreurs },
       });
     } catch {
       return null;

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { signInEmail, signInGoogle } from "@/lib/community";
+import { journaliserErreurAuth, texteErreurEnvoiLien } from "@/lib/auth-erreurs";
 import { isNativeApp } from "@/lib/notifications";
 import { EmailPasswordAuth } from "@/components/community/EmailPasswordAuth";
 import { GoogleG } from "@/components/community/SocialAuthButtons";
@@ -50,8 +51,9 @@ export function ProfileSignIn() {
     try {
       await signInEmail(email);
       setSent(true);
-    } catch {
-      setError("Une erreur est survenue. Réessaie.");
+    } catch (errLien) {
+      journaliserErreurAuth("connexion", errLien, email);
+      setError(texteErreurEnvoiLien(errLien));
     } finally {
       setBusy(false);
     }

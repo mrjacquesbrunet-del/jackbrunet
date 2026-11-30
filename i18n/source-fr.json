@@ -35,6 +35,9 @@
  ", lorsque vous créez un compte et utilisez la communauté, nous traitons:": [
   "app/confidentialite/page.tsx:61"
  ],
+ ", on t'aide.": [
+  "components/community/EmailPasswordAuth.tsx:317"
+ ],
  ", puis enchaîne les méditations précédentes": [
   "components/ui/AudioPlayer.tsx:116"
  ],
@@ -45,7 +48,7 @@
   "app/confidentialite/page.tsx:51"
  ],
  ", t'abonner à d'autres croyants et": [
-  "components/community/CommunityLanding.tsx:92"
+  "components/community/CommunityLanding.tsx:93"
  ],
  ": la personne saura que tu as prié pour elle.": [
   "components/community/PrayerTime.tsx:325"
@@ -60,12 +63,12 @@
   "app/cgv/page.tsx:82"
  ],
  ". Ouvre ta boîte mail et clique dessus.": [
-  "components/app/AppOnboarding.tsx:743",
-  "components/community/CommunityLanding.tsx:284",
-  "components/community/ProfileSignIn.tsx:73"
+  "components/app/AppOnboarding.tsx:745",
+  "components/community/CommunityLanding.tsx:286",
+  "components/community/ProfileSignIn.tsx:75"
  ],
  ". Ouvre-le et touche le lien, puis reviens ici pour te connecter. Pense à regarder dans les indésirables.": [
-  "components/community/EmailPasswordAuth.tsx:218"
+  "components/community/EmailPasswordAuth.tsx:252"
  ],
  ". Pour la gloire de Jésus.": [
   "components/layout/Footer.tsx:54"
@@ -845,7 +848,7 @@
   "config/chemin/chapitre-daniel.ts:67"
  ],
  "« Merci de prier pour ma fille qui passe ses examens cette semaine. Que la paix de Dieu la garde. »": [
-  "components/community/CommunityLanding.tsx:136"
+  "components/community/CommunityLanding.tsx:137"
  ],
  "« Mes frères, que votre foi ne s'allie pas à des considérations de personnes. Si dans votre assemblée entre un homme avec un anneau d'or et un habit magnifique, et qu'il entre aussi un pauvre avec un habit malpropre, et que vous disiez au riche : Toi, assieds-toi ici à cette place d'honneur ! et que vous disiez au pauvre : Toi, tiens-toi là debout ! ne faites-vous pas en vous-mêmes une distinction, et ne jugez-vous pas sur de mauvais principes ? »": [
   "config/chemin/chapitre-jacques.ts:56"
@@ -1549,6 +1552,9 @@
   "components/app/BootDiagnostic.tsx:76",
   "lib/boot-trace.ts:73"
  ],
+ "(code : {0})": [
+  "lib/auth-erreurs.ts:100"
+ ],
  "(encadré rouge).": [
   "app/suppression-compte/page.tsx:37"
  ],
@@ -1622,6 +1628,9 @@
  ],
  "{0} · voir mes trophées": [
   "components/community/ProfileBadges.tsx:329"
+ ],
+ "{0} (code : {1})": [
+  "components/community/EmailPasswordAuth.tsx:32"
  ],
  "{0} {1} en ligne{2}. Bonne écoute !": [
   "components/audio/ListenScreen.tsx:333"
@@ -1877,20 +1886,20 @@
   "components/community/BibleAudioAdmin.tsx:126"
  ],
  "✓ Un lien de connexion vient d'être envoyé à": [
-  "components/community/CommunityLanding.tsx:284",
-  "components/community/ProfileSignIn.tsx:73"
+  "components/community/CommunityLanding.tsx:286",
+  "components/community/ProfileSignIn.tsx:75"
  ],
  "✕ Retirer": [
   "components/ui/Markable.tsx:175"
  ],
  "✦ Le réseau social de prière": [
-  "components/community/CommunityLanding.tsx:76"
+  "components/community/CommunityLanding.tsx:77"
  ],
  "✦ Réservé aux abonnés": [
   "components/app/ExclusivesView.tsx:68"
  ],
  "✦ Sentinelle": [
-  "components/community/CommunityLanding.tsx:132"
+  "components/community/CommunityLanding.tsx:133"
  ],
  "🎧 Écouter la méditation": [
   "app/app/page.tsx:89"
@@ -2502,7 +2511,7 @@
   "config/chemin/chapitre-attente.ts:102"
  ],
  "A Bíblia": [
-  "components/app/AppOnboarding.tsx:162"
+  "components/app/AppOnboarding.tsx:163"
  ],
  "À Boaz": [
   "config/chemin/chapitre-ruth.ts:57"
@@ -2618,7 +2627,7 @@
   "components/plans/PlanDuo.tsx:184"
  ],
  "A devotional, a verse and a prayer, to read or listen to, to start your day with Jesus.": [
-  "components/app/AppOnboarding.tsx:128"
+  "components/app/AppOnboarding.tsx:129"
  ],
  "À Dieu": [
   "config/chemin/chapitre-joseph.ts:66"
@@ -2633,7 +2642,7 @@
   "config/chemin/chapitre-lettres-paul.ts:83"
  ],
  "A exortação diária permite começar o dia com uma palavra de Deus e um verdadeiro encorajamento. Um dos melhores aplicativos cristãos.": [
-  "components/app/AppOnboarding.tsx:171"
+  "components/app/AppOnboarding.tsx:172"
  ],
  "à faible volume sous la Bible audio. Les auditeurs l'activent d'un bouton.": [
   "components/community/BibleAudioAdmin.tsx:216"
@@ -2802,7 +2811,7 @@
   "config/chemin/chapitre-ruth.ts:57"
  ],
  "A Palavra, explicada versículo por versículo.": [
-  "components/app/AppOnboarding.tsx:162"
+  "components/app/AppOnboarding.tsx:163"
  ],
  "À partager": [
   "components/home/ViralCard.tsx:350"
@@ -3007,7 +3016,7 @@
   "components/games/ChallengeScreen.tsx:266"
  ],
  "A true place for sharing, reading, advice and explanations to understand the Bible and the word of God.": [
-  "components/app/AppOnboarding.tsx:141"
+  "components/app/AppOnboarding.tsx:142"
  ],
  "À un aigle qui s'envole": [
   "config/chemin/chapitre-proverbes.ts:88"
@@ -3136,7 +3145,7 @@
   "config/chemin/chapitre-lettres-paul.ts:83"
  ],
  "A word for your heart, every morning.": [
-  "components/app/AppOnboarding.tsx:128"
+  "components/app/AppOnboarding.tsx:129"
  ],
  "Aaron": [
   "config/chemin/chapitre-josue.ts:25",
@@ -3179,7 +3188,7 @@
   "components/community/TopIntercessors.tsx:81"
  ],
  "Abonne-toi": [
-  "components/community/CommunityLanding.tsx:27"
+  "components/community/CommunityLanding.tsx:28"
  ],
  "Abonne-toi à des membres pour voir leurs prières ici.": [
   "components/community/CommunityView.tsx:394"
@@ -3569,7 +3578,7 @@
   "components/community/MakeVersePublicButton.tsx:45"
  ],
  "Afficher le mot de passe": [
-  "components/community/EmailPasswordAuth.tsx:202",
+  "components/community/EmailPasswordAuth.tsx:236",
   "components/community/ResetPasswordForm.tsx:142"
  ],
  "Afficher tout le classement": [
@@ -4058,9 +4067,9 @@
   "lib/quiz.ts:156"
  ],
  "App Store": [
-  "components/app/AppOnboarding.tsx:52",
-  "components/app/AppOnboarding.tsx:62",
-  "components/app/AppOnboarding.tsx:69"
+  "components/app/AppOnboarding.tsx:53",
+  "components/app/AppOnboarding.tsx:63",
+  "components/app/AppOnboarding.tsx:70"
  ],
  "App Store (iPhone)": [
   "app/lien/page.tsx:74"
@@ -4109,7 +4118,7 @@
   "content/plans.json"
  ],
  "Apprends la Bible en t'amusant.": [
-  "components/app/AppOnboarding.tsx:106"
+  "components/app/AppOnboarding.tsx:107"
  ],
  "Appris": [
   "app/memoriser/page.tsx:550"
@@ -4130,7 +4139,7 @@
   "lib/badges.ts:243"
  ],
  "Aprenda a Bíblia se divertindo.": [
-  "components/app/AppOnboarding.tsx:165"
+  "components/app/AppOnboarding.tsx:166"
  ],
  "Après ce signe, la veuve reconnaît qu'Élie est un homme de Dieu.": [
   "config/chemin/chapitre-elie.ts:47"
@@ -4291,6 +4300,9 @@
  ],
  "Attendre la promesse du Père": [
   "config/chemin/chapitre-pentecote.ts:26"
+ ],
+ "Attends 2 minutes, puis regarde dans les indésirables (spam) et l'onglet Promotions.": [
+  "components/community/EmailPasswordAuth.tsx:306"
  ],
  "ATTENTION AU BALANCIER !": [
   "components/games/FrondeGame.tsx:99"
@@ -5113,13 +5125,13 @@
   "components/community/BibleAudioAdmin.tsx:102"
  ],
  "Bible games": [
-  "components/app/AppOnboarding.tsx:132"
+  "components/app/AppOnboarding.tsx:133"
  ],
  "Bible Louis Segond, narration": [
   "lib/bible-audio.ts:160"
  ],
  "Bible studies": [
-  "components/app/AppOnboarding.tsx:131"
+  "components/app/AppOnboarding.tsx:132"
  ],
  "Bíblia Livre": [
   "lib/bible-version.ts:61"
@@ -5194,13 +5206,13 @@
   "components/community/MemberView.tsx:434"
  ],
  "blur(0px) brightness(1)": [
-  "components/app/AppOnboarding.tsx:482"
+  "components/app/AppOnboarding.tsx:484"
  ],
  "blur(18px) brightness(0.32)": [
-  "components/app/AppOnboarding.tsx:483"
+  "components/app/AppOnboarding.tsx:485"
  ],
  "blur(22px) brightness(0.3)": [
-  "components/app/AppOnboarding.tsx:479"
+  "components/app/AppOnboarding.tsx:481"
  ],
  "Boanergès": [
   "config/chemin/chapitre-disciples.ts:36"
@@ -5352,7 +5364,7 @@
   "components/ui/NewsletterForm.tsx:62"
  ],
  "C'est gratuit : ta progression, ton carnet et tes favoris sont gardés, sur tous tes appareils.": [
-  "components/app/AppOnboarding.tsx:113"
+  "components/app/AppOnboarding.tsx:114"
  ],
  "C'est l'homme qui donne leur nom aux animaux.": [
   "config/chemin/chapitre-creation.ts:99"
@@ -5470,7 +5482,7 @@
   "components/boutique/RhemaShowcase.tsx:755"
  ],
  "Carnet, versets surlignés et plans te suivent sur tous tes appareils.": [
-  "components/community/CommunityLanding.tsx:31"
+  "components/community/CommunityLanding.tsx:32"
  ],
  "Carte bancaire": [
   "components/mission/DonnerRapide.tsx:212"
@@ -5561,13 +5573,13 @@
   "components/community/ObjectifDonAdmin.tsx:89"
  ],
  "Ce mot de passe est le même que l'ancien. Choisis-en un nouveau.": [
-  "lib/community.ts:267"
+  "lib/community.ts:274"
  ],
  "Ce mot de passe est trop simple. Choisis-en un plus long, avec des chiffres.": [
-  "components/community/EmailPasswordAuth.tsx:187"
+  "components/community/EmailPasswordAuth.tsx:217"
  ],
  "Ce mot de passe est trop simple. Mélange lettres minuscules, majuscules et chiffres.": [
-  "lib/community.ts:271"
+  "lib/community.ts:278"
  ],
  "Ce mot n'a pas pu être chargé. Vérifie ta connexion et réessaie.": [
   "components/ecole/MotLexique.tsx:157"
@@ -5591,7 +5603,7 @@
   "config/chemin/chapitre-pierre-jean.ts:69"
  ],
  "Ce qu'ils en disent sur l'App Store et Google Play": [
-  "components/app/AppOnboarding.tsx:109"
+  "components/app/AppOnboarding.tsx:110"
  ],
  "Ce que Dieu a fait dans la vie de la communauté. Chaque prière exaucée encourage la foi de tous.": [
   "app/exaucees/page.tsx:20"
@@ -5936,7 +5948,7 @@
   "config/chemin/chapitre-tentation.ts:30"
  ],
  "Changer mon mot de passe": [
-  "components/community/EmailPasswordAuth.tsx:264"
+  "components/community/EmailPasswordAuth.tsx:298"
  ],
  "Chanter devant l'armée": [
   "config/chemin/chapitre-david.ts:76"
@@ -6014,7 +6026,7 @@
   "components/memorize/VerseGame.tsx:564"
  ],
  "Chaque jour": [
-  "components/app/AppOnboarding.tsx:102",
+  "components/app/AppOnboarding.tsx:103",
   "config/site.ts:50"
  ],
  "Chaque jour : un passage de la Bible, une méditation, une question, une prière. Tu peux tout lire ou l'écouter. Avance à ton rythme : tu peux rattraper un jour manqué ou prendre de l'avance.": [
@@ -6073,7 +6085,7 @@
   "components/community/PrayerTime.tsx:528"
  ],
  "Chaque sujet: public, réservé à tes abonnés, ou privé entre toi et Dieu.": [
-  "components/community/CommunityLanding.tsx:32"
+  "components/community/CommunityLanding.tsx:33"
  ],
  "Chaque témoignage est lu avec attention": [
   "components/home/Testimonies.tsx:80"
@@ -6285,7 +6297,7 @@
   "components/mission/DonateScreen.tsx:184"
  ],
  "Choisis un mot de passe (6 caractères min.)": [
-  "components/community/EmailPasswordAuth.tsx:319"
+  "components/community/EmailPasswordAuth.tsx:373"
  ],
  "Choisis un nouveau mot de passe pour ton compte RHEMA.": [
   "app/reinitialiser-mot-de-passe/page.tsx:7"
@@ -6297,9 +6309,9 @@
   "components/community/ProfileView.tsx:322"
  ],
  "Christophe L.": [
-  "components/app/AppOnboarding.tsx:66",
-  "components/app/AppOnboarding.tsx:141",
-  "components/app/AppOnboarding.tsx:174"
+  "components/app/AppOnboarding.tsx:67",
+  "components/app/AppOnboarding.tsx:142",
+  "components/app/AppOnboarding.tsx:175"
  ],
  "CHRONOLOGIE": [
   "components/games/ChronoScreen.tsx:211"
@@ -6411,13 +6423,13 @@
   "components/quiz/QuizScreen.tsx:786"
  ],
  "Code incorrect ou expiré. Vérifie-le, ou demande un nouvel e-mail.": [
-  "components/community/EmailPasswordAuth.tsx:113"
+  "components/community/EmailPasswordAuth.tsx:134"
  ],
  "Code invalide.": [
   "components/community/GroupsDirectory.tsx:171"
  ],
  "Code reçu par e-mail": [
-  "components/community/EmailPasswordAuth.tsx:249"
+  "components/community/EmailPasswordAuth.tsx:283"
  ],
  "cœur": [
   "config/chemin/chapitre-jeremie.ts:68",
@@ -6682,13 +6694,13 @@
   "lib/fronde-engine/engine.ts:385"
  ],
  "Come to me, all you who labor and are heavily burdened, and I will give you rest.": [
-  "components/app/AppOnboarding.tsx:123"
+  "components/app/AppOnboarding.tsx:124"
  ],
  "Começar": [
-  "components/app/AppOnboarding.tsx:158"
+  "components/app/AppOnboarding.tsx:159"
  ],
  "Comentários, palavras hebraicas e gregas, personagens, lugares, linha do tempo… e a Bíblia em áudio.": [
-  "components/app/AppOnboarding.tsx:162"
+  "components/app/AppOnboarding.tsx:163"
  ],
  "Commande ton exemplaire": [
   "components/boutique/RhemaShowcase.tsx:745"
@@ -6796,7 +6808,7 @@
  ],
  "Commencer": [
   "app/carnet/page.tsx:43",
-  "components/app/AppOnboarding.tsx:99",
+  "components/app/AppOnboarding.tsx:100",
   "components/community/PrayerTime.tsx:367"
  ],
  "Commencer aujourd'hui": [
@@ -6836,7 +6848,7 @@
   "config/chemin/chapitre-ruth.ts:67"
  ],
  "Comment ça marche": [
-  "components/community/CommunityLanding.tsx:160",
+  "components/community/CommunityLanding.tsx:161",
   "components/plans/PlanView.tsx:433"
  ],
  "Comment celui qui parle se désigne-t-il ?": [
@@ -7155,13 +7167,13 @@
   "components/community/ModerationQueue.tsx:21"
  ],
  "Commentaires, mots hébreux et grecs, personnages, lieux, chronologie… et la Bible audio.": [
-  "components/app/AppOnboarding.tsx:103"
+  "components/app/AppOnboarding.tsx:104"
  ],
  "Commentaires, réponses, réactions et mentions.": [
   "lib/notif-prefs.ts:27"
  ],
  "Commentary, Hebrew and Greek words, people, places, timeline… and the audio Bible.": [
-  "components/app/AppOnboarding.tsx:129"
+  "components/app/AppOnboarding.tsx:130"
  ],
  "Commenter": [
   "components/wall/WallSection.tsx:631"
@@ -7184,7 +7196,7 @@
   "config/chemin/chapitre-rome.ts:36"
  ],
  "Compartilhe seus pedidos de oração: irmãos e irmãs oram por você, e você ora por eles.": [
-  "components/app/AppOnboarding.tsx:163"
+  "components/app/AppOnboarding.tsx:164"
  ],
  "Complète — presque tout de mémoire": [
   "components/memorize/VerseGame.tsx:34"
@@ -7259,7 +7271,7 @@
   "components/home/PrayerSpace.tsx:207"
  ],
  "Confirme d'abord ton adresse : ouvre le lien reçu par e-mail (pense aux indésirables).": [
-  "components/community/EmailPasswordAuth.tsx:183"
+  "components/community/EmailPasswordAuth.tsx:211"
  ],
  "Conformément au Code de la consommation, vous disposez d'un délai de quatorze (14) jours à compter de la réception d'un produit pour exercer votre droit de rétractation, sans avoir à justifier de motif. Pour cela, contactez": [
   "app/cgv/page.tsx:76"
@@ -7292,7 +7304,7 @@
   "components/memorize/WeeklyChampions.tsx:169"
  ],
  "Connecte-toi à ton espace": [
-  "components/community/ProfileSignIn.tsx:62"
+  "components/community/ProfileSignIn.tsx:64"
  ],
  "Connecte-toi avec ton compte pour voir ton invitation.": [
   "components/mission/ZoomInvitationView.tsx:46"
@@ -7347,7 +7359,7 @@
   "components/community/GroupView.tsx:305"
  ],
  "Connecte-toi pour retrouver ta progression, ton carnet et tes favoris.": [
-  "components/app/AppOnboarding.tsx:116"
+  "components/app/AppOnboarding.tsx:117"
  ],
  "Connecte-toi pour suivre la formation : ta progression est enregistrée et l'e-book t'est offert.": [
   "components/ecole/FormationView.tsx:1379"
@@ -7362,12 +7374,12 @@
   "components/games/DuelLive.tsx:555"
  ],
  "Connexion en un clic (Google ou email). Ajoute ta photo, ta bio, tes versets.": [
-  "components/community/CommunityLanding.tsx:36"
+  "components/community/CommunityLanding.tsx:37"
  ],
  "Connexion Google impossible. Réessaie.": [
-  "components/app/AppOnboarding.tsx:375",
-  "components/community/CommunityLanding.tsx:238",
-  "components/community/ProfileSignIn.tsx:36"
+  "components/app/AppOnboarding.tsx:376",
+  "components/community/CommunityLanding.tsx:239",
+  "components/community/ProfileSignIn.tsx:37"
  ],
  "Connexion indisponible": [
   "lib/batisseurs.ts:89"
@@ -7418,16 +7430,16 @@
   "components/bible/VersetOutils.tsx:845"
  ],
  "Continuar": [
-  "components/app/AppOnboarding.tsx:159"
+  "components/app/AppOnboarding.tsx:160"
  ],
  "Continue": [
-  "components/app/AppOnboarding.tsx:126"
+  "components/app/AppOnboarding.tsx:127"
  ],
  "Continue écran verrouillé": [
   "components/ui/AudioPlayer.tsx:116"
  ],
  "Continuer": [
-  "components/app/AppOnboarding.tsx:100",
+  "components/app/AppOnboarding.tsx:101",
   "components/memorize/VerseGame.tsx:691",
   "components/memorize/VerseGame.tsx:711"
  ],
@@ -7447,9 +7459,9 @@
   "components/community/SocialAuthButtons.tsx:73"
  ],
  "Continuer avec Google": [
-  "components/app/AppOnboarding.tsx:754",
-  "components/community/CommunityLanding.tsx:295",
-  "components/community/ProfileSignIn.tsx:84"
+  "components/app/AppOnboarding.tsx:756",
+  "components/community/CommunityLanding.tsx:297",
+  "components/community/ProfileSignIn.tsx:86"
  ],
  "Continuer l'aventure": [
   "components/quiz/QuizScreen.tsx:708"
@@ -7527,7 +7539,7 @@
   "config/chemin/chapitre-hebreux.ts:86"
  ],
  "Courses, Bible studies, reading plans and games to move forward step by step.": [
-  "components/app/AppOnboarding.tsx:131"
+  "components/app/AppOnboarding.tsx:132"
  ],
  "Courts · moins de 10 min": [
   "components/audio/ListenScreen.tsx:1043"
@@ -7537,7 +7549,7 @@
   "components/home/RhemaBanner.tsx:18"
  ],
  "Create your space.": [
-  "components/app/AppOnboarding.tsx:145"
+  "components/app/AppOnboarding.tsx:146"
  ],
  "Créateur": [
   "components/community/GroupView.tsx:1028"
@@ -7558,10 +7570,10 @@
   "content/plans.json"
  ],
  "Crée ton espace.": [
-  "components/app/AppOnboarding.tsx:112"
+  "components/app/AppOnboarding.tsx:113"
  ],
  "Crée ton profil": [
-  "components/community/CommunityLanding.tsx:36"
+  "components/community/CommunityLanding.tsx:37"
  ],
  "Crée un salon de duel en ligne et envoie le lien à quelqu'un. Bronze à 3 duels lancés, argent à 15, or à 50.": [
   "lib/badges.ts:270"
@@ -7581,11 +7593,11 @@
   "components/audio/PodcastsAdmin.tsx:600"
  ],
  "Créer mon compte": [
-  "components/app/AppOnboarding.tsx:774",
-  "components/community/EmailPasswordAuth.tsx:325"
+  "components/app/AppOnboarding.tsx:776",
+  "components/community/EmailPasswordAuth.tsx:379"
  ],
  "Créer un compte gratuit": [
-  "components/community/EmailPasswordAuth.tsx:378"
+  "components/community/EmailPasswordAuth.tsx:432"
  ],
  "Créer un groupe": [
   "components/community/GroupsDirectory.tsx:190"
@@ -7598,14 +7610,14 @@
   "components/community/ProfileView.tsx:786"
  ],
  "Cresça no conhecimento da Sua Palavra.": [
-  "components/app/AppOnboarding.tsx:164"
+  "components/app/AppOnboarding.tsx:165"
  ],
  "Crète": [
   "config/chemin/chapitre-apocalypse.ts:26",
   "config/chemin/chapitre-rome.ts:59"
  ],
  "Crie o seu espaço.": [
-  "components/app/AppOnboarding.tsx:178"
+  "components/app/AppOnboarding.tsx:179"
  ],
  "Crois seulement": [
   "content/plans.json"
@@ -7623,7 +7635,7 @@
   "lib/quiz.ts:328"
  ],
  "Cursos, estudos bíblicos, planos de leitura e jogos para avançar passo a passo.": [
-  "components/app/AppOnboarding.tsx:164"
+  "components/app/AppOnboarding.tsx:165"
  ],
  "Cyrus, roi de Perse": [
   "config/chemin/chapitre-nehemie.ts:25"
@@ -7747,7 +7759,7 @@
   "config/chemin/chapitre-job.ts:76"
  ],
  "D'un geste, dis « Je prie » pour un sujet. La personne est notifiée qu'on la porte.": [
-  "components/community/CommunityLanding.tsx:28"
+  "components/community/CommunityLanding.tsx:29"
  ],
  "D'un puits creusé par le peuple": [
   "config/chemin/chapitre-mer-rouge.ts:97"
@@ -8672,7 +8684,7 @@
  ],
  "Découvrir": [
   "components/audio/ListenScreen.tsx:1448",
-  "components/community/CommunityLanding.tsx:106",
+  "components/community/CommunityLanding.tsx:107",
   "components/home/HomeQuickSlider.tsx:28"
  ],
  "Découvrir des groupes": [
@@ -8839,7 +8851,7 @@
   "config/verse-packs.ts:32"
  ],
  "déposer tes sujets de prière": [
-  "components/community/CommunityLanding.tsx:92"
+  "components/community/CommunityLanding.tsx:93"
  ],
  "Déposer une autre requête": [
   "components/home/PrayerSpace.tsx:110"
@@ -9179,7 +9191,7 @@
   "components/mission/MissionBenevoles.tsx:65"
  ],
  "devant Dieu. Comme un réseau social, mais tourné vers le Ciel.": [
-  "components/community/CommunityLanding.tsx:93"
+  "components/community/CommunityLanding.tsx:94"
  ],
  "Devant l'assemblée": [
   "config/chemin/chapitre-sermon.ts:66"
@@ -9790,22 +9802,22 @@
   "app/confidentialite/page.tsx:160"
  ],
  "É grátis: seu progresso, seu caderno e seus favoritos ficam salvos, em todos os seus aparelhos.": [
-  "components/app/AppOnboarding.tsx:179"
+  "components/app/AppOnboarding.tsx:180"
  ],
  "E-book offert": [
   "components/ecole/FormationView.tsx:176"
  ],
  "E-books gratuitos, conteúdos exclusivos e o pensamento do dia, por e-mail.": [
-  "components/app/AppOnboarding.tsx:184"
+  "components/app/AppOnboarding.tsx:185"
  ],
  "E-books offerts, contenus inédits et la pensée du jour, par email.": [
-  "components/app/AppOnboarding.tsx:118"
+  "components/app/AppOnboarding.tsx:119"
  ],
  "E-learning": [
   "components/ecole/EcoleView.tsx:89"
  ],
  "E-mail envoyé": [
-  "components/community/EmailPasswordAuth.tsx:240"
+  "components/community/EmailPasswordAuth.tsx:274"
  ],
  "E-mail envoyé à {0}.": [
   "components/community/AdminBatisseurs.tsx:43"
@@ -9814,7 +9826,7 @@
   "components/community/AdminBatisseurs.tsx:44"
  ],
  "E-mail ou mot de passe incorrect. Si tu t'étais inscrit(e) avec Apple, Google ou un lien reçu par e-mail, tu n'as pas encore de mot de passe : utilise les boutons du haut, ou « Mot de passe oublié » pour en créer un.": [
-  "components/community/EmailPasswordAuth.tsx:178"
+  "components/community/EmailPasswordAuth.tsx:208"
  ],
  "Ébed-Mélec, l'Éthiopien": [
   "config/chemin/chapitre-jeremie.ts:97"
@@ -10031,9 +10043,9 @@
   "app/mentions-legales/page.tsx:21"
  ],
  "Edith B.": [
-  "components/app/AppOnboarding.tsx:56",
-  "components/app/AppOnboarding.tsx:139",
-  "components/app/AppOnboarding.tsx:172"
+  "components/app/AppOnboarding.tsx:57",
+  "components/app/AppOnboarding.tsx:140",
+  "components/app/AppOnboarding.tsx:173"
  ],
  "Édom": [
   "config/chemin/chapitre-jacob.ts:88",
@@ -10078,7 +10090,7 @@
   "components/notebook/CarnetView.tsx:138"
  ],
  "Eles vivem a fé com o RHEMA.": [
-  "components/app/AppOnboarding.tsx:167"
+  "components/app/AppOnboarding.tsx:168"
  ],
  "Éli": [
   "config/chemin/chapitre-samuel.ts:27",
@@ -10510,7 +10522,7 @@
   "components/home/SoakingBar.tsx:42"
  ],
  "En créant un compte, tu acceptes notre": [
-  "components/community/EmailPasswordAuth.tsx:329"
+  "components/community/EmailPasswordAuth.tsx:383"
  ],
  "En criant": [
   "config/chemin/chapitre-pierre-jean.ts:49"
@@ -10671,7 +10683,7 @@
   "lib/notifications.ts:93"
  ],
  "Encourage": [
-  "components/community/CommunityLanding.tsx:29"
+  "components/community/CommunityLanding.tsx:30"
  ],
  "Encourage {0}…": [
   "components/community/PrayerTime.tsx:774"
@@ -10727,7 +10739,7 @@
   "config/chemin/chapitre-pierre-jean.ts:81"
  ],
  "Enfin un système ludique qui permet de comprendre et d'intégrer la Bible facilement. Un outil accessible à tous.": [
-  "components/app/AppOnboarding.tsx:60"
+  "components/app/AppOnboarding.tsx:61"
  ],
  "English": [
   "lib/i18n.ts:18"
@@ -10804,16 +10816,16 @@
   "app/memoriser/page.tsx:108"
  ],
  "Entre d'abord ton adresse e-mail, puis touche « Mot de passe oublié ».": [
-  "components/community/EmailPasswordAuth.tsx:61"
+  "components/community/EmailPasswordAuth.tsx:78"
  ],
  "Entre le code à chiffres reçu par e-mail.": [
-  "components/community/EmailPasswordAuth.tsx:93"
+  "components/community/EmailPasswordAuth.tsx:113"
  ],
  "Entre le total reçu (ce que tu vois sur Stripe). La barre et le pourcentage se mettent à jour tout de suite sur le site, sans reconstruire.": [
   "components/community/MissionRaisedAdmin.tsx:68"
  ],
  "Entre para reencontrar seu progresso, seu caderno e seus favoritos.": [
-  "components/app/AppOnboarding.tsx:182"
+  "components/app/AppOnboarding.tsx:183"
  ],
  "entre tes mains": [
   "components/home/Shop.tsx:60"
@@ -10825,7 +10837,7 @@
   "components/app/ExclusivesView.tsx:81"
  ],
  "Entre une adresse e-mail valide.": [
-  "components/community/EmailPasswordAuth.tsx:141",
+  "components/community/EmailPasswordAuth.tsx:162",
   "components/ecole/FormationView.tsx:88"
  ],
  "Entre une adresse email valide pour qu'on puisse te répondre.": [
@@ -10833,9 +10845,9 @@
   "components/home/Testimonies.tsx:31"
  ],
  "Entre une adresse email valide.": [
-  "components/app/AppOnboarding.tsx:384",
-  "components/community/CommunityLanding.tsx:247",
-  "components/community/ProfileSignIn.tsx:45"
+  "components/app/AppOnboarding.tsx:385",
+  "components/community/CommunityLanding.tsx:248",
+  "components/community/ProfileSignIn.tsx:46"
  ],
  "Entre vous deux": [
   "components/plans/PlanDuo.tsx:298"
@@ -11235,7 +11247,7 @@
   "config/chemin/chapitre-esther.ts:63"
  ],
  "Estudos bíblicos": [
-  "components/app/AppOnboarding.tsx:164"
+  "components/app/AppOnboarding.tsx:165"
  ],
  "et": [
   "components/audio/ListenScreen.tsx:669"
@@ -11349,7 +11361,7 @@
  ],
  "Études bibliques": [
   "app/ecole/etudes/page.tsx:7",
-  "components/app/AppOnboarding.tsx:105",
+  "components/app/AppOnboarding.tsx:106",
   "components/ecole/EcoleView.tsx:222"
  ],
  "Étudier": [
@@ -11381,7 +11393,7 @@
   "components/ecole/FriseChronologique.tsx:168"
  ],
  "Every day": [
-  "components/app/AppOnboarding.tsx:128"
+  "components/app/AppOnboarding.tsx:129"
  ],
  "Ex. Bordeaux": [
   "components/community/ProfileView.tsx:840"
@@ -11444,13 +11456,13 @@
   "components/app/ProfilMenu.tsx:81"
  ],
  "Excelente aplicativo, fluido e claro. Que bênção na minha vida!": [
-  "components/app/AppOnboarding.tsx:175"
+  "components/app/AppOnboarding.tsx:176"
  ],
  "Excellent app, smooth and clear. What a blessing in my life!": [
-  "components/app/AppOnboarding.tsx:142"
+  "components/app/AppOnboarding.tsx:143"
  ],
  "Excellente application, fluide et claire. Quelle bénédiction dans ma vie !": [
-  "components/app/AppOnboarding.tsx:69"
+  "components/app/AppOnboarding.tsx:70"
  ],
  "exclusivités": [
   "components/app/ExclusivesView.tsx:70"
@@ -11909,10 +11921,10 @@
   "app/confidentialite/page.tsx:87"
  ],
  "Finally a fun way to understand the Bible and take it in easily. A tool for everyone.": [
-  "components/app/AppOnboarding.tsx:140"
+  "components/app/AppOnboarding.tsx:141"
  ],
  "Finalmente um jeito divertido de entender a Bíblia e assimilá-la com facilidade. Uma ferramenta acessível a todos.": [
-  "components/app/AppOnboarding.tsx:173"
+  "components/app/AppOnboarding.tsx:174"
  ],
  "Finances": [
   "lib/themes-priere.ts:12"
@@ -11974,7 +11986,7 @@
   "app/ecole/page.tsx:8"
  ],
  "Formations, études bibliques, plans de lecture et jeux pour avancer pas à pas.": [
-  "components/app/AppOnboarding.tsx:105"
+  "components/app/AppOnboarding.tsx:106"
  ],
  "Former des disciples qui ressemblent à Jésus": [
   "app/a-propos/page.tsx:51"
@@ -11986,10 +11998,10 @@
   "lib/i18n.ts:17"
  ],
  "Free · Unsubscribe in one click": [
-  "components/app/AppOnboarding.tsx:152"
+  "components/app/AppOnboarding.tsx:153"
  ],
  "Free e-books, exclusive content and the thought of the day, by email.": [
-  "components/app/AppOnboarding.tsx:151"
+  "components/app/AppOnboarding.tsx:152"
  ],
  "Fréquentation et écoutes (anonymes), jour / semaine / mois.": [
   "components/community/AdminSpace.tsx:109"
@@ -12338,10 +12350,10 @@
   "components/app/ProfilMenu.tsx:440"
  ],
  "Get exclusive gifts": [
-  "components/app/AppOnboarding.tsx:150"
+  "components/app/AppOnboarding.tsx:151"
  ],
  "Get started": [
-  "components/app/AppOnboarding.tsx:125"
+  "components/app/AppOnboarding.tsx:126"
  ],
  "Gethsémané": [
   "config/chemin/chapitre-cene.ts:87",
@@ -12387,7 +12399,7 @@
   "config/chemin/chapitre-osee-amos.ts:30"
  ],
  "Good to see you again.": [
-  "components/app/AppOnboarding.tsx:148"
+  "components/app/AppOnboarding.tsx:149"
  ],
  "Google": [
   "components/community/SocialAuthButtons.tsx:55"
@@ -12396,15 +12408,15 @@
   "components/mission/DonnerRapide.tsx:212"
  ],
  "Google Play": [
-  "components/app/AppOnboarding.tsx:47",
-  "components/app/AppOnboarding.tsx:57",
-  "components/app/AppOnboarding.tsx:67"
+  "components/app/AppOnboarding.tsx:48",
+  "components/app/AppOnboarding.tsx:58",
+  "components/app/AppOnboarding.tsx:68"
  ],
  "Google Play (Android)": [
   "app/lien/page.tsx:80"
  ],
  "Gosto muito deste aplicativo. Ele me ajuda a me aproximar de Deus. Podemos orar uns pelos outros: é o primeiro aplicativo que encontrei que permite isso.": [
-  "components/app/AppOnboarding.tsx:172"
+  "components/app/AppOnboarding.tsx:173"
  ],
  "Goûte à RHEMA dès maintenant: je t'offre les 7 premières méditations du livre, en format ebook. Laisse ton email, je te les envoie tout de suite.": [
   "components/home/Shop.tsx:107"
@@ -12445,23 +12457,23 @@
   "content/plans.json"
  ],
  "Grandis dans la connaissance de Sa Parole.": [
-  "components/app/AppOnboarding.tsx:105",
+  "components/app/AppOnboarding.tsx:106",
   "components/ecole/EcoleView.tsx:79"
  ],
  "Grandis en prière": [
-  "components/community/CommunityLanding.tsx:30"
+  "components/community/CommunityLanding.tsx:31"
  ],
  "Grátis · Cancele com um clique": [
-  "components/app/AppOnboarding.tsx:185"
+  "components/app/AppOnboarding.tsx:186"
  ],
  "gratuit": [
   "components/home/Support.tsx:35"
  ],
  "Gratuit · Désinscription en un clic": [
-  "components/app/AppOnboarding.tsx:119"
+  "components/app/AppOnboarding.tsx:120"
  ],
  "Gratuit, en un clic. Partage, prie, encourage, et retrouve ton espace partout.": [
-  "components/community/CommunityLanding.tsx:275"
+  "components/community/CommunityLanding.tsx:277"
  ],
  "Gratuit. Désinscription en un clic.": [
   "components/app/ExclusivesView.tsx:90",
@@ -12510,7 +12522,7 @@
   "components/community/GroupsDirectory.tsx:184"
  ],
  "Grow in the knowledge of His Word.": [
-  "components/app/AppOnboarding.tsx:131"
+  "components/app/AppOnboarding.tsx:132"
  ],
  "Guéhazi": [
   "config/chemin/chapitre-elisee.ts:35",
@@ -12684,7 +12696,7 @@
   "components/app/Greeting.tsx:11"
  ],
  "Heureux de te revoir.": [
-  "components/app/AppOnboarding.tsx:115"
+  "components/app/AppOnboarding.tsx:116"
  ],
  "Heureux les affligés": [
   "config/chemin/chapitre-sermon.ts:37"
@@ -12746,10 +12758,10 @@
   "config/chemin/chapitre-sinai.ts:77"
  ],
  "I already have an account · Sign in": [
-  "components/app/AppOnboarding.tsx:147"
+  "components/app/AppOnboarding.tsx:148"
  ],
  "I really love this app. It helps me draw closer to God. We can pray for one another: it's the first app I've found that lets you do that.": [
-  "components/app/AppOnboarding.tsx:139"
+  "components/app/AppOnboarding.tsx:140"
  ],
  "Idées de recherche": [
   "components/bible/RechercheBible.tsx:186"
@@ -14230,7 +14242,7 @@
   "components/community/PrayerCard.tsx:100"
  ],
  "il y a 5 min · Public": [
-  "components/community/CommunityLanding.tsx:129"
+  "components/community/CommunityLanding.tsx:130"
  ],
  "Il y a la famine": [
   "config/chemin/chapitre-lazare.ts:35"
@@ -14611,7 +14623,7 @@
   "config/chemin/chapitre-sermon.ts:35"
  ],
  "Ils vivent leur foi avec RHEMA.": [
-  "components/app/AppOnboarding.tsx:108"
+  "components/app/AppOnboarding.tsx:109"
  ],
  "Ils volent les troupeaux": [
   "config/chemin/chapitre-samuel.ts:56"
@@ -14631,9 +14643,9 @@
   "components/community/ProfileView.tsx:327"
  ],
  "Imène N.": [
-  "components/app/AppOnboarding.tsx:46",
-  "components/app/AppOnboarding.tsx:137",
-  "components/app/AppOnboarding.tsx:170"
+  "components/app/AppOnboarding.tsx:47",
+  "components/app/AppOnboarding.tsx:138",
+  "components/app/AppOnboarding.tsx:171"
  ],
  "Impact": [
   "lib/verse-image.ts:32"
@@ -14727,7 +14739,7 @@
   "components/home/PrayerSpace.tsx:31"
  ],
  "Indique ton prénom.": [
-  "components/community/EmailPasswordAuth.tsx:135"
+  "components/community/EmailPasswordAuth.tsx:156"
  ],
  "Inscription enregistrée.": [
   "app/api/newsletter/route.ts:32"
@@ -14896,7 +14908,7 @@
   "config/chemin/chapitre-josue.ts:86"
  ],
  "It's free: your progress, your journal and your favorites are saved, on all your devices.": [
-  "components/app/AppOnboarding.tsx:146"
+  "components/app/AppOnboarding.tsx:147"
  ],
  "italic 800 {0}px {1}": [
   "components/home/ViralCard.tsx:174"
@@ -14920,7 +14932,7 @@
   "config/chemin/chapitre-apocalypse.ts:25"
  ],
  "J'ai déjà un compte · Me connecter": [
-  "components/app/AppOnboarding.tsx:114"
+  "components/app/AppOnboarding.tsx:115"
  ],
  "J'ai déposé une requête de prière un soir où je n'en pouvais plus. Savoir que d'autres priaient pour moi m'a redonné de la force.": [
   "content/testimonies.json"
@@ -14981,7 +14993,7 @@
   "config/chemin/chapitre-jacob.ts:56"
  ],
  "J'apprécie vraiment cette application. Elle m'aide à me rapprocher de Dieu. On peut prier les uns pour les autres : c'est la première application que j'ai trouvée pour le faire.": [
-  "components/app/AppOnboarding.tsx:55"
+  "components/app/AppOnboarding.tsx:56"
  ],
  "J'apprends que la muraille de ma ville est en ruines.": [
   "config/chemin/chapitre-nehemie.ts:45"
@@ -15041,7 +15053,7 @@
   "config/chemin/chapitre-voyages.ts:66"
  ],
  "Já tenho uma conta · Entrar": [
-  "components/app/AppOnboarding.tsx:180"
+  "components/app/AppOnboarding.tsx:181"
  ],
  "Jabbok": [
   "config/chemin/chapitre-elie.ts:27"
@@ -15395,6 +15407,9 @@
  ],
  "Je ne crains aucun mal car tu es avec moi": [
   "config/chemin/chapitre-psaumes.ts:60"
+ ],
+ "Je ne reçois pas l'e-mail": [
+  "components/community/EmailPasswordAuth.tsx:303"
  ],
  "Je ne suis ni prophète ni fils de prophète.": [
   "config/chemin/chapitre-osee-amos.ts:49"
@@ -16171,7 +16186,7 @@
   "components/community/ProfileBadges.tsx:458"
  ],
  "Jeux bibliques": [
-  "components/app/AppOnboarding.tsx:106"
+  "components/app/AppOnboarding.tsx:107"
  ],
  "Jizreel": [
   "config/chemin/chapitre-samson.ts:78"
@@ -16243,7 +16258,7 @@
   "config/chemin/chapitre-attente.ts:70"
  ],
  "Jogos bíblicos": [
-  "components/app/AppOnboarding.tsx:165"
+  "components/app/AppOnboarding.tsx:166"
  ],
  "Joindre un lien": [
   "components/wall/WallSection.tsx:415"
@@ -16810,7 +16825,7 @@
   "components/boutique/RhemaShowcase.tsx:779"
  ],
  "L'e-mail n'a pas pu être envoyé pour le moment. Réessaie dans quelques minutes.": [
-  "components/community/EmailPasswordAuth.tsx:81"
+  "components/community/EmailPasswordAuth.tsx:101"
  ],
  "L'eau changée en sang": [
   "config/chemin/chapitre-paque.ts:45",
@@ -16872,6 +16887,12 @@
  ],
  "L'envoi depuis Antioche": [
   "config/chemin/chapitre-voyages.ts:99"
+ ],
+ "L'envoi des e-mails est momentanément en panne de notre côté. On s'en occupe : réessaie dans quelques heures, ou écris-nous.": [
+  "components/community/EmailPasswordAuth.tsx:36"
+ ],
+ "L'envoi des e-mails est momentanément en panne de notre côté. On s'en occupe : réessaie dans quelques heures.": [
+  "lib/auth-erreurs.ts:105"
  ],
  "L'envoi n'a pas marché. Réessaie dans un instant.": [
   "components/plans/PlanCommentaires.tsx:136"
@@ -17018,7 +17039,7 @@
   "config/chemin/chapitre-voyages.ts:56"
  ],
  "L'exhortation quotidienne permet de démarrer la journée avec une parole de Dieu et un encouragement certain. Une des meilleures applications chrétiennes.": [
-  "components/app/AppOnboarding.tsx:50"
+  "components/app/AppOnboarding.tsx:51"
  ],
  "L'exil à Babylone se termine par un édit d'un roi étranger.": [
   "config/chemin/chapitre-nehemie.ts:27"
@@ -17157,7 +17178,7 @@
  ],
  "La Bible": [
   "app/questions/page.tsx:42",
-  "components/app/AppOnboarding.tsx:103",
+  "components/app/AppOnboarding.tsx:104",
   "content/questions-faq.json"
  ],
  "La Bible & la foi": [
@@ -17251,9 +17272,9 @@
   "components/community/SocialAuthButtons.tsx:55"
  ],
  "La connexion Google n'est pas encore activée.": [
-  "components/app/AppOnboarding.tsx:374",
-  "components/community/CommunityLanding.tsx:237",
-  "components/community/ProfileSignIn.tsx:35"
+  "components/app/AppOnboarding.tsx:375",
+  "components/community/CommunityLanding.tsx:238",
+  "components/community/ProfileSignIn.tsx:36"
  ],
  "La connexion n'est pas encore activée.": [
   "components/community/ProfileView.tsx:84"
@@ -17288,6 +17309,9 @@
  "La Création": [
   "config/chemin/chapitre-creation.ts:6",
   "config/chemin/chapitre-creation.ts:14"
+ ],
+ "La création du compte a échoué de notre côté. On s'en occupe : réessaie un peu plus tard.": [
+  "components/community/EmailPasswordAuth.tsx:223"
  ],
  "La création, puis la loi de l'Éternel": [
   "config/chemin/chapitre-psaumes.ts:41"
@@ -17753,7 +17777,7 @@
   "components/memorize/VerseGame.tsx:564"
  ],
  "La Parole, expliquée verset par verset.": [
-  "components/app/AppOnboarding.tsx:103"
+  "components/app/AppOnboarding.tsx:104"
  ],
  "La passion pour Jésus, raviver votre amour pour Christ": [
   "content/home.json"
@@ -18086,7 +18110,7 @@
   "components/community/ProfileSettings.tsx:96"
  ],
  "Langue · Language · Idioma": [
-  "components/community/ProfileSignIn.tsx:112"
+  "components/community/ProfileSignIn.tsx:114"
  ],
  "Laquelle des deux sœurs va au-devant de Jésus ?": [
   "config/chemin/chapitre-lazare.ts:46"
@@ -18608,11 +18632,11 @@
   "components/boutique/RhemaShowcase.tsx:314"
  ],
  "Le mot de passe doit faire au moins {0} caractères.": [
-  "lib/community.ts:269"
+  "lib/community.ts:276"
  ],
  "Le mot de passe doit faire au moins 6 caractères.": [
-  "components/community/EmailPasswordAuth.tsx:97",
-  "components/community/EmailPasswordAuth.tsx:145",
+  "components/community/EmailPasswordAuth.tsx:117",
+  "components/community/EmailPasswordAuth.tsx:166",
   "components/community/ResetPasswordForm.tsx:72"
  ],
  "Le mot juste": [
@@ -18629,10 +18653,10 @@
   "app/memoriser/page.tsx:597"
  ],
  "Le mur de": [
-  "components/community/CommunityLanding.tsx:84"
+  "components/community/CommunityLanding.tsx:85"
  ],
  "Le mur de prière": [
-  "components/app/AppOnboarding.tsx:104"
+  "components/app/AppOnboarding.tsx:105"
  ],
  "Le mur de prière de Jack Brunet: un réseau social de prière. Partage tes sujets, abonne-toi à d'autres croyants, priez et encouragez-vous les uns les autres. Connexion par Google ou email.": [
   "app/communaute/page.tsx:7"
@@ -19332,7 +19356,7 @@
   "config/chemin/chapitre-moise.ts:36"
  ],
  "Learn the Bible while having fun.": [
-  "components/app/AppOnboarding.tsx:132"
+  "components/app/AppOnboarding.tsx:133"
  ],
  "Leçon": [
   "components/ecole/EcoleView.tsx:143",
@@ -19838,7 +19862,7 @@
   "components/ecole/FormationView.tsx:1796"
  ],
  "Les passages bibliques sont vêtus de l'onction du Rhema et commentés d'un esprit éclairé : avec simplicité mais profondeur.": [
-  "components/app/AppOnboarding.tsx:45"
+  "components/app/AppOnboarding.tsx:46"
  ],
  "Les personnages et les lieux de la Bible, de la Genèse à l'Apocalypse, en fiches à faire défiler.": [
   "app/ecole/personnages/page.tsx:6"
@@ -20659,7 +20683,7 @@
   "config/chemin/chapitre-esther.ts:36"
  ],
  "Marie": [
-  "components/community/CommunityLanding.tsx:128",
+  "components/community/CommunityLanding.tsx:129",
   "config/chemin/chapitre-lazare.ts:46",
   "config/chemin/chapitre-mer-rouge.ts:14"
  ],
@@ -20741,17 +20765,17 @@
   "components/app/BootDiagnostic.tsx:44"
  ],
  "Masquer le mot de passe": [
-  "components/community/EmailPasswordAuth.tsx:202",
+  "components/community/EmailPasswordAuth.tsx:236",
   "components/community/ResetPasswordForm.tsx:142"
  ],
  "Mateus 11:28": [
-  "components/app/AppOnboarding.tsx:157"
+  "components/app/AppOnboarding.tsx:158"
  ],
  "Mathusalem": [
   "config/chemin/chapitre-hebreux.ts:67"
  ],
  "Matthew 11:28": [
-  "components/app/AppOnboarding.tsx:124"
+  "components/app/AppOnboarding.tsx:125"
  ],
  "Matthias": [
   "config/chemin/chapitre-eglise.ts:76",
@@ -20768,7 +20792,7 @@
   "config/chemin/chapitre-josue.ts:98"
  ],
  "Matthieu 11:28": [
-  "components/app/AppOnboarding.tsx:98"
+  "components/app/AppOnboarding.tsx:99"
  ],
  "Matthieu 12:40": [
   "config/chemin/chapitre-jonas.ts:58"
@@ -21020,8 +21044,8 @@
   "components/quiz/QuizScreen.tsx:1045"
  ],
  "Me connecter": [
-  "components/community/EmailPasswordAuth.tsx:229",
-  "components/community/EmailPasswordAuth.tsx:378",
+  "components/community/EmailPasswordAuth.tsx:263",
+  "components/community/EmailPasswordAuth.tsx:432",
   "components/community/PrieresDirect.tsx:397"
  ],
  "Me contacter": [
@@ -21768,7 +21792,7 @@
   "app/reinitialiser-mot-de-passe/page.tsx:17"
  ],
  "Mot de passe oublié ?": [
-  "components/community/EmailPasswordAuth.tsx:355"
+  "components/community/EmailPasswordAuth.tsx:409"
  ],
  "mot dérivé": [
   "components/ecole/MotLexique.tsx:112"
@@ -22276,7 +22300,7 @@
   "lib/spiritual.ts:12"
  ],
  "Nouveau mot de passe": [
-  "components/community/EmailPasswordAuth.tsx:258",
+  "components/community/EmailPasswordAuth.tsx:292",
   "components/community/ResetPasswordForm.tsx:136"
  ],
  "Nouveau sujet de prière — {0}": [
@@ -22341,10 +22365,10 @@
   "config/chemin/chapitre-psaumes.ts:71"
  ],
  "O mural de oração": [
-  "components/app/AppOnboarding.tsx:163"
+  "components/app/AppOnboarding.tsx:164"
  ],
  "O que dizem na App Store e no Google Play": [
-  "components/app/AppOnboarding.tsx:168"
+  "components/app/AppOnboarding.tsx:169"
  ],
  "Obed": [
   "config/chemin/chapitre-ruth.ts:98"
@@ -22562,7 +22586,7 @@
   "config/chemin/chapitre-ruth.ts:35"
  ],
  "Os textos bíblicos são revestidos da unção do Rhema e comentados com um espírito iluminado: com simplicidade, mas com profundidade.": [
-  "components/app/AppOnboarding.tsx:170"
+  "components/app/AppOnboarding.tsx:171"
  ],
  "Osée": [
   "config/chemin/chapitre-bapteme.ts:36",
@@ -22673,9 +22697,9 @@
   "config/chemin/chapitre-paque.ts:47"
  ],
  "ou par email": [
-  "components/app/AppOnboarding.tsx:761",
-  "components/community/CommunityLanding.tsx:300",
-  "components/community/ProfileSignIn.tsx:89"
+  "components/app/AppOnboarding.tsx:763",
+  "components/community/CommunityLanding.tsx:302",
+  "components/community/ProfileSignIn.tsx:91"
  ],
  "Ou partir de zéro": [
   "components/community/DevotionsAdmin.tsx:308"
@@ -23271,7 +23295,7 @@
   "components/ui/WhatsAppChannel.tsx:39"
  ],
  "Partage & suis": [
-  "components/community/CommunityLanding.tsx:37"
+  "components/community/CommunityLanding.tsx:38"
  ],
  "Partage 3 fois depuis l'app": [
   "lib/missions.ts:34"
@@ -23289,7 +23313,7 @@
   "components/home/Testimonies.tsx:82"
  ],
  "Partage tes sujets de prière : des frères et sœurs prient pour toi, et tu pries pour eux.": [
-  "components/app/AppOnboarding.tsx:104"
+  "components/app/AppOnboarding.tsx:105"
  ],
  "Partage tes sujets, prie pour les autres, reçois des encouragements d'une vraie communauté.": [
   "app/app/page.tsx:43"
@@ -23432,16 +23456,16 @@
   "components/memorize/MissingWordGame.tsx:236"
  ],
  "Pas de connexion internet. Vérifie ton réseau et réessaie.": [
-  "components/community/EmailPasswordAuth.tsx:79",
-  "components/community/EmailPasswordAuth.tsx:114",
-  "components/community/EmailPasswordAuth.tsx:189"
+  "components/community/EmailPasswordAuth.tsx:97",
+  "components/community/EmailPasswordAuth.tsx:135",
+  "components/community/EmailPasswordAuth.tsx:219"
  ],
  "Pas de mot apparenté répertorié.": [
   "components/ecole/MotLexique.tsx:287"
  ],
  "Pas de mot de passe: tu reçois un lien sécurisé par email.": [
-  "components/app/AppOnboarding.tsx:781",
-  "components/community/CommunityLanding.tsx:318"
+  "components/app/AppOnboarding.tsx:783",
+  "components/community/CommunityLanding.tsx:320"
  ],
  "Pas de place à l'hôtellerie": [
   "content/plans.json"
@@ -23453,7 +23477,7 @@
   "components/community/AnalyticsDashboard.tsx:242"
  ],
  "Pas encore de compte ?": [
-  "components/community/EmailPasswordAuth.tsx:364"
+  "components/community/EmailPasswordAuth.tsx:418"
  ],
  "Pas encore de données (la provenance se mesure depuis peu).": [
   "components/community/AnalyticsDashboard.tsx:174"
@@ -23703,7 +23727,7 @@
   "lib/badges.ts:220"
  ],
  "Personnalise ton profil (photo, verset, bio), retrouve ton grade et ton parcours partout.": [
-  "components/community/ProfileSignIn.tsx:64"
+  "components/community/ProfileSignIn.tsx:66"
  ],
  "Personnaliser": [
   "components/bible/VersetOutils.tsx:483",
@@ -23966,9 +23990,9 @@
   "config/chemin/chapitre-moise.ts:26"
  ],
  "Piyanatlk": [
-  "components/app/AppOnboarding.tsx:51",
-  "components/app/AppOnboarding.tsx:138",
-  "components/app/AppOnboarding.tsx:171"
+  "components/app/AppOnboarding.tsx:52",
+  "components/app/AppOnboarding.tsx:139",
+  "components/app/AppOnboarding.tsx:172"
  ],
  "Plan": [
   "lib/groups.ts:86"
@@ -24056,7 +24080,7 @@
   "config/chemin/chapitre-moise.ts:27"
  ],
  "Plus qu'une étape": [
-  "components/community/EmailPasswordAuth.tsx:216"
+  "components/community/EmailPasswordAuth.tsx:250"
  ],
  "Plus que": [
   "components/community/GradeBadge.tsx:38"
@@ -24081,7 +24105,7 @@
   "components/app/RatingPrompt.tsx:156"
  ],
  "Plus tu pries et encourages, plus tu montes en grade: Intercesseur, Guerrier, Sentinelle.": [
-  "components/community/CommunityLanding.tsx:30"
+  "components/community/CommunityLanding.tsx:31"
  ],
  "Plus tu tires, plus c'est puissant !": [
   "components/games/FrondeGame.tsx:255"
@@ -24148,7 +24172,7 @@
   "app/confidentialite/page.tsx:18"
  ],
  "politique de confidentialité": [
-  "components/community/EmailPasswordAuth.tsx:336"
+  "components/community/EmailPasswordAuth.tsx:390"
  ],
  "Politique de confidentialité": [
   "app/confidentialite/page.tsx:6",
@@ -24182,7 +24206,7 @@
   "app/mission-madagascar/page.tsx:54"
  ],
  "Portez-vous les uns les autres": [
-  "components/community/CommunityLanding.tsx:38"
+  "components/community/CommunityLanding.tsx:39"
  ],
  "Português (Brasil)": [
   "lib/i18n.ts:19"
@@ -24532,7 +24556,7 @@
   "config/chemin/chapitre-samuel.ts:25"
  ],
  "Pourquoi c'est différent": [
-  "components/community/CommunityLanding.tsx:189"
+  "components/community/CommunityLanding.tsx:190"
  ],
  "Pourquoi ce souverain sacrificateur peut-il compatir ?": [
   "config/chemin/chapitre-hebreux.ts:46"
@@ -24856,7 +24880,7 @@
   "components/community/PrayerCard.tsx:191"
  ],
  "Prie ensemble": [
-  "components/community/CommunityLanding.tsx:28"
+  "components/community/CommunityLanding.tsx:29"
  ],
  "Prie et déclare": [
   "components/boutique/RhemaShowcase.tsx:562"
@@ -24892,8 +24916,8 @@
  ],
  "prière": [
   "app/layout.tsx:79",
-  "components/community/CommunityLanding.tsx:84",
-  "components/community/CommunityLanding.tsx:191"
+  "components/community/CommunityLanding.tsx:85",
+  "components/community/CommunityLanding.tsx:192"
  ],
  "Prière": [
   "components/app/BottomNav.tsx:45",
@@ -24942,7 +24966,7 @@
   "lib/badges.ts:195"
  ],
  "Priez, encouragez, célébrez les prières exaucées. Ensemble.": [
-  "components/community/CommunityLanding.tsx:38"
+  "components/community/CommunityLanding.tsx:39"
  ],
  "Prince de la paix": [
   "config/chemin/chapitre-attente.ts:29",
@@ -25206,7 +25230,7 @@
   "components/community/InAppShare.tsx:73"
  ],
  "Publie un sujet de prière, abonne-toi à d'autres, découvre leur mur.": [
-  "components/community/CommunityLanding.tsx:37"
+  "components/community/CommunityLanding.tsx:38"
  ],
  "Publier": [
   "components/community/CommunityView.tsx:320",
@@ -25809,7 +25833,7 @@
   "components/boutique/RhemaShowcase.tsx:409"
  ],
  "Que bom ver você de novo.": [
-  "components/app/AppOnboarding.tsx:181"
+  "components/app/AppOnboarding.tsx:182"
  ],
  "Que c'est le sabbat": [
   "config/chemin/chapitre-lazare.ts:86"
@@ -27558,13 +27582,13 @@
   "components/games/GamesHub.tsx:68"
  ],
  "Quiz, Quem sou eu?, Verdadeiro ou falso, versículos para memorizar… sozinho ou em duelo com seus amigos.": [
-  "components/app/AppOnboarding.tsx:165"
+  "components/app/AppOnboarding.tsx:166"
  ],
  "Quiz, Qui suis-je ?, Vrai ou faux, versets à mémoriser… seul ou en duel avec tes amis.": [
-  "components/app/AppOnboarding.tsx:106"
+  "components/app/AppOnboarding.tsx:107"
  ],
  "Quiz, Who am I?, True or False, verses to memorize… solo or in a duel with your friends.": [
-  "components/app/AppOnboarding.tsx:132"
+  "components/app/AppOnboarding.tsx:133"
  ],
  "quotidien": [
   "components/home/DailyHub.tsx:40"
@@ -27660,7 +27684,7 @@
   "config/chemin/chapitre-jacob.ts:47"
  ],
  "Receba presentes exclusivos": [
-  "components/app/AppOnboarding.tsx:183"
+  "components/app/AppOnboarding.tsx:184"
  ],
  "Recevoir": [
   "components/ecole/FormationView.tsx:138",
@@ -27695,8 +27719,8 @@
   "components/layout/EmailPopup.tsx:105"
  ],
  "Recevoir mon lien de connexion": [
-  "components/community/CommunityLanding.tsx:313",
-  "components/community/ProfileSignIn.tsx:102"
+  "components/community/CommunityLanding.tsx:315",
+  "components/community/ProfileSignIn.tsx:104"
  ],
  "Recevoir tous les royaumes": [
   "config/chemin/chapitre-tentation.ts:30"
@@ -27790,7 +27814,7 @@
   "config/chemin/chapitre-salomon.ts:86"
  ],
  "Reçois des cadeaux exclusifs": [
-  "components/app/AppOnboarding.tsx:117"
+  "components/app/AppOnboarding.tsx:118"
  ],
  "Reçois gratuitement les 7 premières révélations du livre RHEMA de Jack Brunet : entre ton email et télécharge ton ebook.": [
   "app/cadeau/rhema/page.tsx:7"
@@ -27885,9 +27909,9 @@
   "config/chemin/chapitre-transfiguration.ts:77"
  ],
  "Redirection…": [
-  "components/app/AppOnboarding.tsx:754",
-  "components/community/CommunityLanding.tsx:295",
-  "components/community/ProfileSignIn.tsx:84"
+  "components/app/AppOnboarding.tsx:756",
+  "components/community/CommunityLanding.tsx:297",
+  "components/community/ProfileSignIn.tsx:86"
  ],
  "Réduire": [
   "components/bible/ReadingSettings.tsx:112",
@@ -27993,7 +28017,7 @@
   "components/mission/ZoomInvitationView.tsx:71"
  ],
  "Rejoindre maintenant": [
-  "components/community/CommunityLanding.tsx:103"
+  "components/community/CommunityLanding.tsx:104"
  ],
  "Rejoindre par code": [
   "components/community/GroupsDirectory.tsx:213"
@@ -28008,7 +28032,7 @@
   "app/dons/page.tsx:104"
  ],
  "Rejoins la communauté": [
-  "components/community/CommunityLanding.tsx:273"
+  "components/community/CommunityLanding.tsx:275"
  ],
  "Rejoins la communauté et reçois gratuitement « 7 jours pour retrouver ta paix », puis la pensée et le verset du jour, chaque matin.": [
   "components/home/NewsletterCTA.tsx:22"
@@ -28297,10 +28321,10 @@
   "content/plans.json"
  ],
  "Renvoyer l'e-mail": [
-  "components/community/EmailPasswordAuth.tsx:285"
+  "components/community/EmailPasswordAuth.tsx:339"
  ],
  "Renvoyer l'e-mail ({0} s)": [
-  "components/community/EmailPasswordAuth.tsx:285"
+  "components/community/EmailPasswordAuth.tsx:339"
  ],
  "Repart à zéro chaque mois": [
   "components/community/ObjectifDonAdmin.tsx:107"
@@ -28552,7 +28576,7 @@
   "components/community/MemberView.tsx:211"
  ],
  "Retour à la connexion": [
-  "components/community/EmailPasswordAuth.tsx:277"
+  "components/community/EmailPasswordAuth.tsx:331"
  ],
  "Retour à la leçon": [
   "components/ecole/FormationView.tsx:2295"
@@ -28691,7 +28715,7 @@
  "RHEMA": [
   "app/lien/page.tsx:53",
   "components/app/AppHomeGuard.tsx:88",
-  "components/app/AppOnboarding.tsx:529"
+  "components/app/AppOnboarding.tsx:531"
  ],
  "RHEMA – Bible & Prière": [
   "app/app/page.tsx:10",
@@ -29285,7 +29309,7 @@
  "Se connecter": [
   "components/app/ProfilMenu.tsx:567",
   "components/assistant/AssistantView.tsx:133",
-  "components/community/EmailPasswordAuth.tsx:325"
+  "components/community/EmailPasswordAuth.tsx:379"
  ],
  "Se connecter pour s'abonner": [
   "components/community/MemberView.tsx:405"
@@ -29480,7 +29504,7 @@
   "lib/faq-questions.ts:72"
  ],
  "Service non configuré.": [
-  "lib/community.ts:359"
+  "lib/community.ts:366"
  ],
  "Servir Dieu ne commence pas par vouloir briller, mais par accepter de dépendre de Lui. L'humilité nous garde à notre place devant Dieu. Elle nous rappelle que tout vient de Lui, que tout est pour Lui, et que sans Lui nous ne pouvons rien faire. Je crois qu'un ministère qui porte du fruit doit rester à genoux devant Dieu, même lorsqu'il devient visible devant les hommes.": [
   "app/a-propos/page.tsx:29"
@@ -29565,7 +29589,7 @@
   "config/chemin/chapitre-hebreux.ts:67"
  ],
  "Seu tempo com Jesus": [
-  "components/app/AppOnboarding.tsx:155"
+  "components/app/AppOnboarding.tsx:156"
  ],
  "Seul": [
   "config/chemin/chapitre-osee-amos.ts:82"
@@ -29590,7 +29614,7 @@
   "config/chemin/chapitre-jonas.ts:78"
  ],
  "Share your prayer requests: brothers and sisters pray for you, and you pray for them.": [
-  "components/app/AppOnboarding.tsx:130"
+  "components/app/AppOnboarding.tsx:131"
  ],
  "Shorts": [
   "components/home/DevotionalView.tsx:701",
@@ -29615,14 +29639,17 @@
  "Si rien ne se passe, utilise les boutons ci-dessous.": [
   "app/lien/page.tsx:59"
  ],
+ "Si tu t'étais inscrit(e) avec Apple ou Google, ton compte n'a pas de mot de passe : reviens en arrière et utilise le bouton Apple ou Google.": [
+  "components/community/EmailPasswordAuth.tsx:309"
+ ],
  "Si tu veux soutenir l'œuvre et aider RHEMA à continuer de grandir, chaque geste compte.": [
   "components/app/MessageServeurs.tsx:116"
  ],
  "Si un compte existe avec {0}, tu viens de recevoir un e-mail (pense aux indésirables). Entre ici le code qu'il contient et choisis ton nouveau mot de passe, ou touche simplement le lien de l'e-mail.": [
-  "components/community/EmailPasswordAuth.tsx:241"
+  "components/community/EmailPasswordAuth.tsx:275"
  ],
  "Sign in to find your progress, your journal and your favorites.": [
-  "components/app/AppOnboarding.tsx:149"
+  "components/app/AppOnboarding.tsx:150"
  ],
  "Signalements": [
   "components/community/ModerationQueue.tsx:60"
@@ -30011,7 +30038,7 @@
   "app/mission-madagascar/page.tsx:177"
  ],
  "Suis les frères et sœurs qui t'inspirent. Leurs sujets de prière apparaissent dans ton fil.": [
-  "components/community/CommunityLanding.tsx:27"
+  "components/community/CommunityLanding.tsx:28"
  ],
  "SUIS-JE": [
   "components/games/WhoAmIScreen.tsx:220"
@@ -30034,7 +30061,7 @@
   "components/community/MemberView.tsx:290"
  ],
  "Suivi par {0}": [
-  "lib/community.ts:1096"
+  "lib/community.ts:1103"
  ],
  "Suivre": [
   "components/community/MemberSuggestions.tsx:113",
@@ -30763,19 +30790,19 @@
   "lib/voix-tts.ts:23"
  ],
  "The Bible": [
-  "components/app/AppOnboarding.tsx:129"
- ],
- "The Bible passages are clothed with the anointing of the Rhema and explained with an enlightened spirit: simple, yet deep.": [
-  "components/app/AppOnboarding.tsx:137"
- ],
- "The daily exhortation lets you start the day with a word from God and real encouragement. One of the best Christian apps.": [
-  "components/app/AppOnboarding.tsx:138"
- ],
- "The prayer wall": [
   "components/app/AppOnboarding.tsx:130"
  ],
+ "The Bible passages are clothed with the anointing of the Rhema and explained with an enlightened spirit: simple, yet deep.": [
+  "components/app/AppOnboarding.tsx:138"
+ ],
+ "The daily exhortation lets you start the day with a word from God and real encouragement. One of the best Christian apps.": [
+  "components/app/AppOnboarding.tsx:139"
+ ],
+ "The prayer wall": [
+  "components/app/AppOnboarding.tsx:131"
+ ],
  "The Word, explained verse by verse.": [
-  "components/app/AppOnboarding.tsx:129"
+  "components/app/AppOnboarding.tsx:130"
  ],
  "Thèbes et Memphis": [
   "config/chemin/chapitre-moise.ts:26"
@@ -30801,7 +30828,7 @@
   "app/a-propos/page.tsx:95"
  ],
  "They live their faith with RHEMA.": [
-  "components/app/AppOnboarding.tsx:134"
+  "components/app/AppOnboarding.tsx:135"
  ],
  "Thomas": [
   "config/chemin/chapitre-lazare.ts:36",
@@ -30854,7 +30881,7 @@
   "components/community/ProfileBadges.tsx:515"
  ],
  "Todos os dias": [
-  "components/app/AppOnboarding.tsx:161"
+  "components/app/AppOnboarding.tsx:162"
  ],
  "toi": [
   "components/games/ChallengeScreen.tsx:330",
@@ -30872,12 +30899,12 @@
   "app/soaking/page.tsx:22"
  ],
  "Ton adresse e-mail": [
-  "components/community/EmailPasswordAuth.tsx:310"
+  "components/community/EmailPasswordAuth.tsx:364"
  ],
  "Ton adresse email": [
-  "components/app/AppOnboarding.tsx:770",
-  "components/community/CommunityLanding.tsx:309",
-  "components/community/ProfileSignIn.tsx:98"
+  "components/app/AppOnboarding.tsx:772",
+  "components/community/CommunityLanding.tsx:311",
+  "components/community/ProfileSignIn.tsx:100"
  ],
  "Ton adversaire": [
   "components/games/DuelLive.tsx:603"
@@ -30968,13 +30995,13 @@
   "app/ebook/7-jours/page.tsx:8"
  ],
  "Ton église": [
-  "lib/community.ts:1093"
+  "lib/community.ts:1100"
  ],
  "Ton église (facultatif)": [
   "components/community/ProfileView.tsx:810"
  ],
  "Ton espace synchronisé": [
-  "components/community/CommunityLanding.tsx:31"
+  "components/community/CommunityLanding.tsx:32"
  ],
  "ton groupe": [
   "lib/notif-groupes.ts:69",
@@ -31004,7 +31031,7 @@
   "components/community/MessagesView.tsx:759"
  ],
  "Ton mot de passe": [
-  "components/community/EmailPasswordAuth.tsx:319"
+  "components/community/EmailPasswordAuth.tsx:373"
  ],
  "Ton mot de passe a été mis à jour.": [
   "components/community/ResetPasswordForm.tsx:97"
@@ -31022,7 +31049,7 @@
   "config/chemin/chapitre-ruth.ts:45"
  ],
  "Ton prénom": [
-  "components/community/EmailPasswordAuth.tsx:301",
+  "components/community/EmailPasswordAuth.tsx:355",
   "components/home/PrayerSpace.tsx:129",
   "components/home/Testimonies.tsx:117"
  ],
@@ -31085,7 +31112,7 @@
  ],
  "Ton temps avec Jésus": [
   "app/app/page.tsx:27",
-  "components/app/AppOnboarding.tsx:96",
+  "components/app/AppOnboarding.tsx:97",
   "components/home/DevotionalHero.tsx:64"
  ],
  "Top émissions · {0} derniers jours": [
@@ -31144,6 +31171,9 @@
  "Touche une valeur pour la découvrir.": [
   "app/a-propos/page.tsx:217"
  ],
+ "Toujours rien ? Écris-nous à": [
+  "components/community/EmailPasswordAuth.tsx:313"
+ ],
  "Tous": [
   "components/audio/ListenScreen.tsx:1376",
   "components/ecole/EtudesView.tsx:198",
@@ -31195,7 +31225,7 @@
   "app/memoriser/page.tsx:843"
  ],
  "Tout ce qu'un réseau social fait… pour la": [
-  "components/community/CommunityLanding.tsx:191"
+  "components/community/CommunityLanding.tsx:192"
  ],
  "Tout ce que ta main trouve à faire fais-le avec ta force": [
   "config/chemin/chapitre-ecclesiaste.ts:86"
@@ -31315,13 +31345,13 @@
   "components/community/VoirTraduction.tsx:57"
  ],
  "Traduzido do francês": [
-  "components/app/AppOnboarding.tsx:177"
+  "components/app/AppOnboarding.tsx:178"
  ],
  "transform 180ms ease-out": [
   "components/community/Reactions.tsx:257"
  ],
  "Translated from French": [
-  "components/app/AppOnboarding.tsx:144"
+  "components/app/AppOnboarding.tsx:145"
  ],
  "Transparence": [
   "app/dons/page.tsx:201"
@@ -31443,10 +31473,14 @@
   "config/chemin/chapitre-sinai.ts:22"
  ],
  "Trois pas, et tu fais partie de la famille": [
-  "components/community/CommunityLanding.tsx:162"
+  "components/community/CommunityLanding.tsx:163"
+ ],
+ "Trop d'e-mails ont été demandés. Patiente quelques minutes, puis réessaie.": [
+  "components/community/EmailPasswordAuth.tsx:95",
+  "lib/auth-erreurs.ts:103"
  ],
  "Trop de tentatives d'affilée. Patiente quelques minutes, puis réessaie.": [
-  "components/community/EmailPasswordAuth.tsx:185"
+  "components/community/EmailPasswordAuth.tsx:213"
  ],
  "Trop tard…": [
   "components/games/VfDuel.tsx:309"
@@ -31499,7 +31533,10 @@
   "components/community/PrayerTime.tsx:437"
  ],
  "Tu as déjà un compte ?": [
-  "components/community/EmailPasswordAuth.tsx:364"
+  "components/community/EmailPasswordAuth.tsx:418"
+ ],
+ "Tu as déjà un compte avec cet e-mail. Connecte-toi avec ton mot de passe, ou touche « Mot de passe oublié ». Si tu t'étais inscrit(e) avec Apple ou Google, utilise le bouton correspondant.": [
+  "components/community/EmailPasswordAuth.tsx:204"
  ],
  "Tu as porté tout le mur": [
   "components/community/PrayerTime.tsx:527"
@@ -31540,7 +31577,7 @@
   "components/bible/VersetOutils.tsx:454"
  ],
  "Tu choisis": [
-  "components/community/CommunityLanding.tsx:32"
+  "components/community/CommunityLanding.tsx:33"
  ],
  "Tu combats fidèlement à genoux.": [
   "lib/grades.ts:25"
@@ -31583,7 +31620,7 @@
   "config/chemin/chapitre-sinai.ts:46"
  ],
  "Tu n'es jamais seul.": [
-  "components/app/AppOnboarding.tsx:104"
+  "components/app/AppOnboarding.tsx:105"
  ],
  "Tu ne convoiteras point": [
   "config/chemin/chapitre-sinai.ts:67"
@@ -31665,13 +31702,13 @@
   "config/chemin/chapitre-jonas.ts:27"
  ],
  "Um verdadeiro espaço de partilha, leitura, conselhos e explicações para compreender a Bíblia e a palavra de Deus.": [
-  "components/app/AppOnboarding.tsx:174"
+  "components/app/AppOnboarding.tsx:175"
  ],
  "Uma meditação, um versículo e uma oração, para ler ou ouvir, para começar o dia com Jesus.": [
-  "components/app/AppOnboarding.tsx:161"
+  "components/app/AppOnboarding.tsx:162"
  ],
  "Uma palavra para o seu coração, cada manhã.": [
-  "components/app/AppOnboarding.tsx:161"
+  "components/app/AppOnboarding.tsx:162"
  ],
  "Un": [
   "config/chemin/chapitre-josue.ts:87",
@@ -31866,13 +31903,10 @@
   "config/chemin/chapitre-salomon.ts:25"
  ],
  "Un cœur, un mot d'encouragement… Personne ne traverse l'épreuve seul.": [
-  "components/community/CommunityLanding.tsx:29"
+  "components/community/CommunityLanding.tsx:30"
  ],
  "Un collecteur d'impôts": [
   "config/chemin/chapitre-ruth.ts:76"
- ],
- "Un compte existe déjà avec cet e-mail. Connecte-toi.": [
-  "components/community/EmailPasswordAuth.tsx:181"
  ],
  "Un cordon écarlate à la fenêtre": [
   "config/chemin/chapitre-josue.ts:37"
@@ -31907,10 +31941,7 @@
   "config/chemin/chapitre-josue.ts:37"
  ],
  "Un e-mail de confirmation vient d'être envoyé à": [
-  "components/community/EmailPasswordAuth.tsx:218"
- ],
- "Un e-mail vient déjà d'être demandé. Patiente une minute, puis réessaie.": [
-  "components/community/EmailPasswordAuth.tsx:77"
+  "components/community/EmailPasswordAuth.tsx:252"
  ],
  "Un échec de départ n'a pas mis fin au service de Marc.": [
   "config/chemin/chapitre-pierre-jean.ts:60"
@@ -32008,9 +32039,9 @@
   "app/global-error.tsx:84"
  ],
  "Un instant…": [
-  "components/app/AppOnboarding.tsx:774",
+  "components/app/AppOnboarding.tsx:776",
   "components/community/AdminAnnounce.tsx:128",
-  "components/community/CommunityLanding.tsx:313"
+  "components/community/CommunityLanding.tsx:315"
  ],
  "Un instrument qu'il a choisi": [
   "config/chemin/chapitre-paul.ts:56"
@@ -32048,10 +32079,10 @@
   "config/chemin/chapitre-rencontres.ts:56"
  ],
  "Un lien de connexion vient d'être envoyé à": [
-  "components/app/AppOnboarding.tsx:743"
+  "components/app/AppOnboarding.tsx:745"
  ],
  "Un lieu pour": [
-  "components/community/CommunityLanding.tsx:92"
+  "components/community/CommunityLanding.tsx:93"
  ],
  "Un lion et un ours": [
   "config/chemin/chapitre-david.ts:86"
@@ -32491,7 +32522,7 @@
   "config/chemin/chapitre-pentecote.ts:66"
  ],
  "Un véritable espace d'échange, de lecture, de conseils et d'explications pour la compréhension de la Bible et de la parole de Dieu.": [
-  "components/app/AppOnboarding.tsx:65"
+  "components/app/AppOnboarding.tsx:66"
  ],
  "Un verset, un trou, quatre propositions — retrouve le mot avant la fin du chrono.": [
   "app/memoriser/page.tsx:600"
@@ -32618,9 +32649,9 @@
   "components/ui/NewsletterForm.tsx:67"
  ],
  "Une erreur est survenue. Réessaie.": [
-  "components/app/AppOnboarding.tsx:393",
-  "components/community/CommunityLanding.tsx:256",
-  "components/community/EmailPasswordAuth.tsx:109"
+  "components/community/EmailPasswordAuth.tsx:130",
+  "components/community/EmailPasswordAuth.tsx:225",
+  "components/community/PrieresDirect.tsx:368"
  ],
  "Une étoile": [
   "config/chemin/chapitre-naissance.ts:78",
@@ -32778,7 +32809,7 @@
   "components/home/Shop.tsx:74"
  ],
  "Une méditation, un verset et une prière, à lire ou à écouter, pour commencer ta journée avec Jésus.": [
-  "components/app/AppOnboarding.tsx:102"
+  "components/app/AppOnboarding.tsx:103"
  ],
  "Une nappe descendant du ciel avec toutes sortes d'animaux": [
   "config/chemin/chapitre-paul.ts:87"
@@ -32836,7 +32867,7 @@
   "components/mission/PopupMission.tsx:248"
  ],
  "Une pensée pour ton cœur, chaque matin.": [
-  "components/app/AppOnboarding.tsx:102"
+  "components/app/AppOnboarding.tsx:103"
  ],
  "Une pensée qui réveille, une parole qui t'éclaire, un plan qui te fait grandir. Mon objectif est que, jour après jour, tu t'enracines dans ta foi en Jésus-Christ.": [
   "components/home/Hero.tsx:76"
@@ -33014,6 +33045,9 @@
   "app/embed/Embed.tsx:1",
   "app/global-error.tsx:1"
  ],
+ "User already registered": [
+  "lib/community.ts:210"
+ ],
  "Utilisateurs actifs (app)": [
   "components/community/AnalyticsDashboard.tsx:119"
  ],
@@ -33070,7 +33104,7 @@
   "config/chemin/chapitre-ezechiel.ts:56"
  ],
  "Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.": [
-  "components/app/AppOnboarding.tsx:97"
+  "components/app/AppOnboarding.tsx:98"
  ],
  "Venez, et voyez": [
   "content/plans.json"
@@ -33101,6 +33135,9 @@
  ],
  "Vérification…": [
   "components/mission/SoutienEnUnClic.tsx:50"
+ ],
+ "Vérifie l'adresse :": [
+  "components/community/EmailPasswordAuth.tsx:307"
  ],
  "Vérifie ta connexion internet, puis réessaie.": [
   "components/community/CommunityView.tsx:384"
@@ -33440,7 +33477,7 @@
   "components/community/ProfileView.tsx:835"
  ],
  "Vinde a mim todos vós que estais cansados e sobrecarregados, e eu vos farei descansar.": [
-  "components/app/AppOnboarding.tsx:156"
+  "components/app/AppOnboarding.tsx:157"
  ],
  "Vingt": [
   "config/chemin/chapitre-david-roi.ts:77",
@@ -33518,7 +33555,7 @@
   "components/home/ReadingPlanView.tsx:63"
  ],
  "Você nunca está sozinho.": [
-  "components/app/AppOnboarding.tsx:163"
+  "components/app/AppOnboarding.tsx:164"
  ],
  "Voici l'Agneau de Dieu qui ôte le péché du monde": [
   "config/chemin/chapitre-bapteme.ts:76"
@@ -33785,7 +33822,7 @@
   "config/chemin/chapitre-pierre-jean.ts:38"
  ],
  "vous porter les uns les autres": [
-  "components/community/CommunityLanding.tsx:93"
+  "components/community/CommunityLanding.tsx:94"
  ],
  "Vous quitterez le jardin": [
   "config/chemin/chapitre-creation.ts:108"
@@ -33866,7 +33903,7 @@
   "components/community/CommunityView.tsx:260"
  ],
  "What they say on the App Store and Google Play": [
-  "components/app/AppOnboarding.tsx:135"
+  "components/app/AppOnboarding.tsx:136"
  ],
  "WhatsApp": [
   "components/ui/ShareButtons.tsx:132"
@@ -33895,10 +33932,10 @@
   "components/home/EventsView.tsx:199"
  ],
  "You are never alone.": [
-  "components/app/AppOnboarding.tsx:130"
+  "components/app/AppOnboarding.tsx:131"
  ],
  "Your time with Jesus": [
-  "components/app/AppOnboarding.tsx:122"
+  "components/app/AppOnboarding.tsx:123"
  ],
  "YouTube": [
   "app/a-propos/page.tsx:309",

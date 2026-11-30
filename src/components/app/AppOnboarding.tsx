@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth } from "@/components/community/useAuth";
 import { signInEmail, signInGoogle } from "@/lib/community";
+import { journaliserErreurAuth, texteErreurEnvoiLien } from "@/lib/auth-erreurs";
 import { isNativeApp } from "@/lib/notifications";
 import { EmailPasswordAuth } from "@/components/community/EmailPasswordAuth";
 import { GoogleG } from "@/components/community/SocialAuthButtons";
@@ -389,8 +390,9 @@ export function AppOnboarding() {
     try {
       await signInEmail(email);
       setSent(true);
-    } catch {
-      setErr("Une erreur est survenue. Réessaie.");
+    } catch (errLien) {
+      journaliserErreurAuth("connexion", errLien, email);
+      setErr(texteErreurEnvoiLien(errLien));
     } finally {
       setBusy(false);
     }

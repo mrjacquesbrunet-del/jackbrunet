@@ -202,6 +202,13 @@ export async function signUpEmailPassword(email: string, password: string, first
     options: clean? { data: { first_name: clean } }: undefined,
   });
   if (error) throw error;
+  // Adresse déjà inscrite (confirmation d'e-mail activée) : Supabase ne
+  // renvoie pas d'erreur mais un compte vide, sans identité, et n'envoie
+  // aucun e-mail. Avant, l'app annonçait un e-mail de confirmation qui
+  // n'arrivait jamais.
+  if (data.user && !data.session && (data.user.identities?.length ?? 1) === 0) {
+    throw Object.assign(new Error("User already registered"), { code: "user_already_exists" });
+  }
   // Renseigne le prénom comme pseudo si la session est active immédiatement
   // (double opt-in désactivé). Best-effort: n'interrompt jamais l'inscription.
   const uid = data.user?.id;

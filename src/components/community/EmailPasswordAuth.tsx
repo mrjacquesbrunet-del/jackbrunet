@@ -17,6 +17,23 @@ import { submitToBrevo } from "@/lib/brevo";
 import { newsletterEndpointForSource } from "@/config/brevo";
 import { SocialAuthButtons } from "@/components/community/SocialAuthButtons";
 import { openNotifRoute } from "@/lib/notif-route";
+import { siteConfig } from "@/config/site";
+import {
+  codeErreurAuth,
+  compteExistant,
+  envoiEmailEnPanne,
+  erreurBaseInscription,
+  journaliserErreurAuth,
+  limiteEmails,
+} from "@/lib/auth-erreurs";
+
+/** Message + code technique (que le membre peut transmettre à Jack). */
+function avecCode(texte: string, err: unknown): string {
+  return `${texte} (code : ${codeErreurAuth(err)})`;
+}
+
+const MSG_EMAILS_EN_PANNE =
+  "L'envoi des e-mails est momentanément en panne de notre côté. On s'en occupe : réessaie dans quelques heures, ou écris-nous.";
 
 /**
  * Connexion / inscription par e-mail + mot de passe, 100 % dans l'application
@@ -71,14 +88,17 @@ export function EmailPasswordAuth({
       setRenvoiDans(60);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
+      journaliserErreurAuth("oubli", err, adresse);
       if (serviceIndisponible(msg)) {
         setError(MSG_SERVICE_INDISPONIBLE);
-      } else if (/rate limit|too many|security purposes|seconds/i.test(msg)) {
-        setError("Un e-mail vient déjà d'être demandé. Patiente une minute, puis réessaie.");
+      } else if (limiteEmails(err)) {
+        setError(avecCode("Trop d'e-mails ont été demandés. Patiente quelques minutes, puis réessaie.", err));
       } else if (/network|fetch/i.test(msg)) {
         setError("Pas de connexion internet. Vérifie ton réseau et réessaie.");
+      } else if (envoiEmailEnPanne(err)) {
+        setError(avecCode(MSG_EMAILS_EN_PANNE, err));
       } else {
-        setError("L'e-mail n'a pas pu être envoyé pour le moment. Réessaie dans quelques minutes.");
+        setError(avecCode("L'e-mail n'a pas pu être envoyé pour le moment. Réessaie dans quelques minutes.", err));
       }
     } finally {
       setBusy(false);
@@ -106,7 +126,8 @@ export function EmailPasswordAuth({
       onSuccess?.();
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      let texte = "Une erreur est survenue. Réessaie.";
+      journaliserErreurAuth(codeAccepte ? "nouveau_mdp" : "code", err, email);
+      let texte = avecCode("Une erreur est survenue. Réessaie.", err);
       if (serviceIndisponible(msg)) texte = MSG_SERVICE_INDISPONIBLE;
       else if (motDePasseRefuse(msg)) texte = motDePasseRefuse(msg)!;
       else if (!codeAccepte && /expired|invalid|otp|token/i.test(msg)) {
@@ -171,24 +192,37 @@ export function EmailPasswordAuth({
       onSuccess?.();
     } catch (err) {
       const msg = err instanceof Error? err.message: String(err);
+      journaliserErreurAuth(mode === "signup" ? "inscription" : "connexion", err, adresse);
       if (serviceIndisponible(msg)) {
         setError(MSG_SERVICE_INDISPONIBLE);
+      } else if (compteExistant(err)) {
+        // On bascule sur la connexion : l'adresse est gardée, il reste le mot
+        // de passe (ou « Mot de passe oublié »).
+        setMode("signin");
+        setPassword("");
+        setError(
+          "Tu as déjà un compte avec cet e-mail. Connecte-toi avec ton mot de passe, ou touche « Mot de passe oublié ». Si tu t'étais inscrit(e) avec Apple ou Google, utilise le bouton correspondant.",
+        );
       } else if (/invalid login credentials/i.test(msg)) {
         setError(
           "E-mail ou mot de passe incorrect. Si tu t'étais inscrit(e) avec Apple, Google ou un lien reçu par e-mail, tu n'as pas encore de mot de passe : utilise les boutons du haut, ou « Mot de passe oublié » pour en créer un.",
         );
-      } else if (/already registered|already exists/i.test(msg)) {
-        setError("Un compte existe déjà avec cet e-mail. Connecte-toi.");
       } else if (/not confirmed/i.test(msg)) {
         setError("Confirme d'abord ton adresse : ouvre le lien reçu par e-mail (pense aux indésirables).");
-      } else if (/rate limit|too many|security purposes/i.test(msg)) {
-        setError("Trop de tentatives d'affilée. Patiente quelques minutes, puis réessaie.");
+      } else if (limiteEmails(err)) {
+        setError(avecCode("Trop de tentatives d'affilée. Patiente quelques minutes, puis réessaie.", err));
+      } else if (motDePasseRefuse(msg)) {
+        setError(motDePasseRefuse(msg)!);
       } else if (/password should|weak password/i.test(msg)) {
         setError("Ce mot de passe est trop simple. Choisis-en un plus long, avec des chiffres.");
       } else if (/network|fetch/i.test(msg)) {
         setError("Pas de connexion internet. Vérifie ton réseau et réessaie.");
+      } else if (mode === "signup" && envoiEmailEnPanne(err) && !erreurBaseInscription(err)) {
+        setError(avecCode(MSG_EMAILS_EN_PANNE, err));
+      } else if (erreurBaseInscription(err)) {
+        setError(avecCode("La création du compte a échoué de notre côté. On s'en occupe : réessaie un peu plus tard.", err));
       } else {
-        setError("Une erreur est survenue. Réessaie.");
+        setError(avecCode("Une erreur est survenue. Réessaie.", err));
       }
     } finally {
       setBusy(false);
@@ -264,6 +298,26 @@ export function EmailPasswordAuth({
           {busy ? "…" : "Changer mon mot de passe"}
         </button>
         {error ? <p className="field-error text-center">{error}</p> : null}
+        <details className={`rounded-2xl px-1 text-xs ${sous}`}>
+          <summary className="cursor-pointer py-1 text-center font-semibold underline underline-offset-2">
+            Je ne reçois pas l&apos;e-mail
+          </summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>Attends 2 minutes, puis regarde dans les indésirables (spam) et l&apos;onglet Promotions.</li>
+            <li>Vérifie l&apos;adresse : {email}</li>
+            <li>
+              Si tu t&apos;étais inscrit(e) avec Apple ou Google, ton compte n&apos;a pas de mot de passe : reviens en
+              arrière et utilise le bouton Apple ou Google.
+            </li>
+            <li>
+              Toujours rien ? Écris-nous à{" "}
+              <a href={`mailto:${siteConfig.contactEmail}`} className="underline underline-offset-2">
+                {siteConfig.contactEmail}
+              </a>
+              , on t&apos;aide.
+            </li>
+          </ul>
+        </details>
         <div className={`flex items-center justify-between gap-3 pt-1 text-sm ${sous}`}>
           <button
             type="button"
