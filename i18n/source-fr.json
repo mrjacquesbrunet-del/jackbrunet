@@ -30,7 +30,7 @@
   "components/ecole/EtudesView.tsx:580"
  ],
  ", livré chez toi": [
-  "components/boutique/RhemaShowcase.tsx:747"
+  "components/boutique/RhemaShowcase.tsx:748"
  ],
  ", lorsque vous créez un compte et utilisez la communauté, nous traitons:": [
   "app/confidentialite/page.tsx:61"
@@ -109,7 +109,7 @@
  "· {0} sur 5 ({1} note{2})": [
   "components/audio/PodcastsAdmin.tsx:296"
  ],
- "· 740 pages · livraison offerte dès 39 €": [
+ "· 740 pages ·": [
   "components/boutique/RhemaShowcase.tsx:522"
  ],
  "· a fait": [
@@ -121,6 +121,9 @@
  "· Amis": [
   "components/wall/WallSection.tsx:552"
  ],
+ "· carnet offert": [
+  "components/home/RhemaBanner.tsx:31"
+ ],
  "· dernier le {0}": [
   "components/audio/PodcastsAdmin.tsx:295"
  ],
@@ -131,7 +134,7 @@
   "components/games/DuelLive.tsx:546"
  ],
  "· Épisode {0}": [
-  "components/audio/ListenScreen.tsx:805"
+  "components/audio/ListenScreen.tsx:806"
  ],
  "· exaucé": [
   "components/notebook/CarnetView.tsx:468",
@@ -1621,7 +1624,7 @@
   "components/community/ProfileBadges.tsx:329"
  ],
  "{0} {1} en ligne{2}. Bonne écoute !": [
-  "components/audio/ListenScreen.tsx:332"
+  "components/audio/ListenScreen.tsx:333"
  ],
  "{0} {1} sur 5": [
   "components/audio/NoteEmission.tsx:81",
@@ -1631,7 +1634,7 @@
   "lib/spiritual.ts:16"
  ],
  "{0} auditeur{1} ·": [
-  "components/audio/ListenScreen.tsx:461"
+  "components/audio/ListenScreen.tsx:462"
  ],
  "{0} billets d'avion × {1}": [
   "components/mission/MissionBenevoles.tsx:43"
@@ -1667,7 +1670,7 @@
   "components/ecole/ArbresGenealogiques.tsx:327"
  ],
  "{0} épisode{1}": [
-  "components/audio/ListenScreen.tsx:675"
+  "components/audio/ListenScreen.tsx:676"
  ],
  "{0} épisode{1} ajouté{2}{3}": [
   "components/audio/PodcastsAdmin.tsx:787"
@@ -1704,7 +1707,7 @@
   "lib/spiritual.ts:14"
  ],
  "{0} nouveaux épisodes": [
-  "components/audio/ListenScreen.tsx:328"
+  "components/audio/ListenScreen.tsx:329"
  ],
  "{0} nouveaux épisodes sont en ligne": [
   "components/audio/PodcastsAdmin.tsx:789"
@@ -2187,7 +2190,7 @@
   "content/plans.json"
  ],
  "10 min": [
-  "components/boutique/RhemaShowcase.tsx:668"
+  "components/boutique/RhemaShowcase.tsx:669"
  ],
  "100 % gratuit": [
   "components/home/NewsletterCTA.tsx:38",
@@ -2365,9 +2368,6 @@
   "components/home/Shop.tsx:27",
   "components/home/Shop.tsx:74"
  ],
- "365 révélations · 740 pages": [
-  "components/boutique/RhemaShowcase.tsx:756"
- ],
  "365 révélations bibliques · 740 pages ·": [
   "components/home/RhemaBanner.tsx:30"
  ],
@@ -2477,7 +2477,7 @@
  "75 ans": [
   "config/chemin/chapitre-abraham.ts:27"
  ],
- "9,90 € · avec le livre, 39,80 € et": [
+ "9,90 € seul ·": [
   "components/boutique/RhemaShowcase.tsx:458"
  ],
  "À Antioche": [
@@ -2691,7 +2691,7 @@
   "lib/badges.ts:114"
  ],
  "À l'écoute · {0}": [
-  "components/audio/ListenScreen.tsx:823"
+  "components/audio/ListenScreen.tsx:827"
  ],
  "À l'épaule": [
   "config/chemin/chapitre-david.ts:99"
@@ -2831,7 +2831,7 @@
   "components/app/ProfilMenu.tsx:434"
  ],
  "À propos de": [
-  "components/audio/ListenScreen.tsx:1603"
+  "components/audio/ListenScreen.tsx:1608"
  ],
  "À propos de {0} — « {1} » : {2}": [
   "components/bible/VersetOutils.tsx:231"
@@ -3710,7 +3710,7 @@
   "components/home/QuickNote.tsx:52"
  ],
  "Ajouter à une liste": [
-  "components/audio/ListenScreen.tsx:1581",
+  "components/audio/ListenScreen.tsx:1586",
   "components/audio/PodcastListesSheet.tsx:39",
   "components/audio/PodcastListesSheet.tsx:53"
  ],
@@ -3719,11 +3719,11 @@
   "components/notebook/NotebookView.tsx:109"
  ],
  "Ajouter aux favoris": [
-  "components/audio/ListenScreen.tsx:590",
+  "components/audio/ListenScreen.tsx:591",
   "components/audio/PodcastPlayerPlein.tsx:244"
  ],
  "Ajouter des épisodes": [
-  "components/audio/ListenScreen.tsx:726",
+  "components/audio/ListenScreen.tsx:727",
   "components/audio/PodcastsAdmin.tsx:825"
  ],
  "Ajouter un intervenant": [
@@ -4493,17 +4493,17 @@
   "components/games/ChallengeScreen.tsx:173"
  ],
  "Aucun épisode ne correspond à « {0} ».": [
-  "components/audio/ListenScreen.tsx:1416"
+  "components/audio/ListenScreen.tsx:1421"
  ],
  "Aucun épisode pour l'instant": [
-  "components/audio/ListenScreen.tsx:748"
+  "components/audio/ListenScreen.tsx:749"
  ],
  "Aucun épisode pour l'instant.": [
-  "components/audio/ListenScreen.tsx:1416",
+  "components/audio/ListenScreen.tsx:1421",
   "components/audio/PodcastsAdmin.tsx:1008"
  ],
  "Aucun épisode téléchargé": [
-  "components/audio/ListenScreen.tsx:1250"
+  "components/audio/ListenScreen.tsx:1255"
  ],
  "Aucun épisode trouvé.": [
   "components/audio/PodcastsAdmin.tsx:1008"
@@ -4512,7 +4512,7 @@
   "components/home/EventsView.tsx:132"
  ],
  "Aucun favori pour l'instant": [
-  "components/audio/ListenScreen.tsx:1248"
+  "components/audio/ListenScreen.tsx:1253"
  ],
  "Aucun groupe pour l'instant.": [
   "components/community/GroupsDirectory.tsx:294"
@@ -4596,7 +4596,7 @@
   "app/suppression-compte/page.tsx:73"
  ],
  "Aucune émission ne correspond.": [
-  "components/audio/ListenScreen.tsx:1403"
+  "components/audio/ListenScreen.tsx:1408"
  ],
  "Aucune étude pour ce choix, pour l'instant.": [
   "components/ecole/EtudesView.tsx:240"
@@ -4696,7 +4696,7 @@
   "components/ecole/BibliothequeLivres.tsx:150"
  ],
  "Automatiquement, en Wi-Fi seulement : les 3 derniers que tu n'as pas écoutés.": [
-  "components/audio/ListenScreen.tsx:1112"
+  "components/audio/ListenScreen.tsx:1117"
  ],
  "autre": [
   "components/bible/VersetsLies.tsx:208",
@@ -4877,7 +4877,7 @@
   "config/chemin/chapitre-jeremie.ts:25"
  ],
  "avec": [
-  "components/audio/ListenScreen.tsx:859"
+  "components/audio/ListenScreen.tsx:863"
  ],
  "avec amour et vérité": [
   "app/questions/page.tsx:349"
@@ -5466,6 +5466,9 @@
   "components/app/ProfilMenu.tsx:77",
   "components/community/AnalyticsDashboard.tsx:28"
  ],
+ "Carnet offert": [
+  "components/boutique/RhemaShowcase.tsx:755"
+ ],
  "Carnet, versets surlignés et plans te suivent sur tous tes appareils.": [
   "components/community/CommunityLanding.tsx:31"
  ],
@@ -5780,7 +5783,7 @@
   "config/chemin/chapitre-esther.ts:25"
  ],
  "center 0.45": [
-  "components/boutique/RhemaShowcase.tsx:603"
+  "components/boutique/RhemaShowcase.tsx:604"
  ],
  "Centrer sur": [
   "components/ecole/ArbresGenealogiques.tsx:885"
@@ -5798,7 +5801,7 @@
   "app/confidentialite/page.tsx:185"
  ],
  "Certains messages t'encourageront.": [
-  "components/boutique/RhemaShowcase.tsx:708"
+  "components/boutique/RhemaShowcase.tsx:709"
  ],
  "Ces années furent à ses yeux comme quelques ___, tant il l'aimait.": [
   "config/chemin/chapitre-jacob.ts:67"
@@ -6024,7 +6027,7 @@
   "components/community/ProfileActivity.tsx:159"
  ],
  "Chaque jour,": [
-  "components/boutique/RhemaShowcase.tsx:611"
+  "components/boutique/RhemaShowcase.tsx:612"
  ],
  "Chaque jour.": [
   "components/boutique/RhemaShowcase.tsx:512"
@@ -6688,11 +6691,11 @@
   "components/app/AppOnboarding.tsx:162"
  ],
  "Commande ton exemplaire": [
-  "components/boutique/RhemaShowcase.tsx:744"
+  "components/boutique/RhemaShowcase.tsx:745"
  ],
  "Commander maintenant": [
-  "components/boutique/RhemaShowcase.tsx:533",
-  "components/boutique/RhemaShowcase.tsx:809",
+  "components/boutique/RhemaShowcase.tsx:534",
+  "components/boutique/RhemaShowcase.tsx:802",
   "components/home/Shop.tsx:91"
  ],
  "Comme Abram revenait de délivrer Lot, Melchisédek, roi de Salem et sacrificateur du Dieu Très-Haut, vint à sa rencontre. Il apporta du pain et du vin, et il le bénit en disant : « Béni soit Abram par le Dieu Très-Haut, maître du ciel et de la terre ! » Abram lui donna la dîme de tout.": [
@@ -7432,7 +7435,7 @@
   "components/quiz/QuizScreen.tsx:1040"
  ],
  "Continuer · Ép. {0}": [
-  "components/audio/ListenScreen.tsx:701"
+  "components/audio/ListenScreen.tsx:702"
  ],
  "Continuer à prier": [
   "components/community/PrayerCard.tsx:674"
@@ -7527,10 +7530,10 @@
   "components/app/AppOnboarding.tsx:131"
  ],
  "Courts · moins de 10 min": [
-  "components/audio/ListenScreen.tsx:1038"
+  "components/audio/ListenScreen.tsx:1043"
  ],
  "Couverture du livre RHEMA": [
-  "components/boutique/RhemaShowcase.tsx:540",
+  "components/boutique/RhemaShowcase.tsx:541",
   "components/home/RhemaBanner.tsx:18"
  ],
  "Create your space.": [
@@ -7564,7 +7567,7 @@
   "lib/badges.ts:270"
  ],
  "Créer": [
-  "components/audio/ListenScreen.tsx:1181",
+  "components/audio/ListenScreen.tsx:1186",
   "components/audio/PodcastListesSheet.tsx:103",
   "components/community/GroupsDirectory.tsx:272"
  ],
@@ -7651,7 +7654,7 @@
   "components/ecole/EcoleView.tsx:209"
  ],
  "D'autres te confronteront.": [
-  "components/boutique/RhemaShowcase.tsx:710"
+  "components/boutique/RhemaShowcase.tsx:711"
  ],
  "D'avoir abandonné son premier amour": [
   "config/chemin/chapitre-apocalypse.ts:47"
@@ -7809,7 +7812,7 @@
   "components/home/NewsletterCTA.tsx:19"
  ],
  "dans « {0} »": [
-  "components/audio/ListenScreen.tsx:332"
+  "components/audio/ListenScreen.tsx:333"
  ],
  "Dans ce chapitre": [
   "components/bible/FichesChapitre.tsx:192",
@@ -7890,10 +7893,10 @@
   "config/chemin/chapitre-proverbes.ts:77"
  ],
  "Dans le menu « … » d'un épisode, choisis « Ajouter à une liste ».": [
-  "components/audio/ListenScreen.tsx:1246"
+  "components/audio/ListenScreen.tsx:1251"
  ],
  "Dans le menu « … » d'un épisode, choisis Télécharger : il s'écoute ensuite sans connexion.": [
-  "components/audio/ListenScreen.tsx:1250"
+  "components/audio/ListenScreen.tsx:1255"
  ],
  "Dans le temple": [
   "config/chemin/chapitre-naissance.ts:67"
@@ -8372,7 +8375,7 @@
   "config/chemin/chapitre-esaie.ts:87"
  ],
  "De nouveaux enseignements sont en préparation.": [
-  "components/audio/ListenScreen.tsx:894"
+  "components/audio/ListenScreen.tsx:898"
  ],
  "De nuit": [
   "config/chemin/chapitre-rencontres.ts:25"
@@ -8668,7 +8671,7 @@
   "app/carnet/page.tsx:27"
  ],
  "Découvrir": [
-  "components/audio/ListenScreen.tsx:1443",
+  "components/audio/ListenScreen.tsx:1448",
   "components/community/CommunityLanding.tsx:106",
   "components/home/HomeQuickSlider.tsx:28"
  ],
@@ -9491,8 +9494,8 @@
   "components/bible/BibleDownload.tsx:64"
  ],
  "Disponible maintenant": [
-  "components/boutique/RhemaShowcase.tsx:526",
-  "components/boutique/RhemaShowcase.tsx:741",
+  "components/boutique/RhemaShowcase.tsx:527",
+  "components/boutique/RhemaShowcase.tsx:742",
   "components/home/Shop.tsx:49"
  ],
  "Disponible maintenant · sorti le 17 octobre": [
@@ -9906,10 +9909,10 @@
   "config/chemin/chapitre-proverbes.ts:36"
  ],
  "Écouté": [
-  "components/audio/ListenScreen.tsx:566"
+  "components/audio/ListenScreen.tsx:567"
  ],
  "Écoute « {0} »": [
-  "components/audio/ListenScreen.tsx:304",
+  "components/audio/ListenScreen.tsx:305",
   "components/audio/PodcastPlayerPlein.tsx:101"
  ],
  "Écoute 3 méditations en audio": [
@@ -9921,7 +9924,7 @@
  "Écouter": [
   "components/app/BottomNav.tsx:53",
   "components/app/ProfilMenu.tsx:83",
-  "components/audio/ListenScreen.tsx:701"
+  "components/audio/ListenScreen.tsx:702"
  ],
  "Écouter l'étude": [
   "components/ecole/EtudesView.tsx:613",
@@ -9947,7 +9950,7 @@
   "components/ecole/MotLexique.tsx:178"
  ],
  "Écouter maintenant": [
-  "components/audio/ListenScreen.tsx:879"
+  "components/audio/ListenScreen.tsx:883"
  ],
  "Écouter, Podcasts de Pasteur Jack": [
   "app/ecouter/page.tsx:6"
@@ -10400,7 +10403,7 @@
   "components/audio/PodcastsAdmin.tsx:1054"
  ],
  "Émission :": [
-  "components/audio/ListenScreen.tsx:1650"
+  "components/audio/ListenScreen.tsx:1655"
  ],
  "Émission créée": [
   "components/audio/PodcastsAdmin.tsx:450"
@@ -10412,7 +10415,7 @@
   "components/audio/PodcastsAdmin.tsx:202"
  ],
  "Émissions": [
-  "components/audio/ListenScreen.tsx:1392"
+  "components/audio/ListenScreen.tsx:1397"
  ],
  "Émissions (pochette, titre, intervenant, description, ordre) et épisodes (ajout groupé, titres, déplacement, notifications).": [
   "components/community/AdminSpace.tsx:145"
@@ -10497,7 +10500,7 @@
  ],
  "En cours": [
   "app/memoriser/page.tsx:557",
-  "components/audio/ListenScreen.tsx:1082",
+  "components/audio/ListenScreen.tsx:1087",
   "components/chemin/CheminHub.tsx:141"
  ],
  "En cours ·": [
@@ -10523,7 +10526,7 @@
   "components/home/Shop.tsx:104"
  ],
  "en ebook.": [
-  "components/boutique/RhemaShowcase.tsx:826"
+  "components/boutique/RhemaShowcase.tsx:819"
  ],
  "En écrivant que l'enfant s'appellera Jean": [
   "config/chemin/chapitre-bapteme.ts:26"
@@ -10874,7 +10877,7 @@
   "components/community/AdminAnnounce.tsx:187"
  ],
  "Envoi… {0}/{1}": [
-  "components/audio/ListenScreen.tsx:726"
+  "components/audio/ListenScreen.tsx:727"
  ],
  "Envoie les MP3 d'un livre": [
   "components/community/BibleAudioAdmin.tsx:105"
@@ -10945,10 +10948,10 @@
   "content/plans.json"
  ],
  "ép.": [
-  "components/audio/ListenScreen.tsx:1304"
+  "components/audio/ListenScreen.tsx:1309"
  ],
  "Ép.": [
-  "components/audio/ListenScreen.tsx:552"
+  "components/audio/ListenScreen.tsx:553"
  ],
  "Épaphras": [
   "config/chemin/chapitre-lettres-paul.ts:102"
@@ -10985,8 +10988,8 @@
   "components/chemin/CheminScreen.tsx:92"
  ],
  "épisode": [
-  "components/audio/ListenScreen.tsx:1146",
-  "components/audio/ListenScreen.tsx:1226",
+  "components/audio/ListenScreen.tsx:1151",
+  "components/audio/ListenScreen.tsx:1231",
   "components/audio/PodcastListesSheet.tsx:77"
  ],
  "Épisode": [
@@ -10996,7 +10999,7 @@
   "components/audio/PodcastASuivre.tsx:84"
  ],
  "Épisode 1 d'abord": [
-  "components/audio/ListenScreen.tsx:743"
+  "components/audio/ListenScreen.tsx:744"
  ],
  "Épisode enregistré": [
   "components/audio/PodcastsAdmin.tsx:1036"
@@ -11008,20 +11011,20 @@
   "components/audio/PodcastsAdmin.tsx:984"
  ],
  "épisodes": [
-  "components/audio/ListenScreen.tsx:737"
+  "components/audio/ListenScreen.tsx:738"
  ],
  "Épisodes": [
-  "components/audio/ListenScreen.tsx:1411",
+  "components/audio/ListenScreen.tsx:1416",
   "components/audio/PodcastsAdmin.tsx:822"
  ],
  "Épisodes courts": [
-  "components/audio/ListenScreen.tsx:1411"
+  "components/audio/ListenScreen.tsx:1416"
  ],
  "Épisodes les plus écoutés (30 j)": [
   "components/community/AnalyticsDashboard.tsx:239"
  ],
  "Épisodes longs": [
-  "components/audio/ListenScreen.tsx:1411"
+  "components/audio/ListenScreen.tsx:1416"
  ],
  "Épisodes supprimés": [
   "components/audio/PodcastsAdmin.tsx:926"
@@ -11235,7 +11238,7 @@
   "components/app/AppOnboarding.tsx:164"
  ],
  "et": [
-  "components/audio/ListenScreen.tsx:668"
+  "components/audio/ListenScreen.tsx:669"
  ],
  "et {0} autre{1} que tu suis": [
   "components/community/MemberView.tsx:291"
@@ -11776,8 +11779,8 @@
  ],
  "Favoris": [
   "components/app/ProfilMenu.tsx:78",
-  "components/audio/ListenScreen.tsx:1079",
-  "components/audio/ListenScreen.tsx:1442"
+  "components/audio/ListenScreen.tsx:1084",
+  "components/audio/ListenScreen.tsx:1447"
  ],
  "fé": [
   "components/bible/RechercheBible.tsx:12"
@@ -12317,10 +12320,10 @@
   "lib/verse-image.ts:30"
  ],
  "Gérer l'émission": [
-  "components/audio/ListenScreen.tsx:729"
+  "components/audio/ListenScreen.tsx:730"
  ],
  "Gérer les émissions et les épisodes (admin)": [
-  "components/audio/ListenScreen.tsx:1383"
+  "components/audio/ListenScreen.tsx:1388"
  ],
  "Gérer ma liste": [
   "components/community/MyPrayerList.tsx:125"
@@ -12462,7 +12465,7 @@
  ],
  "Gratuit. Désinscription en un clic.": [
   "components/app/ExclusivesView.tsx:90",
-  "components/boutique/RhemaShowcase.tsx:834",
+  "components/boutique/RhemaShowcase.tsx:827",
   "components/home/EventsView.tsx:232"
  ],
  "Gratuit. Désinscription en un clic. Aucun spam.": [
@@ -12721,7 +12724,7 @@
   "lib/media.ts:52"
  ],
  "Hors ligne": [
-  "components/audio/ListenScreen.tsx:555"
+  "components/audio/ListenScreen.tsx:556"
  ],
  "https://github.com": [
   "app/mentions-legales/page.tsx:57"
@@ -14132,7 +14135,7 @@
   "components/chemin/CheminHub.tsx:245"
  ],
  "Il te reste {0} min{1}": [
-  "components/audio/ListenScreen.tsx:805"
+  "components/audio/ListenScreen.tsx:806"
  ],
  "Il tient parole": [
   "config/chemin/chapitre-paque.ts:57"
@@ -14675,7 +14678,7 @@
   "components/stories/StoriesALaUne.tsx:26"
  ],
  "Incarne la révélation": [
-  "components/boutique/RhemaShowcase.tsx:560"
+  "components/boutique/RhemaShowcase.tsx:561"
  ],
  "Inconnu de tous": [
   "config/chemin/chapitre-esaie.ts:86"
@@ -16804,7 +16807,7 @@
   "config/chemin/chapitre-resurrection.ts:36"
  ],
  "L'e-book RHEMA": [
-  "components/boutique/RhemaShowcase.tsx:772"
+  "components/boutique/RhemaShowcase.tsx:779"
  ],
  "L'e-mail n'a pas pu être envoyé pour le moment. Réessaie dans quelques minutes.": [
   "components/community/EmailPasswordAuth.tsx:81"
@@ -17408,7 +17411,7 @@
   "config/chemin/chapitre-lettres-paul.ts:52"
  ],
  "La foi, la peur, l'identité, les relations, le pardon, les saisons d'attente, les combats intérieurs, l'appel de Dieu… Chaque méditation poursuit le même objectif : faire passer la Parole de la page jusqu'au cœur, puis du cœur jusqu'à la vie.": [
-  "components/boutique/RhemaShowcase.tsx:713"
+  "components/boutique/RhemaShowcase.tsx:714"
  ],
  "la force": [
   "components/home/DevotionalHero.tsx:10"
@@ -17548,9 +17551,6 @@
  "La liberté de son père": [
   "config/chemin/chapitre-samson.ts:76"
  ],
- "la livraison offerte": [
-  "components/boutique/RhemaShowcase.tsx:459"
- ],
  "la Loi": [
   "config/chemin/chapitre-sinai.ts:99"
  ],
@@ -17608,7 +17608,7 @@
  ],
  "La méditation": [
   "components/boutique/RhemaShowcase.tsx:371",
-  "components/boutique/RhemaShowcase.tsx:559"
+  "components/boutique/RhemaShowcase.tsx:560"
  ],
  "La méditation du jour": [
   "components/home/DevotionalHero.tsx:106"
@@ -17683,7 +17683,7 @@
   "config/chemin/chapitre-apocalypse.ts:68"
  ],
  "La notification n'est pas partie. As-tu exécuté le SQL migration-podcasts-plus.sql dans Supabase ?": [
-  "components/audio/ListenScreen.tsx:336"
+  "components/audio/ListenScreen.tsx:337"
  ],
  "La nuée est trop épaisse": [
   "config/chemin/chapitre-sinai.ts:108"
@@ -18178,15 +18178,23 @@
  "Le Carmel": [
   "config/chemin/chapitre-moise.ts:78"
  ],
+ "Le carnet (9,90 €) offert pour l'achat du livre": [
+  "components/boutique/RhemaShowcase.tsx:760"
+ ],
  "Le carnet de méditation RHEMA": [
   "components/boutique/RhemaShowcase.tsx:441"
  ],
+ "le carnet offert": [
+  "components/boutique/RhemaShowcase.tsx:523"
+ ],
  "Le carnet RHEMA": [
-  "components/boutique/RhemaShowcase.tsx:447",
-  "components/boutique/RhemaShowcase.tsx:763"
+  "components/boutique/RhemaShowcase.tsx:447"
  ],
  "Le carnet RHEMA ouvert : verset du jour, rhéma, sujets de prière, actions de grâce, ce que Dieu me dit de faire, notes": [
   "components/boutique/RhemaShowcase.tsx:472"
+ ],
+ "Le carnet RHEMA seul": [
+  "components/boutique/RhemaShowcase.tsx:770"
  ],
  "Le castor": [
   "config/chemin/chapitre-proverbes.ts:56"
@@ -18482,7 +18490,7 @@
   "components/home/DevotionalView.tsx:926",
   "components/home/Shop.tsx:24"
  ],
- "Le livre à 29,90 €, le carnet de méditation à 9,90 €, et la livraison offerte dès 39 €.": [
+ "Le livre à 29,90 €, avec le carnet de méditation offert (valeur 9,90 €). Livraison : 10,90 €.": [
   "components/home/Shop.tsx:87"
  ],
  "Le livre d'Ésaïe": [
@@ -18501,8 +18509,10 @@
   "components/ecole/FormationView.tsx:205"
  ],
  "Le livre RHEMA": [
-  "components/boutique/RhemaShowcase.tsx:754",
   "components/community/ProfileBanners.tsx:30"
+ ],
+ "Le livre RHEMA + le carnet": [
+  "components/boutique/RhemaShowcase.tsx:758"
  ],
  "Le livre RHEMA n'est pas encore disponible à la vente. Dès son ouverture, les conditions suivantes s'appliqueront.": [
   "app/cgv/page.tsx:52"
@@ -18645,11 +18655,8 @@
  "Le Nouveau Testament reprend cette promesse d'alliance nouvelle.": [
   "config/chemin/chapitre-jeremie.ts:78"
  ],
- "Le pack complet": [
-  "components/boutique/RhemaShowcase.tsx:781"
- ],
  "Le paiement en ligne ouvre dans quelques jours.": [
-  "components/boutique/RhemaShowcase.tsx:813"
+  "components/boutique/RhemaShowcase.tsx:806"
  ],
  "Le paiement n'a pas abouti. Réessaie dans un instant.": [
   "components/mission/DonLibre.tsx:58",
@@ -19363,14 +19370,14 @@
   "components/ecole/EtudesView.tsx:723"
  ],
  "Lecture & notes": [
-  "components/boutique/RhemaShowcase.tsx:562"
+  "components/boutique/RhemaShowcase.tsx:563"
  ],
  "Lecture à voix haute": [
   "components/audio/GlobalAudioBar.tsx:267"
  ],
  "Lecture aléatoire": [
   "components/audio/GlobalAudioBar.tsx:173",
-  "components/audio/ListenScreen.tsx:706",
+  "components/audio/ListenScreen.tsx:707",
   "components/audio/PodcastPlayerPlein.tsx:282"
  ],
  "Lecture audio du chapitre (voix de l'appareil)": [
@@ -19431,7 +19438,7 @@
   "components/home/CadeauRhema.tsx:27"
  ],
  "les 7 premières méditations offertes": [
-  "components/boutique/RhemaShowcase.tsx:825"
+  "components/boutique/RhemaShowcase.tsx:818"
  ],
  "Les 7 premières révélations RHEMA, offertes": [
   "app/cadeau/rhema/page.tsx:5"
@@ -19486,7 +19493,7 @@
   "config/chemin/chapitre-creation.ts:37"
  ],
  "Les audios arrivent bientôt": [
-  "components/audio/ListenScreen.tsx:894"
+  "components/audio/ListenScreen.tsx:898"
  ],
  "Les autres donnaient de leur superflu, elle a tout donné": [
   "config/chemin/chapitre-rameaux.ts:98"
@@ -19622,10 +19629,10 @@
   "config/chemin/chapitre-mer-rouge.ts:76"
  ],
  "Les émissions": [
-  "components/audio/ListenScreen.tsx:948"
+  "components/audio/ListenScreen.tsx:952"
  ],
  "Les émissions de {0}": [
-  "components/audio/ListenScreen.tsx:1392"
+  "components/audio/ListenScreen.tsx:1397"
  ],
  "Les endroits pierreux": [
   "config/chemin/chapitre-paraboles.ts:25"
@@ -19649,7 +19656,7 @@
   "config/chemin/chapitre-paraboles.ts:26"
  ],
  "Les épisodes que tu commences apparaissent ici pour reprendre là où tu t'es arrêté.": [
-  "components/audio/ListenScreen.tsx:1252"
+  "components/audio/ListenScreen.tsx:1257"
  ],
  "Les familles de la Bible, d'Adam à Jésus : patriarches, tribus, rois, et les généalogies de Matthieu et de Luc.": [
   "app/ecole/arbres/page.tsx:6"
@@ -19875,7 +19882,7 @@
   "config/chemin/chapitre-creation.ts:36"
  ],
  "Les plus écoutés · {0} derniers jours": [
-  "components/audio/ListenScreen.tsx:1032"
+  "components/audio/ListenScreen.tsx:1037"
  ],
  "Les plus hautes montagnes ont été recouvertes par les eaux.": [
   "config/chemin/chapitre-noe.ts:58"
@@ -19893,7 +19900,7 @@
   "config/chemin/chapitre-disciples.ts:6"
  ],
  "Les premiers épisodes de cette émission arrivent bientôt.": [
-  "components/audio/ListenScreen.tsx:748"
+  "components/audio/ListenScreen.tsx:749"
  ],
  "Les présentes conditions régissent les dons effectués en faveur du ministère ainsi que, à terme, la vente de produits (notamment le livre RHEMA) via le site.": [
   "app/cgv/page.tsx:28"
@@ -20151,7 +20158,7 @@
  "Lire": [
   "components/audio/GlobalAudioBar.tsx:121",
   "components/audio/GlobalAudioBar.tsx:260",
-  "components/audio/ListenScreen.tsx:533"
+  "components/audio/ListenScreen.tsx:534"
  ],
  "LIRE": [
   "components/chemin/CheminScreen.tsx:711"
@@ -20202,8 +20209,8 @@
  "Lis, surligne, écoute. Tes passages préférés te suivent dans ton carnet, même hors connexion.": [
   "app/app/page.tsx:33"
  ],
- "Lisible partout dans le monde, dès la sortie": [
-  "components/boutique/RhemaShowcase.tsx:774"
+ "Lisible partout dans le monde, sans frais de livraison": [
+  "components/boutique/RhemaShowcase.tsx:781"
  ],
  "Liste": [
   "components/ecole/ArbresGenealogiques.tsx:562"
@@ -20212,16 +20219,13 @@
   "components/community/AdminBatisseurs.tsx:97"
  ],
  "Liste vide": [
-  "components/audio/ListenScreen.tsx:1246"
+  "components/audio/ListenScreen.tsx:1251"
  ],
  "Listes": [
-  "components/audio/ListenScreen.tsx:1080"
+  "components/audio/ListenScreen.tsx:1085"
  ],
- "Livraison offerte": [
-  "components/boutique/RhemaShowcase.tsx:786"
- ],
- "Livraison offerte dès 39 € d'achat": [
-  "components/boutique/RhemaShowcase.tsx:795"
+ "Livraison : 10,90 € (livre et carnet)": [
+  "components/boutique/RhemaShowcase.tsx:788"
  ],
  "Livraison: le produit est expédié par l'éditeur à l'adresse indiquée lors de la commande ; les délais et frais de port sont précisés avant le paiement": [
   "app/cgv/page.tsx:61"
@@ -20232,9 +20236,6 @@
  ],
  "Livre {0}": [
   "components/ecole/BibliothequeLivres.tsx:134"
- ],
- "Livre + carnet": [
-  "components/boutique/RhemaShowcase.tsx:784"
  ],
  "Livre précédent": [
   "components/ecole/BibliothequeLivres.tsx:174"
@@ -21276,7 +21277,7 @@
   "components/app/ProfilMenu.tsx:430"
  ],
  "Mes listes": [
-  "components/audio/ListenScreen.tsx:1194"
+  "components/audio/ListenScreen.tsx:1199"
  ],
  "Mes mains travaillent la laine et le lin.": [
   "config/chemin/chapitre-proverbes.ts:97"
@@ -21568,7 +21569,7 @@
   "components/community/GroupView.tsx:472"
  ],
  "Modifier (admin)": [
-  "components/audio/ListenScreen.tsx:1632"
+  "components/audio/ListenScreen.tsx:1637"
  ],
  "Modifier la catégorie": [
   "components/community/ProfileActivity.tsx:246"
@@ -21594,7 +21595,7 @@
   "components/plans/PlanDuo.tsx:309"
  ],
  "Moins": [
-  "components/audio/ListenScreen.tsx:969"
+  "components/audio/ListenScreen.tsx:974"
  ],
  "Moins d'indices": [
   "components/games/WhoAmIScreen.tsx:49"
@@ -22076,13 +22077,13 @@
   "components/audio/PodcastsAdmin.tsx:669"
  ],
  "Nom de la liste :": [
-  "components/audio/ListenScreen.tsx:1199"
+  "components/audio/ListenScreen.tsx:1204"
  ],
  "Nom de la liste (ex. Pour mes trajets)": [
   "components/audio/PodcastListesSheet.tsx:94"
  ],
  "Nom de la nouvelle liste": [
-  "components/audio/ListenScreen.tsx:1177"
+  "components/audio/ListenScreen.tsx:1182"
  ],
  "Nom du fichier tel qu'uploadé dans Médias, ex. rhema-01-noir.png. Laisse vide pour la carte générée automatiquement.": [
   "components/community/DevotionsAdmin.tsx:110"
@@ -22181,7 +22182,7 @@
   "components/audio/PodcastsAdmin.tsx:797"
  ],
  "Notification envoyée à {0} membre{1}.": [
-  "components/audio/ListenScreen.tsx:336"
+  "components/audio/ListenScreen.tsx:337"
  ],
  "Notification non envoyée (SQL migration-podcasts-plus.sql ?)": [
   "components/audio/PodcastsAdmin.tsx:797"
@@ -22296,7 +22297,7 @@
   "lib/notif-prefs.ts:29"
  ],
  "Nouveaux épisodes": [
-  "components/audio/ListenScreen.tsx:966",
+  "components/audio/ListenScreen.tsx:971",
   "lib/notif-prefs.ts:30"
  ],
  "Nouvelle : Témoignages, Culte, Mission…": [
@@ -22313,7 +22314,7 @@
   "components/audio/PodcastListesSheet.tsx:115"
  ],
  "Nouvelle liste…": [
-  "components/audio/ListenScreen.tsx:1175"
+  "components/audio/ListenScreen.tsx:1180"
  ],
  "Nouvelle notification": [
   "lib/notif-groupes.ts:55"
@@ -22396,6 +22397,9 @@
  ],
  "Offert": [
   "components/community/ProfileBanners.tsx:21"
+ ],
+ "offert avec le livre": [
+  "components/boutique/RhemaShowcase.tsx:459"
  ],
  "Offerte": [
   "components/home/SoakingBar.tsx:53"
@@ -22593,7 +22597,7 @@
   "config/chemin/chapitre-gedeon.ts:35"
  ],
  "ou": [
-  "components/boutique/RhemaShowcase.tsx:819",
+  "components/boutique/RhemaShowcase.tsx:812",
   "components/games/VraiFauxScreen.tsx:248"
  ],
  "ou avec ton e-mail": [
@@ -22806,7 +22810,7 @@
   "components/community/StudioSpace.tsx:28"
  ],
  "pages à vivre": [
-  "components/boutique/RhemaShowcase.tsx:666"
+  "components/boutique/RhemaShowcase.tsx:667"
  ],
  "Pages les plus vues (30 j)": [
   "components/community/AnalyticsDashboard.tsx:220"
@@ -22922,7 +22926,7 @@
   "app/memoriser/page.tsx:868"
  ],
  "Par intervenant": [
-  "components/audio/ListenScreen.tsx:1294"
+  "components/audio/ListenScreen.tsx:1299"
  ],
  "Par jalousie du chant des femmes": [
   "config/chemin/chapitre-david-roi.ts:36"
@@ -22931,7 +22935,7 @@
   "config/chemin/chapitre-daniel.ts:88"
  ],
  "par jour, toute l'année": [
-  "components/boutique/RhemaShowcase.tsx:667"
+  "components/boutique/RhemaShowcase.tsx:668"
  ],
  "Par l'honneur dû aux parents": [
   "config/chemin/chapitre-sinai.ts:45"
@@ -23309,7 +23313,7 @@
   "components/home/Testimonies.tsx:73"
  ],
  "Partager": [
-  "components/audio/ListenScreen.tsx:1587",
+  "components/audio/ListenScreen.tsx:1592",
   "components/audio/PodcastPlayerPlein.tsx:359",
   "components/bible/SelectionVersets.tsx:169"
  ],
@@ -23470,7 +23474,7 @@
   "components/community/MemberSuggestions.tsx:70"
  ],
  "Pas encore décidé(e) ? Laisse ton email et reçois dès maintenant": [
-  "components/boutique/RhemaShowcase.tsx:824"
+  "components/boutique/RhemaShowcase.tsx:817"
  ],
  "Pas encore prêt(e) à donner?": [
   "app/dons/page.tsx:269"
@@ -23485,7 +23489,7 @@
   "config/chemin/chapitre-daniel.ts:78"
  ],
  "Pas un livre à lire.": [
-  "components/boutique/RhemaShowcase.tsx:695"
+  "components/boutique/RhemaShowcase.tsx:696"
  ],
  "pas. Si tu as les moyens de l'acheter, même à 5 €, fais-le : c'est ce qui me permet de continuer à l'offrir à ceux qui n'ont rien. Merci de jouer le jeu, avec un cœur honnête.": [
   "components/boutique/RhemaShowcase.tsx:226"
@@ -24026,8 +24030,8 @@
   "components/home/VideosExperience.tsx:55"
  ],
  "Plus d'options": [
-  "components/audio/ListenScreen.tsx:600",
-  "components/audio/ListenScreen.tsx:1009",
+  "components/audio/ListenScreen.tsx:601",
+  "components/audio/ListenScreen.tsx:1014",
   "components/audio/PodcastPlayerPlein.tsx:173"
  ],
  "Plus de 700 fiches, de la Genèse à l'Apocalypse : famille, histoire, passages.": [
@@ -24069,7 +24073,7 @@
   "content/plans.json"
  ],
  "Plus récents d'abord": [
-  "components/audio/ListenScreen.tsx:743"
+  "components/audio/ListenScreen.tsx:744"
  ],
  "Plus tard": [
   "components/app/MessageServeurs.tsx:130",
@@ -24092,7 +24096,7 @@
   "components/audio/PodcastsAdmin.tsx:468"
  ],
  "Podcast": [
-  "components/audio/ListenScreen.tsx:1441",
+  "components/audio/ListenScreen.tsx:1446",
   "components/audio/PodcastPlayerPlein.tsx:167",
   "components/audio/PodcastPlayerPlein.tsx:205"
  ],
@@ -24368,7 +24372,7 @@
   "config/chemin/chapitre-mer-rouge.ts:89"
  ],
  "Pour la vivre concrètement dans ta journée.": [
-  "components/boutique/RhemaShowcase.tsx:560"
+  "components/boutique/RhemaShowcase.tsx:561"
  ],
  "Pour le jardinier": [
   "config/chemin/chapitre-resurrection.ts:47"
@@ -24407,13 +24411,13 @@
   "config/chemin/chapitre-mer-rouge.ts:89"
  ],
  "Pour noter ce que Dieu te dit": [
-  "components/boutique/RhemaShowcase.tsx:765"
+  "components/boutique/RhemaShowcase.tsx:772"
  ],
  "Pour nourrir les troupeaux": [
   "config/chemin/chapitre-mer-rouge.ts:89"
  ],
  "pour nourrir ta foi": [
-  "components/boutique/RhemaShowcase.tsx:668"
+  "components/boutique/RhemaShowcase.tsx:669"
  ],
  "Pour partir, les": [
   "components/mission/MissionBenevoles.tsx:62"
@@ -24449,7 +24453,7 @@
   "config/chemin/chapitre-pains.ts:87"
  ],
  "Pour qui": [
-  "components/audio/ListenScreen.tsx:1344"
+  "components/audio/ListenScreen.tsx:1349"
  ],
  "Pour qui ?": [
   "components/audio/PodcastsAdmin.tsx:518"
@@ -24835,10 +24839,10 @@
   "components/audio/PodcastsAdmin.tsx:876"
  ],
  "Prévenir les membres ? Message de la notification (Annuler = ne pas prévenir) :": [
-  "components/audio/ListenScreen.tsx:333"
+  "components/audio/ListenScreen.tsx:334"
  ],
  "Prévenir les membres (admin)": [
-  "components/audio/ListenScreen.tsx:1645"
+  "components/audio/ListenScreen.tsx:1650"
  ],
  "Prévenu": [
   "components/community/PrieresDirect.tsx:273"
@@ -24855,7 +24859,7 @@
   "components/community/CommunityLanding.tsx:28"
  ],
  "Prie et déclare": [
-  "components/boutique/RhemaShowcase.tsx:561"
+  "components/boutique/RhemaShowcase.tsx:562"
  ],
  "Prie pour quelqu'un chaque jour, sans manquer un jour : c'est ta meilleure série qui compte. Bronze à 7 jours d'affilée, argent à 30, or à 90.": [
   "lib/badges.ts:241"
@@ -25784,7 +25788,7 @@
   "config/chemin/chapitre-lazare.ts:45"
  ],
  "quatre temps": [
-  "components/boutique/RhemaShowcase.tsx:611"
+  "components/boutique/RhemaShowcase.tsx:612"
  ],
  "Quatre valeurs au": [
   "app/a-propos/page.tsx:215"
@@ -27602,7 +27606,7 @@
   "components/notebook/CarnetIntro.tsx:7"
  ],
  "Range tes épisodes dans tes propres listes : une pour tes trajets, une pour prier le soir… Dans le menu « … » d'un épisode, choisis « Ajouter à une liste ».": [
-  "components/audio/ListenScreen.tsx:1159"
+  "components/audio/ListenScreen.tsx:1164"
  ],
  "Raphaël": [
   "config/chemin/chapitre-naissance.ts:27"
@@ -27673,7 +27677,7 @@
   "components/layout/EmailPopup.tsx:56"
  ],
  "Recevoir les 7 méditations": [
-  "components/boutique/RhemaShowcase.tsx:833"
+  "components/boutique/RhemaShowcase.tsx:826"
  ],
  "Recevoir les méditations RHEMA": [
   "components/home/Shop.tsx:115"
@@ -27715,7 +27719,7 @@
   "components/community/RechercheProfils.tsx:114"
  ],
  "Rechercher": [
-  "components/audio/ListenScreen.tsx:1287",
+  "components/audio/ListenScreen.tsx:1292",
   "components/ecole/CartesLexique.tsx:118"
  ],
  "Rechercher : n° du jour, thème, verset, punchline": [
@@ -27759,7 +27763,7 @@
   "components/community/MediasAdmin.tsx:163"
  ],
  "Rechercher une émission, un épisode…": [
-  "components/audio/ListenScreen.tsx:1286"
+  "components/audio/ListenScreen.tsx:1291"
  ],
  "Rechercher une personne à qui écrire…": [
   "components/community/MessagesView.tsx:131"
@@ -28287,7 +28291,7 @@
   "components/community/MakeVersePublicButton.tsx:53"
  ],
  "Renommer": [
-  "components/audio/ListenScreen.tsx:1204"
+  "components/audio/ListenScreen.tsx:1209"
  ],
  "Renouveler mon intelligence, aligner mes paroles": [
   "content/plans.json"
@@ -28380,7 +28384,7 @@
   "components/assistant/AssistantView.tsx:110"
  ],
  "Reprendre": [
-  "components/audio/ListenScreen.tsx:808"
+  "components/audio/ListenScreen.tsx:809"
  ],
  "REPRENDRE": [
   "components/games/FrondeGame.tsx:266",
@@ -28393,9 +28397,9 @@
   "components/plans/PlanView.tsx:391"
  ],
  "Reprendre l'écoute": [
-  "components/audio/ListenScreen.tsx:802",
-  "components/audio/ListenScreen.tsx:902",
-  "components/audio/ListenScreen.tsx:1558"
+  "components/audio/ListenScreen.tsx:803",
+  "components/audio/ListenScreen.tsx:906",
+  "components/audio/ListenScreen.tsx:1563"
  ],
  "Reprendre la formation": [
   "components/ecole/FormationView.tsx:1365"
@@ -28477,7 +28481,7 @@
   "components/profile/MyFavorites.tsx:192"
  ],
  "Retirer « {0} » des téléchargements ?": [
-  "components/audio/ListenScreen.tsx:281",
+  "components/audio/ListenScreen.tsx:282",
   "components/audio/PodcastPlayerPlein.tsx:85"
  ],
  "Retirer ce verset": [
@@ -28487,10 +28491,10 @@
   "components/stories/StoriesALaUne.tsx:195"
  ],
  "Retirer de la liste": [
-  "components/audio/ListenScreen.tsx:578"
+  "components/audio/ListenScreen.tsx:579"
  ],
  "Retirer des favoris": [
-  "components/audio/ListenScreen.tsx:590",
+  "components/audio/ListenScreen.tsx:591",
   "components/audio/PodcastPlayerPlein.tsx:244",
   "components/home/DevotionalView.tsx:852"
  ],
@@ -28498,7 +28502,7 @@
   "components/community/PrayerCard.tsx:783"
  ],
  "Retirer du hors-ligne": [
-  "components/audio/ListenScreen.tsx:1567",
+  "components/audio/ListenScreen.tsx:1572",
   "components/audio/PodcastPlayerPlein.tsx:403"
  ],
  "Retirer l'intervenant": [
@@ -28516,7 +28520,7 @@
   "components/profile/MyFavorites.tsx:295"
  ],
  "Retirer le téléchargement": [
-  "components/audio/ListenScreen.tsx:760"
+  "components/audio/ListenScreen.tsx:761"
  ],
  "Retirer les annonces": [
   "components/community/AdminAnnounce.tsx:131"
@@ -28526,7 +28530,7 @@
  ],
  "Retour": [
   "components/assistant/AssistantView.tsx:100",
-  "components/audio/ListenScreen.tsx:646",
+  "components/audio/ListenScreen.tsx:647",
   "components/community/MessagesView.tsx:538"
  ],
  "Retour à l'accueil": [
@@ -28627,7 +28631,7 @@
   "components/home/FeaturedPredications.tsx:20"
  ],
  "révélations bibliques": [
-  "components/boutique/RhemaShowcase.tsx:665"
+  "components/boutique/RhemaShowcase.tsx:666"
  ],
  "révélations RHEMA": [
   "components/home/CadeauRhema.tsx:27"
@@ -28727,7 +28731,7 @@
   "components/mission/DonnerRapide.tsx:124"
  ],
  "RHEMA est né d'un chemin personnel avec Dieu, et de plusieurs années de partages, de méditations et de vidéos quotidiennes autour de la Parole. Ce dévotionnel a été conçu pour t'accompagner jour après jour, afin que la Parole ne soit pas seulement écoutée, mais méditée, priée et vécue.": [
-  "components/boutique/RhemaShowcase.tsx:700"
+  "components/boutique/RhemaShowcase.tsx:701"
  ],
  "RHEMA pour tous": [
   "components/boutique/RhemaShowcase.tsx:210"
@@ -28741,7 +28745,7 @@
  "RHEMA,": [
   "components/home/Shop.tsx:27"
  ],
- "RHEMA, 365 révélations bibliques à méditer chaque jour. Le livre de Jack Brunet — réserve ton exemplaire.": [
+ "RHEMA, 365 révélations bibliques à méditer chaque jour. Le livre de Jack Brunet, avec le carnet de méditation offert.": [
   "app/boutique/page.tsx:7"
  ],
  "RHEMA, c'est l'aboutissement de tout ce que je construis depuis des années. On y retrouve l'essence de mes Shorts, ceux qui te parlent tant, rassemblés et approfondis en 365 révélations bibliques, une pour chaque jour de l'année.": [
@@ -28803,7 +28807,7 @@
   "config/chemin/chapitre-paraboles.ts:99"
  ],
  "Rien en cours": [
-  "components/audio/ListenScreen.tsx:1252"
+  "components/audio/ListenScreen.tsx:1257"
  ],
  "Rien ici pour l'instant": [
   "components/notebook/CarnetView.tsx:227"
@@ -29006,7 +29010,7 @@
   "config/chemin/chapitre-job.ts:99"
  ],
  "Sa fiche": [
-  "components/audio/ListenScreen.tsx:1396"
+  "components/audio/ListenScreen.tsx:1401"
  ],
  "Sa fortune": [
   "config/chemin/chapitre-esther.ts:37"
@@ -29873,8 +29877,8 @@
   "config/chemin/chapitre-lazare.ts:15"
  ],
  "Sorti le": [
-  "components/boutique/RhemaShowcase.tsx:528",
-  "components/boutique/RhemaShowcase.tsx:747"
+  "components/boutique/RhemaShowcase.tsx:529",
+  "components/boutique/RhemaShowcase.tsx:748"
  ],
  "Souffrance & doute": [
   "app/questions/page.tsx:30",
@@ -29952,7 +29956,7 @@
   "lib/moderation.ts:31"
  ],
  "start 0.85": [
-  "components/boutique/RhemaShowcase.tsx:603"
+  "components/boutique/RhemaShowcase.tsx:604"
  ],
  "start start": [
   "components/boutique/RhemaShowcase.tsx:491",
@@ -30081,7 +30085,7 @@
   "components/community/DeleteAccountButton.tsx:60"
  ],
  "Supprimer": [
-  "components/audio/ListenScreen.tsx:1215",
+  "components/audio/ListenScreen.tsx:1220",
   "components/audio/PodcastsAdmin.tsx:210",
   "components/audio/PodcastsAdmin.tsx:933"
  ],
@@ -30089,14 +30093,14 @@
   "components/stories/StoriesALaUne.tsx:211"
  ],
  "Supprimer « {0} » ?": [
-  "components/audio/ListenScreen.tsx:339",
+  "components/audio/ListenScreen.tsx:340",
   "components/community/MediasAdmin.tsx:60"
  ],
  "Supprimer « {0} » hors-ligne ?": [
   "components/bible/BibleDownload.tsx:37"
  ],
  "Supprimer (admin)": [
-  "components/audio/ListenScreen.tsx:1679"
+  "components/audio/ListenScreen.tsx:1684"
  ],
  "Supprimer (modération)": [
   "components/community/PrayerCard.tsx:601",
@@ -30124,7 +30128,7 @@
   "components/audio/PodcastsAdmin.tsx:190"
  ],
  "Supprimer la liste « {0} » ? Les épisodes restent dans l'app.": [
-  "components/audio/ListenScreen.tsx:1209"
+  "components/audio/ListenScreen.tsx:1214"
  ],
  "Supprimer la note": [
   "components/plans/PlanDuo.tsx:321"
@@ -30574,18 +30578,18 @@
   "app/app/page.tsx:7"
  ],
  "Téléchargement…": [
-  "components/audio/ListenScreen.tsx:760",
+  "components/audio/ListenScreen.tsx:761",
   "components/bible/BibleDownload.tsx:60"
  ],
  "Téléchargement… {0} %": [
-  "components/audio/ListenScreen.tsx:1565"
+  "components/audio/ListenScreen.tsx:1570"
  ],
  "Télécharger": [
-  "components/audio/ListenScreen.tsx:760",
+  "components/audio/ListenScreen.tsx:761",
   "components/audio/PodcastPlayerPlein.tsx:341"
  ],
  "Télécharger (écoute hors-ligne)": [
-  "components/audio/ListenScreen.tsx:1568",
+  "components/audio/ListenScreen.tsx:1573",
   "components/audio/PodcastPlayerPlein.tsx:403"
  ],
  "Télécharger {0} hors-ligne": [
@@ -30610,10 +30614,10 @@
   "components/home/EbookReader.tsx:63"
  ],
  "Télécharger les nouveaux épisodes": [
-  "components/audio/ListenScreen.tsx:1111"
+  "components/audio/ListenScreen.tsx:1116"
  ],
  "Télécharger les nouveaux épisodes automatiquement": [
-  "components/audio/ListenScreen.tsx:1118"
+  "components/audio/ListenScreen.tsx:1123"
  ],
  "Télécharger mon e-book offert": [
   "components/ecole/FormationView.tsx:156"
@@ -30622,7 +30626,7 @@
   "components/app/StoreBadges.tsx:35"
  ],
  "Téléchargés": [
-  "components/audio/ListenScreen.tsx:1081"
+  "components/audio/ListenScreen.tsx:1086"
  ],
  "Téléphone": [
   "components/home/PrayerSpace.tsx:153",
@@ -31085,7 +31089,7 @@
   "components/home/DevotionalHero.tsx:64"
  ],
  "Top émissions · {0} derniers jours": [
-  "components/audio/ListenScreen.tsx:1025"
+  "components/audio/ListenScreen.tsx:1030"
  ],
  "top-full mt-1 {0}": [
   "components/community/GroupView.tsx:820"
@@ -31100,7 +31104,7 @@
   "components/chemin/CheminScreen.tsx:853"
  ],
  "Touche le cœur sur un épisode pour le retrouver ici.": [
-  "components/audio/ListenScreen.tsx:1248"
+  "components/audio/ListenScreen.tsx:1253"
  ],
  "Touche les mots dans l'ordre…": [
   "components/chemin/CheminScreen.tsx:599"
@@ -31141,7 +31145,7 @@
   "app/a-propos/page.tsx:217"
  ],
  "Tous": [
-  "components/audio/ListenScreen.tsx:1371",
+  "components/audio/ListenScreen.tsx:1376",
   "components/ecole/EtudesView.tsx:198",
   "config/chemin/chapitre-rome.ts:60"
  ],
@@ -31155,7 +31159,7 @@
   "content/support-tiers.json"
  ],
  "Tous les épisodes de {0}": [
-  "components/audio/ListenScreen.tsx:1411"
+  "components/audio/ListenScreen.tsx:1416"
  ],
  "Tous les livres": [
   "components/bible/BibleReader.tsx:1030"
@@ -31197,7 +31201,7 @@
   "config/chemin/chapitre-ecclesiaste.ts:86"
  ],
  "Tout écouter": [
-  "components/audio/ListenScreen.tsx:1233"
+  "components/audio/ListenScreen.tsx:1238"
  ],
  "Tout est accompli": [
   "config/chemin/chapitre-croix.ts:97"
@@ -31287,7 +31291,7 @@
   "components/home/VideosScreen.tsx:39"
  ],
  "Toutes les émissions": [
-  "components/audio/ListenScreen.tsx:1392",
+  "components/audio/ListenScreen.tsx:1397",
   "components/audio/PodcastsAdmin.tsx:166"
  ],
  "Toutes les exhortations": [
@@ -32056,7 +32060,7 @@
   "config/chemin/chapitre-elisee.ts:67"
  ],
  "Un livre à vivre.": [
-  "components/boutique/RhemaShowcase.tsx:697"
+  "components/boutique/RhemaShowcase.tsx:698"
  ],
  "Un loup et un lion": [
   "config/chemin/chapitre-david.ts:86"
@@ -32428,7 +32432,7 @@
   "config/chemin/chapitre-ecclesiaste.ts:46"
  ],
  "Un titre, un verset, une révélation à méditer.": [
-  "components/boutique/RhemaShowcase.tsx:559"
+  "components/boutique/RhemaShowcase.tsx:560"
  ],
  "Un torrent qu'on ne peut traverser": [
   "config/chemin/chapitre-ezechiel.ts:98"
@@ -32722,7 +32726,7 @@
   "config/chemin/chapitre-cene.ts:97"
  ],
  "Une lecture recommandée, et l'espace pour écrire.": [
-  "components/boutique/RhemaShowcase.tsx:562"
+  "components/boutique/RhemaShowcase.tsx:563"
  ],
  "Une légende ? Cite quelqu'un avec @": [
   "components/stories/StoriesBar.tsx:185"
@@ -32884,7 +32888,7 @@
   "config/chemin/chapitre-miracles.ts:78"
  ],
  "Une prière et une déclaration de foi.": [
-  "components/boutique/RhemaShowcase.tsx:561"
+  "components/boutique/RhemaShowcase.tsx:562"
  ],
  "Une promesse faite à Abraham": [
   "config/chemin/chapitre-apocalypse.ts:99"
@@ -33534,7 +33538,7 @@
   "components/ecole/ArbresGenealogiques.tsx:548"
  ],
  "Voir aussi les vidéos": [
-  "components/audio/ListenScreen.tsx:1490"
+  "components/audio/ListenScreen.tsx:1495"
  ],
  "Voir dans l'arbre généalogique": [
   "components/bible/FichesChapitre.tsx:468",
@@ -33547,7 +33551,7 @@
   "components/home/NextLiveBanner.tsx:36"
  ],
  "Voir l'émission": [
-  "components/audio/ListenScreen.tsx:1616",
+  "components/audio/ListenScreen.tsx:1621",
   "components/audio/PodcastPlayerPlein.tsx:407"
  ],
  "Voir l'original": [
@@ -33668,9 +33672,9 @@
   "components/home/DailyShort.tsx:50"
  ],
  "Voir tout": [
-  "components/audio/ListenScreen.tsx:912",
-  "components/audio/ListenScreen.tsx:951",
-  "components/audio/ListenScreen.tsx:969"
+  "components/audio/ListenScreen.tsx:916",
+  "components/audio/ListenScreen.tsx:955",
+  "components/audio/ListenScreen.tsx:974"
  ],
  "Voir tout le plan": [
   "components/home/ReadingPlanView.tsx:66"

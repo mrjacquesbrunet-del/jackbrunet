@@ -34,8 +34,8 @@ export const SHOP_LINKS = {
 };
 
 /**
- * Lien du bouton « Précommander maintenant » de la page /boutique : le PACK
- * (panier moyen le plus élevé), sinon le livre. Tant que tout est null, la
+ * Lien du bouton « Commander maintenant » de la page /boutique : le PACK
+ * (livre + carnet offert, 29,90 €), sinon le livre. Tant que tout est null, la
  * page affiche la liste d'attente (email + ebook offert).
  */
 export const RHEMA_PREORDER_URL: string | null = SHOP_LINKS.pack ?? SHOP_LINKS.livre;

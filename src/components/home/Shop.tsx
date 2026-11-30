@@ -84,8 +84,8 @@ export function Shop() {
               <div className="mt-7 rounded-2xl border border-night-900/10 bg-cream/70 p-5">
                 <p className="font-display text-lg font-bold">Disponible maintenant.</p>
                 <p className="mt-1 text-sm text-night-900/65">
-                  Le livre à 29,90 €, le carnet de méditation à 9,90 €, et la livraison
-                  offerte dès 39 €.
+                  Le livre à 29,90 €, avec le carnet de méditation offert (valeur
+                  9,90 €). Livraison : 10,90 €.
                 </p>
                 <Link href="/boutique/#commander" className="btn-primary mt-4 inline-flex">
                   Commander maintenant

@@ -5,8 +5,8 @@
       "type": "Livre · à méditer chaque jour",
       "image": "/img/rhema-cover.webp",
       "price": "29,90 €",
-      "badge": "Bientôt disponible",
-      "available": false
+      "badge": "Carnet offert",
+      "available": true
     }
   ]
 }

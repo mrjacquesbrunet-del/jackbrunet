@@ -455,8 +455,8 @@ function BackCover() {
                 actions de grâce — et ce que Dieu te dit de faire.
               </p>
               <p className="mt-3 text-sm font-semibold text-cream/85">
-                9,90 € · avec le livre, 39,80 € et{" "}
-                <span className="text-dawn-300">la livraison offerte</span>
+                9,90 € seul ·{" "}
+                <span className="text-dawn-300">offert avec le livre</span>
               </p>
               <a href="#commander" className="btn-primary mt-4 inline-flex text-sm">
                 Voir les offres
@@ -519,7 +519,8 @@ function Hero() {
         Préface de Josy W.Brunet
       </p>
       <p className="mt-3 text-sm font-semibold text-cream/45">
-        <span className="text-cream">29,90 €</span> · 740 pages · livraison offerte dès 39 €
+        <span className="text-cream">29,90 €</span> · 740 pages ·{" "}
+        <span className="text-dawn-300">le carnet offert</span>
       </p>
       <div className="mt-5 rounded-2xl border border-dawn-400/30 bg-dawn-400/[0.08] px-6 py-4">
         <p className="text-sm font-extrabold uppercase tracking-[0.25em] text-dawn-300">
@@ -747,20 +748,26 @@ function Preorder() {
               Sorti le <strong className="text-dawn-300">{RELEASE_LABEL}</strong>, livré chez toi
             </p>
 
-            {/* Les offres — le pack mis en avant (livraison offerte dès 39 €) */}
+            {/* Les offres — le livre avec le carnet offert, mis en avant */}
             <div className="mt-4 space-y-2">
-              <OfferRow href={SHOP_LINKS.livre}>
+              <OfferRow href={SHOP_LINKS.pack ?? SHOP_LINKS.livre} highlight>
+                <span className="absolute -top-2 left-3 rounded-full bg-dawn-400 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-night-950">
+                  Carnet offert
+                </span>
                 <div>
-                  <p className="text-sm font-bold">Le livre RHEMA</p>
-                  <p className="text-[11px] text-cream/50">
-                    365 révélations · 740 pages
+                  <p className="text-sm font-bold">Le livre RHEMA + le carnet</p>
+                  <p className="text-[11px] text-cream/55">
+                    Le carnet (9,90 €) offert pour l&apos;achat du livre
                   </p>
                 </div>
-                <p className="shrink-0 text-right font-display text-base font-extrabold">29,90 €</p>
+                <div className="shrink-0 text-right">
+                  <p className="text-[11px] font-semibold text-cream/40 line-through">39,80 €</p>
+                  <p className="font-display text-lg font-extrabold leading-tight text-dawn-300">29,90 €</p>
+                </div>
               </OfferRow>
               <OfferRow href={SHOP_LINKS.carnet}>
                 <div>
-                  <p className="text-sm font-bold">Le carnet RHEMA</p>
+                  <p className="text-sm font-bold">Le carnet RHEMA seul</p>
                   <p className="text-[11px] text-cream/50">
                     Pour noter ce que Dieu te dit
                   </p>
@@ -771,28 +778,14 @@ function Preorder() {
                 <div>
                   <p className="text-sm font-bold">L&apos;e-book RHEMA</p>
                   <p className="text-[11px] text-cream/50">
-                    Lisible partout dans le monde, dès la sortie
+                    Lisible partout dans le monde, sans frais de livraison
                   </p>
                 </div>
                 <p className="shrink-0 font-display text-base font-extrabold">5 €</p>
               </OfferRow>
-              <OfferRow href={SHOP_LINKS.pack} highlight>
-                <span className="absolute -top-2 left-3 rounded-full bg-dawn-400 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-night-950">
-                  Le pack complet
-                </span>
-                <div>
-                  <p className="text-sm font-bold">Livre + carnet</p>
-                  <p className="text-[11px] text-cream/55">
-                    Livraison offerte
-                  </p>
-                </div>
-                <p className="shrink-0 font-display text-lg font-extrabold text-dawn-300">
-                  39,80 €
-                </p>
-              </OfferRow>
             </div>
             <p className="mt-3 text-center text-xs font-semibold text-cream/55">
-              Livraison offerte dès 39 € d&apos;achat
+              Livraison : 10,90 € (livre et carnet)
             </p>
           </div>
         </div>

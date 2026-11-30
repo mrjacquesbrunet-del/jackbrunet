@@ -28,7 +28,7 @@ export function RhemaBanner() {
               </h2>
               <p className="mt-2 text-sm text-cream/70">
                 365 révélations bibliques · 740 pages ·{" "}
-                <b className="text-dawn-400">29,90&nbsp;€</b>
+                <b className="text-dawn-400">29,90&nbsp;€</b> · carnet offert
               </p>
             </div>
             <span className="btn-primary shrink-0">Découvrir le livre</span>
