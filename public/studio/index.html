@@ -862,6 +862,56 @@ body { font-size: 1rem; }
 .todo .meta:empty { display: none; }
 .todo .del { grid-area: del; }
 .todo-group h4 { font-size: .8rem; letter-spacing: .02em; text-transform: uppercase; }
+
+/* ---------- Planning : rétro-planning de contenu jour par jour ---------- */
+.plan-today { background: var(--lime); color: var(--on-lime); border-radius: var(--r-card); padding: 18px; display: grid; gap: 12px; margin-bottom: 16px; }
+.plan-today h3 { margin: 0; font-size: 1.05rem; }
+.plan-today .plan-slot .h { color: var(--on-lime); opacity: .7; }
+.plan-today .plan-auto { color: var(--on-lime); opacity: .75; }
+.plan-today .plan-cta { color: var(--on-lime); }
+.plan-week-goal { display: grid; gap: 4px; margin-bottom: 16px; }
+.plan-week-goal strong { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1.1; }
+.plan-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.plan-sum > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-tile); padding: 12px 14px; display: grid; gap: 2px; min-width: 0; }
+.plan-sum b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.plan-sum span { color: var(--muted); font-size: .88rem; }
+.plan-weeks { display: grid; gap: 10px; }
+details.plan-week { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-tile); }
+details.plan-week > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; align-items: baseline; min-height: var(--tap); }
+details.plan-week > summary::-webkit-details-marker { display: none; }
+details.plan-week[open] > summary { border-bottom: 1px solid var(--line); }
+.plan-num { font-weight: 800; color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.plan-wt { font-weight: 800; }
+.plan-wd { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.plan-wb { grid-column: 2 / -1; color: var(--muted); font-size: .88rem; }
+.plan-bar { grid-column: 2 / -1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; margin-top: 6px; }
+.plan-bar i { display: block; height: 100%; background: var(--lime); }
+.plan-days { display: grid; padding: 0 16px 6px; }
+.plan-day { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; }
+.plan-day:first-child { border-top: 0; }
+.plan-day.is-today .plan-date b { background: var(--lime); color: var(--on-lime); border-radius: 6px; padding: 0 5px; }
+.plan-date { color: var(--muted); font-size: .8rem; line-height: 1.25; }
+.plan-date b { display: inline-block; color: var(--fg); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.plan-slots { display: grid; gap: 7px; min-width: 0; }
+.plan-slot { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: start; min-width: 0; }
+.plan-slot .h { font-weight: 800; font-size: .8rem; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.plan-auto { color: var(--muted); }
+.plan-tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; margin-right: 6px; white-space: nowrap; }
+.plan-tag.ens { background: var(--lime); color: var(--on-lime); }
+.plan-tag.perso { background: var(--fg); color: var(--bg); }
+.plan-tag.photos { background: var(--st-tourne); color: var(--ink); }
+.plan-tag.carrousel { background: var(--st-script); color: var(--ink); }
+.plan-tag.priere, .plan-tag.prep { border: 1px solid var(--line); color: var(--muted); }
+.plan-today .plan-tag { background: var(--on-lime); color: var(--lime); border: 0; }
+.plan-title { font-weight: 700; }
+.plan-cta { font-size: .85rem; color: var(--lime-ink); }
+.plan-check { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); min-height: 36px; cursor: pointer; }
+.plan-today .plan-check { color: var(--on-lime); }
+.plan-check input { width: 18px; height: 18px; accent-color: var(--lime); }
+.plan-stories summary { cursor: pointer; font-size: .85rem; }
+.plan-stories ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: .85rem; display: grid; gap: 3px; }
+.plan-today .plan-stories ul { color: var(--on-lime); }
+@media (max-width: 480px) { .plan-day { grid-template-columns: 1fr; } }
 </style>
 
 <header class="appbar">
@@ -944,6 +994,11 @@ body { font-size: 1rem; }
     <div class="goals" id="goals"></div>
     <div class="weeks" id="weeks"></div>
     <div class="legend" id="legend"></div>
+  </section>
+
+  <section id="view-planning" data-panel="planning" hidden>
+    <div class="head"><h2>Planning <em>jusqu'au 1er février</em></h2><span class="note" id="plan-note"></span></div>
+    <div id="planning"></div>
   </section>
 
   <section id="view-idees" data-panel="idees" hidden>
@@ -1133,6 +1188,7 @@ body { font-size: 1rem; }
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="bridge.js"></script>
+<script src="planning-data.js"></script>
 <script>
 const STATUTS = [
   ["idee", "Idée"], ["script", "Script écrit"], ["tourne", "Tourné"],
@@ -1186,7 +1242,7 @@ function canWrite() { return !!state.db && !state.readOnly; }
 /* ---------- Navigation ---------- */
 // Onglets du bas qui regroupent plusieurs écrans : une sous-navigation apparaît en haut de ces écrans.
 const GROUPS = {
-  contenus: [["idees", "Idées"], ["punchlines", "Punchlines"]],
+  contenus: [["planning", "Planning"], ["idees", "Idées"], ["punchlines", "Punchlines"]],
   stats: [["suivi", "Réseaux"], ["app", "App RHEMA"]],
   plus: [["revenus", "Revenus"], ["emails", "E-mails"], ["taches", "Tâches"]],
 };
@@ -1956,6 +2012,87 @@ async function toggleTask(t) {
   try { await state.db.doc(`taches/${t.id}`).update({ fait: !t.fait, faitLe: !t.fait ? new Date().toISOString() : null }); } catch (e) { toast(errorText(e)); }
 }
 async function deleteTask(t) { try { await state.db.doc(`taches/${t.id}`).delete(); toast("Tâche supprimée"); } catch (e) { toast(errorText(e)); } }
+/* ---------- Planning : rétro-planning de contenu (données : planning-data.js) ----------
+ * 7 h et 18 h sont déjà programmés dans Postiz ; midi et les stories sont ce que Jack produit.
+ * Les cases « tourné et déposé » sont enregistrées dans studio_docs (planning/fait), donc sur tous ses appareils. */
+const PLAN_TYPES = { ens: "Enseignement", perso: "Vidéo perso", photos: "Carrousel photos", carrousel: "Carrousel révélation", priere: "Repos ou prière", prep: "Préparation" };
+const PLAN_A_TOURNER = ["ens", "perso", "photos", "carrousel"];
+const PLAN_CASE = { ens: "Tourné et déposé", perso: "Tourné et déposé", photos: "Photos déposées", carrousel: "Visuels validés" };
+function planDateLabel(isoDate, opts) { return new Date(isoDate + "T12:00:00").toLocaleDateString("fr-FR", opts); }
+async function togglePlanDay(isoDate, on) {
+  if (!canWrite()) { toast("Connecte-toi au Studio pour cocher"); return; }
+  const next = { ...(state.planFait || {}), [isoDate]: on };
+  state.planFait = next;
+  try { await state.db.doc("planning/fait").set(next); toast(on ? "Noté comme tourné" : "Décoché"); } catch (e) { toast(errorText(e)); }
+}
+function planWeekProgress(days) {
+  const todo = days.filter((j) => PLAN_A_TOURNER.includes(j.midi.type));
+  if (!todo.length) return 0;
+  return Math.round(todo.filter((j) => (state.planFait || {})[j.date]).length / todo.length * 100);
+}
+function planSlots(j, ctx = "jour") {
+  const m = j.midi;
+  const midi = el("div", {},
+    el("div", {}, el("span", { class: "plan-tag " + m.type, text: PLAN_TYPES[m.type] }), el("span", { class: "plan-title", text: m.titre })),
+    m.detail ? el("div", { class: "note", text: m.detail }) : null,
+    m.cta ? el("div", { class: "plan-cta", text: m.cta.startsWith("Photo d") ? m.cta : "Appel : " + m.cta }) : null);
+  if (PLAN_A_TOURNER.includes(m.type)) {
+    const cb = el("input", { type: "checkbox", id: `plan-${ctx}-${j.date}`, onchange: (e) => togglePlanDay(j.date, e.target.checked) });
+    cb.checked = !!(state.planFait || {})[j.date];
+    midi.append(el("label", { class: "plan-check", for: `plan-${ctx}-${j.date}` }, cb, PLAN_CASE[m.type]));
+  }
+  const stories = el("details", { class: "plan-stories" }, el("summary", { text: j.stories.length + " stories" }), el("ul", {}, j.stories.map((s) => el("li", { text: s }))));
+  return el("div", { class: "plan-slots" },
+    el("div", { class: "plan-slot" }, el("span", { class: "h", text: "7 h" }), el("span", { class: "plan-auto", text: "« " + j.p7 + " » · programmé" })),
+    el("div", { class: "plan-slot" }, el("span", { class: "h", text: "12 h" }), midi),
+    el("div", { class: "plan-slot" }, el("span", { class: "h", text: "18 h" }), el("span", { class: "plan-auto", text: "« " + j.r18 + " » · programmé" })),
+    el("div", { class: "plan-slot" }, el("span", { class: "h", text: "Story" }), stories));
+}
+function renderPlanning() {
+  const P = window.RHEMA_PLAN;
+  const box = $("#planning");
+  if (!P) { box.replaceChildren(el("div", { class: "empty", text: "Le planning n'a pas pu être chargé." })); return; }
+  state.planOpen = state.planOpen || {};
+  const today = iso(new Date());
+  const j0 = P.jours.find((j) => j.date === today);
+  const first = P.jours[0].date, last = P.jours[P.jours.length - 1].date;
+  $("#plan-note").textContent = `Du ${planDateLabel(first, { day: "numeric", month: "long" })} au ${planDateLabel(last, { day: "numeric", month: "long" })}`;
+  const kids = [];
+  if (j0) {
+    const s = P.semaines[j0.sem];
+    kids.push(el("article", { class: "plan-today", "aria-label": "Aujourd'hui" },
+      el("h3", { text: "Aujourd'hui, " + planDateLabel(today, { weekday: "long", day: "numeric", month: "long" }) }), planSlots(j0, "auj")));
+    kids.push(el("div", { class: "plan-week-goal" }, el("span", { class: "note", text: "Objectif de la semaine" }), el("strong", { text: s.titre }), el("span", { class: "note", text: s.but })));
+  } else if (today < first) {
+    kids.push(el("div", { class: "empty", text: "Le planning commence le " + planDateLabel(first, { day: "numeric", month: "long" }) + "." }));
+  } else if (today > last) {
+    kids.push(el("div", { class: "empty", text: "Ce planning est terminé. Demande le plan suivant à Claude." }));
+  }
+  kids.push(el("div", { class: "plan-sum" },
+    el("div", {}, el("b", { text: "14" }), el("span", { text: "publications programmées par semaine (7 h et 18 h)" })),
+    el("div", {}, el("b", { text: "5 vidéos + 2 carrousels" }), el("span", { text: "par semaine : tu tournes le mercredi, je fais le carrousel du dimanche" })),
+    el("div", {}, el("b", { text: "4 à 5 stories" }), el("span", { text: "par jour, dont 1 lien vers l'objectif de la semaine" }))));
+  const weeks = el("div", { class: "plan-weeks" });
+  P.semaines.forEach((s, w) => {
+    const days = P.jours.filter((j) => j.sem === w);
+    const isCur = days.some((j) => j.date === today);
+    const det = el("details", { class: "plan-week" });
+    det.open = state.planOpen[w] ?? isCur;
+    det.addEventListener("toggle", () => { state.planOpen[w] = det.open; });
+    const bar = el("div", { class: "plan-bar" }, el("i", { style: `width:${planWeekProgress(days)}%` }));
+    det.append(el("summary", {},
+      el("span", { class: "plan-num", text: "S" + w }), el("span", { class: "plan-wt", text: s.titre }),
+      el("span", { class: "plan-wd", text: planDateLabel(days[0].date, { day: "numeric", month: "short" }) + " → " + planDateLabel(days[days.length - 1].date, { day: "numeric", month: "short" }) }),
+      el("span", { class: "plan-wb", text: s.but }), bar));
+    det.append(el("div", { class: "plan-days" }, days.map((j) => el("div", { class: "plan-day" + (j.date === today ? " is-today" : "") },
+      el("div", { class: "plan-date" }, el("b", { text: planDateLabel(j.date, { day: "numeric" }) }), " ", planDateLabel(j.date, { weekday: "short", month: "short" })),
+      planSlots(j)))));
+    weeks.append(det);
+  });
+  kids.push(weeks);
+  box.replaceChildren(...kids);
+}
+
 function renderTaches() {
   $("#today-date").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
   renderTodo();
@@ -2349,6 +2486,7 @@ function render() {
   else if (state.view === "app") renderApp();
   else if (state.view === "revenus") renderRevenus();
   else if (state.view === "taches") renderTaches();
+  else if (state.view === "planning") renderPlanning();
   else renderEmails();
 }
 function listen(path, key) {
@@ -2364,6 +2502,7 @@ function listen(path, key) {
   const user = await window.claude.use("user").catch(() => null);
   if (user && !(await user.isOwner())) { document.querySelector(".navbar")?.remove(); document.querySelector("main").replaceChildren(el("div", { class: "empty locked" }, el("h2", { text: "Accès réservé" }), el("p", { text: "Ce studio est personnel : seul son propriétaire peut le consulter." }))); return; }
   state.db = db;
+  db.doc("planning/fait").onSnapshot((snap) => { state.planFait = snap.exists ? snap.data() : {}; render(); }, () => {});
   listen("posts", "posts"); listen("idees", "ideas"); listen("punchlines", "punch"); listen("taches", "taches"); listen("evenements", "evenements");
   db.doc("suivi/resume").onSnapshot((snap) => { state.suivi = snap.exists ? snap.data() : null; render(); }, () => {});
   db.doc("suivi/emails").onSnapshot((snap) => { state.emails = snap.exists ? snap.data() : null; render(); }, () => {});
