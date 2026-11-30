@@ -901,6 +901,8 @@ details.plan-week[open] > summary { border-bottom: 1px solid var(--line); }
 .plan-tag.perso { background: var(--fg); color: var(--bg); }
 .plan-tag.photos { background: var(--st-tourne); color: var(--ink); }
 .plan-tag.carrousel { background: var(--st-script); color: var(--ink); }
+.plan-tag.realites { background: var(--st-valide); color: var(--ink); }
+.plan-tag.pub { background: var(--st-programme); color: var(--ink); }
 .plan-tag.priere, .plan-tag.prep { border: 1px solid var(--line); color: var(--muted); }
 .plan-today .plan-tag { background: var(--on-lime); color: var(--lime); border: 0; }
 .plan-title { font-weight: 700; }
@@ -2017,7 +2019,8 @@ async function deleteTask(t) { try { await state.db.doc(`taches/${t.id}`).delete
  * Les cases « tourné et déposé » sont enregistrées dans studio_docs (planning/fait), donc sur tous ses appareils. */
 const PLAN_TYPES = { ens: "Enseignement", perso: "Vidéo perso", photos: "Carrousel photos", carrousel: "Carrousel révélation", priere: "Repos ou prière", prep: "Préparation" };
 const PLAN_A_TOURNER = ["ens", "perso", "photos", "carrousel"];
-const PLAN_CASE = { ens: "Tourné et déposé", perso: "Tourné et déposé", photos: "Photos déposées", carrousel: "Visuels validés" };
+const PLAN_CASE = { ens: "Tourné et déposé", perso: "Tourné et déposé", photos: "Photos déposées", carrousel: "Visuels validés", realites: "Visuels validés", pub: "Visuels validés" };
+const PLAN_SOIR = { realites: "Carrousel réalités", pub: "Carrousel pilier" };
 function planDateLabel(isoDate, opts) { return new Date(isoDate + "T12:00:00").toLocaleDateString("fr-FR", opts); }
 async function togglePlanDay(isoDate, on) {
   if (!canWrite()) { toast("Connecte-toi au Studio pour cocher"); return; }
@@ -2029,6 +2032,15 @@ function planWeekProgress(days) {
   const todo = days.filter((j) => PLAN_A_TOURNER.includes(j.midi.type));
   if (!todo.length) return 0;
   return Math.round(todo.filter((j) => (state.planFait || {})[j.date]).length / todo.length * 100);
+}
+function planSoir(j, ctx) {
+  const s = j.soir, key = j.date + "-soir";
+  const cb = el("input", { type: "checkbox", id: `plan-${ctx}-${key}`, onchange: (e) => togglePlanDay(key, e.target.checked) });
+  cb.checked = !!(state.planFait || {})[key];
+  return el("div", {},
+    el("div", {}, el("span", { class: "plan-tag " + s.type, text: PLAN_SOIR[s.type] }), el("span", { class: "plan-title", text: s.titre })),
+    el("div", { class: "note", text: s.detail }),
+    el("label", { class: "plan-check", for: `plan-${ctx}-${key}` }, cb, PLAN_CASE[s.type]));
 }
 function planSlots(j, ctx = "jour") {
   const m = j.midi;
@@ -2046,6 +2058,7 @@ function planSlots(j, ctx = "jour") {
     el("div", { class: "plan-slot" }, el("span", { class: "h", text: "7 h" }), el("span", { class: "plan-auto", text: "« " + j.p7 + " » · programmé" })),
     el("div", { class: "plan-slot" }, el("span", { class: "h", text: "12 h" }), midi),
     el("div", { class: "plan-slot" }, el("span", { class: "h", text: "18 h" }), el("span", { class: "plan-auto", text: "« " + j.r18 + " » · programmé" })),
+    j.soir ? el("div", { class: "plan-slot" }, el("span", { class: "h", text: j.soir.heure }), planSoir(j, ctx)) : null,
     el("div", { class: "plan-slot" }, el("span", { class: "h", text: "Story" }), stories));
 }
 function renderPlanning() {
@@ -2070,7 +2083,7 @@ function renderPlanning() {
   }
   kids.push(el("div", { class: "plan-sum" },
     el("div", {}, el("b", { text: "14" }), el("span", { text: "publications programmées par semaine (7 h et 18 h)" })),
-    el("div", {}, el("b", { text: "5 vidéos + 2 carrousels" }), el("span", { text: "par semaine : tu tournes le mercredi, je fais le carrousel du dimanche" })),
+    el("div", {}, el("b", { text: "5 vidéos + 3 carrousels" }), el("span", { text: "par semaine, plus 1 carrousel pilier 3 semaines sur 4 : tu tournes le mercredi, je prépare les carrousels" })),
     el("div", {}, el("b", { text: "4 à 5 stories" }), el("span", { text: "par jour, dont 1 lien vers l'objectif de la semaine" }))));
   const weeks = el("div", { class: "plan-weeks" });
   P.semaines.forEach((s, w) => {
