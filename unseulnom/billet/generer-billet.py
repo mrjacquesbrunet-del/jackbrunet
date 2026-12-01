@@ -21,6 +21,7 @@ import base64
 import io
 import pathlib
 import subprocess
+import sys
 import tempfile
 
 import qrcode
@@ -32,7 +33,15 @@ RACINE = pathlib.Path(__file__).resolve().parent
 # un billet.
 CHARTE = RACINE.parent / "charte"
 IMAGES = RACINE.parent / "images"
-CHROME = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"
+# Le navigateur est CHERCHE, pas suppose. Un chemin qui contient un
+# numero de version est une date de peremption ecrite en dur : le
+# 1er decembre, le conteneur reconstruit est passe en Chromium 1243,
+# dans un dossier qui ne s'appelle meme plus pareil, et les quatre
+# generateurs sont morts le meme jour. Voir charte/navigateur.py.
+sys.path.insert(0, str(CHARTE))
+from navigateur import trouver_chrome  # noqa: E402
+
+CHROME = trouver_chrome()
 
 # ---------------------------------------------------------------------
 # LA VILLE

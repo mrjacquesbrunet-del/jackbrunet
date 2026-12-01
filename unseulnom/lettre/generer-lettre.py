@@ -14,6 +14,7 @@ import base64
 import io
 import pathlib
 import subprocess
+import sys
 import tempfile
 
 import qrcode
@@ -23,7 +24,15 @@ RACINE = pathlib.Path(__file__).resolve().parent
 # travail temporaire. La premiere version les y cherchait : le dossier a
 # ete nettoye, et le script ne savait plus produire une lettre.
 CHARTE = RACINE.parent / "charte"
-CHROME = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"
+# Le navigateur est CHERCHE, pas suppose. Un chemin qui contient un
+# numero de version est une date de peremption ecrite en dur : le
+# 1er decembre, le conteneur reconstruit est passe en Chromium 1243,
+# dans un dossier qui ne s'appelle meme plus pareil, et les quatre
+# generateurs sont morts le meme jour. Voir charte/navigateur.py.
+sys.path.insert(0, str(CHARTE))
+from navigateur import trouver_chrome  # noqa: E402
+
+CHROME = trouver_chrome()
 
 COURRIEL = "75unseulnomjesus@gmail.com"
 
@@ -46,7 +55,13 @@ VILLE = {
     "louange":    "Briman Heugebaert et Juan Antonio",
     "places":     "400",
     "lien_qr":    "https://unseulnom.org/evenement/tarbes/",
-    "date_lettre": "Tarbes, le 26 octobre 2026",
+    # LA DATE DE LA LETTRE, ET NON CELLE DE L'EVENEMENT.
+    #
+    # Une lettre d'invitation datee de six semaines plus tot a l'air
+    # d'avoir trainé dans un tiroir : le lecteur se demande pourquoi
+    # elle lui arrive si tard, et si l'evenement tient toujours. A
+    # changer donc a chaque envoi, pas a chaque edition.
+    "date_lettre": "Tarbes, le 1er d\u00e9cembre 2026",
 }
 
 
