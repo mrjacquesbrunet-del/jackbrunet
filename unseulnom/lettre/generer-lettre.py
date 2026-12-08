@@ -116,14 +116,18 @@ VILLES = {
                          "<strong>unseulnom.org</strong>",
         "lien_qr":    "https://unseulnom.org/evenement/limours/",
         "date_lettre": "Limours, le 8 d\u00e9cembre 2026",
-        # SIGNEE DU SEUL CHRISS CAMPION. Jack Brunet ne preche pas a
-        # Limours : le signataire d'une lettre est celui qui accueille,
-        # pas celui qui organise. La formule de cloture, elle, reste :
-        # c'est elle qui fait d'une page de renseignements une lettre.
+        # LES SIGNATAIRES SONT CEUX QUI ACCUEILLENT, pas ceux qui
+        # organisent : les deux pasteurs qui recoivent a Limours, puis
+        # Chriss Campion qui y preche. Jack Brunet signe Tarbes, ou il
+        # est, et pas celle-ci. Une lettre signee par quelqu'un qui n'y
+        # sera pas se retourne contre elle le jour de l'evenement.
         "fin": '''
     <div class="salut">Restez b&eacute;ni&nbsp;!</div>
     <div class="signataires">
-      <b>Chriss Campion</b>
+      <b>Pasteur Paul Figueiredo</b><br>
+      <b>Pasteur Alex Machado</b><br>
+      <b>Chriss Campion</b><br>
+      <span>ainsi que toute l'&eacute;quipe d'Un Seul Nom</span>
     </div>''',
         # La charte de l'affiche de Limours.
         "encre":      "#190419",
@@ -200,10 +204,20 @@ body {
 .entete .quand .h { font-size: 8.4pt; color: rgba(255,255,255,.68); margin-top: 1.5mm; }
 
 /* ---- corps de la lettre ---- */
-.corps { flex: 1; padding: 6mm 16mm 0; display: flex; flex-direction: column; }
+/* Le bas du corps avait zero marge : tant que la signature tenait en
+   trois lignes, le vide de la page suffisait a la faire respirer. A
+   quatre lignes, « ainsi que toute l'equipe d'Un Seul Nom » venait
+   toucher le bandeau noir du pied. Une marge basse explicite ne depend
+   plus de la longueur de la signature. */
+.corps { flex: 1; padding: 6mm 16mm 3mm; display: flex; flex-direction: column; }
 .date { text-align: right; font-size: 8.4pt; color: var(--gris); }
 .appel { font-weight: 600; font-size: 9.6pt; margin-top: 4mm; }
-p { margin-top: 3mm; text-align: justify; }
+/* 2,8 et non 3 : la lettre de Limours porte un signataire de plus que
+   celle de Tarbes et debordait de 1,2 mm. Deux dixiemes de millimetre
+   repris sur huit paragraphes en rendent 1,6, et cela ne se voit pas.
+   Mieux vaut y toucher ici que raccourcir le texte ou tasser la
+   signature. */
+p { margin-top: 2.8mm; text-align: justify; }
 strong { font-weight: 700; }
 .souligne { color: var(--bleu); font-weight: 700; }
 
@@ -217,7 +231,7 @@ strong { font-weight: 700; }
 .ligne em { font-style: normal; color: var(--gris); }
 
 /* ---- signature ---- */
-.fin { margin-top: 5mm; }
+.fin { margin-top: 4mm; }
 .salut { font-weight: 700; font-size: 9.8pt; }
 .signataires { margin-top: 3mm; font-size: 9.6pt; line-height: 1.6; }
 .signataires b { font-weight: 700; }
