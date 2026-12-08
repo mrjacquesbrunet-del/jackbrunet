@@ -57,9 +57,56 @@
     new IntersectionObserver(([en]) => dock.classList.toggle('is-off', en.isIntersecting)).observe($('#devis'));
   }
 
+  /* Bouton « Demander un devis » d'un service : présélectionne le projet */
+  $$('[data-projet]').forEach((a) => a.addEventListener('click', () => { $('#h-projet').value = a.dataset.projet; }));
+
+  /* Progression de lecture, barre de navigation, léger décalage des grandes photos */
+  const bar = $('.progress');
+  const nav = $('.nav');
+  const moving = $$('[data-parallax]');
+  let waiting = false;
+  const frame = () => {
+    waiting = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--sp', max > 0 ? scrollY / max : 0);
+    nav.classList.toggle('is-stuck', scrollY > 20);
+    if (calm) return;
+    moving.forEach((el) => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const t = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      el.style.translate = `0 ${(-t * +el.dataset.parallax).toFixed(1)}px`;
+    });
+  };
+  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+
+  /* Bandeau défilant : la liste est doublée pour boucler sans couture */
+  const ticker = $('.ticker');
+  if (ticker && !calm) for (let i = 0; i < 2; i++) { const c = $('ul', ticker).cloneNode(true); c.setAttribute('aria-hidden', 'true'); ticker.append(c); }
+
   /* Entrées et compteurs */
   if (calm || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('anim');
+  /* Titres : chaque mot monte derrière un masque */
+  $$('main h2').forEach((h) => {
+    let i = 0;
+    const wrap = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part.trim()) { frag.append(part); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', i++);
+          w.append(inner); frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) wrap(n);
+    });
+    wrap(h);
+    if (!h.closest('[data-in]')) h.setAttribute('data-in', '');
+  });
+  $$('.works-grid').forEach((g) => g.setAttribute('data-in', ''));
   $$('.cards, .steps, .revs, .works-grid').forEach((g) => [...g.children].forEach((el, i) => el.style.setProperty('--d', (i % 3) * 90 + 'ms')));
   const count = (el) => {
     const end = +el.dataset.count, t0 = performance.now();
@@ -76,5 +123,5 @@
     $$('[data-count]', en.target).forEach(count);
     io.unobserve(en.target);
   }), { rootMargin: '0px 0px -8% 0px' });
-  $$('[data-in]').forEach((el) => io.observe(el));
+  $$('[data-in], [data-clip]').forEach((el) => io.observe(el));
 })();

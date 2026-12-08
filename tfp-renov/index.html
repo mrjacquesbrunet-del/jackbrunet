@@ -18,6 +18,8 @@
 
 <a class="skip" href="#contenu">Aller au contenu</a>
 
+<div class="progress" aria-hidden="true"></div>
+
 <header class="nav" id="top">
   <a class="logo" href="#top"><img src="assets/img/logo-tfp-renov66.png" alt="TFP Rénov’66, rénovation intérieure et extérieure à Perpignan" width="765" height="326"></a>
   <nav class="nav-pill" id="nav-links" aria-label="Navigation principale">
@@ -37,7 +39,7 @@
 <!-- Accueil -->
 <section class="hero">
   <div class="hero-card">
-    <img class="hero-img" src="assets/img/accueil.jpg" alt="Couvreur posant des tuiles canal sur un toit, ciel bleu" width="1920" height="1080" fetchpriority="high">
+    <img class="hero-img" data-parallax="60" src="assets/img/accueil.jpg" alt="Couvreur posant des tuiles canal sur un toit, ciel bleu" width="1920" height="1080" fetchpriority="high">
     <div class="hero-text">
       <h1>Charpente et toiture,<br>faites pour durer.</h1>
       <div class="hero-row">
@@ -93,6 +95,7 @@
           <textarea id="h-msg" name="message" rows="2"></textarea>
         </div>
         <button class="btn-submit" type="submit">Demander mon devis</button>
+        <p class="assure">Gratuit et sans engagement. Vos coordonnées servent uniquement à vous rappeler.</p>
         <p class="error form-failure" role="alert" hidden>La demande n’est pas partie. Réessayez ou appelez le 06 04 09 43 26.</p>
       </form>
       <div class="recap" tabindex="-1" hidden>
@@ -111,6 +114,12 @@
     </div>
   </div>
 </section>
+
+<div class="ticker" aria-label="En bref">
+  <ul>
+    <li>Garantie décennale</li><li>Étude et devis gratuits</li><li>28 avis clients sur Google</li><li>Un seul interlocuteur</li><li>Du lundi au samedi, 7&nbsp;h – 19&nbsp;h</li><li>Perpignan et Pyrénées-Orientales</li>
+  </ul>
+</div>
 
 <!-- L'entreprise -->
 <section class="about" id="entreprise">
@@ -141,7 +150,7 @@
       <div><dd><span data-count="100">100</span>&nbsp;%</dd><dt>Devis gratuits</dt></div>
     </dl>
 
-    <figure class="wide" data-in><img src="assets/img/equipe.jpg" alt="L’équipe devant une maison à la toiture refaite" width="1920" height="1080" loading="lazy"><figcaption>Photo d’illustration, à remplacer par la vraie équipe</figcaption></figure>
+    <figure class="wide" data-clip><img src="assets/img/r-charpente.jpg" alt="Charpente en bois en cours de pose, vue du dessous" width="1200" height="800" loading="lazy" data-parallax="40"></figure>
   </div>
 </section>
 
@@ -153,12 +162,12 @@
       <p>Six métiers autour de la toiture, réalisés par la même équipe.</p>
     </div>
     <div class="cards">
-      <article class="card" data-in><img src="assets/img/hero.jpg" alt="" loading="lazy"><div><h3>Charpente</h3><p>Création, renforcement ou remplacement de la structure, en neuf comme en rénovation.</p></div></article>
-      <article class="card" data-in><img src="assets/img/toit.jpg" alt="" loading="lazy"><div><h3>Couverture</h3><p>Réparation, réfection ou pose complète, pour un toit étanche et durable.</p></div></article>
-      <article class="card" data-in><img src="assets/img/svc-zinc.jpg" alt="" loading="lazy"><div><h3>Zinguerie et étanchéité</h3><p>Gouttières, descentes et noues qui guident l’eau loin de vos murs.</p></div></article>
-      <article class="card" data-in><img src="assets/img/velux.jpg" alt="" loading="lazy"><div><h3>Fenêtres de toit</h3><p>De la lumière sous les toits, sans compromis sur l’étanchéité.</p></div></article>
-      <article class="card" data-in><img src="assets/img/svc-demoussage.jpg" alt="" loading="lazy"><div><h3>Démoussage et traitement</h3><p>Un nettoyage et un traitement qui prolongent la vie de la toiture.</p></div></article>
-      <article class="card" data-in><img src="assets/img/svc-hydrofuge.jpg" alt="" loading="lazy"><div><h3>Hydrofuge coloré</h3><p>Une protection teintée qui redonne sa couleur au toit et le protège de l’eau.</p></div></article>
+      <article class="card" data-in><div class="card-img"><img src="assets/img/r-charpente.jpg" alt="" loading="lazy"></div><div class="card-body"><h3>Charpente</h3><p>Création, renforcement ou remplacement de la structure, en neuf comme en rénovation.</p><a class="card-link" href="#devis" data-projet="Charpente">Demander un devis<span class="sr"> pour charpente</span><i aria-hidden="true"></i></a></div></article>
+      <article class="card" data-in><div class="card-img"><img src="assets/img/r-couverture.jpg" alt="" loading="lazy"></div><div class="card-body"><h3>Couverture</h3><p>Réparation, réfection ou pose complète, pour un toit étanche et durable.</p><a class="card-link" href="#devis" data-projet="Réfection de toiture">Demander un devis<span class="sr"> pour couverture</span><i aria-hidden="true"></i></a></div></article>
+      <article class="card" data-in><div class="card-img"><img src="assets/img/svc-zinc.jpg" alt="" loading="lazy"></div><div class="card-body"><h3>Zinguerie et étanchéité</h3><p>Gouttières, descentes et noues qui guident l’eau loin de vos murs.</p><a class="card-link" href="#devis" data-projet="Zinguerie et gouttières">Demander un devis<span class="sr"> pour zinguerie et étanchéité</span><i aria-hidden="true"></i></a></div></article>
+      <article class="card" data-in><div class="card-img"><img src="assets/img/r-velux.jpg" alt="" loading="lazy"></div><div class="card-body"><h3>Fenêtres de toit</h3><p>De la lumière sous les toits, sans compromis sur l’étanchéité.</p><a class="card-link" href="#devis" data-projet="Fenêtre de toit">Demander un devis<span class="sr"> pour fenêtres de toit</span><i aria-hidden="true"></i></a></div></article>
+      <article class="card" data-in><div class="card-img"><img src="assets/img/r-mousse.jpg" alt="" loading="lazy"></div><div class="card-body"><h3>Démoussage et traitement</h3><p>Un nettoyage et un traitement qui prolongent la vie de la toiture.</p><a class="card-link" href="#devis" data-projet="Démoussage et traitement">Demander un devis<span class="sr"> pour démoussage et traitement</span><i aria-hidden="true"></i></a></div></article>
+      <article class="card" data-in><div class="card-img"><img src="assets/img/svc-hydrofuge.jpg" alt="" loading="lazy"></div><div class="card-body"><h3>Hydrofuge coloré</h3><p>Une protection teintée qui redonne sa couleur au toit et le protège de l’eau.</p><a class="card-link" href="#devis" data-projet="Démoussage et traitement">Demander un devis<span class="sr"> pour hydrofuge coloré</span><i aria-hidden="true"></i></a></div></article>
     </div>
     <ul class="also" data-in aria-label="Autres travaux">
       <li>Façade</li><li>Maçonnerie</li><li>Plâtrerie</li><li>Sols</li><li>Peinture</li><li>Aménagement intérieur</li>
@@ -175,19 +184,35 @@
         <button type="button" aria-pressed="true" data-filter="tout">Tout</button>
         <button type="button" aria-pressed="false" data-filter="couverture">Couverture</button>
         <button type="button" aria-pressed="false" data-filter="charpente">Charpente</button>
-        <button type="button" aria-pressed="false" data-filter="zinguerie">Zinguerie</button>
-        <button type="button" aria-pressed="false" data-filter="combles">Combles</button>
+        <button type="button" aria-pressed="false" data-filter="facade">Façade</button>
+        <button type="button" aria-pressed="false" data-filter="interieur">Intérieur</button>
       </div>
     </div>
     <div class="works-grid">
-      <article class="work" data-cat="couverture"><img src="assets/img/toit.jpg" alt="Toiture en tuiles canal refaite à neuf" loading="lazy"><div><span>Couverture</span><h3>Réfection complète en tuiles canal</h3></div></article>
-      <article class="work" data-cat="charpente"><img src="assets/img/assemblage.jpg" alt="Assemblage de charpente traditionnelle" loading="lazy"><div><span>Charpente</span><h3>Charpente traditionnelle en chêne</h3></div></article>
-      <article class="work" data-cat="zinguerie"><img src="assets/img/svc-zinc.jpg" alt="Gouttière en zinc neuve" loading="lazy"><div><span>Zinguerie</span><h3>Gouttières et descentes en zinc</h3></div></article>
-      <article class="work" data-cat="combles"><img src="assets/img/velux.jpg" alt="Fenêtre de toit dans des combles aménagés" loading="lazy"><div><span>Combles</span><h3>Fenêtres de toit et combles aménagés</h3></div></article>
-      <article class="work" data-cat="charpente"><img src="assets/img/chantier.jpg" alt="Charpentiers sur une charpente" loading="lazy"><div><span>Charpente</span><h3>Reprise de charpente avant couverture</h3></div></article>
-      <article class="work" data-cat="couverture"><img src="assets/img/svc-hydrofuge.jpg" alt="Toiture traitée à l’hydrofuge coloré" loading="lazy"><div><span>Couverture</span><h3>Nettoyage et hydrofuge coloré</h3></div></article>
+      <article class="work" data-cat="couverture"><img src="assets/img/r-couverture.jpg" alt="Toiture en tuiles neuves sur une maison en pierre" loading="lazy"><div><span>Couverture</span><h3>Couverture en tuiles neuves</h3></div></article>
+      <article class="work" data-cat="charpente"><img src="assets/img/r-charpente.jpg" alt="Charpente en bois en cours de pose" loading="lazy"><div><span>Charpente</span><h3>Charpente bois en cours de pose</h3></div></article>
+      <article class="work" data-cat="couverture"><img src="assets/img/r-velux.jpg" alt="Fenêtre de toit posée sur une toiture en tuiles" loading="lazy"><div><span>Couverture</span><h3>Pose d’une fenêtre de toit</h3></div></article>
+      <article class="work" data-cat="facade"><img src="assets/img/r-facade.jpg" alt="Façade de maison de ville avant et après ravalement" loading="lazy"><div><span>Façade</span><h3>Ravalement de façade, avant et après</h3></div></article>
+      <article class="work" data-cat="couverture"><img src="assets/img/r-toiture-aa.jpg" alt="Toiture avant et après réfection" loading="lazy"><div><span>Couverture</span><h3>Toiture refaite, avant et après</h3></div></article>
+      <article class="work" data-cat="interieur"><img src="assets/img/r-sdb.jpg" alt="Salle de bain rénovée avec double vasque" loading="lazy"><div><span>Intérieur</span><h3>Salle de bain rénovée</h3></div></article>
+      <article class="work" data-cat="couverture"><img src="assets/img/r-construction.jpg" alt="Maison neuve en cours de construction, toiture posée" loading="lazy"><div><span>Couverture</span><h3>Toiture d’une maison neuve</h3></div></article>
+      <article class="work" data-cat="facade"><img src="assets/img/r-facade-grise.jpg" alt="Maison à la façade grise refaite" loading="lazy"><div><span>Façade</span><h3>Façade remise à neuf</h3></div></article>
+      <article class="work" data-cat="interieur"><img src="assets/img/r-cuisine.jpg" alt="Cuisine blanche aménagée" loading="lazy"><div><span>Intérieur</span><h3>Cuisine aménagée</h3></div></article>
     </div>
-    <p class="note">Fiches et visuels d’illustration, à remplacer par vos chantiers.</p>
+    <p class="note">Photos reprises du site actuel de TFP Rénov.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-card" data-in>
+      <p class="band-title">Un projet de toiture ou de charpente&nbsp;?</p>
+      <p>Nous venons voir, nous chiffrons, vous décidez. C’est gratuit et sans engagement.</p>
+      <div class="row">
+        <a class="btn btn-accent" href="#devis"><span>Demander mon devis gratuit</span><i aria-hidden="true"></i></a>
+        <a class="btn btn-light" href="tel:+33604094326"><span>06 04 09 43 26</span><i aria-hidden="true"></i></a>
+      </div>
+    </div>
   </div>
 </section>
 
