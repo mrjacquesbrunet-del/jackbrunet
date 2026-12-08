@@ -116,10 +116,12 @@ VILLES = {
                          "<strong>unseulnom.org</strong>",
         "lien_qr":    "https://unseulnom.org/evenement/limours/",
         "date_lettre": "Limours, le 8 d\u00e9cembre 2026",
-        # SIGNEE DU SEUL CHRISS CAMPION, et sans formule de cloture.
-        # Jack Brunet ne preche pas a Limours : le signataire d'une
-        # lettre est celui qui accueille, pas celui qui organise.
+        # SIGNEE DU SEUL CHRISS CAMPION. Jack Brunet ne preche pas a
+        # Limours : le signataire d'une lettre est celui qui accueille,
+        # pas celui qui organise. La formule de cloture, elle, reste :
+        # c'est elle qui fait d'une page de renseignements une lettre.
         "fin": '''
+    <div class="salut">Restez b&eacute;ni&nbsp;!</div>
     <div class="signataires">
       <b>Chriss Campion</b>
     </div>''',
