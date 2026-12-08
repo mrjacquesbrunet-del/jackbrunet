@@ -203,17 +203,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
           <div>
             <div class="usn-fact-k">Lieu</div>
-            <!-- &#9658; LIEU &#8212; a completer des que la salle est connue. Le nom et
-                 l'adresse se changent ici, et dans le lien Google Maps
-                 juste en dessous. -->
-            <div class="usn-fact-v">Limours</div>
-            <div class="usn-fact-k" style="text-transform:none; letter-spacing:0; margin-top:3px;">D&#233;partement de l'Essonne (91)</div>
+            <div class="usn-fact-v">16 bis rue du 8 Mai 1945</div>
+            <div class="usn-fact-k" style="text-transform:none; letter-spacing:0; margin-top:3px;">91470 Limours &middot; Essonne</div>
           </div>
         </div>
       </div>
       <div style="margin-top:20px;">
         <a class="usn-btn usn-btn-dark"
-           href="https://www.google.com/maps/search/?api=1&query=Limours+91470"
+           href="https://www.google.com/maps/search/?api=1&query=16+bis+rue+du+8+Mai+1945+91470+Limours"
            target="_blank" rel="noopener noreferrer">Voir l'itin&#233;raire</a>
       </div>
     </div>

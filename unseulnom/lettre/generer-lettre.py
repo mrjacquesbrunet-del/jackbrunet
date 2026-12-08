@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Genere la lettre d'invitation aux pasteurs et responsables (A4 portrait).
 
-    python3 generer-lettre.py
+    python3 generer-lettre.py            # toutes les villes
+    python3 generer-lettre.py limours    # une seule
 
-Produit lettre-un-seul-nom-avignon.pdf et son apercu PNG, dans ce dossier.
+Produit un PDF et son apercu PNG par ville, dans ce dossier.
 
 La mise en page reprend la charte de la page evenement : bandeau tricolore,
 en-tete noir avec le logo vectoriel, titre Archivo tres large, accents bleu
@@ -37,31 +38,98 @@ CHROME = trouver_chrome()
 COURRIEL = "75unseulnomjesus@gmail.com"
 
 # ---------------------------------------------------------------------
-# LA VILLE
+# LES VILLES
 #
-# C'est le seul bloc a changer d'une edition a l'autre. Le reste de la
-# lettre ne bouge pas : c'est la meme invitation, la meme charte, et le
-# meme pied de page.
+# Une entree par edition. Le texte de la lettre ne bouge pas d'une ville
+# a l'autre : c'est la meme invitation, la meme structure, la meme
+# signature. Ce qui change tient ici.
+#
+# LES COULEURS AUSSI. La lettre de Tarbes portait la charte bleu-blanc-
+# rouge de son affiche ; celle de Limours porte la sienne, relevee au
+# pixel sur son affiche : le bleu profond du ciel de scene, le prune de
+# la salle, le magenta de la lueur sur la foule, et un noir tire vers le
+# prune plutot qu'un noir neutre. Une lettre qui arrive dans une autre
+# gamme que l'affiche punaisee au fond de l'eglise n'a pas l'air de
+# parler du meme evenement.
 # ---------------------------------------------------------------------
-VILLE = {
-    "nom":        "Tarbes",
-    "sortie":     "lettre-un-seul-nom-tarbes",
-    "date_jour":  "Samedi<br>12 d\u00e9cembre 2026",
-    "date_texte": "samedi 12 d\u00e9cembre 2026",
-    "horaires":   "Ouverture \u00e0 15h00 &middot; Conf\u00e9rence 16h00",
-    "lieu":       "ch\u00e2teau d'Orleix, 13 bis rue des Platanes, 65800 Orleix",
-    "lieu_court": "ch\u00e2teau d'Orleix, pr\u00e8s de Tarbes",
-    "predication": "Jack Brunet et Chriss Campion",
-    "louange":    "Briman Heugebaert et Juan Antonio",
-    "places":     "400",
-    "lien_qr":    "https://unseulnom.org/evenement/tarbes/",
-    # LA DATE DE LA LETTRE, ET NON CELLE DE L'EVENEMENT.
-    #
-    # Une lettre d'invitation datee de six semaines plus tot a l'air
-    # d'avoir trainé dans un tiroir : le lecteur se demande pourquoi
-    # elle lui arrive si tard, et si l'evenement tient toujours. A
-    # changer donc a chaque envoi, pas a chaque edition.
-    "date_lettre": "Tarbes, le 1er d\u00e9cembre 2026",
+VILLES = {
+    "tarbes": {
+        "nom":        "Tarbes",
+        "sortie":     "lettre-un-seul-nom-tarbes",
+        "accroche":   "\u00c9vang\u00e9lisation &amp; Gu\u00e9rison",
+        "date_jour":  "Samedi<br>12 d\u00e9cembre 2026",
+        "date_texte": "samedi 12 d\u00e9cembre 2026",
+        "horaires":   "Ouverture \u00e0 15h00 &middot; Conf\u00e9rence 16h00",
+        "lieu":       "ch\u00e2teau d'Orleix, 13 bis rue des Platanes, 65800 Orleix",
+        "lieu_court": "ch\u00e2teau d'Orleix, pr\u00e8s de Tarbes",
+        "region":     "Nous \u00e9crivons aux &eacute;glises de Tarbes, de Pau et de toute la "
+                      "r&eacute;gion&nbsp;: Hautes-Pyr&eacute;n&eacute;es, B&eacute;arn, "
+                      "Gers et Haute-Garonne.",
+        "predication": "Jack Brunet et Chriss Campion",
+        "louange":    "Briman Heugebaert et Juan Antonio",
+        "places_phrase": "La salle compte <strong>400 places</strong>, et nous les ouvrons "
+                         "&agrave; la r&eacute;servation sur <strong>unseulnom.org</strong>.",
+        "places_ligne":  "entr&eacute;e libre, 400 places &agrave; r&eacute;server sur "
+                         "<strong>unseulnom.org</strong>",
+        "lien_qr":    "https://unseulnom.org/evenement/tarbes/",
+        # LA DATE DE LA LETTRE, ET NON CELLE DE L'EVENEMENT.
+        #
+        # Une lettre d'invitation datee de six semaines plus tot a l'air
+        # d'avoir traine dans un tiroir : le lecteur se demande pourquoi
+        # elle lui arrive si tard, et si l'evenement tient toujours. A
+        # changer donc a chaque envoi, pas a chaque edition.
+        "date_lettre": "Tarbes, le 1er d\u00e9cembre 2026",
+        "fin": '''
+    <div class="salut">Restez b&eacute;ni&nbsp;!</div>
+    <div class="signataires">
+      <b>Jack Brunet</b><br>
+      <b>Chriss Campion</b><br>
+      <span>Toute l'&eacute;quipe d'Un Seul Nom</span>
+    </div>''',
+        # La charte de l'affiche de Tarbes.
+        "encre":      "#0C0B0A",
+        "bleu":       "#1B2FC4",
+        "rouge":      "#E4262B",
+        "accroche_couleur": "#FF6B6E",
+        "bandeau":    "linear-gradient(90deg, #1B2FC4 0 33.34%, #fff 33.34% 66.66%, #E4262B 66.66%)",
+    },
+    "limours": {
+        "nom":        "Limours",
+        "sortie":     "lettre-un-seul-nom-limours",
+        "accroche":   "\u00c9vang\u00e9lisation &amp; R\u00e9veil",
+        "date_jour":  "Samedi<br>2 janvier 2027",
+        "date_texte": "samedi 2 janvier 2027",
+        "horaires":   "Ouverture \u00e0 15h00 &middot; Conf\u00e9rence 16h00",
+        "lieu":       "16 bis rue du 8 Mai 1945, 91470 Limours",
+        "lieu_court": "16 bis rue du 8 Mai 1945, &agrave; Limours",
+        "region":     "Nous \u00e9crivons aux &eacute;glises de Limours, de l'Essonne et de "
+                      "toute l'&Icirc;le-de-France.",
+        "predication": "Chriss Campion et No&eacute; Mallet",
+        "louange":    "Lino&iuml; Chabot",
+        # SANS CHIFFRE, PARCE QU'ON NE L'A PAS. Ecrire une capacite que
+        # l'on n'a pas verifiee, c'est promettre des places qui
+        # n'existent peut-etre pas — et un pasteur qui compare la lettre
+        # au compteur du site ne saura plus lequel croire.
+        "places_phrase": "Les places s'ouvrent &agrave; la r&eacute;servation sur "
+                         "<strong>unseulnom.org</strong>.",
+        "places_ligne":  "entr&eacute;e libre, &agrave; r&eacute;server sur "
+                         "<strong>unseulnom.org</strong>",
+        "lien_qr":    "https://unseulnom.org/evenement/limours/",
+        "date_lettre": "Limours, le 8 d\u00e9cembre 2026",
+        # SIGNEE DU SEUL CHRISS CAMPION, et sans formule de cloture.
+        # Jack Brunet ne preche pas a Limours : le signataire d'une
+        # lettre est celui qui accueille, pas celui qui organise.
+        "fin": '''
+    <div class="signataires">
+      <b>Chriss Campion</b>
+    </div>''',
+        # La charte de l'affiche de Limours.
+        "encre":      "#190419",
+        "bleu":       "#1546C8",
+        "rouge":      "#E4235A",
+        "accroche_couleur": "#FF7FA2",
+        "bandeau":    "linear-gradient(90deg, #134BA8 0%, #4A82F5 24%, #9B2480 62%, #E4235A 100%)",
+    },
 }
 
 
@@ -86,7 +154,7 @@ __FONTS__
 @page { size: A4 portrait; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bleu: #1B2FC4; --rouge: #E4262B; --encre: #0C0B0A;
+  --bleu: __BLEU__; --rouge: __ROUGE__; --encre: __ENCRE__;
   --papier: #F4F5F9; --trait: #E2E4EE; --gris: #55565E;
   --titre: 'Archivo', sans-serif; --texte: 'Inter', sans-serif;
 }
@@ -97,12 +165,10 @@ body {
   display: flex; flex-direction: column;
 }
 
-/* ---- bandeau tricolore ---- */
-.drapeau { display: flex; height: 4mm; flex: none; }
-.drapeau i { flex: 1; }
-.drapeau .b { background: var(--bleu); }
-.drapeau .w { background: #fff; }
-.drapeau .r { background: var(--rouge); }
+/* ---- le bandeau du haut et du bas ----
+   Trois blocs bleu-blanc-rouge pour Tarbes, un degrade pour Limours :
+   dans les deux cas une seule declaration, posee par la ville. */
+.drapeau { height: 4mm; flex: none; background: __BANDEAU__; }
 
 /* ---- en-tete noir, echo du haut de la page evenement ---- */
 .entete {
@@ -121,7 +187,7 @@ body {
   font-size: 30pt; line-height: .92; text-transform: uppercase; margin-top: 1.2mm;
 }
 .entete .accroche {
-  color: #FF6B6E; font-weight: 700; font-size: 9pt; letter-spacing: .06em;
+  color: __ACCROCHE_COULEUR__; font-weight: 700; font-size: 9pt; letter-spacing: .06em;
   text-transform: uppercase; margin-top: 2mm;
 }
 .entete .quand { margin-left: auto; text-align: right; flex: none; }
@@ -177,14 +243,14 @@ strong { font-weight: 700; }
 .pied .cta .u { font-size: 8pt; color: rgba(255,255,255,.72); margin-top: 2mm; }
 </style></head><body>
 
-<div class="drapeau"><i class="b"></i><i class="w"></i><i class="r"></i></div>
+<div class="drapeau"></div>
 
 <div class="entete">
   <div class="logo"></div>
   <div>
     <div class="marque">Un Seul Nom</div>
     <div class="ville">__VILLE__</div>
-    <div class="accroche">&Eacute;vang&eacute;lisation &amp; Gu&eacute;rison</div>
+    <div class="accroche">__ACCROCHE__</div>
   </div>
   <div class="quand">
     <div class="j">__DATE_JOUR__</div>
@@ -202,9 +268,7 @@ strong { font-weight: 700; }
 
   <p>C'est avec joie et foi que nous vous invitons &agrave; un grand &eacute;v&eacute;nement
   d'&eacute;vang&eacute;lisation, de gu&eacute;rison et de r&eacute;veil, qui se tiendra le
-  <strong>__DATE_TEXTE__ au __LIEU_COURT__</strong>. Nous &eacute;crivons aux
-  &eacute;glises de Tarbes, de Pau et de toute la r&eacute;gion&nbsp;: Hautes-Pyr&eacute;n&eacute;es,
-  B&eacute;arn, Gers et Haute-Garonne.</p>
+  <strong>__DATE_TEXTE__ au __LIEU_COURT__</strong>. __REGION__</p>
 
   <p>Cet &eacute;v&eacute;nement a pour but d'annoncer l'&Eacute;vangile &agrave; ceux qui ont
   besoin de rencontrer J&eacute;sus : personnes non-croyantes, malades, ou en recherche de
@@ -226,9 +290,7 @@ strong { font-weight: 700; }
   ensemble, d'&ecirc;tre lumi&egrave;re et sel, et d'apporter l'esp&eacute;rance de Christ
   l&agrave; o&ugrave; elle est le plus n&eacute;cessaire.</p>
 
-  <p><strong>L'entr&eacute;e est libre, mais la place se r&eacute;serve.</strong> La salle
-  compte <strong>__PLACES__ places</strong>, et nous les ouvrons &agrave; la
-  r&eacute;servation sur <strong>unseulnom.org</strong>. Nous vous demandons d'inviter vos
+  <p><strong>L'entr&eacute;e est libre, mais la place se r&eacute;serve.</strong> __PLACES_PHRASE__ Nous vous demandons d'inviter vos
   membres &agrave; <span class="souligne">r&eacute;server une place par personne</span>,
   m&ecirc;me pour celles qu'ils am&egrave;nent&nbsp;: c'est ce qui nous permet de
   pr&eacute;parer l'accueil, les &eacute;quipes de pri&egrave;re et le suivi. Une
@@ -242,8 +304,7 @@ strong { font-weight: 700; }
       d&eacute;but de la conf&eacute;rence &agrave; 16h00.</div>
     <div class="ligne"><b>Pr&eacute;dication&nbsp;:</b> __PREDICATION__.
       <b>Louange&nbsp;:</b> __LOUANGE__.</div>
-    <div class="ligne"><b>Places&nbsp;:</b> entr&eacute;e libre, __PLACES__ places
-      &agrave; r&eacute;server sur <b>unseulnom.org</b>.</div>
+    <div class="ligne"><b>Places&nbsp;:</b> __PLACES_LIGNE__.</div>
   </div>
 
   <p>Nous prions afin que cet &eacute;v&eacute;nement soit un temps de r&eacute;veil spirituel
@@ -251,14 +312,7 @@ strong { font-weight: 700; }
   restauration. Nous restons &agrave; votre disposition pour toute information
   compl&eacute;mentaire.</p>
 
-  <div class="fin">
-    <div class="salut">Restez b&eacute;ni&nbsp;!</div>
-    <div class="signataires">
-      <b>Jack Brunet</b><br>
-      <b>Chriss Campion</b><br>
-      <span>Toute l'&eacute;quipe d'Un Seul Nom</span>
-    </div>
-  </div>
+  <div class="fin">__FIN__</div>
 </div>
 
 <div class="pied">
@@ -274,11 +328,21 @@ strong { font-weight: 700; }
   </div>
 </div>
 
-<div class="drapeau"><i class="b"></i><i class="w"></i><i class="r"></i></div>
+<div class="drapeau"></div>
 </body></html>"""
 
 
 def main():
+    voulues = [a.lower() for a in sys.argv[1:]] or list(VILLES)
+    inconnues = [v for v in voulues if v not in VILLES]
+    if inconnues:
+        raise SystemExit("ville inconnue : %s (au choix : %s)"
+                         % (", ".join(inconnues), ", ".join(VILLES)))
+    for cle in voulues:
+        produire(VILLES[cle])
+
+
+def produire(VILLE):
     html = HTML
     remplacements = {
         "__FONTS__":      (CHARTE / "polices.css").read_text(encoding="utf-8"),
@@ -294,7 +358,16 @@ def main():
         "__LIEU_COURT__": VILLE["lieu_court"],
         "__PREDICATION__": VILLE["predication"],
         "__LOUANGE__":    VILLE["louange"],
-        "__PLACES__":     VILLE["places"],
+        "__ACCROCHE__":   VILLE["accroche"],
+        "__REGION__":     VILLE["region"],
+        "__PLACES_PHRASE__": VILLE["places_phrase"],
+        "__PLACES_LIGNE__":  VILLE["places_ligne"],
+        "__ENCRE__":      VILLE["encre"],
+        "__BLEU__":       VILLE["bleu"],
+        "__ROUGE__":      VILLE["rouge"],
+        "__ACCROCHE_COULEUR__": VILLE["accroche_couleur"],
+        "__BANDEAU__":    VILLE["bandeau"],
+        "__FIN__":        VILLE["fin"],
     }
     for cle, valeur in remplacements.items():
         html = html.replace(cle, valeur)

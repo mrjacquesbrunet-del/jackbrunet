@@ -92,12 +92,10 @@ Tarbes (voir [`BREVO.md`](./BREVO.md)).
 
 ## Ce qui est encore à confirmer
 
-- **Le lieu et l'adresse.** La page affiche « Limours · Département de
-  l'Essonne (91) » et le lien Google Maps pointe sur la commune. Dès que la
-  salle est connue : le nom, l'adresse et le lien, dans le bloc *Infos
-  pratiques*.
-- **Les horaires.** La page reprend ceux de Tarbes — portes 15h, début 16h —
-  et le compte à rebours est réglé sur `2027-01-02T16:00:00`.
+- ~~Le lieu et les horaires.~~ **Résolu le 8 décembre** : 16 bis rue du 8 Mai
+  1945, 91470 Limours, portes 15h00 et début 16h00. L'adresse est en place
+  sur la page, sur la page « événement » (carrousel et calendrier), dans le
+  lien Google Maps et dans la lettre aux pasteurs.
 - **Les rôles.** L'affiche donne quatre noms sans dire qui fait quoi. La page
   en retient **trois** : Chriss Campion et Noé Mallet à la prédication, Linoï
   Chabot à la louange. La Chorale de Limours reste sur l'affiche mais ne
