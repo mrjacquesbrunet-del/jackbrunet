@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devis toiture gratuit à Perpignan, TFP Rénov</title>
+<meta name="description" content="Demandez à être rappelé par TFP Rénov pour votre toiture ou votre charpente à Perpignan et dans les Pyrénées-Orientales. Étude et devis gratuits.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d151f">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- Emplacement des balises publicitaires (Google Ads, Meta) : à ajouter ici avant le lancement des campagnes. -->
+</head>
+<body class="is-dark">
+<!-- ÉBAUCHE : page d'atterrissage pour les campagnes publicitaires. Visuels générés, à remplacer par de vraies photos. -->
+
+<a class="skip" href="#demande">Aller au formulaire</a>
+
+<header class="top top-landing">
+  <a class="brand" href="index.html" aria-label="TFP Rénov, accueil">
+    <svg class="brand-mark" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 28 22 4l20 24M22 4v24M12 28l10-9 10 9"/></svg>
+    <span class="brand-name">TFP Rénov</span>
+  </a>
+  <a class="top-phone" href="tel:+33604094326" aria-label="Appeler le 06 04 09 43 26">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+    <span>06 04 09 43 26</span>
+  </a>
+</header>
+
+<main>
+
+<section class="lp-hero">
+  <div class="lp-hero-media"><img src="assets/img/hero.jpg" alt="" width="2000" height="1119" fetchpriority="high"></div>
+  <div class="wrap lp-hero-grid">
+    <div>
+      <h1 class="lp-title">Votre toiture, chiffrée sans surprise.</h1>
+      <p class="lp-lead">Laissez-nous vos coordonnées&nbsp;: un artisan de TFP Rénov vous rappelle, vient voir votre toit et vous remet un devis détaillé.</p>
+      <ul class="lp-points">
+        <li>Étude et devis gratuits</li>
+        <li>Un seul interlocuteur du premier appel à la réception</li>
+        <li>Travaux couverts par la garantie décennale</li>
+      </ul>
+      <p class="lp-call">Vous préférez appeler&nbsp;? Du lundi au samedi, de 7&nbsp;h à 19&nbsp;h
+        <a href="tel:+33604094326">06 04 09 43 26</a>
+      </p>
+    </div>
+
+    <div class="lead-card" id="demande">
+      <h2>Être rappelé pour un devis</h2>
+      <p>Deux minutes suffisent. Les champs sont obligatoires sauf mention contraire.</p>
+
+      <form class="lead-form" data-lead="devis" novalidate>
+        <div class="field">
+          <label for="d-projet">Votre projet</label>
+          <select id="d-projet" name="projet">
+            <option>Réfection de toiture</option>
+            <option>Charpente</option>
+            <option>Fuite ou réparation</option>
+            <option>Zinguerie et gouttières</option>
+            <option>Fenêtre de toit</option>
+            <option>Démoussage et traitement</option>
+            <option>Autres travaux de rénovation</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="d-nom">Nom et prénom</label>
+            <input id="d-nom" name="nom" type="text" autocomplete="name" required data-rule="nom" data-error="d-nom-e">
+            <p class="error" id="d-nom-e" hidden>Indiquez votre nom pour que nous sachions qui rappeler.</p>
+          </div>
+          <div class="field">
+            <label for="d-tel">Téléphone</label>
+            <input id="d-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required data-rule="tel" data-error="d-tel-e">
+            <p class="error" id="d-tel-e" hidden>Indiquez un numéro à 10 chiffres.</p>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="d-commune">Commune du chantier</label>
+            <input id="d-commune" name="commune" type="text" autocomplete="address-level2" required data-rule="commune" data-error="d-commune-e">
+            <p class="error" id="d-commune-e" hidden>Indiquez la commune pour organiser la visite.</p>
+          </div>
+          <div class="field">
+            <label for="d-email">E-mail <span class="hint">(facultatif)</span></label>
+            <input id="d-email" name="email" type="email" autocomplete="email" data-rule="email" data-error="d-email-e">
+            <p class="error" id="d-email-e" hidden>Cette adresse semble incomplète. Exemple&nbsp;: nom@exemple.fr</p>
+          </div>
+        </div>
+        <fieldset class="choices">
+          <legend>Quand vous rappeler&nbsp;?</legend>
+          <label><input type="radio" name="creneau" value="Le matin" checked>Le matin</label>
+          <label><input type="radio" name="creneau" value="Entre midi et deux">Entre midi et deux</label>
+          <label><input type="radio" name="creneau" value="En fin de journée">En fin de journée</label>
+        </fieldset>
+        <div class="field">
+          <label for="d-msg">Votre projet en quelques mots <span class="hint">(facultatif)</span></label>
+          <textarea id="d-msg" name="message" rows="3" placeholder="Type de toiture, surface approximative, problème constaté…"></textarea>
+        </div>
+        <button class="btn btn-solid" type="submit">Être rappelé</button>
+        <p class="error form-failure" role="alert" hidden>La demande n’est pas partie. Vérifiez votre connexion et réessayez, ou appelez le 06 04 09 43 26.</p>
+        <p class="lead-note">Vos coordonnées servent uniquement à traiter votre demande.</p>
+      </form>
+
+      <div class="recap" tabindex="-1" hidden>
+        <h2>Demande enregistrée</h2>
+        <p>Nous vous rappelons au <strong data-recap="tel"></strong>, <span data-recap="creneau" style="text-transform:lowercase"></span>, pour convenir d’une visite.</p>
+        <dl class="recap-list">
+          <div><dt>Projet</dt><dd data-recap="projet"></dd></div>
+          <div><dt>Nom</dt><dd data-recap="nom"></dd></div>
+          <div><dt>Téléphone</dt><dd data-recap="tel"></dd></div>
+          <div><dt>Commune</dt><dd data-recap="commune"></dd></div>
+          <div><dt>E-mail</dt><dd data-recap="email"></dd></div>
+          <div><dt>Rappel souhaité</dt><dd data-recap="creneau"></dd></div>
+          <div><dt>Précisions</dt><dd data-recap="message"></dd></div>
+        </dl>
+        <div class="recap-actions">
+          <button class="btn btn-ghost" type="button" data-edit>Modifier ma demande</button>
+          <a class="btn btn-solid" href="tel:+33604094326">Appeler le 06 04 09 43 26</a>
+        </div>
+        <p class="demo-note" hidden>Ébauche&nbsp;: l’envoi n’est pas encore branché, cette demande n’a été transmise à personne.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-facts">
+  <ul class="wrap" aria-label="En bref">
+    <li><strong>28 avis</strong> clients publiés sur Google</li>
+    <li><strong>Garantie décennale</strong> sur les travaux</li>
+    <li><strong>Perpignan</strong> et toutes les Pyrénées-Orientales</li>
+    <li><strong>Lundi au samedi</strong> de 7&nbsp;h à 19&nbsp;h</li>
+  </ul>
+</section>
+
+<section class="lp-section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ce que vous voulez savoir avant de signer</h2>
+    </div>
+    <dl class="answers">
+      <div>
+        <dt>Combien ça va coûter&nbsp;?</dt>
+        <dd>Vous recevez un devis détaillé, avec les travaux prévus et leur coût, poste par poste. Vous décidez en connaissant le prix.</dd>
+      </div>
+      <div>
+        <dt>Qui vient chez moi&nbsp;?</dt>
+        <dd>Un artisan de l’entreprise monte voir la toiture. C’est lui qui chiffre et qui suit votre chantier.</dd>
+      </div>
+      <div>
+        <dt>Et si un défaut apparaît plus tard&nbsp;?</dt>
+        <dd>Les travaux sont couverts par la garantie décennale.</dd>
+      </div>
+      <div>
+        <dt>Est-ce que la visite m’engage&nbsp;?</dt>
+        <dd>Non. L’étude et le devis sont gratuits, vous restez libre de donner suite ou non.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="lp-section is-raised">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Avant, après</h2>
+      <p>Faites glisser le curseur pour comparer.</p>
+    </div>
+    <figure class="ba lp-compare">
+      <div class="ba-stage">
+        <img src="assets/img/ba-toit-apres.jpg" alt="Après : toiture refaite en tuiles canal neuves, gouttière en zinc" loading="lazy" width="1024" height="688">
+        <div class="ba-before"><img src="assets/img/ba-toit-avant.jpg" alt="Avant : tuiles couvertes de mousse, gouttière cassée" loading="lazy" width="1024" height="688"></div>
+        <span class="ba-tag ba-tag-before">Avant</span><span class="ba-tag ba-tag-after">Après</span>
+        <div class="ba-handle" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Part de la photo « avant » affichée, réfection de toiture">
+      </div>
+      <figcaption>Réfection complète de couverture et zinguerie <small>Visuel d’illustration</small></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="lp-section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ce qu’en disent nos clients</h2>
+      <p>Extraits des 28 avis publiés sur notre fiche Google.</p>
+    </div>
+    <div class="quotes">
+      <blockquote class="quote">
+        <p>Très satisfaite des travaux extérieurs et intérieurs, super équipe, à l’écoute, très réactive, travaux réalisés avec soin, respect des délais.</p>
+        <footer>Marie Rousseau, avis Google</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>Entreprise sérieuse, très réactive, intervention rapide et de qualité.</p>
+        <footer>Virginie Fauconnier, avis Google</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>Entreprise sérieuse, travail soigné, je recommande.</p>
+        <footer>Patrick Michel, avis Google</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="lp-final">
+  <div class="wrap">
+    <h2>Une fuite n’attend pas la bonne saison.</h2>
+    <p>Dites-nous où vous joindre, nous organisons la visite.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#demande">Être rappelé</a>
+      <a class="btn btn-line" href="tel:+33604094326">06 04 09 43 26</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">TFP Rénov</p>
+      <p>126 rue Pierre Pascal Fauvelle, 66000 Perpignan</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="index.html">Voir le site</a></li>
+      <li><a href="guide.html">Guide toiture gratuit</a></li>
+    </ul>
+    <p class="foot-legal">© 2026 TFP Rénov. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<a class="call-bar" href="tel:+33604094326">Appeler le 06 04 09 43 26</a>
+
+<script src="assets/js/shared.js" defer></script>
+</body>
+</html>

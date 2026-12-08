@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TFP Rénov, charpente et toiture à Perpignan</title>
-<meta name="claude:search" content="Ébauche de site vitrine pour une entreprise de charpente et de toiture à Perpignan. Page d'accueil sombre et haut de gamme avec grande photo, schéma interactif des prestations de toiture, réalisations, méthode en quatre étapes, avis clients et formulaire de demande de devis. Maquette de site d'artisan couvreur charpentier.">
+<meta name="claude:search" content="Ébauche de site vitrine pour une entreprise de charpente et de toiture à Perpignan. Page d'accueil moderne et aérée, dans l'esprit d'un site d'architecte, avec vidéo d'ouverture, coupe technique annotée d'une toiture, matériaux, comparateur avant et après, réalisations, méthode, avis clients et accès aux pages de demande de devis. Maquette de site d'artisan couvreur charpentier.">
 <meta name="description" content="TFP Rénov construit et rénove charpentes et toitures à Perpignan et dans les Pyrénées-Orientales : couverture, charpente, zinguerie, fenêtres de toit, démoussage. Étude et devis gratuits.">
-<meta name="theme-color" content="#0d151f">
+<meta name="theme-color" content="#111315">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-<!-- ÉBAUCHE : les photographies de cette page sont des visuels d'ambiance générés,
-     à remplacer par de vraies photos de chantiers TFP Rénov avant mise en ligne. -->
+<body class="home">
+<!-- ÉBAUCHE : les photographies et la vidéo de cette page sont des visuels d'ambiance générés,
+     à remplacer par de vraies images de chantiers TFP Rénov avant mise en ligne. -->
 
 <a class="skip" href="#contenu">Aller au contenu</a>
 
@@ -23,63 +24,59 @@
   </a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Navigation principale">
-    <a href="#toiture">Toiture</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#avant-apres">Avant, après</a>
     <a href="#realisations">Réalisations</a>
     <a href="#methode">Méthode</a>
-    <a href="#savoir-faire">Autres travaux</a>
     <a href="#avis">Avis</a>
-    <a class="nav-cta" href="#contact">Demander un devis</a>
+    <a class="nav-cta" href="devis.html">Demander un devis</a>
   </nav>
 </header>
 
 <main id="contenu">
 
+<!-- ================= Ouverture ================= -->
 <section class="hero">
-  <div class="hero-media"><img src="assets/img/hero.jpg" alt="Charpente traditionnelle neuve posée sur une maison en pierre, au crépuscule" width="2000" height="1119" fetchpriority="high"></div>
+  <div class="hero-media">
+    <video class="hero-video" autoplay muted loop playsinline poster="assets/img/hero.jpg" aria-hidden="true">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="hero-body wrap">
     <h1 class="hero-title">
-      <span class="line"><span>Le toit,</span></span>
-      <span class="line"><span>c’est notre</span></span>
-      <span class="line"><span>métier.</span></span>
+      <span class="line"><span>Des toits faits</span></span>
+      <span class="line"><span>pour durer.</span></span>
     </h1>
-    <div class="hero-side">
+    <div class="hero-foot">
       <p class="hero-lead">Charpente, couverture, zinguerie. TFP Rénov construit et rénove les toitures de Perpignan et des Pyrénées-Orientales.</p>
       <div class="hero-actions">
-        <a class="btn btn-solid" href="#contact">Demander un devis gratuit</a>
+        <a class="btn btn-solid" href="devis.html"><span>Demander un devis gratuit</span><i aria-hidden="true"></i></a>
         <a class="btn btn-line" href="tel:+33604094326">06 04 09 43 26</a>
       </div>
     </div>
   </div>
-  <ul class="hero-facts wrap" aria-label="En bref">
-    <li><strong>28 avis</strong> clients publiés sur Google</li>
-    <li><strong>Garantie décennale</strong> sur les travaux</li>
-    <li><strong>Lundi au samedi</strong> de 7&nbsp;h à 19&nbsp;h</li>
-  </ul>
 </section>
 
-<section class="intro wrap">
-  <p class="intro-statement">Une toiture se juge dans vingt ans. Nous la pensons dès la charpente&nbsp;: des bois choisis, des assemblages nets, une couverture posée dans les règles et une zinguerie qui évacue l’eau sans faiblir.</p>
-  <div class="pledges">
-    <div class="pledge">
-      <h3>Un seul interlocuteur</h3>
-      <p>De la charpente aux finitions, la même équipe suit votre chantier et répond à vos questions.</p>
-    </div>
-    <div class="pledge">
-      <h3>Un devis détaillé, sans surprise</h3>
-      <p>Chaque projet commence par une étude de vos besoins et un devis clair, poste par poste.</p>
-    </div>
-    <div class="pledge">
-      <h3>Des finitions maîtrisées</h3>
-      <p>Préparation des supports, choix des matériaux, soin du détail&nbsp;: un résultat fait pour durer.</p>
-    </div>
+<!-- ================= Manifeste ================= -->
+<section class="manifesto">
+  <div class="wrap">
+    <p class="manifesto-text" data-words>Une toiture se juge dans vingt ans. Nous la pensons dès la charpente&nbsp;: des bois choisis, des assemblages nets, une couverture posée dans les règles et une zinguerie qui évacue l’eau sans faiblir.</p>
+
+    <ul class="figures" data-stagger>
+      <li><span class="figure-n"><b data-count="28">28</b></span><span class="figure-l">avis clients publiés sur Google</span></li>
+      <li><span class="figure-n"><b data-count="10">10</b> ans</span><span class="figure-l">de garantie décennale sur les travaux</span></li>
+      <li><span class="figure-n"><b data-count="6">6</b> jours sur 7</span><span class="figure-l">du lundi au samedi, de 7&nbsp;h à 19&nbsp;h</span></li>
+      <li><span class="figure-n"><b data-count="1">1</b> interlocuteur</span><span class="figure-l">de la visite à la réception du chantier</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="anatomy" id="toiture">
+<!-- ================= Expertise : anatomie d'un toit ================= -->
+<section class="anatomy is-dark" id="expertise">
   <div class="wrap">
     <div class="section-head">
-      <h2>Anatomie d’un toit</h2>
-      <p>Six métiers se superposent sur une toiture. Choisissez-en un pour voir où nous intervenons.</p>
+      <h2 data-rise>Un toit, c’est six métiers <em>qui se superposent.</em></h2>
+      <p data-fade>Chaque couche protège la suivante. Choisissez un métier pour voir où nous intervenons et ce que nous y faisons.</p>
     </div>
 
     <div class="anatomy-grid">
@@ -93,42 +90,67 @@
       </div>
 
       <div class="anatomy-figure">
-        <svg class="roof" viewBox="0 0 800 520" role="img" aria-label="Schéma en coupe d’une toiture : charpente, couverture, zinguerie, fenêtre de toit" data-active="charpente">
+        <svg class="roof" viewBox="0 0 800 540" role="img" aria-label="Coupe technique annotée d’une toiture : charpente, couverture, zinguerie, fenêtre de toit" data-active="charpente">
           <g class="part ground">
-            <path pathLength="1" d="M40 500H760"/>
-            <path pathLength="1" d="M150 340V500M650 340V500"/>
-            <path pathLength="1" d="M330 500V400h140v100"/>
+            <path pathLength="1" d="M40 510H760"/>
+            <path pathLength="1" d="M150 350V510M650 350V510"/>
+            <path pathLength="1" d="M330 510V410h140v100"/>
           </g>
           <g class="part" data-part="charpente">
-            <path pathLength="1" d="M130 334H670"/>
-            <path pathLength="1" d="M130 334 400 150 670 334"/>
-            <path pathLength="1" d="M400 150V334"/>
-            <path pathLength="1" d="M400 300 292 224M400 300 508 224"/>
-            <path pathLength="1" d="M210 334V280M590 334V280"/>
+            <path pathLength="1" d="M130 344H670"/>
+            <path pathLength="1" d="M130 344 400 160 670 344"/>
+            <path pathLength="1" d="M400 160V344"/>
+            <path pathLength="1" d="M400 310 292 234M400 310 508 234"/>
+            <path pathLength="1" d="M210 344V290M590 344V290"/>
+            <g class="notes">
+              <path d="M400 190 462 112"/><text x="468" y="108">Poinçon</text>
+              <path d="M250 262 210 222"/><text x="204" y="216" text-anchor="end">Arbalétrier</text>
+              <path d="M300 344V384"/><text x="300" y="402" text-anchor="middle">Entrait</text>
+              <path d="M470 262V384"/><text x="470" y="402" text-anchor="middle">Contrefiche</text>
+            </g>
           </g>
           <g class="part" data-part="couverture">
-            <path pathLength="1" d="M96 338 400 131 704 338"/>
-            <path class="tiles" d="M96 338 400 131 704 338"/>
-            <path pathLength="1" d="M386 128q14-12 28 0"/>
+            <path pathLength="1" d="M96 348 400 141 704 348"/>
+            <path class="tiles" d="M96 348 400 141 704 348"/>
+            <path pathLength="1" d="M386 138q14-12 28 0"/>
+            <g class="notes">
+              <path d="M400 128V84"/><text x="400" y="74" text-anchor="middle">Faîtage</text>
+              <path d="M228 258 180 196"/><text x="174" y="190" text-anchor="end">Tuiles canal</text>
+              <path d="M660 318 720 282"/><text x="726" y="278">Égout</text>
+            </g>
           </g>
           <g class="part" data-part="zinguerie">
-            <path pathLength="1" d="M78 338a14 14 0 0 0 28 0"/>
-            <path pathLength="1" d="M694 338a14 14 0 0 0 28 0"/>
-            <path pathLength="1" d="M98 352q0 16 22 16V500"/>
-            <path pathLength="1" d="M702 352q0 16-22 16V500"/>
+            <path pathLength="1" d="M78 348a14 14 0 0 0 28 0"/>
+            <path pathLength="1" d="M694 348a14 14 0 0 0 28 0"/>
+            <path pathLength="1" d="M98 362q0 16 22 16V510"/>
+            <path pathLength="1" d="M702 362q0 16-22 16V510"/>
+            <g class="notes">
+              <path d="M80 356 50 322"/><text x="44" y="314">Gouttière</text>
+              <path d="M120 440H84"/><text x="78" y="444" text-anchor="end">Descente</text>
+            </g>
           </g>
           <g class="part" data-part="velux">
-            <path pathLength="1" d="M508 196 598 257 590 269 500 208Z"/>
-            <path pathLength="1" d="M530 211 520 226M566 235 556 250"/>
+            <path pathLength="1" d="M508 206 598 267 590 279 500 218Z"/>
+            <path pathLength="1" d="M530 221 520 236M566 245 556 260"/>
+            <g class="notes">
+              <path d="M560 236 620 180"/><text x="626" y="176">Fenêtre de toit</text>
+              <path d="M598 270 650 300"/><text x="656" y="306">Raccord étanche</text>
+            </g>
           </g>
           <g class="part" data-part="demoussage">
-            <path class="dots" d="M124 300 372 131"/>
-            <path class="dots" d="M112 284 356 118"/>
-            <path class="dots" d="M130 262 330 126"/>
+            <path class="dots" d="M124 310 372 141"/>
+            <path class="dots" d="M112 294 356 128"/>
+            <path class="dots" d="M130 272 330 136"/>
+            <g class="notes">
+              <path d="M214 214 170 160"/><text x="164" y="154" text-anchor="end">Nettoyage et traitement</text>
+            </g>
           </g>
           <g class="part" data-part="hydrofuge">
-            <path pathLength="1" d="M620 232q-9 14 0 20 9-6 0-20ZM668 266q-9 14 0 20 9-6 0-20ZM572 198q-9 14 0 20 9-6 0-20Z" transform="translate(22 -52)"/>
-            <path pathLength="1" d="M432 124 716 317" transform="translate(6 -9)"/>
+            <path pathLength="1" d="M620 242q-9 14 0 20 9-6 0-20ZM668 276q-9 14 0 20 9-6 0-20ZM572 208q-9 14 0 20 9-6 0-20Z" transform="translate(22 -52)"/>
+            <path pathLength="1" d="M432 134 716 327" transform="translate(6 -9)"/>
+            <g class="notes">
+              <path d="M560 206 600 150"/><text x="606" y="146">Film protecteur</text>
+            </g>
           </g>
         </svg>
       </div>
@@ -141,56 +163,120 @@
           <li>Remplacement de pièces abîmées</li>
           <li>Traitement des bois</li>
         </ul>
-        <a class="text-link" href="#contact" id="panel-link" data-subject="Charpente">Demander un devis pour ma charpente</a>
+        <a class="text-link" href="devis.html" id="panel-link">Demander un devis pour ma charpente</a>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ================= Matériaux ================= -->
+<section class="materials">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-rise>Trois matières, <em>une seule exigence.</em></h2>
+      <p data-fade>Un toit vaut ce que valent ses matériaux et la main qui les pose.</p>
+    </div>
+    <div class="materials-grid">
+      <article class="material">
+        <div class="media" data-reveal><img src="assets/img/assemblage.jpg" alt="Assemblage à tenon et mortaise de deux poutres en chêne" loading="lazy" width="1200" height="1500"></div>
+        <h3>Le bois</h3>
+        <p>La section d’une pièce se choisit selon la portée et la charge. Un assemblage bien taillé travaille sans jeu et laisse le bois respirer.</p>
+      </article>
+      <article class="material">
+        <div class="media" data-reveal><img src="assets/img/tuiles.jpg" alt="Rangs de tuiles canal en terre cuite" loading="lazy" width="1200" height="1500"></div>
+        <h3>La terre cuite</h3>
+        <p>La tuile canal dessine les toits du Roussillon. Sa pose demande un recouvrement régulier et des rives solides face à la tramontane.</p>
+      </article>
+      <article class="material">
+        <div class="media" data-reveal><img src="assets/img/svc-zinc.jpg" alt="Gouttière et noue en zinc sur une toiture en tuiles" loading="lazy" width="1024" height="688"></div>
+        <h3>Le zinc</h3>
+        <p>Gouttières, noues, abergements&nbsp;: c’est là que l’eau se concentre. Un pliage précis et des pentes justes évitent la plupart des infiltrations.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Avant / après ================= -->
+<section class="compare" id="avant-apres">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-rise>Avant, <em>après.</em></h2>
+      <p data-fade>Faites glisser le curseur pour mesurer la différence.</p>
+    </div>
+
+    <div class="compare-tabs" role="tablist" aria-label="Choisir un chantier">
+      <button role="tab" id="ba-tab-1" aria-controls="ba-1" aria-selected="true">Réfection de toiture</button>
+      <button role="tab" id="ba-tab-2" aria-controls="ba-2" aria-selected="false" tabindex="-1">Charpente et combles</button>
+    </div>
+
+    <figure class="ba" id="ba-1" role="tabpanel" aria-labelledby="ba-tab-1">
+      <div class="ba-stage" data-reveal>
+        <img src="assets/img/ba-toit-apres.jpg" alt="Après : toiture refaite en tuiles canal neuves, gouttière en zinc" loading="lazy" width="1024" height="688">
+        <div class="ba-before"><img src="assets/img/ba-toit-avant.jpg" alt="Avant : tuiles couvertes de mousse, gouttière cassée" loading="lazy" width="1024" height="688"></div>
+        <span class="ba-tag ba-tag-before">Avant</span><span class="ba-tag ba-tag-after">Après</span>
+        <div class="ba-handle" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Part de la photo « avant » affichée, réfection de toiture">
+      </div>
+      <figcaption>Couverture en tuiles canal, gouttière et descente en zinc, reprise de l’enduit sous égout <small>Visuel d’illustration</small></figcaption>
+    </figure>
+
+    <figure class="ba" id="ba-2" role="tabpanel" aria-labelledby="ba-tab-2" hidden>
+      <div class="ba-stage">
+        <img src="assets/img/ba-combles-apres.jpg" alt="Après : charpente restaurée, sous-toiture isolée, plancher neuf" loading="lazy" width="1024" height="688">
+        <div class="ba-before"><img src="assets/img/ba-combles-avant.jpg" alt="Avant : charpente abîmée, jour visible entre les tuiles" loading="lazy" width="1024" height="688"></div>
+        <span class="ba-tag ba-tag-before">Avant</span><span class="ba-tag ba-tag-after">Après</span>
+        <div class="ba-handle" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Part de la photo « avant » affichée, charpente et combles">
+      </div>
+      <figcaption>Pièces de charpente remplacées, bois traités, sous-toiture fermée et isolée <small>Visuel d’illustration</small></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= Réalisations ================= -->
 <section class="works" id="realisations">
   <div class="wrap">
     <div class="section-head">
-      <h2>Du bois brut au dernier rang de tuiles</h2>
-      <p>Un aperçu des ouvrages que nous réalisons, de la structure à la finition.</p>
+      <h2 data-rise>Du bois brut <em>au dernier rang de tuiles.</em></h2>
+      <p data-fade>Un aperçu des ouvrages que nous réalisons, de la structure à la finition.</p>
     </div>
     <div class="works-grid">
-      <figure class="work w-tall">
-        <img src="assets/img/assemblage.jpg" alt="Assemblage à tenon et mortaise de deux poutres en chêne" loading="lazy" width="1200" height="1500">
-        <figcaption>Assemblages traditionnels, taillés à la main</figcaption>
+      <figure class="work w-a">
+        <div class="media" data-reveal><img src="assets/img/chantier.jpg" alt="Deux couvreurs de dos sur une charpente neuve au soleil couchant" loading="lazy" width="1024" height="688"></div>
+        <figcaption>Charpente neuve <span>Structure</span></figcaption>
       </figure>
-      <figure class="work w-wide">
-        <img src="assets/img/combles.jpg" alt="Combles aménagés sous une charpente apparente en chêne" loading="lazy" width="2000" height="1344">
-        <figcaption>Charpente apparente et combles aménagés</figcaption>
+      <figure class="work w-b">
+        <div class="media" data-reveal><img src="assets/img/velux.jpg" alt="Fenêtre de toit posée dans une toiture en tuiles canal" loading="lazy" width="1200" height="1500"></div>
+        <figcaption>Fenêtre de toit <span>Ouverture</span></figcaption>
       </figure>
-      <figure class="work">
-        <img src="assets/img/tuiles.jpg" alt="Rangs de tuiles canal en terre cuite" loading="lazy" width="1200" height="1500">
-        <figcaption>Couverture en tuiles canal</figcaption>
+      <figure class="work w-c">
+        <div class="media" data-reveal><img src="assets/img/combles.jpg" alt="Combles aménagés sous une charpente apparente en chêne" loading="lazy" width="2000" height="1344"></div>
+        <figcaption>Charpente apparente <span>Combles</span></figcaption>
       </figure>
-      <figure class="work">
-        <img src="assets/img/velux.jpg" alt="Fenêtre de toit posée dans une toiture en tuiles canal" loading="lazy" width="1200" height="1500">
-        <figcaption>Pose de fenêtre de toit</figcaption>
-      </figure>
-      <figure class="work w-wide">
-        <img src="assets/img/toit.jpg" alt="Toiture rénovée avec gouttière et descente en zinc neuves" loading="lazy" width="2000" height="1344">
-        <figcaption>Réfection complète, gouttières et descentes en zinc</figcaption>
+      <figure class="work w-d">
+        <div class="media" data-reveal><img src="assets/img/toit.jpg" alt="Toiture rénovée avec gouttière et descente en zinc neuves" loading="lazy" width="2000" height="1344"></div>
+        <figcaption>Réfection complète <span>Couverture et zinguerie</span></figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section class="method" id="methode">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Quatre étapes, aucune zone d’ombre</h2>
+<!-- ================= Méthode ================= -->
+<section class="method is-dark" id="methode">
+  <div class="wrap method-grid">
+    <div class="method-aside">
+      <h2 data-rise>Quatre étapes, <em>aucune zone d’ombre.</em></h2>
+      <p data-fade>Vous savez à chaque instant où en est votre chantier et ce qu’il coûte.</p>
+      <a class="btn btn-solid" href="devis.html"><span>Demander un devis</span><i aria-hidden="true"></i></a>
     </div>
     <ol class="steps">
       <li>
         <h3>Visite et diagnostic</h3>
-        <p>Nous montons voir&nbsp;: état de la charpente, de la couverture, des évacuations. Vous savez ce qui est urgent et ce qui peut attendre.</p>
+        <p>Nous montons voir. Tuiles, faîtage, rives, zinguerie, charpente, combles&nbsp;: chaque point est contrôlé, et vous savez ce qui est urgent et ce qui peut attendre.</p>
       </li>
       <li>
         <h3>Étude et devis gratuits</h3>
-        <p>Un devis détaillé, avec les travaux prévus et leur coût, pour décider en toute transparence.</p>
+        <p>Un devis détaillé, avec les travaux prévus et leur coût, poste par poste, pour décider en toute transparence.</p>
       </li>
       <li>
         <h3>Chantier</h3>
@@ -204,21 +290,25 @@
   </div>
 </section>
 
+<!-- ================= Territoire ================= -->
 <section class="territory">
-  <img src="assets/img/village.jpg" alt="Toits de tuiles d’une ville du Roussillon, le Canigou à l’horizon" loading="lazy" width="2000" height="1119">
-  <div class="territory-body wrap">
-    <h2>Des toits faits pour le Roussillon</h2>
-    <p>Tramontane, soleil, épisodes méditerranéens&nbsp;: une toiture d’ici ne se pose pas comme ailleurs. Nous intervenons à Perpignan et dans toutes les Pyrénées-Orientales.</p>
+  <div class="territory-frame">
+    <img src="assets/img/village.jpg" alt="Toits de tuiles d’une ville du Roussillon, le Canigou à l’horizon" loading="lazy" width="2000" height="1119">
+    <div class="territory-body wrap">
+      <h2>Des toits faits pour le Roussillon.</h2>
+      <p>Tramontane, soleil, épisodes méditerranéens&nbsp;: une toiture d’ici ne se pose pas comme ailleurs. Nous intervenons à Perpignan et dans toutes les Pyrénées-Orientales.</p>
+    </div>
   </div>
 </section>
 
+<!-- ================= Autres savoir-faire ================= -->
 <section class="others" id="savoir-faire">
   <div class="wrap">
     <div class="section-head">
-      <h2>Et sous le toit, tout le reste</h2>
-      <p>La même équipe prend en charge la rénovation complète de votre maison.</p>
+      <h2 data-rise>Et sous le toit, <em>tout le reste.</em></h2>
+      <p data-fade>La même équipe prend en charge la rénovation complète de votre maison.</p>
     </div>
-    <dl class="trades">
+    <dl class="trades" data-stagger>
       <div><dt>Façade</dt><dd>Ravalement, crépis toutes finitions, nettoyage et traitement.</dd></div>
       <div><dt>Peinture</dt><dd>Intérieure et extérieure, boiseries et ferronneries.</dd></div>
       <div><dt>Sols</dt><dd>Carrelage, chape, dallage et revêtements de sol.</dd></div>
@@ -229,38 +319,56 @@
   </div>
 </section>
 
+<!-- ================= Avis ================= -->
 <section class="reviews" id="avis">
   <div class="wrap">
     <div class="section-head">
-      <h2>Ce qu’en disent nos clients</h2>
-      <p>Extraits des 28 avis publiés sur notre fiche Google.</p>
+      <h2 data-rise>Ce qu’en disent <em>nos clients.</em></h2>
+      <div class="reviews-tools">
+        <p>Extraits des 28 avis publiés sur notre fiche Google.</p>
+        <div class="reviews-nav">
+          <button type="button" class="round" data-rev="-1" aria-label="Avis précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="round" data-rev="1" aria-label="Avis suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
     </div>
-    <div class="quotes">
-      <blockquote class="quote quote-lead">
-        <p>Artisan très professionnel. Travail très soigné et de grande qualité. Nous avons particulièrement apprécié ses conseils professionnels et personnalisés, ainsi que son sérieux et sa ponctualité. Le chantier a été réalisé proprement et dans les délais annoncés.</p>
-        <footer>Avis Google</footer>
-      </blockquote>
-      <blockquote class="quote">
-        <p>Très satisfaite des travaux extérieurs et intérieurs, super équipe, à l’écoute, très réactive, travaux réalisés avec soin, respect des délais.</p>
-        <footer>Marie Rousseau, avis Google</footer>
-      </blockquote>
-      <blockquote class="quote">
-        <p>Entreprise sérieuse, très réactive, intervention rapide et de qualité.</p>
-        <footer>Virginie Fauconnier, avis Google</footer>
-      </blockquote>
-      <blockquote class="quote">
-        <p>Entreprise sérieuse, travail soigné, je recommande.</p>
-        <footer>Patrick Michel, avis Google</footer>
-      </blockquote>
-    </div>
+  </div>
+  <div class="rev-track" tabindex="0" aria-label="Avis clients">
+    <blockquote class="rev">
+      <p>Artisan très professionnel. Travail très soigné et de grande qualité. Nous avons particulièrement apprécié ses conseils professionnels et personnalisés, ainsi que son sérieux et sa ponctualité.</p>
+      <footer>Avis Google</footer>
+    </blockquote>
+    <blockquote class="rev">
+      <p>Très satisfaite des travaux extérieurs et intérieurs, super équipe, à l’écoute, très réactive, travaux réalisés avec soin, respect des délais.</p>
+      <footer>Marie Rousseau, avis Google</footer>
+    </blockquote>
+    <blockquote class="rev">
+      <p>Entreprise sérieuse, très réactive, intervention rapide et de qualité.</p>
+      <footer>Virginie Fauconnier, avis Google</footer>
+    </blockquote>
+    <blockquote class="rev">
+      <p>Entreprise sérieuse, travail soigné, je recommande.</p>
+      <footer>Patrick Michel, avis Google</footer>
+    </blockquote>
+    <blockquote class="rev">
+      <p>Très satisfaite. Bon travail, équipe au top. Je recommande&nbsp;!</p>
+      <footer>Danièle Vidal, avis Google</footer>
+    </blockquote>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="wrap contact-grid">
-    <div class="contact-intro">
-      <h2>Parlons de votre toiture</h2>
-      <p>Décrivez votre projet en quelques lignes. Nous vous rappelons pour convenir d’une visite. L’étude et le devis sont gratuits.</p>
+<!-- ================= Contact ================= -->
+<section class="closing is-dark" id="contact">
+  <div class="wrap">
+    <h2 class="closing-title" data-rise>Parlons de votre toit.</h2>
+    <div class="closing-grid">
+      <div class="closing-cta">
+        <p>Décrivez votre projet, nous vous rappelons pour convenir d’une visite. L’étude et le devis sont gratuits.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="devis.html"><span>Demander un devis gratuit</span><i aria-hidden="true"></i></a>
+          <a class="btn btn-line" href="guide.html">Recevoir le guide toiture</a>
+        </div>
+      </div>
       <dl class="coords">
         <div><dt>Téléphone</dt><dd><a href="tel:+33604094326">06 04 09 43 26</a><br><a href="tel:+33983322122">09 83 32 21 22</a></dd></div>
         <div><dt>E-mail</dt><dd><a href="mailto:contact.tfprenov66@gmail.com">contact.tfprenov66@gmail.com</a></dd></div>
@@ -268,43 +376,12 @@
         <div><dt>Horaires</dt><dd>Du lundi au samedi, de 7&nbsp;h à 19&nbsp;h</dd></div>
       </dl>
     </div>
-
-    <form class="form" id="devis" novalidate>
-      <div class="field">
-        <label for="f-projet">Votre projet</label>
-        <select id="f-projet" name="projet">
-          <option>Charpente</option>
-          <option>Couverture</option>
-          <option>Zinguerie et étanchéité</option>
-          <option>Fenêtres de toit</option>
-          <option>Démoussage et traitement</option>
-          <option>Hydrofuge coloré</option>
-          <option>Autres travaux de rénovation</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-nom">Nom et prénom</label>
-        <input id="f-nom" name="nom" type="text" autocomplete="name" required>
-        <p class="error" id="e-nom" hidden>Indiquez votre nom pour que nous sachions qui rappeler.</p>
-      </div>
-      <div class="field">
-        <label for="f-tel">Téléphone</label>
-        <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required>
-        <p class="error" id="e-tel" hidden>Indiquez un numéro de téléphone à 10 chiffres.</p>
-      </div>
-      <div class="field">
-        <label for="f-msg">Votre message</label>
-        <textarea id="f-msg" name="message" rows="4" placeholder="Type de toiture, surface approximative, commune…"></textarea>
-      </div>
-      <button class="btn btn-solid" type="submit">Envoyer ma demande</button>
-      <p class="form-status" id="form-status" role="status"></p>
-    </form>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
+<footer class="foot is-dark">
   <div class="wrap foot-grid">
     <div>
       <p class="foot-brand">TFP Rénov</p>
@@ -313,7 +390,8 @@
     <ul class="foot-links">
       <li><a href="https://www.facebook.com/profile.php?id=100094514683445" rel="noopener">Facebook</a></li>
       <li><a href="https://www.instagram.com/tfprenov66/" rel="noopener">Instagram</a></li>
-      <li><a href="#contact">Demander un devis</a></li>
+      <li><a href="devis.html">Demander un devis</a></li>
+      <li><a href="guide.html">Guide toiture</a></li>
     </ul>
     <p class="foot-legal">© 2026 TFP Rénov. Tous droits réservés.</p>
   </div>
@@ -321,6 +399,10 @@
 
 <a class="call-bar" href="tel:+33604094326">Appeler le 06 04 09 43 26</a>
 
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/vendor/lenis.min.js" defer></script>
+<script src="assets/js/shared.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>
