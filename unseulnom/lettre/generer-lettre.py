@@ -105,7 +105,7 @@ VILLES = {
         "region":     "Nous \u00e9crivons aux &eacute;glises de Limours, de l'Essonne et de "
                       "toute l'&Icirc;le-de-France.",
         "predication": "Chriss Campion et No&eacute; Mallet",
-        "louange":    "Lino&iuml; Chabot",
+        "louange":    "Lino&iuml; Chabot et la Chorale de Limours",
         # SANS CHIFFRE, PARCE QU'ON NE L'A PAS. Ecrire une capacite que
         # l'on n'a pas verifiee, c'est promettre des places qui
         # n'existent peut-etre pas — et un pasteur qui compare la lettre
