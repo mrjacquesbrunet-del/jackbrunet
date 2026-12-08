@@ -81,10 +81,6 @@
   addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
 
-  /* Bandeau défilant : la liste est doublée pour boucler sans couture */
-  const ticker = $('.ticker');
-  if (ticker && !calm) for (let i = 0; i < 2; i++) { const c = $('ul', ticker).cloneNode(true); c.setAttribute('aria-hidden', 'true'); ticker.append(c); }
-
   /* Entrées et compteurs */
   if (calm || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('anim');
