@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useVideosLive } from "@/lib/videos-live";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/Section";
@@ -82,12 +83,15 @@ export function DevotionalView({
   initialIndex,
   plan,
   initialPlanIndex,
-  latestShort,
-  shorts,
+  latestShort: dernierEmbarque,
+  shorts: shortsEmbarques,
   bookTitle,
   bookCover,
   audioMap,
 }: Props) {
+  // Capsules sorties depuis la dernière mise à jour de l'app : ajoutées en tête.
+  const { shorts } = useVideosLive(shortsEmbarques);
+  const latestShort = shorts[0] ?? dernierEmbarque;
   // Dévotionnels gérés par l'admin (Supabase) s'ils existent, sinon repli sur
   // les 60 intégrés au build. Le repli garantit que la méditation ne casse
   // jamais, même hors ligne ou si la base est vide.

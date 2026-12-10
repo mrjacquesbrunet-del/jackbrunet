@@ -9,12 +9,15 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppChannel } from "@/components/ui/WhatsAppChannel";
 import { youtube } from "@/config/site";
+import { useVideosLive } from "@/lib/videos-live";
 
 /**
  * Onglet Vidéos. Dans l'app native: feed vertical façon Reels (un Short se
  * lance, on scrolle). Sur le web: vidéothèque classique (grille + lecteur).
  */
-export function VideosScreen({ videos, shorts }: { videos: LongVideo[]; shorts: Short[] }) {
+export function VideosScreen({ videos: videosEmbarquees, shorts: shortsEmbarques }: { videos: LongVideo[]; shorts: Short[] }) {
+  // Les capsules sorties depuis la dernière mise à jour de l'app sont ajoutées en tête.
+  const { shorts, videos } = useVideosLive(shortsEmbarques, videosEmbarquees);
   const [native, setNative] = useState(false);
   useEffect(() => setNative(isNativeApp()), []);
 

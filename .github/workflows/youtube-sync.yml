@@ -10,7 +10,9 @@ name: Synchroniser les vidéos YouTube
 on:
   workflow_dispatch:
   schedule:
-    - cron: "30 5 * * *" # une fois par jour (UTC)
+    # 3 fois par jour, à une minute « creuse » : à l'heure pile, GitHub
+    # lançait la tâche avec jusqu'à 14 h de retard.
+    - cron: "47 3,10,16 * * *" # UTC
 
 permissions:
   contents: write
@@ -45,11 +47,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- content/shorts.generated.json content/videos.generated.json content/video-refs.json public/bible/videos.json; then
+          git add -N public/data/videos-live.json 2>/dev/null || true
+          if git diff --quiet -- content/shorts.generated.json content/videos.generated.json content/video-refs.json public/bible/videos.json public/data/videos-live.json; then
             echo "Aucun changement de vidéos."
             exit 0
           fi
-          git add content/shorts.generated.json content/videos.generated.json content/video-refs.json public/bible/videos.json
+          git add content/shorts.generated.json content/videos.generated.json content/video-refs.json public/bible/videos.json public/data/videos-live.json
           git commit -m "chore(videos): synchronisation YouTube [skip ci]"
           git pull --rebase origin claude/great-hamilton-ieokug || true
           for i in 1 2 3 4; do

@@ -2,6 +2,7 @@
  * Importe automatiquement les vidéos de la chaîne YouTube et écrit :
  *   - content/shorts.generated.json  (vidéos <= 3 min)
  *   - content/videos.generated.json  (formats longs > 3 min — prédications)
+ *   - public/data/videos-live.json   (les deux listes, relues par l'app à l'ouverture)
  *
  * - Ne fait rien (sortie propre) si YOUTUBE_API_KEY est absent.
  * - Ne casse jamais le build : toute erreur est seulement loggée.
@@ -9,12 +10,15 @@
  * Activation : ajouter le secret de dépôt YOUTUBE_API_KEY (YouTube Data API v3).
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const API = "https://www.googleapis.com/youtube/v3";
 const KEY = process.env.YOUTUBE_API_KEY;
 const SHORTS_OUT = new URL("../content/shorts.generated.json", import.meta.url);
 const VIDEOS_OUT = new URL("../content/videos.generated.json", import.meta.url);
+// Copie publiée sur le site : l'app la relit à l'ouverture, pour afficher les
+// nouvelles vidéos sans attendre une mise à jour de l'application.
+const LIVE_OUT = new URL("../public/data/videos-live.json", import.meta.url);
 
 // Seuil entre « short » et « format long » (secondes).
 const SHORT_MAX_SECONDS = 180;
@@ -88,6 +92,11 @@ async function main() {
 
   writeFileSync(SHORTS_OUT, JSON.stringify({ items: shorts }, null, 2) + "\n");
   writeFileSync(VIDEOS_OUT, JSON.stringify({ items: longs }, null, 2) + "\n");
+  if (shorts.length + longs.length > 0) {
+    const leger = (l) => l.map((v) => ({ id: v.id, title: v.title }));
+    mkdirSync(new URL("../public/data/", import.meta.url), { recursive: true });
+    writeFileSync(LIVE_OUT, JSON.stringify({ shorts: leger(shorts), longs: leger(longs) }) + "\n");
+  }
   console.log(`[youtube] ${shorts.length} shorts + ${longs.length} formats longs importés.`);
 }
 

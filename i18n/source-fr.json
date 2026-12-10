@@ -198,7 +198,7 @@
  ],
  "· record {0}": [
   "components/games/FrondeGame.tsx:295",
-  "components/home/DevotionalView.tsx:322"
+  "components/home/DevotionalView.tsx:326"
  ],
  "· remise à zéro chaque lundi": [
   "components/games/LeagueBoard.tsx:225"
@@ -1786,7 +1786,7 @@
  "&ldquo;": [
   "app/dons/page.tsx:245",
   "components/home/DailyVerseCard.tsx:31",
-  "components/home/DevotionalView.tsx:611"
+  "components/home/DevotionalView.tsx:615"
  ],
  "&rdquo;": [
   "app/dons/page.tsx:245"
@@ -2590,7 +2590,7 @@
   "components/community/ProfileBadges.tsx:612"
  ],
  "À déclarer sur ta vie": [
-  "components/home/DevotionalView.tsx:619",
+  "components/home/DevotionalView.tsx:623",
   "components/notebook/CarnetView.tsx:289",
   "components/notebook/MeditationRelire.tsx:46"
  ],
@@ -2761,7 +2761,7 @@
   "components/plans/YearPlanView.tsx:308"
  ],
  "À lire aujourd'hui": [
-  "components/home/DevotionalView.tsx:747",
+  "components/home/DevotionalView.tsx:751",
   "components/home/ReadingPlanView.tsx:51",
   "components/plans/YearPlanView.tsx:298"
  ],
@@ -4599,7 +4599,7 @@
   "components/community/MessagesView.tsx:222"
  ],
  "Aucune culpabilité : un jour après l'autre, tu vas les retrouver.": [
-  "components/home/DevotionalView.tsx:416"
+  "components/home/DevotionalView.tsx:420"
  ],
  "aucune date": [
   "components/home/EventsView.tsx:223"
@@ -8706,7 +8706,7 @@
   "components/home/AboutFounder.tsx:107"
  ],
  "Découvrir RHEMA": [
-  "components/home/DevotionalView.tsx:936",
+  "components/home/DevotionalView.tsx:940",
   "lib/rewards.ts:40"
  ],
  "Décroche les 3 étoiles des niveaux de La Fronde en économisant tes pierres. Bronze à 30 étoiles, argent à 60, or à 90.": [
@@ -9931,7 +9931,7 @@
   "lib/missions.ts:33"
  ],
  "Écoute ton podcast du jour": [
-  "components/home/DevotionalView.tsx:817"
+  "components/home/DevotionalView.tsx:821"
  ],
  "Écouter": [
   "components/app/BottomNav.tsx:53",
@@ -9950,7 +9950,7 @@
   "components/ecole/FormationView.tsx:343"
  ],
  "Écouter la méditation": [
-  "components/home/DevotionalView.tsx:498"
+  "components/home/DevotionalView.tsx:502"
  ],
  "Écouter la note vocale": [
   "components/community/VoiceNote.tsx:373"
@@ -10755,7 +10755,7 @@
  ],
  "Enregistré": [
   "components/bible/VersetOutils.tsx:555",
-  "components/home/DevotionalView.tsx:570",
+  "components/home/DevotionalView.tsx:574",
   "components/home/ViralCard.tsx:451"
  ],
  "Enregistré, mais un seul intervenant : exécute le SQL des intervenants multiples": [
@@ -14914,7 +14914,7 @@
   "components/home/ViralCard.tsx:174"
  ],
  "j de suite": [
-  "components/home/DevotionalView.tsx:322"
+  "components/home/DevotionalView.tsx:326"
  ],
  "J'abandonne une mission en cours de route.": [
   "config/chemin/chapitre-pierre-jean.ts:58"
@@ -14951,10 +14951,10 @@
   "components/ecole/FormationView.tsx:1943"
  ],
  "J'ai médité": [
-  "components/home/DevotionalView.tsx:357"
+  "components/home/DevotionalView.tsx:361"
  ],
  "J'ai médité aujourd'hui": [
-  "components/home/DevotionalView.tsx:685"
+  "components/home/DevotionalView.tsx:689"
  ],
  "J'ai mené le combat contre Amalek.": [
   "config/chemin/chapitre-sinai.ts:77"
@@ -16155,7 +16155,7 @@
   "config/chemin/chapitre-paque.ts:99"
  ],
  "Jeton de connexion manquant.": [
-  "lib/social-auth.ts:98"
+  "lib/social-auth.ts:105"
  ],
  "Jette ce qui est mauvais": [
   "config/chemin/chapitre-ecclesiaste.ts:88"
@@ -16462,7 +16462,7 @@
  ],
  "Jour": [
   "components/community/DevotionsAdmin.tsx:52",
-  "components/home/DevotionalView.tsx:742",
+  "components/home/DevotionalView.tsx:746",
   "components/home/ReadingPlanView.tsx:45"
  ],
  "jour de suite": [
@@ -16496,7 +16496,7 @@
   "components/community/ProfileActivity.tsx:64"
  ],
  "jours avec Dieu d'affilée !": [
-  "components/home/DevotionalView.tsx:401"
+  "components/home/DevotionalView.tsx:405"
  ],
  "jours d'affilée": [
   "components/community/ProfileActivity.tsx:142"
@@ -16511,7 +16511,7 @@
   "app/memoriser/page.tsx:666"
  ],
  "jours de suite.": [
-  "components/home/DevotionalView.tsx:413"
+  "components/home/DevotionalView.tsx:417"
  ],
  "Juda": [
   "config/chemin/chapitre-gedeon.ts:47",
@@ -17921,7 +17921,7 @@
   "config/chemin/chapitre-pierre-jean.ts:28"
  ],
  "La révélation": [
-  "components/home/DevotionalView.tsx:442"
+  "components/home/DevotionalView.tsx:446"
  ],
  "La richesse": [
   "config/chemin/chapitre-jacques.ts:31",
@@ -18029,7 +18029,7 @@
   "config/chemin/chapitre-salomon.ts:25"
  ],
  "La vidéo du jour": [
-  "components/home/DevotionalView.tsx:701"
+  "components/home/DevotionalView.tsx:705"
  ],
  "La vie : tout ce qui y vivra vivra": [
   "config/chemin/chapitre-ezechiel.ts:99"
@@ -18511,7 +18511,7 @@
   "config/chemin/chapitre-bapteme.ts:77"
  ],
  "Le livre": [
-  "components/home/DevotionalView.tsx:926",
+  "components/home/DevotionalView.tsx:930",
   "components/home/Shop.tsx:24"
  ],
  "Le livre à 29,90 €, avec le carnet de méditation offert (valeur 9,90 €). Livraison : 10,99 €.": [
@@ -18723,7 +18723,7 @@
   "components/chemin/PassagePanel.tsx:138"
  ],
  "Le passage du jour": [
-  "components/home/DevotionalView.tsx:713"
+  "components/home/DevotionalView.tsx:717"
  ],
  "Le passé et l'avenir": [
   "config/chemin/chapitre-psaumes.ts:41"
@@ -18954,8 +18954,8 @@
   "config/chemin/chapitre-joseph.ts:15"
  ],
  "Le rhéma du jour": [
-  "components/home/DevotionalView.tsx:442",
-  "components/home/DevotionalView.tsx:484"
+  "components/home/DevotionalView.tsx:446",
+  "components/home/DevotionalView.tsx:488"
  ],
  "Le rhéma du jour et son verset, à gauche.": [
   "components/boutique/RhemaShowcase.tsx:371"
@@ -19468,7 +19468,7 @@
   "app/cadeau/rhema/page.tsx:5"
  ],
  "Les 90 derniers jours, à relire": [
-  "components/home/DevotionalView.tsx:586"
+  "components/home/DevotionalView.tsx:590"
  ],
  "Les 90 derniers jours. Touche un titre pour la relire.": [
   "components/devotional/ArchiveExhortations.tsx:51"
@@ -20048,7 +20048,7 @@
   "config/chemin/chapitre-eglise.ts:66"
  ],
  "Les vidéos apparaîtront ici dès l'activation de l'import YouTube.": [
-  "components/home/VideosScreen.tsx:50"
+  "components/home/VideosScreen.tsx:53"
  ],
  "Les vidéos arrivent bientôt": [
   "components/home/ReelsView.tsx:74"
@@ -20200,7 +20200,7 @@
   "app/questions/page.tsx:428"
  ],
  "Lire le passage": [
-  "components/home/DevotionalView.tsx:764"
+  "components/home/DevotionalView.tsx:768"
  ],
  "Lire maintenant": [
   "components/audio/PodcastASuivre.tsx:102"
@@ -21076,11 +21076,11 @@
  ],
  "Méditation": [
   "components/community/MessagesView.tsx:897",
-  "components/home/DevotionalView.tsx:183",
+  "components/home/DevotionalView.tsx:187",
   "components/notebook/CarnetView.tsx:28"
  ],
  "Méditation du jour": [
-  "components/home/DevotionalView.tsx:291",
+  "components/home/DevotionalView.tsx:295",
   "components/ui/AudioPlayer.tsx:69"
  ],
  "Méditation favorite": [
@@ -21104,7 +21104,7 @@
   "lib/badges.ts:200"
  ],
  "Médité": [
-  "components/home/DevotionalView.tsx:354"
+  "components/home/DevotionalView.tsx:358"
  ],
  "Médite en profondeur, déclare la Parole, prends 10 minutes avec Dieu.": [
   "components/home/DailyHub.tsx:73"
@@ -21113,13 +21113,13 @@
   "lib/badges.ts:246"
  ],
  "méditée": [
-  "components/home/DevotionalView.tsx:333"
+  "components/home/DevotionalView.tsx:337"
  ],
  "Méditée. Priée.": [
   "components/boutique/RhemaShowcase.tsx:418"
  ],
  "méditées": [
-  "components/home/DevotionalView.tsx:333"
+  "components/home/DevotionalView.tsx:337"
  ],
  "Meilleur score :": [
   "components/memorize/VerseGame.tsx:561"
@@ -21172,7 +21172,7 @@
  ],
  "Mémoriser des versets": [
   "components/bible/BibleHero.tsx:69",
-  "components/home/DevotionalView.tsx:791"
+  "components/home/DevotionalView.tsx:795"
  ],
  "MÉMORISER LES VERSETS": [
   "components/games/GamesHub.tsx:69"
@@ -21307,7 +21307,7 @@
   "config/chemin/chapitre-proverbes.ts:97"
  ],
  "Mes méditations favorites": [
-  "components/home/DevotionalView.tsx:833"
+  "components/home/DevotionalView.tsx:837"
  ],
  "Mes notifications": [
   "components/community/ProfileNotifications.tsx:58"
@@ -21404,7 +21404,7 @@
   "components/stories/StoriesBar.tsx:455"
  ],
  "Mettre en favori": [
-  "components/home/DevotionalView.tsx:570"
+  "components/home/DevotionalView.tsx:574"
  ],
  "Mettre en pause": [
   "components/home/SoakingBar.tsx:28"
@@ -21728,13 +21728,13 @@
  "Mon parcours": [
   "app/a-propos/page.tsx:229",
   "components/ecole/FormationView.tsx:1487",
-  "components/home/DevotionalView.tsx:833"
+  "components/home/DevotionalView.tsx:837"
  ],
  "Mon père m'a donné une tunique de plusieurs couleurs.": [
   "config/chemin/chapitre-joseph.ts:107"
  ],
  "Mon plan de lecture": [
-  "components/home/DevotionalView.tsx:781"
+  "components/home/DevotionalView.tsx:785"
  ],
  "Mon profil": [
   "app/memoriser/page.tsx:467",
@@ -23731,7 +23731,7 @@
  ],
  "Personnaliser": [
   "components/bible/VersetOutils.tsx:483",
-  "components/home/DevotionalView.tsx:477",
+  "components/home/DevotionalView.tsx:481",
   "components/notebook/CarnetView.tsx:157"
  ],
  "Personnaliser l'image (fond, police)": [
@@ -23741,7 +23741,7 @@
   "components/ui/VerseImageStudio.tsx:98"
  ],
  "Personnaliser le verset en image (fond, police) puis le partager": [
-  "components/home/DevotionalView.tsx:469"
+  "components/home/DevotionalView.tsx:473"
  ],
  "Personnaliser mon don": [
   "components/home/Support.tsx:115"
@@ -23998,7 +23998,7 @@
   "lib/groups.ts:86"
  ],
  "Plan de lecture": [
-  "components/home/DevotionalView.tsx:713",
+  "components/home/DevotionalView.tsx:717",
   "components/home/ReadingPlanView.tsx:31",
   "components/plans/FeaturedPlans.tsx:119"
  ],
@@ -24218,7 +24218,7 @@
   "app/questions/page.tsx:345"
  ],
  "Pose ta question : une réponse claire, ancrée dans la Parole, versets à l'appui.": [
-  "components/home/DevotionalView.tsx:892"
+  "components/home/DevotionalView.tsx:896"
  ],
  "Pose ta question sur": [
   "components/bible/VersetOutils.tsx:744"
@@ -24758,7 +24758,7 @@
   "components/home/VideoLibrary.tsx:105"
  ],
  "Prédications et Shorts, à regarder directement ici.": [
-  "components/home/VideosScreen.tsx:42"
+  "components/home/VideosScreen.tsx:45"
  ],
  "Préface de Josy W.Brunet": [
   "components/boutique/RhemaShowcase.tsx:428",
@@ -27319,7 +27319,7 @@
   "lib/badges.ts:214"
  ],
  "Questions pour aujourd'hui": [
-  "components/home/DevotionalView.tsx:658"
+  "components/home/DevotionalView.tsx:662"
  ],
  "Questions pour le groupe": [
   "components/ecole/EtudesView.tsx:407"
@@ -27692,7 +27692,7 @@
   "components/home/SoakingBar.tsx:105"
  ],
  "Recevoir chaque matin": [
-  "components/home/DevotionalView.tsx:956"
+  "components/home/DevotionalView.tsx:960"
  ],
  "Recevoir l'e-book": [
   "components/ecole/FormationView.tsx:1430"
@@ -27844,7 +27844,7 @@
   "components/home/Hero.tsx:165"
  ],
  "Reçois-le directement dans ta boîte mail, chaque matin.": [
-  "components/home/DevotionalView.tsx:953"
+  "components/home/DevotionalView.tsx:957"
  ],
  "récolte": [
   "config/chemin/chapitre-abraham.ts:58"
@@ -27960,7 +27960,7 @@
  ],
  "Réflexion": [
   "components/ecole/FormationView.tsx:1727",
-  "components/home/DevotionalView.tsx:658"
+  "components/home/DevotionalView.tsx:662"
  ],
  "Réflexion enregistrée.": [
   "components/ecole/FormationView.tsx:2065"
@@ -28520,7 +28520,7 @@
  "Retirer des favoris": [
   "components/audio/ListenScreen.tsx:591",
   "components/audio/PodcastPlayerPlein.tsx:244",
-  "components/home/DevotionalView.tsx:852"
+  "components/home/DevotionalView.tsx:856"
  ],
  "Retirer du carnet": [
   "components/community/PrayerCard.tsx:783"
@@ -28686,7 +28686,7 @@
   "components/app/Rewards.tsx:92"
  ],
  "Reviens demain: un nouveau dévotionnel chaque jour": [
-  "components/home/DevotionalView.tsx:950"
+  "components/home/DevotionalView.tsx:954"
  ],
  "Reviens quand tu veux, le mur a toujours besoin d'intercesseurs.": [
   "components/community/PrayerTime.tsx:404"
@@ -29379,7 +29379,7 @@
   "config/chemin/chapitre-noe.ts:97"
  ],
  "semaine": [
-  "components/home/DevotionalView.tsx:391"
+  "components/home/DevotionalView.tsx:395"
  ],
  "semaines parfaites (7 jours sur 7)": [
   "lib/badges.ts:201"
@@ -29617,7 +29617,7 @@
   "components/app/AppOnboarding.tsx:131"
  ],
  "Shorts": [
-  "components/home/DevotionalView.tsx:701",
+  "components/home/DevotionalView.tsx:705",
   "components/home/Reels.tsx:51",
   "components/home/ShortsPlayer.tsx:111"
  ],
@@ -29768,7 +29768,7 @@
  ],
  "SocialLogin": [
   "lib/social-auth.ts:23",
-  "lib/social-auth.ts:168"
+  "lib/social-auth.ts:175"
  ],
  "Sodome et Gomorrhe": [
   "config/chemin/chapitre-moise.ts:26"
@@ -30451,7 +30451,7 @@
   "lib/notifications.ts:65"
  ],
  "Ta fidélité porte du fruit. Continue comme ça.": [
-  "components/home/DevotionalView.tsx:404"
+  "components/home/DevotionalView.tsx:408"
  ],
  "Ta génération scrolle. Ici, chaque scroll porte quelqu'un dans la prière — un sujet à la fois, en musique.": [
   "components/community/PrayerTime.tsx:305"
@@ -30550,7 +30550,7 @@
   "components/community/ProfileActivity.tsx:140"
  ],
  "Ta série repart — tu étais monté(e) à": [
-  "components/home/DevotionalView.tsx:413"
+  "components/home/DevotionalView.tsx:417"
  ],
  "Ta story": [
   "components/stories/StoriesBar.tsx:137"
@@ -31157,7 +31157,7 @@
   "components/bible/MotsDuVerset.tsx:46"
  ],
  "Touche un verset ou un paragraphe pour le surligner, le copier ou l'enregistrer.": [
-  "components/home/DevotionalView.tsx:463"
+  "components/home/DevotionalView.tsx:467"
  ],
  "Touche un verset ou un passage d'une méditation pour le surligner ou l'enregistrer. Bronze à 20, argent à 100, or à 300.": [
   "lib/badges.ts:252"
@@ -31318,7 +31318,7 @@
  ],
  "Toutes les": [
   "components/home/VideosExperience.tsx:65",
-  "components/home/VideosScreen.tsx:39"
+  "components/home/VideosScreen.tsx:42"
  ],
  "Toutes les émissions": [
   "components/audio/ListenScreen.tsx:1397",
@@ -31327,7 +31327,7 @@
  "Toutes les exhortations": [
   "app/exhortations/page.tsx:5",
   "components/devotional/ArchiveExhortations.tsx:50",
-  "components/home/DevotionalView.tsx:585"
+  "components/home/DevotionalView.tsx:589"
  ],
  "Toutes les femmes sortent derrière moi en dansant.": [
   "config/chemin/chapitre-mer-rouge.ts:66"
@@ -31521,7 +31521,7 @@
   "config/chemin/chapitre-rameaux.ts:86"
  ],
  "Tu aimes ces méditations? RHEMA, c'est 365 révélations bibliques à méditer chaque jour de l'année, l'aboutissement de tout ce que je partage. Bientôt disponible.": [
-  "components/home/DevotionalView.tsx:931"
+  "components/home/DevotionalView.tsx:935"
  ],
  "Tu aimes l'application ?": [
   "components/app/RatingPrompt.tsx:141"
@@ -32846,7 +32846,7 @@
   "config/chemin/chapitre-disciples.ts:68"
  ],
  "Une parole audio pour nourrir ta foi, où que tu sois.": [
-  "components/home/DevotionalView.tsx:818"
+  "components/home/DevotionalView.tsx:822"
  ],
  "Une parole courte pour chaque jour : quelques minutes pour nourrir ta foi, où que tu sois.": [
   "lib/audio-library.ts:306"
@@ -33064,7 +33064,7 @@
   "config/chemin/chapitre-paraboles.ts:67"
  ],
  "Va plus loin avec": [
-  "components/home/DevotionalView.tsx:928"
+  "components/home/DevotionalView.tsx:932"
  ],
  "Vaincre la peur": [
   "content/plans.json"
@@ -33433,7 +33433,8 @@
   "components/games/VfDuel.tsx:282"
  ],
  "Vidéo": [
-  "components/ui/LiteYouTube.tsx:18"
+  "components/ui/LiteYouTube.tsx:18",
+  "lib/videos-live.ts:46"
  ],
  "Vidéo du jour": [
   "components/home/DailyShort.tsx:19"
@@ -33442,7 +33443,7 @@
   "components/community/MessagesView.tsx:947"
  ],
  "vidéos": [
-  "components/home/VideosScreen.tsx:39"
+  "components/home/VideosScreen.tsx:42"
  ],
  "Vidéos": [
   "app/videos/page.tsx:7",
@@ -33459,7 +33460,7 @@
   "components/boutique/RhemaShowcase.tsx:248"
  ],
  "Vidéothèque": [
-  "components/home/VideosScreen.tsx:36"
+  "components/home/VideosScreen.tsx:39"
  ],
  "Vie de Jésus": [
   "lib/quiz.ts:154"
@@ -33595,7 +33596,7 @@
   "components/community/VoirTraduction.tsx:57"
  ],
  "Voir la chaîne sur YouTube": [
-  "components/home/VideosScreen.tsx:58"
+  "components/home/VideosScreen.tsx:61"
  ],
  "Voir la fiche": [
   "components/ecole/ArbresGenealogiques.tsx:880"

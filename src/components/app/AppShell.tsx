@@ -17,6 +17,7 @@ import { BandeauBatisseurs } from "@/components/mission/BandeauBatisseurs";
 import { recordOpen } from "@/lib/usage";
 import { ProfilMenu, BarreHaut } from "@/components/app/ProfilMenu";
 import { FondDebordement } from "@/components/app/FondDebordement";
+import { prechargerVideosLive } from "@/lib/videos-live";
 
 /**
  * Pilote l'expérience « application »:
@@ -28,6 +29,11 @@ import { FondDebordement } from "@/components/app/FondDebordement";
 export function AppShell() {
   const isApp = useAppMode();
   const pathname = usePathname();
+
+  // Nouvelles capsules YouTube : la liste du jour est chargée dès l'ouverture.
+  useEffect(() => {
+    if (isApp) prechargerVideosLive();
+  }, [isApp]);
 
   // Toutes les zones de texte de l'app grandissent avec le message (comme
   // une messagerie) : la hauteur suit le contenu, plafonnée à 40 % de
