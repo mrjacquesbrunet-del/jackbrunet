@@ -77,7 +77,14 @@ export async function connexionNative(fournisseur: Fournisseur): Promise<boolean
   let photo: string | null = null;
   try {
     if (fournisseur === "google") {
-      const r = await SocialLogin.login({ provider: "google", options: { scopes: ["email", "profile"], nonce: hache } });
+      // Android : ne PAS passer « scopes ». Le module refuse alors la connexion
+      // (« You CANNOT use scopes without modifying the main activity ») ; il
+      // demande déjà l'e-mail et le profil par défaut. iOS les accepte.
+      const android = Capacitor.getPlatform() === "android";
+      const r = await SocialLogin.login({
+        provider: "google",
+        options: android ? { nonce: hache } : { scopes: ["email", "profile"], nonce: hache },
+      });
       const res = r.result as { idToken?: string | null; profile?: { givenName?: string | null; familyName?: string | null; imageUrl?: string | null } };
       idToken = res.idToken ?? null;
       prenom = res.profile?.givenName ?? null;
