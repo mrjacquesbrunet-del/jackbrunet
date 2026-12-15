@@ -5,6 +5,28 @@ liste Brevo à son nom, comme pour Avignon. Avec le nombre de places.
 
 ---
 
+## ⚠️ Il y a DEUX comptes Brevo. Le site écrit dans un seul.
+
+| Compte | Ce qu'il contient |
+|---|---|
+| **Tout est Possible** | **le compte du site.** C'est là que la clé API pointe, donc là que les listes de villes, les contacts et les automatisations de confirmation doivent être |
+| **JackBRUNET** (`brnt.jacques@gmail.com`) | l'autre : RHEMA, les ebooks, la newsletter, TEP PAU… Rien à voir avec Un Seul Nom |
+
+**Cette ligne a coûté une soirée, le 15 décembre 2026.** Les réservations
+de Limours fonctionnaient, aucun courriel ne partait, et l'audit du
+compte montrait des attributs manquants, aucune liste de ville et aucune
+automatisation. Tout était exact — **et portait sur le mauvais compte.**
+Deux versions du module ont été publiées pour une cause qui n'en était
+pas une.
+
+**Avant de conclure quoi que ce soit sur Brevo, vérifier dans quel compte
+on regarde.** Dans Réservations, le bouton « Tester la connexion Brevo »
+affiche le nom du compte que la clé joint : il doit dire **Tout est
+Possible**. Si ce n'est pas ce nom-là qui s'affiche, on ne regarde pas
+le bon endroit.
+
+---
+
 ## Ce qu'il me faut : une clé API
 
 **Oui, il m'en faut une.** C'est la seule chose qui manque, et c'est la
