@@ -1,7 +1,27 @@
 # Le courriel de confirmation
 
-`confirmation-tarbes.html` — à importer dans Brevo, dans
-l'automatisation déclenchée par *« un contact est ajouté à la liste »*.
+Un par ville, à importer dans Brevo, dans l'automatisation déclenchée
+par *« un contact est ajouté à la liste »* :
+
+| Ville | Fichier prêt à coller |
+|---|---|
+| Tarbes | `confirmation-tarbes-a-coller.html` |
+| Limours | `confirmation-limours-a-coller.html` |
+
+Chacun porte la charte de son affiche : bleu-blanc-rouge pour Tarbes,
+bleu profond → prune → magenta pour Limours. Un courriel qui arrive
+dans une autre gamme que l'affiche n'a pas l'air de parler du même
+événement.
+
+> **Le bandeau de pied est en trois aplats, pas en dégradé.** Aucune
+> messagerie ne rend un dégradé CSS de façon fiable : Outlook l'ignore,
+> Gmail le retire. Trois couleurs prélevées sur le dégradé donnent la
+> même lecture et s'affichent partout.
+
+> **Une automatisation ne part que sur les entrées à venir.** Les gens
+> déjà dans la liste le jour où on l'active ne recevront rien : ils n'y
+> « entrent » plus. Pour eux, il faut une **campagne** envoyée une fois
+> à la liste. Deux gestes, pas un.
 
 ## Avant de le coller : deux adresses à remplacer
 

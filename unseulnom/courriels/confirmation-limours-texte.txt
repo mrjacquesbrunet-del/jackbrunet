@@ -1,0 +1,36 @@
+Ta place est reservee.
+
+Bonjour {{ contact.NOM }},
+
+Tes {{ contact.PLACES }} place(s) t'attendent a Limours.
+Garde ce message : ton billet est au bout du lien.
+
+TON BILLET
+https://unseulnom.org/wp-content/uploads/2026/12/billet-un-seul-nom-limours.pdf
+Pas besoin de l'imprimer : ton telephone suffit a l'entree.
+
+QUAND
+Samedi 2 janvier 2027
+Ouverture des portes a 15h - Conference a 16h
+
+OU
+16 bis rue du 8 Mai 1945
+91470 Limours - Essonne
+
+SUR SCENE
+Chriss Campion et Noe Mallet
+Louange : Linoi Chabot et la Chorale de Limours
+
+Viens avec quelqu'un. Une personne qui a besoin de rencontrer Jesus,
+d'etre guerie, ou simplement de souffler. C'est pour elle que la salle
+est ouverte.
+
+A tres bientot,
+L'equipe d'Un Seul Nom
+
+La page de l'evenement : https://unseulnom.org/evenement/limours/
+Nous ecrire : 75unseulnomjesus@gmail.com
+
+Vous recevez ce message parce que vous avez reserve une place pour un
+evenement Un Seul Nom.
+Se desinscrire : {{ unsubscribe }}

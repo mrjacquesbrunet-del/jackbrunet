@@ -48,19 +48,49 @@ CHROME = trouver_chrome()
 #
 # Seul bloc a changer d'une edition a l'autre.
 # ---------------------------------------------------------------------
-VILLE = {
-    "nom":         "Tarbes",
-    "sortie":      "billet-un-seul-nom-tarbes",
-    "affiche":     "affichetarbeslarge.webp",
-    "date":        "Samedi 12 décembre 2026",
-    "ouverture":   "15h00",
-    "conference":  "16h00",
-    "lieu":        "Château d'Orleix",
-    "adresse":     "13 bis rue des Platanes, 65800 Orleix",
-    "predication": "Jack Brunet &middot; Chriss Campion",
-    "louange":     "Briman Heugebaert &middot; Juan Antonio",
-    "lien_qr":     "https://unseulnom.org/evenement/tarbes/",
+# Une entree par edition. Le billet ne change pas d'une ville a
+# l'autre : ce sont les memes cases, la meme structure. Seules changent
+# les informations et LA CHARTE — un billet qui n'est pas aux couleurs
+# de l'affiche n'a pas l'air d'appartenir au meme evenement.
+VILLES = {
+    "tarbes": {
+        "nom":         "Tarbes",
+        "sortie":      "billet-un-seul-nom-tarbes",
+        "affiche":     "affichetarbeslarge.webp",
+        "date":        "Samedi 12 d\u00e9cembre 2026",
+        "ouverture":   "15h00",
+        "conference":  "16h00",
+        "lieu":        "Ch\u00e2teau d'Orleix",
+        "adresse":     "13 bis rue des Platanes, 65800 Orleix",
+        "predication": "Jack Brunet &middot; Chriss Campion",
+        "louange":     "Briman Heugebaert &middot; Juan Antonio",
+        "cle":         "&eacute;vang&eacute;lisation et de gu&eacute;rison",
+        "lien_qr":     "https://unseulnom.org/evenement/tarbes/",
+        "encre":       "#0C0B0A",
+        "bleu":        "#1B2FC4",
+        "rouge":       "#E4262B",
+        "bandeau":     "linear-gradient(90deg, #1B2FC4 0 33.34%, #fff 33.34% 66.66%, #E4262B 66.66%)",
+    },
+    "limours": {
+        "nom":         "Limours",
+        "sortie":      "billet-un-seul-nom-limours",
+        "affiche":     "affichelimourslarge.webp",
+        "date":        "Samedi 2 janvier 2027",
+        "ouverture":   "15h00",
+        "conference":  "16h00",
+        "lieu":        "16 bis rue du 8 Mai 1945",
+        "adresse":     "91470 Limours &middot; Essonne",
+        "predication": "Chriss Campion &middot; No&eacute; Mallet",
+        "louange":     "Lino&iuml; Chabot &middot; Chorale de Limours",
+        "cle":         "&eacute;vang&eacute;lisation et de r&eacute;veil",
+        "lien_qr":     "https://unseulnom.org/evenement/limours/",
+        "encre":       "#190419",
+        "bleu":        "#1546C8",
+        "rouge":       "#E4235A",
+        "bandeau":     "linear-gradient(90deg, #134BA8 0%, #4A82F5 24%, #9B2480 62%, #E4235A 100%)",
+    },
 }
+
 
 
 def qr_base64(lien):
@@ -115,7 +145,7 @@ __FONTS__
 @page { size: A5 portrait; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bleu: #1B2FC4; --rouge: #E4262B; --encre: #0C0B0A;
+  --bleu: __BLEU__; --rouge: __ROUGE__; --encre: __ENCRE__;
   --papier: #F4F5F9; --trait: #E2E4EE; --gris: #55565E;
   --titre: 'Archivo', sans-serif; --texte: 'Inter', sans-serif;
 }
@@ -124,11 +154,7 @@ body {
   background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact;
   display: flex; flex-direction: column;
 }
-.drapeau { display: flex; height: 4.5mm; flex: none; }
-.drapeau i { flex: 1; }
-.drapeau .b { background: var(--bleu); }
-.drapeau .w { background: #fff; }
-.drapeau .r { background: var(--rouge); }
+.drapeau { height: 4.5mm; flex: none; background: __BANDEAU__; }
 
 /* ---- L'AFFICHE, EN TETE, COMME SUR LA PAGE DE L'EVENEMENT ----
    Elle garde toute sa largeur et n'est recadree que du haut et du bas :
@@ -199,7 +225,7 @@ body {
 .talon .s b { color: var(--encre); font-weight: 700; }
 </style></head><body>
 
-<div class="drapeau"><i class="b"></i><i class="w"></i><i class="r"></i></div>
+<div class="drapeau"></div>
 
 <div class="affiche">
   <img src="__AFFICHE__" alt="Un Seul Nom __VILLE__">
@@ -230,7 +256,7 @@ body {
 
   <div class="phrase">
     <div class="q">Viens tel que tu es,<br>repars transform&eacute; par<br><b>un seul nom&nbsp;: J&eacute;sus-Christ.</b></div>
-    <div class="n">Une apr&egrave;s-midi d'&eacute;vang&eacute;lisation et de gu&eacute;rison, ouverte &agrave; tous.</div>
+    <div class="n">Une apr&egrave;s-midi d'__CLE__, ouverte &agrave; tous.</div>
   </div>
 </div>
 
@@ -243,11 +269,21 @@ body {
   </div>
 </div>
 
-<div class="drapeau"><i class="b"></i><i class="w"></i><i class="r"></i></div>
+<div class="drapeau"></div>
 </body></html>"""
 
 
 def main():
+    voulues = [a.lower() for a in sys.argv[1:]] or list(VILLES)
+    inconnues = [v for v in voulues if v not in VILLES]
+    if inconnues:
+        raise SystemExit("ville inconnue : %s (au choix : %s)"
+                         % (", ".join(inconnues), ", ".join(VILLES)))
+    for cle in voulues:
+        produire(VILLES[cle])
+
+
+def produire(VILLE):
     html = HTML
     remplacements = {
         "__FONTS__":       (CHARTE / "polices.css").read_text(encoding="utf-8"),
@@ -261,6 +297,11 @@ def main():
         "__ADRESSE__":     VILLE["adresse"],
         "__PREDICATION__": VILLE["predication"],
         "__LOUANGE__":     VILLE["louange"],
+        "__ENCRE__":       VILLE["encre"],
+        "__BLEU__":        VILLE["bleu"],
+        "__ROUGE__":       VILLE["rouge"],
+        "__BANDEAU__":     VILLE["bandeau"],
+        "__CLE__":         VILLE["cle"],
     }
     for cle, valeur in remplacements.items():
         html = html.replace(cle, valeur)

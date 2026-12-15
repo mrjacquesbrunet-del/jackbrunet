@@ -44,15 +44,34 @@ LARGEUR = 2400
 HAUTEUR = 880
 MARGE   = 46           # l'air autour de l'affiche, a droite
 
-VILLE = {
-    "nom":     "Tarbes",
-    "sortie":  "banniere-mail-tarbes",
-    "affiche": "affichetarbeslarge.webp",
-    "quand":   "Samedi 12 décembre 2026",
-    "ou":      "Château d'Orleix &middot; 65800 Orleix",
-    "heures":  "Portes 15h &middot; Conf&eacute;rence 16h",
-    "cle":     "&Eacute;vang&eacute;lisation &amp; Gu&eacute;rison",
+# Une entree par edition, charte comprise : la banniere est la
+# premiere chose que le destinataire voit, et elle doit etre de la
+# meme couleur que l'affiche qu'il a eue en main.
+VILLES = {
+    "tarbes": {
+        "nom":     "Tarbes",
+        "sortie":  "banniere-mail-tarbes",
+        "affiche": "affichetarbeslarge.webp",
+        "quand":   "Samedi 12 d\u00e9cembre 2026",
+        "ou":      "Ch\u00e2teau d'Orleix &middot; 65800 Orleix",
+        "heures":  "Portes 15h &middot; Conf&eacute;rence 16h",
+        "cle":     "&Eacute;vang&eacute;lisation &amp; Gu&eacute;rison",
+        "fond":    "radial-gradient(120% 140% at 82% 50%, #4a1038 0%, #1a0a1e 55%, #0C0B0A 100%)",
+        "bandeau": "linear-gradient(90deg, #1B2FC4 0 33.34%, #fff 33.34% 66.66%, #E4262B 66.66%)",
+    },
+    "limours": {
+        "nom":     "Limours",
+        "sortie":  "banniere-mail-limours",
+        "affiche": "affichelimourslarge.webp",
+        "quand":   "Samedi 2 janvier 2027",
+        "ou":      "16 bis rue du 8 Mai 1945 &middot; 91470 Limours",
+        "heures":  "Portes 15h &middot; Conf&eacute;rence 16h",
+        "cle":     "&Eacute;vang&eacute;lisation &amp; R&eacute;veil",
+        "fond":    "radial-gradient(120% 140% at 80% 48%, #3d1566 0%, #2a0a33 48%, #190419 100%)",
+        "bandeau": "linear-gradient(90deg, #134BA8 0%, #4A82F5 24%, #9B2480 62%, #E4235A 100%)",
+    },
 }
+
 
 
 def affiche_uri(nom, hauteur):
@@ -75,11 +94,9 @@ html, body { width:__L__px; height:__H__px; overflow:hidden; }
   /* Le fond reprend le degrade de l'affiche, en plus sombre : elle s'y
      pose sans decoupe visible. */
   background:
-    radial-gradient(120% 140% at 82% 50%, #4a1038 0%, #1a0a1e 55%, #0C0B0A 100%);
+    __FOND__;
 }
-.drapeau { display:flex; height:12px; flex:none; }
-.drapeau i { flex:1; display:block; }
-.drapeau .b { background:#1B2FC4; } .drapeau .w { background:#fff; } .drapeau .r { background:#E4262B; }
+.drapeau { height:12px; flex:none; background: __BANDEAU__; }
 
 .corps { flex:1; display:flex; align-items:center; gap:__MARGE__px; padding:0 __MARGE__px 0 86px; }
 
@@ -98,7 +115,7 @@ html, body { width:__L__px; height:__H__px; overflow:hidden; }
 .affiche { flex:none; display:block; border-radius:10px; box-shadow:0 18px 50px rgba(0,0,0,.45); }
 </style></head><body>
 <div class="cadre">
-  <div class="drapeau"><i class="b"></i><i class="w"></i><i class="r"></i></div>
+  <div class="drapeau"></div>
   <div class="corps">
     <div class="texte">
       <div class="cle">__CLE__</div>
@@ -107,12 +124,22 @@ html, body { width:__L__px; height:__H__px; overflow:hidden; }
     </div>
     <img class="affiche" src="__AFFICHE__" width="__LA__" height="__HA__" alt="">
   </div>
-  <div class="drapeau"><i class="b"></i><i class="w"></i><i class="r"></i></div>
+  <div class="drapeau"></div>
 </div>
 </body></html>"""
 
 
 def main():
+    voulues = [a.lower() for a in sys.argv[1:]] or list(VILLES)
+    inconnues = [v for v in voulues if v not in VILLES]
+    if inconnues:
+        raise SystemExit("ville inconnue : %s (au choix : %s)"
+                         % (", ".join(inconnues), ", ".join(VILLES)))
+    for cle in voulues:
+        produire(VILLES[cle])
+
+
+def produire(VILLE):
     # L'affiche prend toute la hauteur disponible, moins l'air autour.
     haut_affiche = HAUTEUR - 24 - 2 * MARGE
     uri, large_affiche = affiche_uri(VILLE["affiche"], haut_affiche)
@@ -130,6 +157,8 @@ def main():
         "__QUAND__":   VILLE["quand"],
         "__OU__":      VILLE["ou"],
         "__HEURES__":  VILLE["heures"],
+        "__FOND__":    VILLE["fond"],
+        "__BANDEAU__": VILLE["bandeau"],
     }
     for cle, valeur in pieces.items():
         html = html.replace(cle, valeur)
