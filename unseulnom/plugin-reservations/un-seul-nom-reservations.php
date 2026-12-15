@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Un Seul Nom - Reservations
  * Description: Reservation de places pour les evenements Un Seul Nom : compteur de places, limite par reservation, liste des inscrits et export CSV. Une ville apres l'autre, sans perdre les inscrits des precedentes.
- * Version:     1.5.4
+ * Version:     1.5.5
  * Author:      Un Seul Nom
  * License:     GPL-2.0-or-later
  *
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class USN_Reservations {
 
-	const VERSION        = '1.5.4';
+	const VERSION        = '1.5.5';
 	const OPT_CAPACITE   = 'usn_capacite';        // Nombre total de places ouvertes (surbooking compris).
 	const OPT_MAX        = 'usn_max_par_personne'; // Limite par reservation.
 	const OPT_OUVERT     = 'usn_inscriptions_ouvertes';
@@ -580,7 +580,7 @@ final class USN_Reservations {
 			// La page n'envoie vers le formulaire Brevo que si le serveur
 			// ne le fait pas : sinon le contact partirait deux fois, et la
 			// seconde fois sans sa ville ni son nombre de places.
-			'brevo'     => self::brevo_actif(),
+			'brevo'     => self::brevo_actif() && self::brevo_fiable(),
 			// La page peut afficher le nom de la ville qu'elle sert, et
 			// verifier qu'elle parle bien de la bonne.
 			'evenement' => self::evenement(),
@@ -1733,6 +1733,38 @@ final class USN_Reservations {
 
 	public static function brevo_actif() {
 		return '' !== self::brevo_cle();
+	}
+
+	/**
+	 * Le serveur sait-il VRAIMENT parler a Brevo ?
+	 *
+	 * brevo_actif() ne regarde qu'une chose : une cle est-elle saisie.
+	 * Elle ne dit rien de sa validite. Or c'est cette reponse-la que la
+	 * page recoit, et c'est sur elle qu'elle decide de SE TAIRE : quand
+	 * le serveur annonce qu'il s'occupe de Brevo, la page n'envoie plus
+	 * rien de son cote, pour ne pas creer le contact deux fois.
+	 *
+	 * Le piege se referme tout seul. Une cle refusee — revoquee, mal
+	 * collee, ou bloquee par la liste d'adresses autorisees de Brevo —
+	 * et plus personne n'envoie : ni le serveur, qui echoue, ni la page,
+	 * qui s'est tue. Deux filets, et aucun des deux ne retient.
+	 *
+	 * On regarde donc le journal du dernier envoi. S'il a echoue, on
+	 * repond « non » : la page reprend la main et poste son formulaire
+	 * Brevo comme avant. Le contact arrive moins bien renseigne, mais il
+	 * arrive — et quelqu'un qui recoit son billet sans sa ville vaut
+	 * mieux que quelqu'un qui ne recoit rien.
+	 *
+	 * Journal vide : on dit oui. Rien n'a encore echoue, et doubler les
+	 * envois par precaution couterait sa ville et son nombre de places a
+	 * chaque contact.
+	 */
+	public static function brevo_fiable() {
+		$journal = get_option( self::OPT_BREVO_JOURNAL, array() );
+		if ( ! is_array( $journal ) || ! isset( $journal['ok'] ) ) {
+			return true;
+		}
+		return (bool) $journal['ok'];
 	}
 
 	/**
