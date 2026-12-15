@@ -64,7 +64,10 @@ VILLES = {
         "adresse":     "13 bis rue des Platanes, 65800 Orleix",
         "predication": "Jack Brunet &middot; Chriss Campion",
         "louange":     "Briman Heugebaert &middot; Juan Antonio",
-        "cle":         "&eacute;vang&eacute;lisation et de gu&eacute;rison",
+        "phrase":      '''  <div class="phrase">
+    <div class="q">Viens tel que tu es,<br>repars transform&eacute; par<br><b>un seul nom&nbsp;: J&eacute;sus-Christ.</b></div>
+    <div class="n">Une apr&egrave;s-midi d'&eacute;vang&eacute;lisation et de gu&eacute;rison, ouverte &agrave; tous.</div>
+  </div>''',
         "lien_qr":     "https://unseulnom.org/evenement/tarbes/",
         "encre":       "#0C0B0A",
         "bleu":        "#1B2FC4",
@@ -82,7 +85,7 @@ VILLES = {
         "adresse":     "91470 Limours &middot; Essonne",
         "predication": "Chriss Campion &middot; No&eacute; Mallet",
         "louange":     "Lino&iuml; Chabot &middot; Chorale de Limours",
-        "cle":         "&eacute;vang&eacute;lisation et de r&eacute;veil",
+        "phrase":      "",
         "lien_qr":     "https://unseulnom.org/evenement/limours/",
         "encre":       "#190419",
         "bleu":        "#1546C8",
@@ -178,7 +181,18 @@ body {
 .date .p { font-size: 8.6pt; color: var(--gris); margin-top: .8mm; }
 
 /* ---- le corps ---- */
-.corps { flex: 1; padding: 5.5mm 9mm 0; display: flex; flex-direction: column; }
+/* LE CONTENU FLOTTE AU MILIEU DE CE QUI RESTE.
+
+   C'est la phrase de cloture qui tenait la colonne : elle portait
+   « margin-top: auto » et poussait tout le bloc vers le haut. Sans
+   elle, a Limours, les renseignements restaient colles sous la date
+   et laissaient quarante millimetres de vide au-dessus du talon — un
+   trou qui a l'air d'un oubli, pas d'une respiration.
+
+   Centrer la colonne repartit l'air des deux cotes. Le billet qui
+   garde sa phrase ne bouge pas d'un millimetre : il n'a pas d'espace
+   libre a repartir. */
+.corps { flex: 1; padding: 5.5mm 9mm 0; display: flex; flex-direction: column; justify-content: center; }
 .rangee { display: flex; gap: 3mm; flex: none; }
 .case { flex: 1; border: 1px solid var(--trait); border-radius: 2.5mm; padding: 3mm 2mm; text-align: center; }
 .case .k { font-size: 6pt; letter-spacing: .18em; text-transform: uppercase; color: var(--bleu); font-weight: 800; }
@@ -254,10 +268,7 @@ body {
 
   <div class="libre"><span>Entr&eacute;e libre &middot; Invite autour de toi</span></div>
 
-  <div class="phrase">
-    <div class="q">Viens tel que tu es,<br>repars transform&eacute; par<br><b>un seul nom&nbsp;: J&eacute;sus-Christ.</b></div>
-    <div class="n">Une apr&egrave;s-midi d'__CLE__, ouverte &agrave; tous.</div>
-  </div>
+__PHRASE__
 </div>
 
 <div class="talon">
@@ -301,7 +312,7 @@ def produire(VILLE):
         "__BLEU__":        VILLE["bleu"],
         "__ROUGE__":       VILLE["rouge"],
         "__BANDEAU__":     VILLE["bandeau"],
-        "__CLE__":         VILLE["cle"],
+        "__PHRASE__":      VILLE["phrase"],
     }
     for cle, valeur in remplacements.items():
         html = html.replace(cle, valeur)
