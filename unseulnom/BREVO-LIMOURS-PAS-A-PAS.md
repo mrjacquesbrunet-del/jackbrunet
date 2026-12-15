@@ -43,27 +43,54 @@ https://unseulnom.org/wp-content/uploads/2026/12/billet-un-seul-nom-limours.pdf
 
 ---
 
-## Étape 2 — Le modèle de message dans Brevo
+## Étape 2 — L'automatisation, et le message dedans
 
-C'est ici que le code HTML est collé. **Une seule fois** : l'automatisation
-et la campagne se serviront toutes les deux de ce modèle.
+**Pas besoin de passer par les « Modèles ».** L'e-mail se crée
+directement dans l'automatisation, et c'est effectivement plus simple :
+un seul écran au lieu de deux.
 
-1. **Campagnes → Modèles** (parfois « Modèles d'e-mails »)
-2. **Nouveau modèle**
-3. Remplir l'en-tête :
-   - **Nom du modèle** : `Confirmation · Limours 2027`
-     *(ce nom ne sort pas de Brevo, il sert à le retrouver)*
-   - **Objet de l'e-mail** : `Ta place est réservée — Un Seul Nom · Limours`
-   - **Expéditeur** : votre expéditeur vérifié habituel, celui de Tarbes
-4. À l'étape du contenu, choisir **« Importer du code HTML »** ou
-   **« Coller le code HTML »** — surtout **pas** l'éditeur drag & drop
-5. Ouvrir `confirmation-limours-a-coller.html` dans le Bloc-notes
-   (Windows) ou TextEdit (Mac), **tout sélectionner** (`Ctrl+A` / `Cmd+A`),
-   **copier**, **coller** dans Brevo
-6. **Enregistrer**
+### Le plus rapide : dupliquer celle de Tarbes
 
-**Vérifier tout de suite.** Brevo propose un aperçu : la bannière doit
-s'afficher. Si elle est vide, c'est l'étape 1 qui coince.
+Elle est déjà réglée — l'expéditeur, la mise en page, tout. Il n'y a que
+trois choses à changer.
+
+1. **Automatisations** → trouver celle de **Tarbes**
+2. Le menu **⋮** à droite de son nom → **Dupliquer**
+3. Ouvrir la copie, la renommer : `Confirmation · Limours 2027`
+4. **Le point d'entrée** : cliquer sur le premier bloc
+   (*« Un contact est ajouté à une liste »*) et remplacer la liste de
+   Tarbes par **`Un Seul Nom - Limours 2027`**
+5. **L'e-mail** : cliquer sur le bloc *« Envoyer un e-mail »* →
+   **Modifier**. Vous tombez sur le message de Tarbes.
+   - **Objet** : `Ta place est réservée — Un Seul Nom · Limours`
+   - Puis le contenu : chercher **« Code HTML »**, **« Importer du
+     code »** ou l'icône `</>` — **surtout pas** l'éditeur drag & drop
+   - **Tout sélectionner** ce qui s'y trouve, **supprimer**, et coller
+     `confirmation-limours-a-coller.html` à la place
+   - **Enregistrer**
+6. Dans les **réglages** de l'automatisation, cocher
+   **« Autoriser les contacts à entrer plusieurs fois »**
+7. **Activer**
+
+> **Le point 6 n'est pas un détail.** Sans lui, quelqu'un qui n'a jamais
+> reçu sa confirmation et qui se réinscrit ne recevra **toujours** rien :
+> le module le remet bien dans la liste, mais l'automatisation l'ignore
+> parce qu'elle l'a déjà vu passer. **C'est précisément le trou
+> d'Avignon.**
+
+### Si « Dupliquer » n'existe pas
+
+*Créer une automatisation → Créer de zéro*, puis :
+
+1. **Point d'entrée** : « Un contact est ajouté à une liste » →
+   **`Un Seul Nom - Limours 2027`**
+2. **Ajouter une action** : « Envoyer un e-mail » → **Créer un e-mail**
+3. **Objet** : `Ta place est réservée — Un Seul Nom · Limours`.
+   **Expéditeur** : le même que pour Tarbes, il doit être vérifié
+4. À l'étape du contenu, choisir **« Code HTML »** / **« Importer du
+   code »**, et coller `confirmation-limours-a-coller.html`
+5. **Enregistrer**, cocher « Autoriser les contacts à entrer plusieurs
+   fois », **Activer**
 
 > **Les trois champs que Brevo remplit tout seul** — ils sont déjà dans
 > le code, il n'y a rien à faire :
@@ -76,35 +103,7 @@ s'afficher. Si elle est vide, c'est l'étape 1 qui coince.
 
 ---
 
-## Étape 3 — L'automatisation
-
-**Le plus simple : dupliquer celle de Tarbes.** Elle est déjà réglée, il
-n'y a que trois choses à changer.
-
-1. **Automatisations** → trouver celle de **Tarbes**
-2. Le menu **⋮** à droite de son nom → **Dupliquer**
-3. Ouvrir la copie et la renommer : `Confirmation · Limours 2027`
-4. **Changer le point d'entrée** : cliquer sur le premier bloc
-   (*« Un contact est ajouté à une liste »*) et remplacer la liste de
-   Tarbes par **`Un Seul Nom - Limours 2027`**
-5. **Changer l'e-mail** : cliquer sur le bloc *« Envoyer un e-mail »* et
-   choisir le modèle **`Confirmation · Limours 2027`** de l'étape 2
-6. Dans les **réglages** de l'automatisation, cocher
-   **« Autoriser les contacts à entrer plusieurs fois »**
-7. **Activer**
-
-> **Le point 6 n'est pas un détail.** Sans lui, quelqu'un qui n'a jamais
-> reçu sa confirmation et qui se réinscrit ne recevra **toujours** rien :
-> le module le remet bien dans la liste, mais l'automatisation l'ignore
-> parce qu'elle l'a déjà vu passer. **C'est précisément le trou
-> d'Avignon.**
-
-**Si vous ne trouvez pas « Dupliquer »**, créez-la de zéro :
-*Créer une automatisation → Créer de zéro → point d'entrée « Un contact
-est ajouté à une liste » → la liste de Limours → ajouter une action
-« Envoyer un e-mail » → le modèle → Activer.*
-
-### Vérifier qu'elle marche
+## Étape 3 — Vérifier
 
 Réservez **1 place** sur `unseulnom.org/evenement/limours/` avec une
 adresse neuve, par exemple `mr.jacquesbrunet+limours2@gmail.com`.
@@ -133,7 +132,14 @@ personnes.
    > qu'ils attendent, au lieu de leur apprendre une nouvelle qu'ils
    > connaissent déjà.
 3. **Destinataires** : la liste **`Un Seul Nom - Limours 2027`**
-4. **Contenu** : *Utiliser un modèle* → `Confirmation · Limours 2027`
+4. **Contenu** : choisir **« Code HTML »** / **« Importer du code »** et
+   coller `confirmation-limours-a-coller.html` — **le même fichier qu'à
+   l'étape 2**
+
+   > Oui, une seconde fois. Chez Brevo, l'e-mail d'une automatisation et
+   > celui d'une campagne sont deux objets séparés : l'un ne peut pas
+   > se servir de l'autre. Comme c'est le même fichier, c'est juste un
+   > copier-coller de plus — rien à réécrire.
 5. **Envoyer un test** à votre adresse. Ouvrez-le sur téléphone **et** sur
    ordinateur. Cliquez sur le bouton du billet : le PDF doit s'ouvrir.
 6. **Envoyer**
