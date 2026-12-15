@@ -26,10 +26,9 @@
   <div class="usn-menu" id="usn-menu" hidden>
     <div class="usn-menu-liens">
       <a href="https://unseulnom.org/evenement/"><i>01</i><span>Les prochains &eacute;v&eacute;nements</span></a>
-      <a href="https://unseulnom.org/evenement/tarbes/"><i>02</i><span>Tarbes</span></a>
-      <a href="https://unseulnom.org/evenement/limours/"><i>03</i><span>Limours</span></a>
-      <a href="https://unseulnom.org/newsletter/"><i>04</i><span>Actualit&eacute;s</span></a>
-      <a href="https://www.helloasso.com/associations/eglise-protestante-tziganes/formulaires/3" target="_blank" rel="noopener noreferrer"><i>05</i><span>Soutien</span></a>
+      <a href="https://unseulnom.org/evenement/limours/"><i>02</i><span>Limours</span></a>
+      <a href="https://unseulnom.org/newsletter/"><i>03</i><span>Actualit&eacute;s</span></a>
+      <a href="https://www.helloasso.com/associations/eglise-protestante-tziganes/formulaires/3" target="_blank" rel="noopener noreferrer"><i>04</i><span>Soutien</span></a>
     </div>
     <div class="usn-menu-pied">
       <span>Un Seul Nom &mdash; &Eacute;vang&eacute;lisation &amp; gu&eacute;rison</span>
@@ -162,20 +161,26 @@
         <div class="usn-anneau" id="usn-anneau" aria-hidden="true"></div>
 
         <!-- le prochain rendez-vous, cliquable -->
-        <a class="usn-prochain" href="https://unseulnom.org/evenement/tarbes/">
+        <a class="usn-prochain" href="https://unseulnom.org/evenement/limours/">
           <span class="usn-prochain-titre">Prochain &eacute;v&eacute;nement</span>
           <span class="usn-prochain-corps">
             <!-- &#9658; LA CARTE &#8212; le contour du departement, releve sur
                  OpenStreetMap, et le point de la ville. -->
             <svg class="usn-plan" viewBox="0 0 100 100" aria-hidden="true">
               <g>
-                <path d="M13.4 73.0L14.9 80.7L23.8 86.4L25.9 85.2L33.7 96.1L51.2 91.5L57.6 93.7L60.2 98.0L65.1 92.9L72.8 96.0L74.3 94.8L71.9 92.0L73.9 77.0L80.5 78.5L86.6 68.6L84.1 66.3L83.7 60.9L77.6 63.8L78.5 60.2L80.6 60.8L80.5 56.8L71.2 50.9L76.9 42.6L81.2 41.7L79.4 40.1L85.8 33.4L68.8 30.5L67.2 27.8L62.9 29.1L60.5 24.4L51.7 26.2L47.9 20.8L50.5 18.7L46.8 11.4L42.0 11.2L36.9 2.1L32.5 2.0L30.9 8.4L33.1 8.0L36.7 15.8L33.1 16.7L33.0 22.2L37.9 18.6L37.6 26.0L40.3 28.8L34.6 33.1L36.7 36.5L34.3 41.9L32.5 41.5L32.9 46.2L29.2 45.9L27.0 51.3L23.4 52.6L24.4 59.0L18.4 60.5L16.0 65.2L16.9 71.2L13.4 73.0Z" />
-                <circle cx="43.9" cy="40.5" r="3.4" />
+                <!-- L'ESSONNE, ET NON PLUS LES HAUTES-PYRENEES.
+                     Le contour vient du trace officiel du departement,
+                     projete et simplifie de 942 a 47 points : dans une
+                     boite de 100 pixels, les 900 autres ne se voient
+                     pas et pesent dix fois plus lourd. Le point est
+                     Limours, a sa latitude et sa longitude reelles. -->
+                <path d="M46.9 2.0L53.4 5.8L53.8 10.5L58.3 10.9L59.9 6.9L65.4 7.9L65.6 12.9L75.7 14.0L83.1 9.9L86.3 16.9L92.9 18.9L86.8 24.3L87.7 30.1L84.3 30.7L88.0 35.6L82.2 47.0L82.3 67.5L88.4 75.1L80.2 75.9L73.2 82.8L73.7 88.2L68.5 87.9L67.6 92.7L64.0 93.3L60.0 88.5L49.4 95.3L49.5 88.8L44.4 86.2L41.0 92.7L37.3 91.8L38.8 95.3L31.4 93.5L23.0 98.0L14.5 97.4L14.8 75.0L8.4 74.2L10.3 67.4L6.6 61.9L14.8 49.5L9.4 44.0L19.9 44.7L25.5 33.3L19.1 24.7L23.6 19.3L30.3 18.0L30.9 9.5L46.9 2.0Z" />
+                <circle cx="27.3" cy="27.2" r="3.4" />
               </g>
             </svg>
             <span>
-              <span class="usn-prochain-ville">Tarbes</span>
-              <span class="usn-prochain-date">Samedi 12 d&eacute;cembre 2026 &middot; Ch&acirc;teau d'Orleix</span>
+              <span class="usn-prochain-ville">Limours</span>
+              <span class="usn-prochain-date">Samedi 2 janvier 2027 &middot; Essonne (91)</span>
             </span>
           </span>
           <span class="usn-prochain-bouton">R&eacute;serve ta place <i aria-hidden="true">&#8594;</i></span>
@@ -333,7 +338,7 @@
           <figcaption>Madagascar, 14 novembre 2026</figcaption>
           <img src="https://unseulnom.org/wp-content/uploads/2026/10/affichemadagascar.webp" alt="Un Seul Nom, Madagascar" loading="lazy" />
         </figure>
-        <figure class="usn-fr-vue est-avenir" style="width: clamp(165px, 18vw, 285px); --dy: 7vh;" data-usn-affiche="https://unseulnom.org/wp-content/uploads/2026/10/affichetarbes.webp" data-usn-titre="Tarbes 65">
+        <figure class="usn-fr-vue" style="width: clamp(165px, 18vw, 285px); --dy: 7vh;" data-usn-affiche="https://unseulnom.org/wp-content/uploads/2026/10/affichetarbes.webp" data-usn-titre="Tarbes 65">
           <figcaption>Tarbes, 12 d&#233;cembre 2026</figcaption>
           <img src="https://unseulnom.org/wp-content/uploads/2026/10/affichetarbes.webp" alt="Un Seul Nom, Tarbes" loading="lazy" />
         </figure>
@@ -369,10 +374,10 @@
           </svg>
         </div>
 
-        <a class="usn-fr-suite" href="https://unseulnom.org/evenement/tarbes/">
+        <a class="usn-fr-suite" href="https://unseulnom.org/evenement/limours/">
           <span>Et maintenant</span>
-          <strong>Tarbes</strong>
-          <i>Samedi 12 d&eacute;cembre 2026 &mdash; R&eacute;serve ta place</i>
+          <strong>Limours</strong>
+          <i>Samedi 2 janvier 2027 &mdash; R&eacute;serve ta place</i>
         </a>
       </div>
 
@@ -386,7 +391,7 @@
   <div class="usn-rencontre" id="usn-rencontre">
     <div class="usn-wrap">
       <span class="usn-cle">Le prochain rendez-vous</span>
-      <h2>Tarbes &middot; samedi 12 d&eacute;cembre 2026</h2>
+      <h2>Limours &middot; samedi 2 janvier 2027</h2>
 
       <!--
         &#9658; LES DEUX VISAGES &#8212; ils arrivent chacun d'un bord et se
@@ -398,25 +403,6 @@
       <div class="usn-visages">
         <figure class="usn-visage" data-usn-visage="gauche">
           <div class="usn-visage-cadre">
-            <img src="https://unseulnom.org/wp-content/uploads/2026/10/tarbes-jack.webp" alt="Jack Brunet" loading="lazy" onerror="this.parentNode.parentNode.remove()" />
-          </div>
-          <figcaption>
-            <b>Jack Brunet</b>Pr&eacute;dication
-            <a class="usn-insta" href="https://www.instagram.com/jack_brnt/"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="Jack Brunet sur Instagram">
-              <i aria-hidden="true"></i><span>@jack_brnt</span>
-            </a>
-          </figcaption>
-        </figure>
-
-        <div class="usn-entre">
-          <a class="usn-btn usn-btn-degrade" href="https://unseulnom.org/evenement/tarbes/">Le prochain &eacute;v&eacute;nement</a>
-          <a class="usn-btn usn-btn-cadre-clair" href="https://www.helloasso.com/associations/eglise-protestante-tziganes/formulaires/3" target="_blank" rel="noopener noreferrer">Soutiens la mission</a>
-        </div>
-
-        <figure class="usn-visage" data-usn-visage="droite">
-          <div class="usn-visage-cadre">
             <img src="https://unseulnom.org/wp-content/uploads/2026/10/tarbes-chriss.webp" alt="Chriss Campion" loading="lazy" onerror="this.parentNode.parentNode.remove()" />
           </div>
           <figcaption>
@@ -426,6 +412,25 @@
                aria-label="Chriss Campion sur Instagram">
               <i aria-hidden="true"></i><span>@chrisscampion</span>
             </a>
+          </figcaption>
+        </figure>
+
+        <div class="usn-entre">
+          <a class="usn-btn usn-btn-degrade" href="https://unseulnom.org/evenement/limours/">Le prochain &eacute;v&eacute;nement</a>
+          <a class="usn-btn usn-btn-cadre-clair" href="https://www.helloasso.com/associations/eglise-protestante-tziganes/formulaires/3" target="_blank" rel="noopener noreferrer">Soutiens la mission</a>
+        </div>
+
+        <figure class="usn-visage" data-usn-visage="droite">
+          <div class="usn-visage-cadre">
+            <!-- La photo de No&eacute; Mallet n'est pas encore d&eacute;coup&eacute;e.
+                 Tant qu'elle manque, cette carte se retire d'elle-m&ecirc;me
+                 plut&ocirc;t que d'afficher une image cass&eacute;e : il ne reste
+                 qu'un visage, ce qui est dommage mais pas faux. D&eacute;poser
+                 images/limours-noe.webp suffit &agrave; la faire revenir. -->
+            <img src="https://unseulnom.org/wp-content/uploads/2026/11/limours-noe.webp" alt="No&eacute; Mallet" loading="lazy" onerror="this.parentNode.parentNode.remove()" />
+          </div>
+          <figcaption>
+            <b>No&eacute; Mallet</b>Pr&eacute;dication
           </figcaption>
         </figure>
       </div>
@@ -522,12 +527,12 @@
   <div class="usn-defile usn-defile-degrade usn-defile-villes" aria-hidden="true">
     <div class="usn-defile-piste">
       <div class="usn-defile-suite">
-        <b>Tarbes</b> <i>&#10022;</i> <b>Limours</b> <i>&#10022;</i>
-        <b>Marseille</b> <i>&#10022;</i> <b>Bordeaux</b> <i>&#10022;</i>
+        <b>Limours</b> <i>&#10022;</i> <b>Marseille</b> <i>&#10022;</i>
+        <b>Bordeaux</b> <i>&#10022;</i> <b>Toulouse</b> <i>&#10022;</i>
       </div>
       <div class="usn-defile-suite">
-        <b>Tarbes</b> <i>&#10022;</i> <b>Limours</b> <i>&#10022;</i>
-        <b>Marseille</b> <i>&#10022;</i> <b>Bordeaux</b> <i>&#10022;</i>
+        <b>Limours</b> <i>&#10022;</i> <b>Marseille</b> <i>&#10022;</i>
+        <b>Bordeaux</b> <i>&#10022;</i> <b>Toulouse</b> <i>&#10022;</i>
       </div>
     </div>
   </div>
@@ -541,7 +546,7 @@
         <div class="usn-logo-mark usn-logo-blanc usn-footer-mark" role="img" aria-label="Un Seul Nom"></div>
         <div class="usn-footer-liens">
           <a href="https://unseulnom.org/evenement/">Toutes les dates</a>
-          <a href="https://unseulnom.org/evenement/tarbes/">Tarbes</a>
+          <a href="https://unseulnom.org/evenement/limours/">Limours</a>
           <a href="#usn-vision">La vision</a>
           <a href="#usn-eglises">&Eacute;glises</a>
           <a href="https://unseulnom.org/newsletter/">Actualit&eacute;s</a>

@@ -107,7 +107,7 @@ PAGES = {
 # puis evenement/bordeaux...) : les liens « Reserver » des trois pages
 # suivent tout seuls.
 URL_EVENEMENT = "https://unseulnom.org/evenement/"
-URL_VILLE = "https://unseulnom.org/evenement/tarbes/"
+URL_VILLE = "https://unseulnom.org/evenement/limours/"
 
 URL_MEDIAS = "https://unseulnom.org/wp-content/uploads/2026/07"
 URL_2026_04 = "https://unseulnom.org/wp-content/uploads/2026/04"
