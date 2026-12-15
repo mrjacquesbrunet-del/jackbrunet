@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Un Seul Nom - Reservations
  * Description: Reservation de places pour les evenements Un Seul Nom : compteur de places, limite par reservation, liste des inscrits et export CSV. Une ville apres l'autre, sans perdre les inscrits des precedentes.
- * Version:     1.5.3
+ * Version:     1.5.4
  * Author:      Un Seul Nom
  * License:     GPL-2.0-or-later
  *
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class USN_Reservations {
 
-	const VERSION        = '1.5.3';
+	const VERSION        = '1.5.4';
 	const OPT_CAPACITE   = 'usn_capacite';        // Nombre total de places ouvertes (surbooking compris).
 	const OPT_MAX        = 'usn_max_par_personne'; // Limite par reservation.
 	const OPT_OUVERT     = 'usn_inscriptions_ouvertes';
@@ -1787,6 +1787,31 @@ final class USN_Reservations {
 	 * et rien ne partirait jamais. Un attribut deja present renvoie une
 	 * erreur, qu'on ignore : c'est le resultat voulu.
 	 */
+	/**
+	 * Cree dans Brevo les quatre attributs que le module envoie.
+	 *
+	 * ON NE MARQUE « FAIT » QUE SI C'EST FAIT.
+	 *
+	 * La version precedente lancait les quatre creations SANS REGARDER
+	 * LE RESULTAT, puis notait le travail comme accompli. Une seule
+	 * creation ratee — limite de debit, coupure reseau, cle encore
+	 * incomplete — et l'attribut manquait pour toujours : la fonction
+	 * sortait des la premiere ligne a chaque appel suivant.
+	 *
+	 * Ce n'est pas une imperfection, c'est une panne totale et muette.
+	 * Brevo REFUSE un contact qui porte un attribut qu'il ne connait
+	 * pas : la reservation s'enregistre bien dans WordPress, et le
+	 * contact n'arrive jamais dans Brevo. Pas de contact, donc pas
+	 * d'entree dans la liste, donc pas d'automatisation, donc PAS DE
+	 * COURRIEL DE CONFIRMATION. Personne ne voit rien, de bout en bout.
+	 *
+	 * Constate le 15 decembre 2026 sur le compte : NOM et PLACES
+	 * existaient, VILLE et SOURCE non.
+	 *
+	 * On verifie donc aupres de Brevo que les quatre sont la, et on ne
+	 * classe l'affaire que dans ce cas. Sinon on retentera au prochain
+	 * envoi, ce qui ne coute qu'un appel.
+	 */
 	public static function brevo_preparer_attributs() {
 		if ( get_option( self::OPT_BREVO_ATTRS, '' ) === self::VERSION ) {
 			return;
@@ -1795,6 +1820,26 @@ final class USN_Reservations {
 		foreach ( $attributs as $nom => $type ) {
 			self::brevo_appel( 'POST', '/contacts/attributes/normal/' . rawurlencode( $nom ), array( 'type' => $type ) );
 		}
+
+		// La verification, et non le code de retour des creations : un
+		// attribut deja present repond 400, ce qui n'est pas une erreur.
+		// Seule compte la question « sont-ils la, maintenant ? ».
+		$liste = self::brevo_appel( 'GET', '/contacts/attributes' );
+		if ( ! $liste['ok'] || empty( $liste['corps']['attributes'] ) ) {
+			return;
+		}
+		$presents = array();
+		foreach ( $liste['corps']['attributes'] as $a ) {
+			if ( ! empty( $a['name'] ) ) {
+				$presents[] = strtoupper( (string) $a['name'] );
+			}
+		}
+		foreach ( array_keys( $attributs ) as $nom ) {
+			if ( ! in_array( $nom, $presents, true ) ) {
+				return; // Il en manque encore : on retentera.
+			}
+		}
+
 		update_option( self::OPT_BREVO_ATTRS, self::VERSION );
 	}
 
