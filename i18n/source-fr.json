@@ -1925,6 +1925,9 @@
  "0 6px 18px rgba(23,23,22,.08)": [
   "components/bible/BibleReader.tsx:433"
  ],
+ "0; url={0}": [
+  "app/josy/page.tsx:15"
+ ],
  "1 an": [
   "components/bible/BibleReader.tsx:665"
  ],
@@ -19770,6 +19773,13 @@
  "Les lions n'avaient pas faim": [
   "config/chemin/chapitre-daniel.ts:97"
  ],
+ "Les livres de Josy W.Brunet": [
+  "app/josy/page.tsx:12",
+  "app/josy/page.tsx:22"
+ ],
+ "Les livres de Josy W.Brunet, sur la boutique de Jack Brunet.": [
+  "app/josy/page.tsx:13"
+ ],
  "Les longues réunions": [
   "config/chemin/chapitre-jacques.ts:59"
  ],
@@ -31691,6 +31701,9 @@
  "Tu t'arrêtes là": [
   "components/quiz/QuizScreen.tsx:831"
  ],
+ "Tu vas être redirigé(e) vers la boutique.": [
+  "app/josy/page.tsx:23"
+ ],
  "Tu veilles sans relâche pour les autres.": [
   "lib/grades.ts:24"
  ],
@@ -33656,6 +33669,9 @@
  ],
  "Voir les groupes": [
   "components/community/GroupView.tsx:177"
+ ],
+ "Voir les livres de Josy": [
+  "app/josy/page.tsx:25"
  ],
  "Voir les membres de {0}": [
   "components/community/ProfileInfoPills.tsx:49",
