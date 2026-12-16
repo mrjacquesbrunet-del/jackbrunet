@@ -413,11 +413,14 @@
 
 {%- comment -%} Barre d'achat collante (mobile) {%- endcomment -%}
 <div class="sticky-buy" id="sticky-buy">
-  <div>
-    <p class="sb-title">{{ product.title | truncate: 34 }}</p>
-    <p class="sb-price"><b>{{ v.price | money }}</b></p>
+  <div class="sb-produit">
+    {%- if product.featured_image -%}<img class="sb-img" src="{{ product.featured_image | image_url: width: 120 }}" alt="" width="40" height="56">{%- endif -%}
+    <div class="sb-texte">
+      <p class="sb-title">{{ product.title }}</p>
+      <p class="sb-price"><b>{{ v.price | money }}</b></p>
+    </div>
   </div>
-  <button type="submit" form="buy-form" class="btn" {% unless v.available %}disabled{% endunless %}>{{ cta | truncate: 26 }}</button>
+  <button type="submit" form="buy-form" class="btn" {% unless v.available %}disabled{% endunless %}>{{ cta }}</button>
 </div>
 
 <script>

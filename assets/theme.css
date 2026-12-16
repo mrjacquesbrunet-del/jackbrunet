@@ -290,7 +290,7 @@ h1, h2, h3 { font-weight: 900; letter-spacing: -0.01em; line-height: 1.05; margi
 /* ---------- Corps de la fiche produit — clair, lecture facile ---------- */
 .wrap.narrow { max-width: 720px; }
 .center { text-align: center; }
-.p-section { padding: 56px 0; background: var(--ivory); }   /* plus de blocs blancs : toute la page est crème */
+.p-section { padding: 48px 0; background: var(--ivory); }   /* plus de blocs blancs : toute la page est crème */
 .p-section--alt { background: var(--ivory); }
 /* Deux blocs crème qui se suivent : pas de double marge */
 .p-section:not(.p-proof):not(.p-avis):not(.p-final) + .p-section:not(.p-proof):not(.p-avis):not(.p-final) { padding-top: 0; }
@@ -425,13 +425,17 @@ h1, h2, h3 { font-weight: 900; letter-spacing: -0.01em; line-height: 1.05; margi
 .sticky-buy {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+  padding: 10px max(18px, calc((100% - 1100px) / 2)) calc(10px + env(safe-area-inset-bottom));   /* contenu centré sur grand écran */
   background: rgba(20, 22, 14, 0.96); backdrop-filter: blur(12px);
   border-top: 1px solid var(--border-d); color: var(--cream);
   transform: translateY(110%); transition: transform 0.25s ease;
 }
 .sticky-buy.show { transform: translateY(0); }
-.sticky-buy .sb-title { margin: 0; font-size: 13px; font-weight: 700; }
+.sticky-buy .sb-produit { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.sticky-buy .sb-img { width: 40px; height: 56px; object-fit: contain; flex: none; }
+.sticky-buy .sb-texte { min-width: 0; }
+.sticky-buy .sb-title { margin: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 520px) { .sticky-buy .sb-img { display: none; } .sticky-buy .sb-title { font-size: 13px; } .sticky-buy .btn { padding: 11px 16px !important; font-size: 13px !important; } }
 .sticky-buy .sb-price { margin: 2px 0 0; font-size: 14px; }
 .sticky-buy .sb-price s { color: var(--cream-40); font-size: 12px; }
 .sticky-buy .sb-price b { color: var(--lime); }
