@@ -19,64 +19,100 @@
   var src = document.getElementById('ad-source'), box = document.getElementById('avis-defilants');
   if (!src || !box || !src.content) return;
   var vus = {}, avis = [];
-  src.content.querySelectorAll('.jdgm-rev').forEach(function (r) {
-    var id = r.getAttribute('data-review-id') || Math.random();
-    if (vus[id]) return; vus[id] = 1;
-    var corps = r.querySelector('.jdgm-rev__body');
-    var texte = corps ? corps.innerText || corps.textContent : '';
-    texte = (texte || '').replace(/\s+/g, ' ').trim();
-    if (!texte) return;
-    var note = parseInt((r.querySelector('.jdgm-rev__rating') || {}).getAttribute ? r.querySelector('.jdgm-rev__rating').getAttribute('data-score') : '5', 10) || 5;
-    var auteur = ((r.querySelector('.jdgm-rev__author') || {}).textContent || '').trim();
-    var titre = ((r.querySelector('.jdgm-rev__title') || {}).textContent || '').trim();
-    var t = r.querySelector('.jdgm-rev__timestamp');
-    var date = t ? new Date(t.getAttribute('datetime')) : null;
-    var produit = (r.getAttribute('data-product-title') || '').replace(/\s*\(.*\)\s*$/, '');
-    avis.push({ note: note, auteur: auteur && auteur !== 'Anonyme' ? auteur : 'Lecteur vérifié', titre: titre, texte: texte, date: date, produit: produit, verifie: r.getAttribute('data-verified-buyer') === 'true' });
-  });
-  if (!avis.length) return;
-  avis.sort(function (a, b) { return (b.note - a.note) || ((b.date || 0) - (a.date || 0)); });
+  var piste = document.getElementById('ad-piste'), points = document.getElementById('ad-points');
+  var nav = box.querySelector('.ad-nav');
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
   var etoile = function (on) { return '<svg viewBox="0 0 24 24" class="' + (on ? 'on' : '') + '"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"/></svg>'; };
-  var piste = document.getElementById('ad-piste'), points = document.getElementById('ad-points');
-  piste.innerHTML = avis.map(function (a, i) {
-    var e = ''; for (var k = 1; k <= 5; k++) e += etoile(k <= a.note);
-    var mois = a.date && !isNaN(a.date) ? a.date.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) : '';
-    return '<figure class="ad-carte" role="group" aria-label="Avis ' + (i + 1) + ' sur ' + avis.length + '">' +
-      '<div class="ad-etoiles" aria-label="' + a.note + ' sur 5">' + e + '</div>' +
-      (a.titre ? '<p class="ad-titre">' + esc(a.titre) + '</p>' : '') +
-      '<blockquote class="ad-texte">« ' + esc(a.texte) + ' »</blockquote>' +
-      '<figcaption class="ad-qui"><span class="ad-initiale">' + esc(a.auteur.charAt(0).toUpperCase()) + '</span><span><b>' + esc(a.auteur) + '</b>' +
-      (a.verifie ? '<span class="ad-verifie"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Achat vérifié</span>' : '') +
-      '<small>' + esc([a.produit, mois].filter(Boolean).join(' · ')) + '</small></span></figcaption></figure>';
-  }).join('');
-  box.hidden = false;
-  var section = box.closest('.p-avis'); if (section) section.classList.add('a-des-avis');
-  var n = avis.length, actuel = 0, minuteur = null, pause = false;
-  var nav = box.querySelector('.ad-nav'); if (n < 2) nav.hidden = true;
-  points.innerHTML = avis.map(function (_, i) { return '<button type="button" aria-label="Voir l\'avis ' + (i + 1) + '"></button>'; }).join('');
+  /* Lit les avis (.jdgm-rev) d'une zone : copie enregistrée dans la page, ou bloc affiché par Judge.me
+     (qui peut contenir des avis plus récents et les avis laissés « sur la boutique »). */
+  function lire(zone) {
+    var neufs = 0;
+    zone.querySelectorAll('.jdgm-rev').forEach(function (r) {
+      var corps = r.querySelector('.jdgm-rev__body');
+      var texte = ((corps && (corps.innerText || corps.textContent)) || '').replace(/\s+/g, ' ').trim();
+      if (!texte) return;
+      var auteur = ((r.querySelector('.jdgm-rev__author') || {}).textContent || '').trim();
+      var id = r.getAttribute('data-review-id') || (auteur + '|' + texte.slice(0, 60));
+      if (vus[id]) return; vus[id] = 1;
+      var noteEl = r.querySelector('[data-score]');
+      var note = parseInt(noteEl ? noteEl.getAttribute('data-score') : '5', 10) || 5;
+      var titre = ((r.querySelector('.jdgm-rev__title') || {}).textContent || '').trim();
+      var t = r.querySelector('.jdgm-rev__timestamp');
+      var date = t && t.getAttribute('datetime') ? new Date(t.getAttribute('datetime')) : null;
+      var produit = (r.getAttribute('data-product-title') || '').replace(/\s*\(.*\)\s*$/, '') || 'RHEMA';
+      avis.push({ note: note, auteur: auteur && auteur !== 'Anonyme' ? auteur : 'Lecteur vérifié', titre: titre, texte: texte, date: date, produit: produit, verifie: r.getAttribute('data-verified-buyer') === 'true' });
+      neufs++;
+    });
+    return neufs;
+  }
+  var actuel = 0, minuteur = null, pause = false;
+  function marquer() { Array.prototype.forEach.call(points.children, function (p, k) { p.classList.toggle('on', k === actuel); }); }
   function aller(i, sansDefil) {
+    var n = avis.length; if (!n) return;
     actuel = (i + n) % n;
     var carte = piste.children[actuel];
     piste.scrollTo({ left: carte.offsetLeft - piste.offsetLeft, behavior: sansDefil ? 'auto' : 'smooth' });
-    Array.prototype.forEach.call(points.children, function (p, k) { p.classList.toggle('on', k === actuel); });
+    marquer();
   }
   function relancer() {
     clearInterval(minuteur);
-    if (n < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (avis.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     minuteur = setInterval(function () { if (!pause && !document.hidden) aller(actuel + 1); }, 6500);
   }
+  function afficher() {
+    if (!avis.length) return;
+    avis.sort(function (a, b) { return (b.note - a.note) || ((b.date || 0) - (a.date || 0)); });
+    piste.innerHTML = avis.map(function (a, i) {
+      var e = ''; for (var k = 1; k <= 5; k++) e += etoile(k <= a.note);
+      var mois = a.date && !isNaN(a.date) ? a.date.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) : '';
+      return '<figure class="ad-carte" role="group" aria-label="Avis ' + (i + 1) + ' sur ' + avis.length + '">' +
+        '<div class="ad-etoiles" aria-label="' + a.note + ' sur 5">' + e + '</div>' +
+        (a.titre ? '<p class="ad-titre">' + esc(a.titre) + '</p>' : '') +
+        '<blockquote class="ad-texte">« ' + esc(a.texte) + ' »</blockquote>' +
+        '<figcaption class="ad-qui"><span class="ad-initiale">' + esc(a.auteur.charAt(0).toUpperCase()) + '</span><span><b>' + esc(a.auteur) + '</b>' +
+        (a.verifie ? '<span class="ad-verifie"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Achat vérifié</span>' : '') +
+        '<small>' + esc([a.produit, mois].filter(Boolean).join(' · ')) + '</small></span></figcaption></figure>';
+    }).join('');
+    points.innerHTML = avis.map(function (_, i) { return '<button type="button" aria-label="Voir l\'avis ' + (i + 1) + '"></button>'; }).join('');
+    nav.hidden = avis.length < 2;
+    box.hidden = false;
+    var section = box.closest('.p-avis'); if (section) section.classList.add('a-des-avis');
+    aller(Math.min(actuel, avis.length - 1), true); relancer();
+  }
+  lire(src.content); afficher();
   document.getElementById('ad-prec').addEventListener('click', function () { aller(actuel - 1); relancer(); });
   document.getElementById('ad-suiv').addEventListener('click', function () { aller(actuel + 1); relancer(); });
   points.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; aller(Array.prototype.indexOf.call(points.children, b)); relancer(); });
   box.addEventListener('mouseenter', function () { pause = true; });
   box.addEventListener('mouseleave', function () { pause = false; });
-  var tempo; piste.addEventListener('scroll', function () {   /* glisser du doigt : suivre la carte visible */
+  var tempo; piste.addEventListener('scroll', function () {
     clearTimeout(tempo); tempo = setTimeout(function () {
+      if (!piste.children.length) return;
       var i = Math.round(piste.scrollLeft / Math.max(1, piste.children[0].offsetWidth + 16));
-      if (i !== actuel && i < n) { actuel = i; Array.prototype.forEach.call(points.children, function (p, k) { p.classList.toggle('on', k === actuel); }); relancer(); }
+      if (i !== actuel && i < avis.length) { actuel = i; marquer(); relancer(); }
     }, 120);
   }, { passive: true });
-  aller(0, true); relancer();
+  /* Quand Judge.me affiche ses blocs dans la page (avis produits, avis boutique, page « tous les avis »),
+     on ajoute au carrousel les avis qu'il n'avait pas encore. */
+  var attente;
+  function recolter() {
+    clearTimeout(attente);
+    attente = setTimeout(function () {
+      var n = 0;
+      document.querySelectorAll('.jdgm-widget, .jdgm-all-reviews-page, .jdgm-all-reviews-widget, [class*="jdgm-store-reviews"]').forEach(function (z) {
+        if (!box.contains(z)) n += lire(z);
+      });
+      if (n) afficher();
+    }, 400);
+  }
+  if ('MutationObserver' in window) {
+    new MutationObserver(function (muts) {
+      for (var k = 0; k < muts.length; k++) {
+        var cible = muts[k].target;
+        if (cible.nodeType === 1 && !box.contains(cible) && (cible.closest('[class*="jdgm"]') || (cible.querySelector && cible.querySelector('.jdgm-rev')))) { recolter(); return; }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  window.addEventListener('load', recolter);
 })();
 </script>
