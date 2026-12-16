@@ -744,6 +744,12 @@ html.ap-ouvert { overflow: hidden; }
 .avis-tous summary svg { transition: transform .2s; }
 .avis-tous[open] summary svg { transform: rotate(180deg); }
 .avis-tous[open] summary { margin-bottom: 8px; }
+/* Résumé Judge.me (note · histogramme · bouton) : colonnes qui passent les unes sous les autres si la place manque */
+.p-avis .jdgm-rev-widg__header { display: flex !important; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
+.p-avis .jdgm-rev-widg__header > * { flex: 1 1 220px; width: auto !important; max-width: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+.p-avis .jdgm-rev-widg__header > .jdgm-rev-widg__title { display: none !important; }
+.p-avis .jdgm-rev-widg__header > .jdgm-form-wrapper { flex-basis: 100%; }
+.p-avis .jdgm-write-rev-link { white-space: nowrap; }
 /* Histogramme Judge.me : étoiles, barre et nombre toujours sur une seule ligne */
 .p-avis .jdgm-histogram { width: 100% !important; max-width: 340px; }
 .p-avis .jdgm-histogram__row { display: flex !important; align-items: center !important; gap: 10px; white-space: nowrap; margin: 4px 0 !important; }
