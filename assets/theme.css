@@ -592,3 +592,4 @@ input:focus, textarea:focus { outline: 2px solid rgba(92, 107, 0, 0.45); border-
 .p-desc p { margin: 0 0 14px; }
 .p-desc ul, .p-desc ol { padding-left: 22px; margin: 0 0 14px; }
 .p-section .josy-tout .btn--ghost { color: var(--ink); border-color: var(--border-l); }
+.josy-photo--fiche { width: min(360px, 100%); margin: 0 0 26px; }
