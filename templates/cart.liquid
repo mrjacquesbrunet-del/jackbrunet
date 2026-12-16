@@ -111,7 +111,8 @@
         <button type="submit" name="checkout" class="btn btn--big">Passer au paiement</button>
         <button type="submit" name="update" class="btn btn--ghost js-cache">Mettre à jour le panier</button>
       </div>
-      <p class="cart-note">{% if cart.requires_shipping and settings.livraison_texte != blank %}{{ settings.livraison_texte | escape }}. {% endif %}Taxes incluses, livraison calculée au paiement.</p>
+      {%- assign seuil_note = settings.livraison_offerte_des | default: 0 | times: 100 -%}
+      <p class="cart-note">{% if cart.requires_shipping %}{% if seuil_note > 0 and cart.total_price >= seuil_note %}Livraison offerte en France, en 3 à 5 jours ouvrés. {% elsif settings.livraison_texte != blank %}{{ settings.livraison_texte | escape }}{% if seuil_note > 0 %}, offerte dès {{ settings.livraison_offerte_des }}&nbsp;€{% endif %}. {% endif %}{% endif %}Taxes incluses, frais d'envoi confirmés au paiement.</p>
     </form>
   {%- endif -%}
 </div>

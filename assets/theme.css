@@ -786,3 +786,16 @@ html.ap-ouvert { overflow: hidden; }
 /* Points du carrousel : zone de clic plus grande (le point reste petit) */
 .ad-points { gap: 0; }
 .ad-points button { box-sizing: content-box; padding: 12px 5px; background-clip: content-box; }
+
+/* Audit parcours d'achat : cibles tactiles plus confortables */
+.line .l-remove { display: inline-block; padding: 8px 0 4px; font-size: 13px; }
+.foot-nav a { display: inline-block; padding: 8px 2px; }
+/* Page de Josy : sur ordinateur, photo à côté du texte pour que ses livres apparaissent sans faire défiler */
+@media (min-width: 900px) {
+  .josy-page .head { display: grid; grid-template-columns: 340px 1fr; grid-template-areas: "photo sur" "photo titre" "photo texte"; column-gap: 40px; align-items: end; text-align: left; max-width: 920px; margin: 0 auto 36px; }
+  .josy-page .head .eyebrow { grid-area: sur; margin: 0; }
+  .josy-page .head h1 { grid-area: titre; margin-top: 8px; }
+  .josy-page .head .josy-photo { grid-area: photo; width: 340px; margin: 0; align-self: center; }
+  .josy-page .head .sub-note { grid-area: texte; margin: 14px 0 0; max-width: none; align-self: start; }
+  .josy-page { padding-top: 44px; }
+}
