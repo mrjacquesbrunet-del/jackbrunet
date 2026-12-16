@@ -9,7 +9,7 @@
         <img class="josy-photo" src="{{ collection.image | image_url: width: 360 }}" alt="Josy W.Brunet" width="180" height="180">
       {%- endif -%}
       <div class="sub-note">
-        {%- if collection.description != blank -%}{{ collection.description }}{%- else -%}{{ settings.josy_presentation | default: "Josy est mon épouse. C'est elle qui a écrit la préface de RHEMA, et elle écrit elle aussi pour nourrir la foi, des plus petits aux plus grands. Je te recommande ses livres de tout cœur. Jack" }}{%- endif -%}
+        {%- if collection.description != blank -%}{{ collection.description }}{%- else -%}{{ settings.josy_presentation | default: "Josy est mon épouse, et c'est elle qui signe la préface de RHEMA. Passionnée par les prophéties bibliques, elle étudie le livre de l'Apocalypse depuis 2017. Elle a aussi écrit plusieurs livres pour les enfants. Je te recommande ses livres de tout cœur. Jack" }}{%- endif -%}
       </div>
     </div>
     <div class="grid">
