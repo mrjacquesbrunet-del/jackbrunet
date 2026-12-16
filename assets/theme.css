@@ -292,6 +292,8 @@ h1, h2, h3 { font-weight: 900; letter-spacing: -0.01em; line-height: 1.05; margi
 .center { text-align: center; }
 .p-section { padding: 56px 0; background: var(--ivory); }   /* plus de blocs blancs : toute la page est crème */
 .p-section--alt { background: var(--ivory); }
+/* Deux blocs crème qui se suivent : pas de double marge */
+.p-section:not(.p-proof):not(.p-avis):not(.p-final) + .p-section:not(.p-proof):not(.p-avis):not(.p-final) { padding-top: 0; }
 .p-section .eyebrow { display: block; margin-bottom: 18px; }
 .p-h2 { font-size: clamp(24px, 4.5vw, 34px); }
 .p-lead { margin-top: 18px; color: var(--ink-70); font-size: 15px; }
@@ -584,13 +586,15 @@ input:focus, textarea:focus { outline: 2px solid rgba(92, 107, 0, 0.45); border-
 .p-avis .jdgm-widget { margin-top: 22px;
   --jdgm-primary-color: var(--lime); --jdgm-secondary-color: var(--lime-soft); --jdgm-star-color: var(--lime);
   --jdgm-write-review-text-color: var(--night); --jdgm-write-review-bg-color: var(--lime); --jdgm-paginate-color: var(--lime); }
+html:root { --jdgm-primary-color: #CAF000; --jdgm-star-color: #CAF000; --jdgm-secondary-color: rgba(202, 240, 0, 0.12); --jdgm-write-review-bg-color: #CAF000; --jdgm-write-review-text-color: #0A0B07; --jdgm-paginate-color: #CAF000; }
 /* Aucun bloc blanc : tout ce que Judge.me dessine devient transparent sur le fond sombre */
 .p-avis .jdgm-widget, .p-avis .jdgm-rev-widg, .p-avis .jdgm-rev-widg__header, .p-avis .jdgm-rev-widg__body, .p-avis .jdgm-rev-widg__reviews,
 .p-avis .jdgm-rev-widg__summary, .p-avis .jdgm-histogram, .p-avis .jdgm-widget-actions-wrapper, .p-avis .jdgm-rev-widg__sort-wrapper,
 .p-avis .jdgm-paginate, .p-avis .jdgm-form-wrapper, .p-avis .jdgm-rev__content, .p-avis .jdgm-rev__header, .p-avis .jdgm-row-actions,
 .p-avis .jdgm-row-media, .p-avis .jdgm-row-stars { background: transparent !important; box-shadow: none !important; }
-.p-avis .jdgm-rev-widg { padding: 0 !important; border: 0 !important; color: var(--cream) !important; font-family: inherit !important; text-align: left; }
-.p-avis .jdgm-rev-widg * { color: inherit; border-color: var(--border-d) !important; font-family: inherit !important; }
+.p-avis .jdgm-rev-widg { padding: 0 !important; border: 0 !important; color: var(--cream) !important; text-align: left; }
+.p-avis .jdgm-rev-widg * { border-color: var(--border-d) !important; }
+.p-avis .jdgm-rev__title, .p-avis .jdgm-rev__body, .p-avis .jdgm-rev__author, .p-avis .jdgm-rev-widg__summary-text, .p-avis .jdgm-write-rev-link { font-family: inherit !important; }
 .p-avis .jdgm-rev-widg__title { display: none !important; }
 /* Résumé : note moyenne + histogramme + bouton, sur une carte sombre */
 .p-avis .jdgm-rev-widg__header { display: block; background: var(--night-2) !important; border: 1px solid var(--border-d) !important; border-radius: var(--radius); padding: 22px 24px !important; margin: 0 0 18px !important; }
