@@ -1,0 +1,28 @@
+{%- comment -%}
+  Avis laissés « sur la boutique » dans Judge.me (Judge.me ne les met pas dans les pages produits).
+  Ils sont saisis dans Personnaliser → Paramètres du thème → « Avis laissés sur la boutique »,
+  un par ligne : Nom | note | date AAAA-MM-JJ | texte.
+  mode 'html' : les écrit comme des avis Judge.me (lus par le carrousel) ;
+  mode 'compte' : écrit « nombre;somme des notes » (pour la note des lecteurs).
+{%- endcomment -%}
+{%- assign lignes_ab = settings.avis_boutique | newline_to_br | split: '<br />' -%}
+{%- assign n_ab = 0 -%}{%- assign somme_ab = 0 -%}
+{%- for l in lignes_ab -%}
+  {%- assign champs = l | strip | split: '|' -%}
+  {%- if champs.size >= 4 -%}
+    {%- assign nom_ab = champs[0] | strip -%}
+    {%- assign note_ab = champs[1] | strip | plus: 0 -%}
+    {%- if note_ab < 1 or note_ab > 5 -%}{%- assign note_ab = 5 -%}{%- endif -%}
+    {%- assign date_ab = champs[2] | strip -%}
+    {%- assign texte_ab = '' -%}
+    {%- for c in champs offset: 3 -%}{%- assign texte_ab = texte_ab | append: c | append: '|' -%}{%- endfor -%}
+    {%- assign texte_ab = texte_ab | remove_last: '|' | strip -%}
+    {%- if texte_ab != blank -%}
+      {%- assign n_ab = n_ab | plus: 1 -%}{%- assign somme_ab = somme_ab | plus: note_ab -%}
+      {%- if mode == 'html' -%}
+<div class='jdgm-rev' data-review-id='boutique-{{ nom_ab | handleize }}-{{ date_ab | handleize }}' data-verified-buyer='true' data-product-title='RHEMA'><span class='jdgm-rev__rating' data-score='{{ note_ab }}'></span><time class='jdgm-rev__timestamp' datetime='{{ date_ab | escape }}T12:00:00Z'></time><span class='jdgm-rev__author'>{{ nom_ab | escape }}</span><div class='jdgm-rev__body'><p>{{ texte_ab | escape }}</p></div></div>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if mode == 'compte' -%}{{ n_ab }};{{ somme_ab }}{%- endif -%}

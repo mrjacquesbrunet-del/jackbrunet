@@ -27,6 +27,16 @@
     endif
   endfor
 -%}
+{%- capture compte_ab -%}{%- render 'avis-boutique', mode: 'compte' -%}{%- endcapture -%}
+{%- liquid
+  assign parts_ab = compte_ab | strip | split: ';'
+  assign n_ab = parts_ab[0] | plus: 0
+  if n_ab > 0
+    assign total = total | plus: n_ab
+    assign s_ab = parts_ab[1] | times: 1.0
+    assign somme = somme | plus: s_ab
+  endif
+-%}
 {%- if total > 0 -%}
   {%- liquid
     assign note = somme | divided_by: total | round: 1

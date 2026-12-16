@@ -61,6 +61,12 @@
         "default": true
       },
       {
+        "type": "textarea",
+        "id": "avis_boutique",
+        "label": "Avis laissés sur la boutique (ajoutés au carrousel RHEMA)",
+        "info": "Un avis par ligne : Nom | note sur 5 | date AAAA-MM-JJ | texte de l'avis. Exemple : Marie D. | 5 | 2026-12-20 | Un livre qui m'accompagne chaque matin."
+      },
+      {
         "type": "text",
         "id": "annonce_texte",
         "label": "Texte de la barre d'annonce (en haut du site)",
