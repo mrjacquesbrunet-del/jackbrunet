@@ -319,6 +319,40 @@
   </div>
 </section>
 
+{%- comment -%}
+  ÉCRAN 8 — À découvrir aussi : les livres de Josy (sur les fiches produit seulement, pas sur l'accueil
+  qui a déjà sa propre section). Collection « livres-josy » si elle existe, sinon tout produit hors RHEMA.
+{%- endcomment -%}
+{%- if template.name == 'product' -%}
+  {%- assign josy_d = collections['livres-josy'] -%}
+  {%- assign source_d = josy_d.products -%}
+  {%- if josy_d.products.size == 0 -%}{%- assign source_d = collections.all.products -%}{%- endif -%}
+  {%- capture cartes_d -%}
+    {%- assign n_d = 0 -%}
+    {%- for jp in source_d -%}
+      {%- if n_d < 3 and jp.available -%}
+        {%- unless jp.handle contains 'rhema' -%}
+          {%- render 'product-card', product: jp -%}
+          {%- assign n_d = n_d | plus: 1 -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if cartes_d != blank -%}
+<section class="p-section p-decouvrir">
+  <div class="wrap">
+    <div class="decouvrir-tete">
+      <p class="eyebrow">À découvrir aussi</p>
+      <h2 class="p-h2">Les livres de Josy W.Brunet</h2>
+      <p class="decouvrir-note">Mon épouse, à mes côtés dans le ministère : une étude du livre de Daniel pour comprendre la fin des temps, et des livres pour faire grandir la foi des enfants.</p>
+    </div>
+    <div class="grid decouvrir-grille">{{ cartes_d }}</div>
+    {%- if josy_d.products.size > 0 -%}<p class="josy-tout"><a class="btn btn--ghost" href="{{ josy_d.url }}">Voir tous les livres de Josy</a></p>{%- endif -%}
+  </div>
+</section>
+  {%- endif -%}
+{%- endif -%}
+
 {%- comment -%} ÉCRAN 9 — Réduction du risque {%- endcomment -%}
 <section class="p-section">
   <div class="wrap narrow">

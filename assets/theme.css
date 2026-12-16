@@ -577,10 +577,64 @@ input:focus, textarea:focus { outline: 2px solid rgba(92, 107, 0, 0.45); border-
 .p-etoiles { margin: 6px 0 2px; min-height: 0; }
 .p-etoiles:empty { display: none; }
 .product-hero .p-etoiles, .product-hero .p-etoiles a { color: var(--cream-60); }
-.p-avis .jdgm-widget { margin-top: 18px; }
+/* Le bloc d'avis prolonge la bande sombre « RHEMA en quelques chiffres » : même fond, mêmes couleurs que la page. */
+.p-avis { background: var(--night); color: var(--cream); padding-top: 8px; border-top: 1px solid var(--border-d); }
+.p-avis .eyebrow { color: var(--lime); }
+.p-avis .p-h2 { color: var(--cream); }
+.p-avis .jdgm-widget { margin-top: 22px;
+  --jdgm-primary-color: var(--lime); --jdgm-secondary-color: var(--lime-soft); --jdgm-star-color: var(--lime);
+  --jdgm-write-review-text-color: var(--night); --jdgm-write-review-bg-color: var(--lime); --jdgm-paginate-color: var(--lime); }
+/* Aucun bloc blanc : tout ce que Judge.me dessine devient transparent sur le fond sombre */
+.p-avis .jdgm-widget, .p-avis .jdgm-rev-widg, .p-avis .jdgm-rev-widg__header, .p-avis .jdgm-rev-widg__body, .p-avis .jdgm-rev-widg__reviews,
+.p-avis .jdgm-rev-widg__summary, .p-avis .jdgm-histogram, .p-avis .jdgm-widget-actions-wrapper, .p-avis .jdgm-rev-widg__sort-wrapper,
+.p-avis .jdgm-paginate, .p-avis .jdgm-form-wrapper, .p-avis .jdgm-rev__content, .p-avis .jdgm-rev__header, .p-avis .jdgm-row-actions,
+.p-avis .jdgm-row-media, .p-avis .jdgm-row-stars { background: transparent !important; box-shadow: none !important; }
+.p-avis .jdgm-rev-widg { padding: 0 !important; border: 0 !important; color: var(--cream) !important; font-family: inherit !important; text-align: left; }
+.p-avis .jdgm-rev-widg * { color: inherit; border-color: var(--border-d) !important; font-family: inherit !important; }
+.p-avis .jdgm-rev-widg__title { display: none !important; }
+/* Résumé : note moyenne + histogramme + bouton, sur une carte sombre */
+.p-avis .jdgm-rev-widg__header { display: block; background: var(--night-2) !important; border: 1px solid var(--border-d) !important; border-radius: var(--radius); padding: 22px 24px !important; margin: 0 0 18px !important; }
+.p-avis .jdgm-rev-widg__summary-text, .p-avis .jdgm-histogram__percentage, .p-avis .jdgm-histogram__frequency { color: var(--cream-60) !important; }
+.p-avis .jdgm-histogram__bar { background: rgba(243, 243, 237, 0.1) !important; border-radius: 99px; }
+.p-avis .jdgm-histogram__bar-content { background-color: var(--lime) !important; border-radius: 99px; }
+.p-avis .jdgm-star, .p-avis .jdgm-star:before { color: var(--lime) !important; }
+/* Bouton « Écrire un avis » : comme les boutons du site */
+.p-avis .jdgm-write-rev-link, .p-avis .jdgm-btn, .p-avis .jdgm-submit-rev { background: var(--lime) !important; color: var(--night) !important; border: 0 !important; border-radius: 999px !important; font-weight: 800 !important; padding: 12px 22px !important; text-decoration: none !important; opacity: 1 !important; }
+.p-avis .jdgm-write-rev-link:hover, .p-avis .jdgm-btn:hover { filter: brightness(1.06); }
+/* Chaque avis : une carte sombre arrondie */
+.p-avis .jdgm-rev { background: var(--night-2) !important; border: 1px solid var(--border-d) !important; border-radius: var(--radius); padding: 22px 24px !important; margin: 0 0 14px !important; }
+.p-avis .jdgm-rev__author, .p-avis .jdgm-rev__title { color: var(--cream) !important; font-weight: 800; }
+.p-avis .jdgm-rev__title { font-size: 17px; margin-top: 10px !important; }
+.p-avis .jdgm-rev__body, .p-avis .jdgm-rev__body p { color: rgba(243, 243, 237, 0.86) !important; line-height: 1.6 !important; }
+.p-avis .jdgm-rev__timestamp, .p-avis .jdgm-rev__location, .p-avis .jdgm-rev__votes, .p-avis .jdgm-rev__actions { color: var(--cream-40) !important; }
+.p-avis .jdgm-rev__icon { background: var(--lime-soft) !important; color: var(--lime) !important; border: 0 !important; }
+.p-avis .jdgm-rev__icon:after, .p-avis .jdgm-rev__buyer-badge { background-color: var(--lime) !important; color: var(--night) !important; }
+.p-avis .jdgm-rev__reply { background: rgba(243, 243, 237, 0.05) !important; border-left: 2px solid var(--lime) !important; border-radius: 12px; }
+.p-avis .jdgm-paginate__page, .p-avis .jdgm-paginate a, .p-avis a { color: var(--lime) !important; }
+.p-avis .jdgm-write-rev-link, .p-avis .jdgm-btn { color: var(--night) !important; }
+/* Formulaire « Écrire un avis » lisible sur fond sombre */
+.p-avis .jdgm-form input, .p-avis .jdgm-form textarea, .p-avis .jdgm-sort-dropdown { background: var(--night-3) !important; color: var(--cream) !important; border: 1px solid var(--border-d) !important; border-radius: 12px !important; }
+.p-avis .jdgm-form label, .p-avis .jdgm-form__fieldset label { color: var(--cream-60) !important; }
+/* Étoiles sous le titre : vert lime de la charte (au lieu du vert Judge.me), discrètes et bien espacées */
+.p-etoiles { margin: 10px 0 14px !important; }
+.p-etoiles .jdgm-prev-badge { display: inline-flex !important; align-items: center; gap: 10px; }
+.p-etoiles .jdgm-prev-badge__stars { display: inline-flex; gap: 2px; }
+.p-etoiles .jdgm-star, .p-etoiles .jdgm-star:before { color: var(--lime) !important; font-size: 15px !important; }
+.p-etoiles .jdgm-prev-badge__text { color: var(--cream-60) !important; font-size: 14px; font-weight: 600; letter-spacing: .02em; visibility: visible !important; }
+.p-etoiles a, .p-etoiles .jdgm-prev-badge { cursor: pointer; text-decoration: none !important; }
+.p-etoiles:hover .jdgm-prev-badge__text { color: var(--cream) !important; text-decoration: underline !important; text-underline-offset: 3px; }
 .p-avis:has(.jdgm-review-widget:empty) { display: none; }   /* rien tant que Judge.me n'a pas chargé le bloc */
 /* Tant qu'il n'y a aucun avis, on ne montre pas le bloc (pas de titre « Ce qu'en disent les lecteurs » au-dessus d'un bloc vide). */
 .p-avis:has(.jdgm-rev-widg[data-number-of-reviews="0"]) { display: none; }
+
+/* À découvrir aussi : les livres de Josy, en bas des fiches RHEMA */
+.p-decouvrir { background: var(--paper); }
+.decouvrir-tete { text-align: center; max-width: 620px; margin: 0 auto 30px; }
+.decouvrir-tete .eyebrow { display: block; text-align: center; }
+.decouvrir-note { margin: 12px auto 0; font-size: 15px; line-height: 1.6; color: var(--ink-70); }
+.decouvrir-grille { max-width: 900px; margin: 0 auto; }
+.p-decouvrir .btn--ghost { color: var(--ink); border-color: var(--border-l); }
+.p-avis .jdgm-widget-actions-wrapper { margin-top: 18px !important; }
 
 /* ---------- Livres de Josy : page dédiée et fiche simple ---------- */
 .josy-page { padding-top: 56px; }
