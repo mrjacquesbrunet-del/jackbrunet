@@ -1,6 +1,6 @@
 {%- liquid
   assign v = product.selected_or_first_available_variant
-  assign seuil_port = settings.livraison_offerte_des | default: 40
+  assign seuil_port = settings.livraison_offerte_des | default: 0
 
   assign livre_x = all_products['rhema-365-revelations-bibliques-livre']
   assign carnet_x = all_products['carnet-de-meditation-rhema']
@@ -72,7 +72,7 @@
         {%- when 'carnet' -%}
           <li>Une page guidée par jour : verset, rhéma, prières</li>
           <li>92 pages — un an de trésors à relire</li>
-          <li>Assorti au livre RHEMA, sortie le même jour</li>
+          <li>Assorti au livre RHEMA</li>
         {%- when 'ebook' -%}
           <li>Lisible sur téléphone, tablette et liseuse</li>
           <li>Reçu immédiatement par email après l'achat</li>
@@ -108,7 +108,7 @@
       {%- if kind == 'ebook' -%}
         <span>Reçu immédiatement par email, dès le paiement</span>
       {%- else -%}
-        <span>Expédition estimée : à partir du 7 septembre (sortie officielle)</span>
+        {%- if settings.livraison_texte != blank -%}<span>{{ settings.livraison_texte | escape }}</span>{%- endif -%}
         {%- if port_offert -%}<span>Livraison offerte pour ce produit</span>{%- elsif seuil_port > 0 -%}<span>Livraison offerte dès {{ seuil_port }}&nbsp;€ d'achat</span>{%- endif -%}
       {%- endif -%}
       <span>Retour possible 14 jours après réception</span>
@@ -298,7 +298,7 @@
         <div><b>Livraison</b><span>Par email, immédiatement après le paiement — lien de téléchargement.</span></div>
         <div><b>Formats</b><span>Lisible sur téléphone, tablette, ordinateur et liseuse.</span></div>
       {%- else -%}
-        <div><b>Livraison</b><span>Expédition à partir du 7 septembre, numéro de suivi envoyé par email.{% if seuil_port > 0 %} Offerte dès {{ seuil_port }}&nbsp;€ d'achat.{% endif %}</span></div>
+        <div><b>Livraison</b><span>{% if settings.livraison_texte != blank %}{{ settings.livraison_texte | escape }}. {% endif %}Numéro de suivi envoyé par email.{% if seuil_port > 0 %} Offerte dès {{ seuil_port }}&nbsp;€ d'achat.{% endif %}</span></div>
         <div><b>Contenu du colis</b><span>{% if kind == 'pack' %}Le livre RHEMA (740 pages) + le carnet de méditation (92 pages), emballés avec soin.{% elsif kind == 'carnet' %}Le carnet de méditation RHEMA (92 pages), emballé avec soin.{% else %}Le livre RHEMA (740 pages), emballé avec soin.{% endif %}</span></div>
       {%- endif -%}
       <div><b>Retours</b><span>14 jours après réception pour changer d'avis (droit de rétractation).</span></div>
@@ -315,7 +315,7 @@
     <div class="faq">
       <details>
         <summary>Quand vais-je recevoir ma commande ?</summary>
-        <p>{% if kind == 'ebook' %}L'e-book est disponible tout de suite : tu reçois ton lien de téléchargement par email immédiatement après le paiement.{% else %}C'est une précommande : les expéditions commencent le 7 septembre, jour de la sortie officielle. Tu recevras un email avec le suivi dès l'envoi.{% endif %}</p>
+        <p>{% if kind == 'ebook' %}L'e-book est disponible tout de suite : tu reçois ton lien de téléchargement par email immédiatement après le paiement.{% else %}Le livre est disponible : ta commande est préparée puis expédiée, et tu la reçois en 3 à 5 jours ouvrés en France. Tu recevras un email avec le suivi dès l'envoi.{% endif %}</p>
       </details>
       <details>
         <summary>Comment suivre ma commande ?</summary>
@@ -341,7 +341,7 @@
   <div class="wrap narrow center">
     <h2>Prêt(e) à vivre une année<br>qui transforme ?</h2>
     <p class="p-final-price">
-      <b>{{ v.price | money }}</b> · {% if kind == 'ebook' %}Reçu immédiatement par email{% else %}Sortie le 7 septembre · Retour 14 jours{% endif %}
+      <b>{{ v.price | money }}</b> · {% if kind == 'ebook' %}Reçu immédiatement par email{% else %}Disponible maintenant · Retour 14 jours{% endif %}
     </p>
     <button type="submit" form="buy-form" class="btn btn--big p-final-btn" {% unless v.available %}disabled{% endunless %}>{{ cta }}</button>
   </div>

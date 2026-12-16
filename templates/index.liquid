@@ -5,19 +5,14 @@
   <h1>Une révélation.<br><span class="lime">Chaque jour.</span></h1>
   <p class="sub">365 révélations bibliques à méditer, une par jour, pendant un an. Le condensé de six années de partage et de plus de mille vidéos autour de la Parole.</p>
   {%- assign livre_h = all_products['rhema-365-revelations-bibliques-livre'] -%}
-  {%- assign seuil_port = settings.livraison_offerte_des | default: 40 -%}
+  {%- assign seuil_port = settings.livraison_offerte_des | default: 0 -%}
   <p class="hero-offer">{% if livre_h.price %}<strong>{{ livre_h.price | money }}</strong> · {% endif %}740 pages{% if seuil_port > 0 %} · <span class="tag">Livraison offerte dès {{ seuil_port }}&nbsp;€</span>{% endif %}</p>
   <div class="hero-cta">
-    <a class="btn" href="#offres">Précommander</a>
+    <a class="btn" href="#offres">Commander</a>
     <a class="btn btn--ghost" href="https://jackbrunet.com/boutique/">Découvrir le livre</a>
   </div>
   <div class="hero-date">
-    <p class="d-label">Sortie le 7 septembre</p>
-    <div class="countdown" id="cd" data-date="2026-09-07T00:00:00+02:00">
-      <div><b id="cd-j">–</b><span>jours</span></div>
-      <div><b id="cd-h">–</b><span>heures</span></div>
-      <div><b id="cd-m">–</b><span>min</span></div>
-    </div>
+    <p class="d-label">Disponible maintenant · le carnet offert</p>
   </div>
   <img class="hero-cover" src="{{ 'rhema-cover.webp' | asset_url }}" alt="Couverture du livre RHEMA" width="811" height="1261">
 </section>
@@ -25,7 +20,7 @@
 <section class="products" id="offres">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Précommande</p>
+      <p class="eyebrow">Disponible maintenant</p>
       <h2>Choisis ta formule</h2>
     </div>
     <div class="grid">

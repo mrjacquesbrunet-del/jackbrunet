@@ -25,7 +25,21 @@
         "id": "livraison_offerte_des",
         "label": "Livraison offerte dès (€)",
         "info": "Doit correspondre au tarif gratuit réglé dans Paramètres → Expédition. 0 = ne rien afficher.",
-        "default": 40
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "annonce_texte",
+        "label": "Texte de la barre d'annonce (en haut du site)",
+        "info": "Laisser vide pour masquer la barre.",
+        "default": "OFFRE DE NOËL · 1 LIVRE ACHETÉ = LE CARNET OFFERT"
+      },
+      {
+        "type": "text",
+        "id": "livraison_texte",
+        "label": "Phrase sur la livraison (fiches produit et panier)",
+        "info": "Doit correspondre aux tarifs réglés dans Paramètres → Expédition.",
+        "default": "Livraison en France : 10,99 €, en 3 à 5 jours ouvrés"
       }
     ]
   }

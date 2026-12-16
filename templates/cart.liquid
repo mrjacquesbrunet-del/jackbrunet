@@ -28,7 +28,7 @@
         {%- endfor -%}
       </div>
 
-      {%- assign seuil_port = settings.livraison_offerte_des | default: 40 -%}
+      {%- assign seuil_port = settings.livraison_offerte_des | default: 0 -%}
       {%- if seuil_port > 0 and cart.requires_shipping -%}
         {%- assign seuil_cts = seuil_port | times: 100 -%}
         {%- if cart.total_price >= seuil_cts -%}
@@ -45,7 +45,7 @@
         <button type="submit" name="checkout" class="btn btn--big">Passer au paiement</button>
         <button type="submit" name="update" class="btn btn--ghost">Mettre à jour le panier</button>
       </div>
-      <p class="cart-note">Précommande : expédition à partir du 7 septembre. Taxes incluses, livraison calculée au paiement.</p>
+      <p class="cart-note">{% if cart.requires_shipping and settings.livraison_texte != blank %}{{ settings.livraison_texte | escape }}. {% endif %}Taxes incluses, livraison calculée au paiement.</p>
     </form>
   {%- endif -%}
 </div>
