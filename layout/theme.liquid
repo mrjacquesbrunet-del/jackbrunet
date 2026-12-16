@@ -69,10 +69,16 @@
         <a href="{% if pack_p.url != blank %}{{ pack_p.url }}{% else %}/products/pack-rhema-livre-carnet{% endif %}">Le pack livre + carnet</a>
         <a href="{% if ebook_p.url != blank %}{{ ebook_p.url }}{% else %}/products/rhema-e-book-365-revelations-bibliques{% endif %}">L'e-book</a>
         <a href="{{ routes.cart_url }}">Mon panier{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}</a>
+        {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">Mon compte et mes commandes</a>{%- endif -%}
         <a href="https://jackbrunet.com">Le site jackbrunet.com</a>
       </nav>
     </details>
 
+    {%- if shop.customer_accounts_enabled -%}
+    <a class="cart-link acct-link" href="{{ routes.account_url }}" aria-label="Mon compte et mes commandes">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+    </a>
+    {%- endif -%}
     <a class="cart-link" href="{{ routes.cart_url }}" aria-label="Panier">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l1 13H5zM9 7a3 3 0 0 1 6 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
       {% if cart.item_count > 0 %}<span class="cart-count">{{ cart.item_count }}</span>{% endif %}
@@ -84,6 +90,22 @@
   </main>
 
   <footer class="site-footer">
+    {%- comment -%} Inscription e-mail : le contact arrive dans Shopify → Clients, avec son accord marketing. {%- endcomment -%}
+    <div class="foot-news" id="lettre">
+      <p class="foot-news-titre">Reçois les nouveautés et les offres RHEMA</p>
+      {%- form 'customer', class: 'foot-news-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter, boutique">
+        {%- if form.posted_successfully? -%}
+          <p class="foot-news-ok">Merci, ton inscription est bien enregistrée.</p>
+        {%- else -%}
+          <label class="sr-only" for="lettre-email">Ton adresse e-mail</label>
+          <input id="lettre-email" type="email" name="contact[email]" placeholder="Ton adresse e-mail" autocomplete="email" required>
+          <button type="submit" class="btn">Je m'inscris</button>
+          {%- if form.errors -%}<p class="foot-news-err">Cette adresse n'a pas pu être enregistrée. Vérifie-la et réessaie.</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+      <p class="foot-news-note">Pas de spam. Désinscription en un clic.</p>
+    </div>
     <p class="foot-brand">JACK<strong>BRUNET</strong></p>
     <p class="foot-note">RHEMA — 365 révélations bibliques · Préface de Josy W.Brunet</p>
     <nav class="foot-nav">
@@ -93,11 +115,15 @@
     </nav>
     {%- comment -%} Pages légales (exigées par Google Merchant / YouTube Shopping) {%- endcomment -%}
     <nav class="foot-nav">
-      <a href="/policies/refund-policy">Politique de remboursement</a>
-      <a href="/policies/terms-of-sale">Conditions d'utilisation</a>
+      <a href="/policies/shipping-policy">Livraison</a>
+      <a href="/policies/refund-policy">Retours et remboursements</a>
+      <a href="/policies/terms-of-sale">Conditions générales de vente</a>
+      <a href="/policies/terms-of-service">Conditions d'utilisation</a>
       <a href="/policies/privacy-policy">Confidentialité</a>
+      <a href="/policies/legal-notice">Mentions légales</a>
+      <a href="/policies/contact-information">Contact</a>
     </nav>
-    <p class="foot-legal">© {{ 'now' | date: '%Y' }} Jack Brunet. Tous droits réservés.</p>
+    <p class="foot-legal">© {{ 'now' | date: '%Y' }} JB WORKS · Jack Brunet. Tous droits réservés.</p>
   </footer>
 
   <script>

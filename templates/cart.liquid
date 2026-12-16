@@ -28,6 +28,26 @@
         {%- endfor -%}
       </div>
 
+      {%- liquid
+        assign ebook_u = all_products['rhema-e-book-365-revelations-bibliques']
+        assign a_ebook = false
+        for item in cart.items
+          if item.product.handle == ebook_u.handle
+            assign a_ebook = true
+          endif
+        endfor
+      -%}
+      {%- if ebook_u.available and a_ebook == false -%}
+        <div class="cart-plus">
+          {%- if ebook_u.featured_image -%}<img src="{{ ebook_u.featured_image | image_url: width: 140 }}" alt="" loading="lazy">{%- endif -%}
+          <div>
+            <p class="cart-plus-titre">Ajoute l'e-book pour {{ ebook_u.price | money }}</p>
+            <p class="cart-plus-note">Commence à lire dès aujourd'hui, sur ton téléphone, en attendant ton colis.</p>
+          </div>
+          <a class="btn btn--ghost" href="{{ routes.cart_add_url }}?id={{ ebook_u.selected_or_first_available_variant.id }}&quantity=1&return_to={{ routes.cart_url | url_encode }}">Ajouter</a>
+        </div>
+      {%- endif -%}
+
       {%- assign seuil_port = settings.livraison_offerte_des | default: 0 -%}
       {%- if seuil_port > 0 and cart.requires_shipping -%}
         {%- assign seuil_cts = seuil_port | times: 100 -%}
