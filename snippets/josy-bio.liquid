@@ -1,0 +1,17 @@
+{%- comment -%} Biographie de Josy W.Brunet (page de ses livres). Remplaçable dans les paramètres du thème. {%- endcomment -%}
+<section class="p-section p-section--alt josy-bio" id="a-propos">
+  <div class="wrap narrow">
+    <p class="eyebrow">À propos de l'auteure</p>
+    <h2 class="p-h2">Un cœur pour Dieu, une passion pour les enfants</h2>
+    <div class="p-desc">
+      {%- if settings.josy_bio != blank -%}
+        {{ settings.josy_bio }}
+      {%- else -%}
+        <p>Josy est une femme dont le parcours témoigne d'une foi inébranlable et d'une passion pour transmettre l'amour de Dieu aux enfants. Depuis son enfance, elle a appris à marcher dans les pas de Jésus, et cette relation profonde a façonné chaque étape de sa vie.</p>
+        <p>Sa mission a commencé dans un orphelinat au Brésil, où elle a partagé des histoires bibliques avec des enfants en quête d'espoir. Ce chapitre de sa vie a nourri son désir de donner aux plus jeunes des outils spirituels pour grandir dans la foi et découvrir leur identité en Christ.</p>
+        <p>Aujourd'hui, Josy se consacre à son rôle de leader dans le ministère des enfants et à sa famille. C'est lors de ses moments de prière et de lecture avec son fils Thiago qu'elle a ressenti l'appel de Dieu à écrire des livres et des œuvres inspirantes pour les enfants et les familles. Convaincue de l'importance d'offrir des récits qui nourrissent l'âme et fortifient la foi, elle a depuis publié plusieurs ouvrages qui touchent les cœurs des petits et des grands.</p>
+        <p>À travers ses écrits, Josy s'engage à transmettre des valeurs d'amour, de foi et de vérité, avec l'espoir que chaque lecteur puisse grandir dans sa relation avec Dieu. Ses œuvres, riches en histoires bibliques et en enseignements profonds, sont autant de ressources précieuses pour accompagner les familles dans leur cheminement spirituel.</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>

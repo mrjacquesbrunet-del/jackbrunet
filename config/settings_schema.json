@@ -48,6 +48,12 @@
         "default": "Josy est mon épouse. Nous portons ce ministère ensemble : elle est à mes côtés dans tout ce que nous faisons, et c'est elle qui signe la préface de RHEMA. Passionnée par les prophéties bibliques, elle étudie le livre de l'Apocalypse depuis 2017, et elle écrit aussi pour les enfants. Je te recommande ses livres de tout cœur. Jack"
       },
       {
+        "type": "richtext",
+        "id": "josy_bio",
+        "label": "Biographie de Josy (page de ses livres)",
+        "info": "Vide = la biographie par défaut (« Un cœur pour Dieu, une passion pour les enfants »)."
+      },
+      {
         "type": "checkbox",
         "id": "avis_judgeme",
         "label": "Afficher les avis clients (Judge.me)",
