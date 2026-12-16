@@ -65,7 +65,7 @@
         "id": "annonce_texte",
         "label": "Texte de la barre d'annonce (en haut du site)",
         "info": "Laisser vide pour masquer la barre.",
-        "default": "OFFRE DE NOËL · 1 LIVRE ACHETÉ = LE CARNET OFFERT"
+        "default": "OFFRE DE NOËL · 1 LIVRE RHEMA ACHETÉ = LE CARNET OFFERT"
       },
       {
         "type": "text",
