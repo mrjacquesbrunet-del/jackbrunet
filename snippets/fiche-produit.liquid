@@ -276,11 +276,19 @@
     <script>
       (function () {
         var d = document.querySelector('.avis-tous'); if (!d) return;
+        /* Les boutons Judge.me sont des liens « # » : sans ceci, le navigateur remonte en haut de la page. */
+        d.addEventListener('click', function (e) {
+          var a = e.target.closest('a[href="#"]');
+          if (a && d.contains(a)) e.preventDefault();
+        });
         d.addEventListener('toggle', function () {
           if (!d.open) return;
+          var y = window.scrollY;
           var form = d.querySelector('.jdgm-form-wrapper');
           var lien = d.querySelector('.jdgm-write-rev-link');
-          if (lien && (!form || form.offsetParent === null)) lien.click();
+          if (lien && lien.offsetParent !== null && (!form || form.offsetParent === null)) lien.click();
+          /* garder la page à sa place, quoi que fasse Judge.me */
+          requestAnimationFrame(function () { if (Math.abs(window.scrollY - y) > 200) window.scrollTo(0, y); });
         });
       })();
     </script>
