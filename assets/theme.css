@@ -229,7 +229,7 @@ h1, h2, h3 { font-weight: 900; letter-spacing: -0.01em; line-height: 1.05; margi
   background: linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
   color: var(--cream); position: relative; overflow: hidden;
 }
-.product { display: grid; gap: 48px; padding: 56px 0 72px; grid-template-columns: 1fr; }
+.product { display: grid; gap: 48px; padding: 56px 24px 72px; grid-template-columns: 1fr; }
 .p-media { position: relative; }
 @media (min-width: 820px) {
   .product { grid-template-columns: 1fr 1fr; align-items: start; }
@@ -532,7 +532,7 @@ input:focus, textarea:focus { outline: 2px solid rgba(92, 107, 0, 0.45); border-
   .products .head { margin-bottom: 26px; }
 
   /* Fiche produit : arriver plus vite au prix et au bouton */
-  .product { gap: 30px; padding: 36px 0 56px; }
+  .product { gap: 30px; padding: 36px 20px 56px; }
   .p-media .main-img { width: min(300px, 70vw); }
   .thumbs img { width: 56px; height: 56px; }
   .p-section { padding: 44px 0; }
