@@ -75,6 +75,19 @@
     }).join('');
     points.innerHTML = avis.map(function (_, i) { return '<button type="button" aria-label="Voir l\'avis ' + (i + 1) + '"></button>'; }).join('');
     nav.hidden = avis.length < 2;
+    var liste = document.getElementById('avis-liste');
+    if (liste) {
+      liste.innerHTML = avis.map(function (a) {
+        var e = ''; for (var k = 1; k <= 5; k++) e += etoile(k <= a.note);
+        var jour = a.date && !isNaN(a.date) ? a.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+        return '<article class="al-avis"><div class="al-tete"><span class="ad-initiale">' + esc(a.auteur.charAt(0).toUpperCase()) + '</span><div><b>' + esc(a.auteur) + '</b>' +
+          (a.verifie ? '<span class="ad-verifie"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Achat vérifié</span>' : '') +
+          '<small>' + esc([a.produit, jour].filter(Boolean).join(' · ')) + '</small></div><div class="ad-etoiles">' + e + '</div></div>' +
+          (a.titre ? '<p class="al-titre">' + esc(a.titre) + '</p>' : '') + '<p class="al-texte">' + esc(a.texte) + '</p></article>';
+      }).join('');
+      var lib = document.getElementById('avis-tous-libelle');
+      if (lib) lib.textContent = 'Voir tous les avis (' + avis.length + ')';
+    }
     box.hidden = false;
     var section = box.closest('.p-avis'); if (section) section.classList.add('a-des-avis');
     aller(Math.min(actuel, avis.length - 1), true); relancer();

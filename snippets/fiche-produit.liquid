@@ -268,8 +268,13 @@
     {%- render 'avis-defilants' -%}
     {%- comment -%} Bloc Judge.me de ce produit, en entier : tous les avis + « Écrire un avis » {%- endcomment -%}
     <details class="avis-tous">
-      <summary class="avis-tous-titre">Voir tous les avis · laisser le tien <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}" data-auto-install="false">{{ product.metafields.judgeme.widget }}</div>
+      <summary class="avis-tous-titre"><span id="avis-tous-libelle">Voir tous les avis</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+      {%- comment -%} Liste complète des avis RHEMA (remplie par le carrousel : mêmes avis, sans photos) {%- endcomment -%}
+      <div class="avis-liste" id="avis-liste"></div>
+      {%- comment -%} De Judge.me, on ne garde que « Écrire un avis » et son formulaire {%- endcomment -%}
+      <div class="avis-ecrire">
+        <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}" data-auto-install="false">{{ product.metafields.judgeme.widget }}</div>
+      </div>
     </details>
   </div>
 </section>

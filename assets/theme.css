@@ -800,3 +800,27 @@ html.ap-ouvert { overflow: hidden; }
   .josy-page .head .sub-note { grid-area: texte; margin: 14px 0 0; max-width: none; align-self: start; }
   .josy-page { padding-top: 44px; }
 }
+
+/* « Voir tous les avis » : notre liste complète, aérée, sans photos */
+.avis-liste { display: grid; gap: 14px; margin-top: 10px; }
+.al-avis { background: var(--night-2); border: 1px solid var(--border-d); border-radius: var(--radius); padding: 22px 24px; }
+.al-tete { display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; }
+.al-tete b { color: var(--cream); font-size: 15px; margin-right: 8px; }
+.al-tete small { display: block; margin-top: 3px; color: var(--cream-40); font-size: 12.5px; }
+.al-tete .ad-etoiles svg { width: 16px; height: 16px; }
+.al-titre { margin: 16px 0 0; font-weight: 800; color: var(--cream); }
+.al-texte { margin: 12px 0 0; color: rgba(243, 243, 237, 0.86); font-size: 16px; line-height: 1.65; }
+@media (max-width: 520px) { .al-tete { grid-template-columns: 42px 1fr; } .al-tete .ad-etoiles { grid-column: 2; } .al-avis { padding: 18px; } }
+/* Judge.me sous la liste : seulement le bouton « Écrire un avis » et son formulaire */
+.avis-ecrire { margin-top: 22px; }
+.avis-ecrire .jdgm-histogram, .avis-ecrire .jdgm-rev-widg__summary-stars, .avis-ecrire .jdgm-rev-widg__summary-text,
+.avis-ecrire .jdgm-rev-widg__summary-average, .avis-ecrire .jdgm-rev-widg__summary [class*="badge"], .avis-ecrire .jdgm-rev-widg__summary img,
+.avis-ecrire .jdgm-rev-widg__body, .avis-ecrire .jdgm-rev-widg__sort-wrapper, .avis-ecrire .jdgm-paginate, .avis-ecrire .jdgm-rev-widg__paginate-spinner-wrapper,
+.avis-ecrire .jdgm-rev-widg__title, .avis-ecrire .jdgm-medals-wrapper, .avis-ecrire [class*="jdgm-medal"], .avis-ecrire [class*="jdgm-gallery"],
+.avis-ecrire .jdgm-row-media, .avis-ecrire .jdgm-ugc-media-wrapper, .avis-ecrire .jdgm-carousel-wrapper { display: none !important; }
+.avis-ecrire .jdgm-rev-widg__header { background: transparent !important; border: 0 !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; display: block !important; }
+.avis-ecrire .jdgm-rev-widg__header > *, .avis-ecrire .jdgm-rev-widg__summary { border: 0 !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+.avis-ecrire .jdgm-widget-actions-wrapper { text-align: left !important; margin: 0 !important; }
+.avis-ecrire .jdgm-form-wrapper { background: var(--night-2) !important; border: 1px solid var(--border-d) !important; border-radius: var(--radius); padding: 20px !important; margin-top: 14px !important; }
+/* Photos et vidéos des clients : jamais affichées (elles chargeaient sans fin) */
+.p-avis .jdgm-rev__pics, .p-avis .jdgm-rev__vids, .p-avis [class*="jdgm-gallery"], .p-avis .jdgm-row-media, .p-avis .jdgm-ugc-media-wrapper { display: none !important; }
