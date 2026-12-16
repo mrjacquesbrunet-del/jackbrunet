@@ -12,6 +12,7 @@ import {
   synchroniserBatisseur,
   type OffreSoutien,
 } from "@/lib/soutien";
+import { revientSurLApp } from "@/lib/usage";
 
 /** Une seule vérification de l'abonnement par lancement de l'app. */
 let synchroFaite = false;
@@ -60,7 +61,9 @@ export function BandeauBatisseurs() {
     } catch {
       /* stockage indisponible */
     }
-    setMasque(pause || !soutienDispo());
+    // Jamais pendant l'accueil, la création de compte ou les premiers jours :
+    // seulement pour les personnes qui reviennent sur l'app.
+    setMasque(pause || !soutienDispo() || !revientSurLApp());
     setCible(document.querySelector("main"));
   }, [chemin]);
 

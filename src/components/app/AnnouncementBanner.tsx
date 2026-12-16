@@ -17,6 +17,12 @@ export function AnnouncementBanner() {
   useEffect(() => {
     getActiveAnnouncement().then((res) => {
       if (!res) return;
+      // Pas pendant l'accueil ni la création de compte : seulement une fois l'app découverte.
+      try {
+        if (localStorage.getItem("jb.onboarded") !== "1") return;
+      } catch {
+        return;
+      }
       let dismissed: string | null = null;
       try {
         dismissed = localStorage.getItem(KEY);

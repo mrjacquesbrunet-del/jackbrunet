@@ -41,3 +41,18 @@ export function minutesSinceFirst(): number {
     return 0;
   }
 }
+
+/**
+ * Personne qui REVIENT sur l'app (et non qui vient de l'installer) : accueil
+ * terminé, au moins 3 ouvertures et plus de 20 heures depuis la première.
+ * Seules ces personnes voient les appels au soutien de la mission (bandeau
+ * Bâtisseurs, pop-up « Un message de Jack »).
+ */
+export function revientSurLApp(): boolean {
+  try {
+    if (localStorage.getItem("jb.onboarded") !== "1") return false;
+  } catch {
+    return false;
+  }
+  return getOpens() >= 3 && minutesSinceFirst() >= 20 * 60;
+}

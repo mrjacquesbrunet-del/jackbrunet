@@ -5,7 +5,7 @@ import { prendreFenetreAuto } from "@/lib/popups";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { asset } from "@/lib/asset";
-import { getOpens } from "@/lib/usage";
+import { getOpens, revientSurLApp } from "@/lib/usage";
 import { BarreObjectif, PHOTO_MISSION, useObjectifDon } from "@/components/mission/CarteMission";
 import { lienDonSite } from "@/lib/don-site";
 import { openExternal } from "@/lib/external";
@@ -90,6 +90,8 @@ export function PopupMission() {
   useEffect(() => {
     const ouvrirSiDemande = (url: string) => {
       if (!/[?&]soutien=1(?![0-9])/.test(url)) return;
+      // Pas à quelqu'un qui vient d'installer l'app (notification envoyée à tous).
+      if (!revientSurLApp()) return;
       dejaVuCetteSession = true;
       setTimeout(() => setOuvert(true), 600);
       try {
@@ -113,8 +115,8 @@ export function PopupMission() {
     } catch {
       return;
     }
-    // Toute personne qui a ouvert l'app plus de 3 fois.
-    if (getOpens() <= 3 || Date.now() < prochainePossible()) return;
+    // Seulement les personnes qui reviennent (jamais à l'installation), à partir de la 4e ouverture.
+    if (!revientSurLApp() || getOpens() <= 3 || Date.now() < prochainePossible()) return;
     const t = setTimeout(() => {
       // Une autre fenêtre a déjà eu sa place à ce lancement (rappel, note,
       // astuce…) ou est ouverte : pas cette fois.

@@ -44,6 +44,7 @@ import { BootDiagnostic } from "@/components/app/BootDiagnostic";
 import { VerifiedBadge } from "@/components/community/VerifiedBadge";
 import { BatisseurBadge } from "@/components/community/BatisseurBadge";
 import { estBatisseurActif } from "@/lib/soutien";
+import { revientSurLApp } from "@/lib/usage";
 import { ModeratorBadge } from "@/components/community/ModeratorBadge";
 import { FollowList } from "@/components/community/FollowList";
 import { ProfileBanners } from "@/components/community/ProfileBanners";
@@ -1173,7 +1174,8 @@ function Profile({
             </p>
           </Link>
         </div>
-        {/* Soutenir : appel au cœur, bien visible */}
+        {/* Soutenir : appel au cœur, seulement pour les personnes qui reviennent sur l'app */}
+        <CarteSoutienSiRevient>
         <Link
           href="/don"
           className="group mt-4 flex items-center gap-4 rounded-3xl bg-dawn-400 p-5 text-night-950 shadow-glow transition-all hover:-translate-y-0.5 hover:bg-dawn-300"
@@ -1196,6 +1198,7 @@ function Profile({
           </span>
           <span className="shrink-0 text-2xl transition-transform group-hover:translate-x-1">→</span>
         </Link>
+        </CarteSoutienSiRevient>
       </div>
 
       {/* Ma liste de prière (mes sujets, privés ou partagés) */}
@@ -1423,4 +1426,13 @@ function ChampEglise({ valeur, onChange }: { valeur: string; onChange: (v: strin
       ) : null}
     </span>
   );
+}
+
+/** N'affiche son contenu (l'appel au soutien) qu'aux personnes qui reviennent sur l'app, jamais juste après l'installation. */
+function CarteSoutienSiRevient({ children }: { children: React.ReactNode }) {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    setOk(revientSurLApp());
+  }, []);
+  return ok ? <>{children}</> : null;
 }
