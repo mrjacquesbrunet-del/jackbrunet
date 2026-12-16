@@ -54,6 +54,7 @@
     <nav class="nav">
       <a href="{{ routes.all_products_collection_url }}">La boutique</a>
       <a href="{% if livre_p.url != blank %}{{ livre_p.url }}{% else %}/products/rhema-365-revelations-bibliques-livre{% endif %}">Le livre</a>
+      {%- if collections['livres-josy'].products.size > 0 -%}<a href="{{ collections['livres-josy'].url }}">Les livres de Josy</a>{%- endif -%}
       <a href="https://jackbrunet.com">Le site</a>
     </nav>
 
@@ -68,6 +69,7 @@
         <a href="{% if carnet_p.url != blank %}{{ carnet_p.url }}{% else %}/products/carnet-de-meditation-rhema{% endif %}">Le carnet de méditation</a>
         <a href="{% if pack_p.url != blank %}{{ pack_p.url }}{% else %}/products/pack-rhema-livre-carnet{% endif %}">Le pack livre + carnet</a>
         <a href="{% if ebook_p.url != blank %}{{ ebook_p.url }}{% else %}/products/rhema-e-book-365-revelations-bibliques{% endif %}">L'e-book</a>
+        {%- if collections['livres-josy'].products.size > 0 -%}<a href="{{ collections['livres-josy'].url }}">Les livres de Josy W.Brunet</a>{%- endif -%}
         <a href="{{ routes.cart_url }}">Mon panier{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}</a>
         {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">Mon compte et mes commandes</a>{%- endif -%}
         <a href="https://jackbrunet.com">Le site jackbrunet.com</a>

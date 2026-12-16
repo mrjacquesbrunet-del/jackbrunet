@@ -41,6 +41,13 @@
         "default": true
       },
       {
+        "type": "textarea",
+        "id": "josy_presentation",
+        "label": "Présentation de Josy (page de ses livres, fiches, accueil)",
+        "info": "Quelques lignes écrites par Jack pour présenter Josy. Vide = texte par défaut.",
+        "default": "Josy est mon épouse. C'est elle qui a écrit la préface de RHEMA, et elle écrit elle aussi pour nourrir la foi, des plus petits aux plus grands. Je te recommande ses livres de tout cœur. Jack"
+      },
+      {
         "type": "checkbox",
         "id": "avis_judgeme",
         "label": "Afficher les avis clients (Judge.me)",

@@ -1,3 +1,42 @@
+{%- if collection.handle == 'livres-josy' -%}
+{%- comment -%} Page de Josy : c'est Jack qui la présente, puis ses livres, puis RHEMA. {%- endcomment -%}
+<section class="products josy josy-page">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Par mon épouse</p>
+      <h1>Les livres de Josy W.Brunet</h1>
+      {%- if collection.image -%}
+        <img class="josy-photo" src="{{ collection.image | image_url: width: 360 }}" alt="Josy W.Brunet" width="180" height="180">
+      {%- endif -%}
+      <div class="sub-note">
+        {%- if collection.description != blank -%}{{ collection.description }}{%- else -%}{{ settings.josy_presentation | default: "Josy est mon épouse. C'est elle qui a écrit la préface de RHEMA, et elle écrit elle aussi pour nourrir la foi, des plus petits aux plus grands. Je te recommande ses livres de tout cœur. Jack" }}{%- endif -%}
+      </div>
+    </div>
+    <div class="grid">
+      {%- for product in collection.products limit: 48 -%}
+        {%- render 'product-card', product: product -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- assign pack_j = all_products['pack-rhema-livre-carnet'] -%}
+{%- if pack_j.available -%}
+<section class="p-section p-section--alt">
+  <div class="wrap narrow">
+    <div class="crosssell">
+      {%- if pack_j.featured_image -%}<img src="{{ pack_j.featured_image | image_url: width: 360 }}" alt="RHEMA — livre et carnet" loading="lazy">{%- endif -%}
+      <div class="crosssell-body">
+        <p class="eyebrow">Le livre de Jack</p>
+        <h2 class="p-h2">RHEMA : une révélation chaque jour</h2>
+        <p class="p-lead">365 révélations bibliques à méditer, une par jour pendant un an, avec le carnet pour écrire ce que Dieu te dit.</p>
+        <p class="crosssell-price"><b>{{ pack_j.price | money }}</b></p>
+        <a class="btn" href="{{ pack_j.url }}">Découvrir RHEMA</a>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{%- else -%}
 <div class="wrap collection">
   {%- if collection.handle == 'all' or collection.title == 'Products' -%}
     <h1>La boutique RHEMA</h1>
@@ -40,3 +79,4 @@
     </div>
   {%- endpaginate -%}
 </div>
+{%- endif -%}

@@ -1,2 +1,13 @@
-{%- comment -%} Fiche produit : tout le contenu est dans snippets/fiche-produit.liquid (aussi affiché en accueil). {%- endcomment -%}
-{%- render 'fiche-produit', product: product -%}
+{%- comment -%}
+  RHEMA (livre, carnet, pack, e-book) : fiche de vente complète (snippets/fiche-produit).
+  Livres de Josy (collection « livres-josy ») : fiche simple (snippets/fiche-simple).
+{%- endcomment -%}
+{%- assign est_josy = false -%}
+{%- for c in product.collections -%}
+  {%- if c.handle == 'livres-josy' -%}{%- assign est_josy = true -%}{%- endif -%}
+{%- endfor -%}
+{%- if est_josy -%}
+  {%- render 'fiche-simple', product: product -%}
+{%- else -%}
+  {%- render 'fiche-produit', product: product -%}
+{%- endif -%}

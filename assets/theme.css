@@ -581,3 +581,13 @@ input:focus, textarea:focus { outline: 2px solid rgba(92, 107, 0, 0.45); border-
 .p-avis:has(.jdgm-review-widget:empty) { display: none; }   /* rien tant que Judge.me n'a pas chargé le bloc */
 /* Tant qu'il n'y a aucun avis, on ne montre pas le bloc (pas de titre « Ce qu'en disent les lecteurs » au-dessus d'un bloc vide). */
 .p-avis:has(.jdgm-rev-widg[data-number-of-reviews="0"]) { display: none; }
+
+/* ---------- Livres de Josy : page dédiée et fiche simple ---------- */
+.josy-page { padding-top: 56px; }
+.josy-page h1 { font-size: clamp(30px, 5vw, 44px); }
+.josy-photo { width: 120px; height: 120px; border-radius: 999px; object-fit: cover; margin: 22px auto 0; display: block; }
+.josy-tout { text-align: center; margin-top: 30px; }
+.josy .btn--ghost { color: var(--ink); border-color: var(--border-l); }
+.p-desc { margin-top: 14px; color: var(--ink-70); font-size: 16px; line-height: 1.7; }
+.p-desc p { margin: 0 0 14px; }
+.p-desc ul, .p-desc ol { padding-left: 22px; margin: 0 0 14px; }

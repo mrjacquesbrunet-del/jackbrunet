@@ -25,13 +25,14 @@
     <div class="head">
       <p class="eyebrow">Par mon épouse</p>
       <h2>Les livres de Josy W.Brunet</h2>
-      <p class="sub-note">Josy signe la préface de RHEMA. Découvre aussi ses propres livres, écrits avec le même cœur : nourrir ta foi au quotidien.</p>
+      <p class="sub-note">{{ settings.josy_presentation | default: "Josy est mon épouse. C'est elle qui a écrit la préface de RHEMA, et elle écrit elle aussi pour nourrir la foi, des plus petits aux plus grands. Je te recommande ses livres de tout cœur. Jack" }}</p>
     </div>
     <div class="grid">
       {%- for product in josy.products limit: 8 -%}
         {%- render 'product-card', product: product -%}
       {%- endfor -%}
     </div>
+    <p class="josy-tout"><a class="btn btn--ghost" href="{{ josy.url }}">Voir tous les livres de Josy</a></p>
   </div>
 </section>
 {%- endif -%}
