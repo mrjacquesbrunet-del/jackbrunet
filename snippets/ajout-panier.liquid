@@ -100,12 +100,18 @@
   document.querySelectorAll('form[action*="/cart/add"]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       if (e.submitter && e.submitter.name === 'checkout') return;
+      var envoiNormal = function () { HTMLFormElement.prototype.submit.call(f); };
+      var boutons = [];
+      try {
+        var fid = f.getAttribute('id');   /* f.id serait le champ caché « id » du formulaire */
+        boutons = Array.prototype.slice.call(f.querySelectorAll('button[type="submit"]'));
+        if (fid) boutons = boutons.concat(Array.prototype.slice.call(document.querySelectorAll('button[form="' + fid + '"]')));
+      } catch (err) { return; }   /* en cas de souci : ajout normal, sans fenêtre */
       e.preventDefault();
-      var boutons = document.querySelectorAll('button[form="' + f.id + '"], form#' + f.id + ' button[type="submit"]');
       boutons.forEach(function (b) { b.disabled = true; });
       ajouter(new FormData(f))
         .then(function (it) { return lirePanier().then(function (p) { afficher(p, it.product_title || it.title); ouvrir(); }); })
-        .catch(function () { f.submit(); })
+        .catch(envoiNormal)
         .then(function () { boutons.forEach(function (b) { b.disabled = false; }); });
     });
   });
