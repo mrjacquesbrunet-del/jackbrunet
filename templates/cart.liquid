@@ -28,24 +28,57 @@
         {%- endfor -%}
       </div>
 
+      {%- comment -%}
+        Propositions automatiques (2 au plus), selon ce que contient le panier :
+        1. le livre seul            → le carnet de méditation ;
+        2. le livre ou le pack      → un livre de Josy (collection « livres-josy », dès qu'elle existe) ;
+        3. pas encore d'e-book      → l'e-book.
+      {%- endcomment -%}
       {%- liquid
+        assign livre_u = all_products['rhema-365-revelations-bibliques-livre']
+        assign carnet_u = all_products['carnet-de-meditation-rhema']
         assign ebook_u = all_products['rhema-e-book-365-revelations-bibliques']
-        assign a_ebook = false
+        assign josy_u = collections['livres-josy']
+        assign p_livre = false
+        assign p_pack = false
+        assign p_carnet = false
+        assign p_ebook = false
+        assign poignees = ''
         for item in cart.items
-          if item.product.handle == ebook_u.handle
-            assign a_ebook = true
+          assign poignees = poignees | append: '|' | append: item.product.handle | append: '|'
+          if item.product.handle contains 'pack'
+            assign p_pack = true
+          elsif item.product.handle == carnet_u.handle
+            assign p_carnet = true
+          elsif item.product.handle == ebook_u.handle
+            assign p_ebook = true
+          elsif item.product.handle == livre_u.handle
+            assign p_livre = true
           endif
         endfor
+        assign n_prop = 0
       -%}
-      {%- if ebook_u.available and a_ebook == false -%}
-        <div class="cart-plus">
-          {%- if ebook_u.featured_image -%}<img src="{{ ebook_u.featured_image | image_url: width: 140 }}" alt="" loading="lazy">{%- endif -%}
-          <div>
-            <p class="cart-plus-titre">Ajoute l'e-book pour {{ ebook_u.price | money }}</p>
-            <p class="cart-plus-note">Commence à lire dès aujourd'hui, sur ton téléphone, en attendant ton colis.</p>
-          </div>
-          <a class="btn btn--ghost" href="{{ routes.cart_add_url }}?id={{ ebook_u.selected_or_first_available_variant.id }}&quantity=1&return_to={{ routes.cart_url | url_encode }}">Ajouter</a>
-        </div>
+      {%- if p_livre and p_carnet == false and p_pack == false and carnet_u.available -%}
+        {%- capture t -%}Ajoute le carnet de méditation pour {{ carnet_u.price | money }}{%- endcapture -%}
+        {%- render 'panier-suggestion', produit: carnet_u, titre: t, note: "Chaque matin, une page guidée pour écrire ce que Dieu te dit. Le compagnon du livre." -%}
+        {%- assign n_prop = n_prop | plus: 1 -%}
+      {%- endif -%}
+      {%- if p_livre or p_pack -%}
+        {%- for jp in josy_u.products limit: 12 -%}
+          {%- assign cle = '|' | append: jp.handle | append: '|' -%}
+          {%- if n_prop < 2 and jp.available and jp.selected_or_first_available_variant.requires_shipping -%}
+            {%- unless poignees contains cle -%}
+              {%- capture t -%}{{ jp.title }} · {{ jp.price | money }}{%- endcapture -%}
+              {%- render 'panier-suggestion', produit: jp, titre: t, note: "Par Josy W.Brunet, mon épouse. C'est elle qui signe la préface de RHEMA." -%}
+              {%- assign n_prop = n_prop | plus: 1 -%}
+              {%- break -%}
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if n_prop < 2 and p_ebook == false and ebook_u.available -%}
+        {%- capture t -%}Ajoute l'e-book pour {{ ebook_u.price | money }}{%- endcapture -%}
+        {%- render 'panier-suggestion', produit: ebook_u, titre: t, note: "Commence à lire dès aujourd'hui, sur ton téléphone, en attendant ton colis." -%}
       {%- endif -%}
 
       {%- assign seuil_port = settings.livraison_offerte_des | default: 0 -%}

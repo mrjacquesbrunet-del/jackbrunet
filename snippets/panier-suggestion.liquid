@@ -1,0 +1,12 @@
+{%- comment -%}
+  Une proposition dans le panier : image, titre, phrase, bouton « Ajouter ».
+  Paramètres : produit, titre, note.
+{%- endcomment -%}
+<div class="cart-plus">
+  {%- if produit.featured_image -%}<img src="{{ produit.featured_image | image_url: width: 140 }}" alt="" loading="lazy">{%- endif -%}
+  <div>
+    <p class="cart-plus-titre">{{ titre }}</p>
+    <p class="cart-plus-note">{{ note }}</p>
+  </div>
+  <a class="btn btn--ghost" href="{{ routes.cart_add_url }}?id={{ produit.selected_or_first_available_variant.id }}&quantity=1&return_to={{ routes.cart_url | url_encode }}">Ajouter</a>
+</div>
