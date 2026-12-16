@@ -618,10 +618,9 @@ html:root { --jdgm-primary-color: #CAF000; --jdgm-star-color: #CAF000; --jdgm-se
 .p-avis .jdgm-rev__title, .p-avis .jdgm-rev__body, .p-avis .jdgm-rev__author, .p-avis .jdgm-rev-widg__summary-text, .p-avis .jdgm-write-rev-link { font-family: inherit !important; }
 .p-avis .jdgm-rev-widg__title { display: none !important; }
 /* Résumé : note moyenne + histogramme + bouton, sur une carte sombre */
-.p-avis .jdgm-rev-widg__header { display: block; background: var(--night-2) !important; border: 1px solid var(--border-d) !important; border-radius: var(--radius); padding: 22px 24px !important; margin: 0 0 18px !important; }
+.p-avis .jdgm-rev-widg__header { background: var(--night-2) !important; border: 1px solid var(--border-d) !important; border-radius: var(--radius); padding: 22px 24px !important; margin: 0 0 18px !important; }
 .p-avis .jdgm-rev-widg__summary-text, .p-avis .jdgm-histogram__percentage, .p-avis .jdgm-histogram__frequency { color: var(--cream-60) !important; }
-.p-avis .jdgm-histogram__bar { background: rgba(243, 243, 237, 0.1) !important; border-radius: 99px; }
-.p-avis .jdgm-histogram__bar-content { background-color: var(--lime) !important; border-radius: 99px; }
+.p-avis .jdgm-histogram__bar-content { background-color: var(--lime) !important; }
 .p-avis .jdgm-star, .p-avis .jdgm-star:before { color: var(--lime) !important; }
 /* Bouton « Écrire un avis » : comme les boutons du site */
 .p-avis .jdgm-write-rev-link, .p-avis .jdgm-btn, .p-avis .jdgm-submit-rev { background: var(--lime) !important; color: var(--night) !important; border: 0 !important; border-radius: 999px !important; font-weight: 800 !important; padding: 12px 22px !important; text-decoration: none !important; opacity: 1 !important; }
@@ -736,3 +735,12 @@ html.ap-ouvert { overflow: hidden; }
 .avis-tous summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--lime); }
 .avis-tous summary::-webkit-details-marker { display: none; }
 .avis-tous[open] summary svg { transform: rotate(180deg); }
+
+/* « Laisser un avis » (sous le carrousel) : pas de résumé ni de liste en double, juste le formulaire */
+.avis-tous .jdgm-rev-widg__summary, .avis-tous .jdgm-histogram, .avis-tous .jdgm-rev-widg__body,
+.avis-tous .jdgm-rev-widg__sort-wrapper, .avis-tous .jdgm-paginate, .avis-tous .jdgm-rev-widg__paginate-spinner-wrapper,
+.avis-tous .jdgm-medals-wrapper, .avis-tous .jdgm-rev-widg__summary-inner, .avis-tous .jdgm-row-media, .avis-tous .jdgm-gallery-wrapper,
+.avis-tous .jdgm-rev-widg__header > :not(.jdgm-widget-actions-wrapper):not(.jdgm-form-wrapper):not(.jdgm-rev-widg__title) { display: none !important; }
+.avis-tous .jdgm-rev-widg__header { background: transparent !important; border: 0 !important; padding: 0 !important; margin: 10px 0 0 !important; }
+.avis-tous .jdgm-widget-actions-wrapper { margin: 0 !important; text-align: left !important; }
+.avis-tous .jdgm-form-wrapper { background: var(--night-2) !important; border: 1px solid var(--border-d) !important; border-radius: var(--radius); padding: 20px !important; margin-top: 14px !important; }
