@@ -648,9 +648,9 @@ html:root { --jdgm-primary-color: #CAF000; --jdgm-star-color: #CAF000; --jdgm-se
 .p-etoiles .jdgm-prev-badge__text { color: var(--cream-60) !important; font-size: 14px; font-weight: 600; letter-spacing: .02em; visibility: visible !important; }
 .p-etoiles a, .p-etoiles .jdgm-prev-badge { cursor: pointer; text-decoration: none !important; }
 .p-etoiles:hover .jdgm-prev-badge__text { color: var(--cream) !important; text-decoration: underline !important; text-underline-offset: 3px; }
-.p-avis:has(.jdgm-review-widget:empty) { display: none; }   /* rien tant que Judge.me n'a pas chargé le bloc */
+.p-avis:not(.a-des-avis):has(.jdgm-review-widget:empty) { display: none; }   /* rien tant que Judge.me n'a pas chargé le bloc */
 /* Tant qu'il n'y a aucun avis, on ne montre pas le bloc (pas de titre « Ce qu'en disent les lecteurs » au-dessus d'un bloc vide). */
-.p-avis:has(.jdgm-rev-widg[data-number-of-reviews="0"]) { display: none; }
+.p-avis:not(.a-des-avis):has(.jdgm-rev-widg[data-number-of-reviews="0"]) { display: none; }
 
 /* À découvrir aussi : les livres de Josy, en bas des fiches RHEMA */
 .p-decouvrir { background: var(--ivory); }
@@ -706,3 +706,33 @@ html.ap-ouvert { overflow: hidden; }
 .ap-actions .btn { width: 100%; }
 .ap-continuer { background: none; border: 0; padding: 10px; font: inherit; font-weight: 700; font-size: 14px; color: var(--ink-70); cursor: pointer; }
 .ap-continuer:hover { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Carrousel des avis (tous les avis RHEMA, qui défilent) ---------- */
+.ad { margin-top: 24px; }
+.ad[hidden] { display: none; }
+.ad-piste { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ad-piste::-webkit-scrollbar { display: none; }
+.ad-carte { flex: 0 0 100%; scroll-snap-align: start; margin: 0; background: var(--night-2); border: 1px solid var(--border-d); border-radius: var(--radius); padding: 30px 30px 26px; display: flex; flex-direction: column; }
+.ad-etoiles { display: flex; gap: 3px; }
+.ad-etoiles svg { width: 20px; height: 20px; fill: none; stroke: var(--cream-40); stroke-width: 1.6; stroke-linejoin: round; }
+.ad-etoiles svg.on { fill: var(--lime); stroke: var(--lime); }
+.ad-titre { margin: 16px 0 0; font-weight: 800; font-size: 17px; color: var(--cream); }
+.ad-texte { margin: 14px 0 0; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(19px, 2.6vw, 23px); line-height: 1.5; color: var(--cream); quotes: none; }
+.ad-qui { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 22px; }
+.ad-initiale { width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--lime-soft); color: var(--lime); font-weight: 900; font-size: 17px; }
+.ad-qui b { display: inline; color: var(--cream); font-size: 15px; margin-right: 8px; }
+.ad-qui small { display: block; margin-top: 3px; color: var(--cream-40); font-size: 12.5px; }
+.ad-verifie { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; background: var(--lime); color: var(--night); font-size: 11px; font-weight: 800; letter-spacing: .02em; vertical-align: 2px; }
+.ad-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 18px; }
+.ad-nav[hidden] { display: none; }
+.ad-fleche { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(243, 243, 237, 0.2); background: transparent; color: var(--cream); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.ad-fleche:hover { background: var(--lime); color: var(--night); border-color: var(--lime); }
+.ad-points { display: flex; gap: 8px; }
+.ad-points button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: rgba(243, 243, 237, 0.25); cursor: pointer; transition: width .3s, background .3s; }
+.ad-points button.on { width: 24px; background: var(--lime); }
+@media (max-width: 520px) { .ad-carte { padding: 24px 20px 22px; } }
+/* « Laisser un avis » : le bloc Judge.me, replié */
+.avis-tous { margin-top: 22px; border-top: 1px solid var(--border-d); padding-top: 16px; }
+.avis-tous summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--lime); }
+.avis-tous summary::-webkit-details-marker { display: none; }
+.avis-tous[open] summary svg { transform: rotate(180deg); }

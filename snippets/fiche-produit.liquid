@@ -266,7 +266,13 @@
   <div class="wrap narrow">
     <p class="eyebrow">Avis vérifiés</p>
     <h2 class="p-h2">Ce qu'en disent les lecteurs</h2>
-    <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}" data-auto-install="false">{{ product.metafields.judgeme.widget }}</div>
+    {%- comment -%} Tous les avis RHEMA, avec leur commentaire, qui défilent {%- endcomment -%}
+    {%- render 'avis-defilants' -%}
+    {%- comment -%} Bloc Judge.me de ce produit (note détaillée + « Écrire un avis »), replié sous le carrousel {%- endcomment -%}
+    <details class="avis-tous">
+      <summary>Laisser un avis <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}" data-auto-install="false">{{ product.metafields.judgeme.widget }}</div>
+    </details>
   </div>
 </section>
 {%- endif -%}
