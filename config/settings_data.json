@@ -12,6 +12,7 @@
     "livraison_offerte_des": 0,
     "annonce_texte": "OFFRE DE NOËL · 1 LIVRE ACHETÉ = LE CARNET OFFERT",
     "livraison_texte": "Livraison en France : 10,99 €, en 3 à 5 jours ouvrés",
+    "offre_carnet": true,
     "content_for_index": []
   }
 }

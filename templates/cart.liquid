@@ -40,6 +40,20 @@
           <div class="cart-ship-bar"><span style="width: {{ pct }}%"></span></div>
         {%- endif -%}
       {%- endif -%}
+      {%- liquid
+        assign a_pack = false
+        assign a_carnet = false
+        for item in cart.items
+          if item.product.handle contains 'pack'
+            assign a_pack = true
+          elsif item.product.handle contains 'carnet'
+            assign a_carnet = true
+          endif
+        endfor
+      -%}
+      {%- if a_pack and a_carnet -%}
+        <p class="cart-ship">Ton pack contient déjà un carnet de méditation. Garde le carnet en plus seulement si tu en veux un deuxième.</p>
+      {%- endif -%}
       <p class="cart-total">Total : <b>{{ cart.total_price | money }}</b></p>
       <div class="cart-actions">
         <button type="submit" name="checkout" class="btn btn--big">Passer au paiement</button>

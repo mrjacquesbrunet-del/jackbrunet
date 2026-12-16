@@ -1,53 +1,22 @@
-{%- comment -%} Accueil « keynote » RHEMA {%- endcomment -%}
-
-<section class="hero">
-  <p class="eyebrow">RHEMA — le livre</p>
-  <h1>Une révélation.<br><span class="lime">Chaque jour.</span></h1>
-  <p class="sub">365 révélations bibliques à méditer, une par jour, pendant un an. Le condensé de six années de partage et de plus de mille vidéos autour de la Parole.</p>
-  {%- assign livre_h = all_products['rhema-365-revelations-bibliques-livre'] -%}
-  {%- assign seuil_port = settings.livraison_offerte_des | default: 0 -%}
-  <p class="hero-offer">{% if livre_h.price %}<strong>{{ livre_h.price | money }}</strong> · {% endif %}740 pages{% if seuil_port > 0 %} · <span class="tag">Livraison offerte dès {{ seuil_port }}&nbsp;€</span>{% endif %}</p>
-  <div class="hero-cta">
-    <a class="btn" href="#offres">Commander</a>
-    <a class="btn btn--ghost" href="https://jackbrunet.com/boutique/">Découvrir le livre</a>
-  </div>
-  <div class="hero-date">
-    <p class="d-label">Disponible maintenant · le carnet offert</p>
-  </div>
-  <img class="hero-cover" src="{{ 'rhema-cover.webp' | asset_url }}" alt="Couverture du livre RHEMA" width="811" height="1261">
-</section>
-
-<section class="products" id="offres">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Disponible maintenant</p>
-      <h2>Choisis ta formule</h2>
-    </div>
-    <div class="grid">
-      {%- if collections.all.products.size == 0 -%}
-        <p class="muted">Les produits arrivent très bientôt.</p>
-      {%- endif -%}
-      {%- comment -%} Ordre voulu : 1. livre · 2. carnet · 3. pack · 4. e-book {%- endcomment -%}
-      {%- assign kind_order = 'livre,carnet,pack,ebook' | split: ',' -%}
-      {%- for k in kind_order -%}
-        {%- for product in collections.all.products limit: 24 -%}
-          {%- assign in_josy = false -%}
-          {%- for c in product.collections -%}
-            {%- if c.handle == 'livres-josy' -%}{%- assign in_josy = true -%}{%- endif -%}
-          {%- endfor -%}
-          {%- assign pkind = 'livre' -%}
-          {%- if product.handle contains 'pack' -%}{%- assign pkind = 'pack' -%}
-          {%- elsif product.handle contains 'carnet' -%}{%- assign pkind = 'carnet' -%}
-          {%- elsif product.handle contains 'e-book' or product.handle contains 'ebook' -%}{%- assign pkind = 'ebook' -%}
-          {%- endif -%}
-          {%- if pkind == k and in_josy == false -%}
-            {%- render 'product-card', product: product -%}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endfor -%}
-    </div>
-  </div>
-</section>
+{%- comment -%}
+  Accueil = la page de vente du produit phare (fiche complète : présentation,
+  offre, avant / après, chiffres, formules, FAQ). Par défaut le pack
+  livre + carnet ; modifiable dans Personnaliser → Paramètres du thème → Boutique.
+{%- endcomment -%}
+{%- liquid
+  assign vedette = settings.produit_accueil
+  if vedette == blank or vedette.id == blank
+    assign vedette = all_products['pack-rhema-livre-carnet']
+  endif
+  if vedette.id == blank
+    assign vedette = all_products['rhema-365-revelations-bibliques-livre']
+  endif
+-%}
+{%- if vedette.id != blank -%}
+  {%- render 'fiche-produit', product: vedette -%}
+{%- else -%}
+  <section class="products"><div class="wrap"><p class="muted">Les produits arrivent très bientôt.</p></div></section>
+{%- endif -%}
 
 {%- assign josy = collections['livres-josy'] -%}
 {%- if josy.products.size > 0 -%}
@@ -98,20 +67,3 @@
     </a>
   </div>
 </section>
-
-<script>
-  (function () {
-    var el = document.getElementById('cd');
-    if (!el) return;
-    var target = new Date(el.dataset.date).getTime();
-    function tick() {
-      var d = target - Date.now();
-      if (d <= 0) { el.parentElement.style.display = 'none'; return; }
-      document.getElementById('cd-j').textContent = Math.floor(d / 864e5);
-      document.getElementById('cd-h').textContent = Math.floor(d % 864e5 / 36e5);
-      document.getElementById('cd-m').textContent = Math.floor(d % 36e5 / 6e4);
-    }
-    tick();
-    setInterval(tick, 30000);
-  })();
-</script>

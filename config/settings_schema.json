@@ -28,6 +28,19 @@
         "default": 0
       },
       {
+        "type": "product",
+        "id": "produit_accueil",
+        "label": "Produit présenté en page d'accueil",
+        "info": "La page d'accueil affiche la fiche complète de ce produit. Vide = le pack livre + carnet."
+      },
+      {
+        "type": "checkbox",
+        "id": "offre_carnet",
+        "label": "Offre « carnet offert pour l'achat du livre »",
+        "info": "Activée : acheter le livre met le pack (livre + carnet) dans le panier, au prix du pack. Un seul colis, un seul carnet. À décocher à la fin de l'offre.",
+        "default": true
+      },
+      {
         "type": "text",
         "id": "annonce_texte",
         "label": "Texte de la barre d'annonce (en haut du site)",
