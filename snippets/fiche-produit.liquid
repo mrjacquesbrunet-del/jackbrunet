@@ -267,10 +267,10 @@
     {%- comment -%} Tous les avis RHEMA, avec leur commentaire, qui défilent {%- endcomment -%}
     {%- render 'avis-defilants' -%}
     {%- comment -%} Bloc Judge.me de ce produit, en entier : tous les avis + « Écrire un avis » {%- endcomment -%}
-    <div class="avis-tous">
-      <p class="avis-tous-titre">Tous les avis · laisse le tien</p>
+    <details class="avis-tous">
+      <summary class="avis-tous-titre">Voir tous les avis · laisser le tien <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}" data-auto-install="false">{{ product.metafields.judgeme.widget }}</div>
-    </div>
+    </details>
   </div>
 </section>
 {%- endif -%}

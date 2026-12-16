@@ -738,7 +738,21 @@ html.ap-ouvert { overflow: hidden; }
 
 /* Tous les avis Judge.me, visibles sous le carrousel */
 .avis-tous { margin-top: 30px; border-top: 1px solid var(--border-d); padding-top: 22px; }
-.avis-tous-titre { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
+.avis-tous-titre { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
+.avis-tous summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; }
+.avis-tous summary::-webkit-details-marker { display: none; }
+.avis-tous summary svg { transition: transform .2s; }
+.avis-tous[open] summary svg { transform: rotate(180deg); }
+.avis-tous[open] summary { margin-bottom: 8px; }
+/* Histogramme Judge.me : étoiles, barre et nombre toujours sur une seule ligne */
+.p-avis .jdgm-histogram { width: 100% !important; max-width: 340px; }
+.p-avis .jdgm-histogram__row { display: flex !important; align-items: center !important; gap: 10px; white-space: nowrap; margin: 4px 0 !important; }
+.p-avis .jdgm-histogram__star { flex: none !important; width: auto !important; display: inline-flex !important; }
+.p-avis .jdgm-histogram__bar { flex: 1 1 auto !important; min-width: 70px; width: auto !important; height: 8px !important; background: rgba(243, 243, 237, 0.12) !important; border-radius: 99px; overflow: hidden; display: block !important; }
+.p-avis .jdgm-histogram__bar-content { height: 100% !important; border-radius: 99px; }
+.p-avis .jdgm-histogram__percentage { display: none !important; }
+.p-avis .jdgm-histogram__frequency { flex: none; min-width: 18px; text-align: right; }
+.p-avis .jdgm-histogram .jdgm-star { font-size: 13px !important; }
 
 /* Panier : mise à jour automatique des quantités */
 .panier-auto .js-cache { display: none; }
