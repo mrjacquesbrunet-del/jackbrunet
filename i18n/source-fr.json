@@ -2465,7 +2465,7 @@
   "components/layout/EmailPopup.tsx:85"
  ],
  "7 premières méditations": [
-  "components/home/Shop.tsx:104"
+  "components/home/Shop.tsx:105"
  ],
  "700 {0}px Georgia, \"Times New Roman\", serif": [
   "lib/verse-image.ts:279"
@@ -5444,7 +5444,7 @@
   "components/home/NewsletterCTA.tsx:15"
  ],
  "Cadeau gratuit": [
-  "components/home/Shop.tsx:102"
+  "components/home/Shop.tsx:103"
  ],
  "Cadeau immédiat. Désinscription en un clic.": [
   "components/layout/EmailPopup.tsx:106"
@@ -6708,7 +6708,7 @@
  "Commander maintenant": [
   "components/boutique/RhemaShowcase.tsx:534",
   "components/boutique/RhemaShowcase.tsx:802",
-  "components/home/Shop.tsx:91"
+  "components/home/Shop.tsx:92"
  ],
  "Comme Abram revenait de délivrer Lot, Melchisédek, roi de Salem et sacrificateur du Dieu Très-Haut, vint à sa rencontre. Il apporta du pain et du vin, et il le bénit en disant : « Béni soit Abram par le Dieu Très-Haut, maître du ciel et de la terre ! » Abram lui donna la dîme de tout.": [
   "config/chemin/chapitre-abraham.ts:52"
@@ -10540,7 +10540,7 @@
   "components/games/DuelLive.tsx:521"
  ],
  "en ebook": [
-  "components/home/Shop.tsx:104"
+  "components/home/Shop.tsx:105"
  ],
  "en ebook.": [
   "components/boutique/RhemaShowcase.tsx:819"
@@ -12424,7 +12424,7 @@
   "components/app/AppOnboarding.tsx:173"
  ],
  "Goûte à RHEMA dès maintenant: je t'offre les 7 premières méditations du livre, en format ebook. Laisse ton email, je te les envoie tout de suite.": [
-  "components/home/Shop.tsx:107"
+  "components/home/Shop.tsx:108"
  ],
  "graça": [
   "components/bible/RechercheBible.tsx:12"
@@ -18519,7 +18519,7 @@
   "components/home/DevotionalView.tsx:930",
   "components/home/Shop.tsx:24"
  ],
- "Le livre à 29,90 €, avec le carnet de méditation offert (valeur 9,90 €). Livraison : 10,99 €.": [
+ "Le livre à 29,90 €, avec le carnet de méditation offert (valeur 9,90 €). Livraison : 10,99 €, offerte dès 75 € d'achat.": [
   "components/home/Shop.tsx:87"
  ],
  "Le livre d'Ésaïe": [
@@ -20260,7 +20260,7 @@
  "Listes": [
   "components/audio/ListenScreen.tsx:1085"
  ],
- "Livraison : 10,99 € (livre et carnet)": [
+ "Livraison : 10,99 €, offerte dès 75 € d'achat": [
   "components/boutique/RhemaShowcase.tsx:788"
  ],
  "Livraison: le produit est expédié par l'éditeur à l'adresse indiquée lors de la commande ; les délais et frais de port sont précisés avant le paiement": [
@@ -27716,7 +27716,7 @@
   "components/boutique/RhemaShowcase.tsx:826"
  ],
  "Recevoir les méditations RHEMA": [
-  "components/home/Shop.tsx:115"
+  "components/home/Shop.tsx:116"
  ],
  "Recevoir ma surprise": [
   "app/surprise/page.tsx:43"
@@ -27844,7 +27844,7 @@
   "components/ecole/FormationView.tsx:177"
  ],
  "Reçois les": [
-  "components/home/Shop.tsx:104"
+  "components/home/Shop.tsx:105"
  ],
  "Reçois les prochains lives, déplacements et grandes annonces directement par email.": [
   "components/home/EventsView.tsx:226"

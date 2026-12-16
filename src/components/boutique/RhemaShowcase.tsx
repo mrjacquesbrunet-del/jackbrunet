@@ -785,7 +785,7 @@ function Preorder() {
               </OfferRow>
             </div>
             <p className="mt-3 text-center text-xs font-semibold text-cream/55">
-              Livraison : 10,99 € (livre et carnet)
+              Livraison : 10,99 €, offerte dès 75 € d'achat
             </p>
           </div>
         </div>
