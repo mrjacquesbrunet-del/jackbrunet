@@ -765,3 +765,24 @@ html.ap-ouvert { overflow: hidden; }
 #panier.maj { opacity: .55; pointer-events: none; transition: opacity .15s; }
 .line .qty-btn { width: 38px; height: 40px; }
 .line .qty input { width: 36px; padding: 9px 0; font-size: 16px; }
+
+/* Fenêtre panier : le bouton « Voir mon panier » reste toujours visible en bas (le milieu défile) */
+.ap-boite { display: flex; flex-direction: column; overflow: hidden; padding: 0; max-height: calc(100dvh - 24px); }
+.ap-corps { overflow-y: auto; padding: 24px 22px 12px; -webkit-overflow-scrolling: touch; }
+.ap-actions { margin: 0; padding: 12px 22px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border-l); background: var(--ivory); }
+.ap-continuer { padding: 6px; }
+@media (max-width: 520px) {
+  .ap { align-items: flex-end; padding: 0; }
+  .ap-boite { width: 100%; border-radius: 22px 22px 0 0; max-height: 88dvh; animation: ap-tiroir .28s cubic-bezier(.16, 1, .3, 1); }
+  .ap-produit { font-size: 18px; }
+  .ap-port { margin-top: 14px; padding: 12px 14px 14px; }
+  .ap-props { margin-top: 16px; }
+  .ap-prop { grid-template-columns: 40px 1fr auto; padding: 8px 10px; gap: 10px; }
+  .ap-prop img { width: 40px; height: 52px; }
+  .ap-prop-t { font-size: 13.5px; }
+  .ap-prop-txt span { display: none; }
+}
+@keyframes ap-tiroir { from { transform: translateY(100%); } }
+/* Points du carrousel : zone de clic plus grande (le point reste petit) */
+.ad-points { gap: 0; }
+.ad-points button { box-sizing: content-box; padding: 12px 5px; background-clip: content-box; }
