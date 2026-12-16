@@ -1,0 +1,121 @@
+{%- comment -%}
+  Fenêtre « Ajouté à ton panier » : s'ouvre quand on ajoute un produit (sans quitter la page).
+  - Barre « livraison offerte dès X € » si le réglage du thème « livraison_offerte_des » est renseigné.
+  - Propositions : le carnet (si le livre est seul), puis les livres de Josy, puis l'e-book.
+  Si le JavaScript échoue, l'ajout se fait normalement (redirection vers le panier).
+{%- endcomment -%}
+{%- liquid
+  assign seuil_port = settings.livraison_offerte_des | default: 0
+  assign josy_ap = collections['livres-josy']
+  assign carnet_ap = all_products['carnet-de-meditation-rhema']
+  assign ebook_ap = all_products['rhema-e-book-365-revelations-bibliques']
+-%}
+{%- capture propositions -%}
+  {%- if carnet_ap.available -%}{"h":{{ carnet_ap.handle | json }},"v":{{ carnet_ap.selected_or_first_available_variant.id }},"t":{{ carnet_ap.title | json }},"p":{{ carnet_ap.price }},"i":{{ carnet_ap.featured_image | image_url: width: 160 | json }},"u":{{ carnet_ap.url | json }},"k":"carnet","n":"Pour écrire ce que Dieu te dit, chaque matin."},{%- endif -%}
+  {%- for jp in josy_ap.products limit: 6 -%}{%- if jp.available -%}{"h":{{ jp.handle | json }},"v":{{ jp.selected_or_first_available_variant.id }},"t":{{ jp.title | json }},"p":{{ jp.price }},"i":{{ jp.featured_image | image_url: width: 160 | json }},"u":{{ jp.url | json }},"k":"josy","n":"Par Josy W.Brunet, mon épouse."},{%- endif -%}{%- endfor -%}
+  {%- if ebook_ap.available -%}{"h":{{ ebook_ap.handle | json }},"v":{{ ebook_ap.selected_or_first_available_variant.id }},"t":{{ ebook_ap.title | json }},"p":{{ ebook_ap.price }},"i":{{ ebook_ap.featured_image | image_url: width: 160 | json }},"u":{{ ebook_ap.url | json }},"k":"ebook","n":"À lire tout de suite, en attendant ton colis."},{%- endif -%}
+{%- endcapture -%}
+<div class="ap" id="ajout-panier" hidden>
+  <div class="ap-fond" data-ap-fermer></div>
+  <div class="ap-boite" role="dialog" aria-modal="true" aria-labelledby="ap-titre">
+    <button class="ap-x" type="button" data-ap-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="ap-ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span id="ap-titre">Ajouté à ton panier</span></p>
+    <p class="ap-produit" id="ap-produit"></p>
+    <div class="ap-port" id="ap-port" hidden>
+      <p class="ap-port-txt" id="ap-port-txt"></p>
+      <div class="ap-barre"><span id="ap-barre"></span></div>
+    </div>
+    <div class="ap-props" id="ap-props-bloc" hidden>
+      <p class="ap-props-titre" id="ap-props-titre">Tu aimeras aussi</p>
+      <div id="ap-props"></div>
+      {%- if josy_ap.products.size > 0 -%}<a class="ap-josy" href="{{ josy_ap.url }}">Découvrir les livres de Josy</a>{%- endif -%}
+    </div>
+    <div class="ap-actions">
+      <a class="btn" href="{{ routes.cart_url }}">Voir mon panier</a>
+      <button class="ap-continuer" type="button" data-ap-fermer>Continuer mes achats</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var SEUIL = {{ seuil_port | times: 100 }};
+  var PROPS = [{{ propositions | strip | remove_last: ',' }}];
+  var LIVRE = {{ all_products['rhema-365-revelations-bibliques-livre'].handle | json }};
+  var box = document.getElementById('ajout-panier');
+  if (!box || !window.fetch || !window.FormData) return;
+  var euro = function (c) { return (c / 100).toFixed(2).replace('.', ',') + ' €'; };
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+  function majCompteur(n) {
+    document.querySelectorAll('.cart-link[href="{{ routes.cart_url }}"]').forEach(function (a) {
+      var c = a.querySelector('.cart-count');
+      if (!c) { c = document.createElement('span'); c.className = 'cart-count'; a.appendChild(c); }
+      c.textContent = n;
+    });
+  }
+  function afficher(panier, nomAjoute) {
+    if (nomAjoute) document.getElementById('ap-produit').textContent = nomAjoute;
+    majCompteur(panier.item_count);
+    var dedans = {}, livreSeul = false, aPack = false, aCarnet = false, aExpedier = false;
+    panier.items.forEach(function (it) {
+      dedans[it.handle] = true;
+      if (it.requires_shipping) aExpedier = true;
+      if (it.handle.indexOf('pack') > -1) aPack = true;
+      if (it.handle.indexOf('carnet') > -1) aCarnet = true;
+      if (it.handle === LIVRE) livreSeul = true;
+    });
+    // Livraison offerte
+    var port = document.getElementById('ap-port');
+    if (SEUIL > 0 && aExpedier) {
+      port.hidden = false;
+      var reste = SEUIL - panier.total_price;
+      document.getElementById('ap-port-txt').innerHTML = reste > 0
+        ? 'Plus que <b>' + euro(reste) + '</b> pour la <b>livraison offerte</b> (dès ' + euro(SEUIL).replace(',00', '') + ').'
+        : '<b>Ta livraison est offerte.</b>';
+      document.getElementById('ap-barre').style.width = Math.min(100, Math.round(panier.total_price * 100 / SEUIL)) + '%';
+      port.classList.toggle('ap-port--ok', reste <= 0);
+    } else { port.hidden = true; }
+    // Propositions (2 au plus, jamais un produit déjà dans le panier)
+    var liste = PROPS.filter(function (p) {
+      if (dedans[p.h]) return false;
+      if (p.k === 'carnet') return livreSeul && !aPack && !aCarnet;
+      return true;
+    }).slice(0, 2);
+    var bloc = document.getElementById('ap-props-bloc');
+    bloc.hidden = liste.length === 0;
+    document.getElementById('ap-props-titre').textContent = (SEUIL > 0 && aExpedier && SEUIL - panier.total_price > 0) ? 'Pour atteindre la livraison offerte' : 'Tu aimeras aussi';
+    document.getElementById('ap-props').innerHTML = liste.map(function (p) {
+      return '<div class="ap-prop"><a href="' + p.u + '"><img src="' + p.i + '" alt="" loading="lazy"></a><div class="ap-prop-txt"><a class="ap-prop-t" href="' + p.u + '">' + esc(p.t) + '</a><span>' + esc(p.n) + '</span><b>' + euro(p.p) + '</b></div><button type="button" class="ap-ajouter" data-v="' + p.v + '" data-t="' + esc(p.t) + '">Ajouter</button></div>';
+    }).join('');
+  }
+  function ouvrir() { box.hidden = false; document.documentElement.classList.add('ap-ouvert'); var b = box.querySelector('.ap-actions .btn'); if (b) b.focus({ preventScroll: true }); }
+  function fermer() { box.hidden = true; document.documentElement.classList.remove('ap-ouvert'); }
+  box.querySelectorAll('[data-ap-fermer]').forEach(function (el) { el.addEventListener('click', fermer); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) fermer(); });
+  function ajouter(corps) {
+    return fetch('{{ routes.cart_add_url }}.js', { method: 'POST', body: corps, headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('ajout'); return r.json(); });
+  }
+  function lirePanier() { return fetch('{{ routes.cart_url }}.js', { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }); }
+  // Formulaires d'achat des fiches produit (pas sur la page panier)
+  document.querySelectorAll('form[action*="/cart/add"]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      if (e.submitter && e.submitter.name === 'checkout') return;
+      e.preventDefault();
+      var boutons = document.querySelectorAll('button[form="' + f.id + '"], form#' + f.id + ' button[type="submit"]');
+      boutons.forEach(function (b) { b.disabled = true; });
+      ajouter(new FormData(f))
+        .then(function (it) { return lirePanier().then(function (p) { afficher(p, it.product_title || it.title); ouvrir(); }); })
+        .catch(function () { f.submit(); })
+        .then(function () { boutons.forEach(function (b) { b.disabled = false; }); });
+    });
+  });
+  // Bouton « Ajouter » d'une proposition
+  document.getElementById('ap-props').addEventListener('click', function (e) {
+    var b = e.target.closest('.ap-ajouter'); if (!b) return;
+    b.disabled = true; b.textContent = '…';
+    var fd = new FormData(); fd.append('id', b.dataset.v); fd.append('quantity', '1');
+    ajouter(fd).then(lirePanier).then(function (p) { afficher(p, b.dataset.t); })
+      .catch(function () { b.disabled = false; b.textContent = 'Ajouter'; });
+  });
+})();
+</script>
