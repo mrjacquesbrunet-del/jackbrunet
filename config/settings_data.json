@@ -10,10 +10,40 @@
 {
   "current": {
     "livraison_offerte_des": 0,
-    "annonce_texte": "OFFRE DE NOËL · 1 LIVRE ACHETÉ = LE CARNET OFFERT",
-    "livraison_texte": "Livraison en France : 10,99 €, en 3 à 5 jours ouvrés",
     "offre_carnet": true,
     "avis_judgeme": true,
-    "content_for_index": []
+    "annonce_texte": "OFFRE DE NOËL · 1 LIVRE ACHETÉ = LE CARNET OFFERT",
+    "livraison_texte": "Livraison en France : 10,99 €, en 3 à 5 jours ouvrés",
+    "content_for_index": [],
+    "blocks": {
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      },
+      "10974556588217313781": {
+        "type": "shopify://apps/nabu-for-fb-pixel/blocks/script-block/692d25a0-75b7-4cff-b3eb-8f1d8e1670bf",
+        "disabled": false,
+        "settings": {}
+      },
+      "6159598353363395418": {
+        "type": "shopify://apps/google-youtube/blocks/store_widget/14ec7bd0-ac77-49a9-9417-90752398bdff",
+        "disabled": false,
+        "settings": {
+          "widget_position": "LEFT_BOTTOM",
+          "side_margin": 36,
+          "bottom_margin": 36,
+          "mobile_side_margin": 16,
+          "mobile_bottom_margin": 46
+        }
+      },
+      "13047258039897440615": {
+        "type": "shopify://apps/judge-me-reviews/blocks/cart_drawer_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {
+          "widget_type": "review-widget"
+        }
+      }
+    }
   }
 }
