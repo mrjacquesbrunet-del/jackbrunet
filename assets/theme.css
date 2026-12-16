@@ -730,17 +730,9 @@ html.ap-ouvert { overflow: hidden; }
 .ad-points button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: rgba(243, 243, 237, 0.25); cursor: pointer; transition: width .3s, background .3s; }
 .ad-points button.on { width: 24px; background: var(--lime); }
 @media (max-width: 520px) { .ad-carte { padding: 24px 20px 22px; } }
-/* « Laisser un avis » : le bloc Judge.me, replié */
-.avis-tous { margin-top: 22px; border-top: 1px solid var(--border-d); padding-top: 16px; }
-.avis-tous summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--lime); }
-.avis-tous summary::-webkit-details-marker { display: none; }
-.avis-tous[open] summary svg { transform: rotate(180deg); }
 
-/* « Laisser un avis » (sous le carrousel) : pas de résumé ni de liste en double, juste le formulaire */
-.avis-tous .jdgm-rev-widg__summary, .avis-tous .jdgm-histogram, .avis-tous .jdgm-rev-widg__body,
-.avis-tous .jdgm-rev-widg__sort-wrapper, .avis-tous .jdgm-paginate, .avis-tous .jdgm-rev-widg__paginate-spinner-wrapper,
-.avis-tous .jdgm-medals-wrapper, .avis-tous .jdgm-rev-widg__summary-inner, .avis-tous .jdgm-row-media, .avis-tous .jdgm-gallery-wrapper,
-.avis-tous .jdgm-rev-widg__header > :not(.jdgm-widget-actions-wrapper):not(.jdgm-form-wrapper):not(.jdgm-rev-widg__title) { display: none !important; }
-.avis-tous .jdgm-rev-widg__header { background: transparent !important; border: 0 !important; padding: 0 !important; margin: 10px 0 0 !important; }
-.avis-tous .jdgm-widget-actions-wrapper { margin: 0 !important; text-align: left !important; }
-.avis-tous .jdgm-form-wrapper { background: var(--night-2) !important; border: 1px solid var(--border-d) !important; border-radius: var(--radius); padding: 20px !important; margin-top: 14px !important; }
+
+
+/* Tous les avis Judge.me, visibles sous le carrousel */
+.avis-tous { margin-top: 30px; border-top: 1px solid var(--border-d); padding-top: 22px; }
+.avis-tous-titre { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }

@@ -268,30 +268,11 @@
     <h2 class="p-h2">Ce qu'en disent les lecteurs</h2>
     {%- comment -%} Tous les avis RHEMA, avec leur commentaire, qui défilent {%- endcomment -%}
     {%- render 'avis-defilants' -%}
-    {%- comment -%} Bloc Judge.me de ce produit (note détaillée + « Écrire un avis »), replié sous le carrousel {%- endcomment -%}
-    <details class="avis-tous">
-      <summary>Laisser un avis <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+    {%- comment -%} Bloc Judge.me de ce produit, en entier : tous les avis + « Écrire un avis » {%- endcomment -%}
+    <div class="avis-tous">
+      <p class="avis-tous-titre">Tous les avis · laisse le tien</p>
       <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}" data-auto-install="false">{{ product.metafields.judgeme.widget }}</div>
-    </details>
-    <script>
-      (function () {
-        var d = document.querySelector('.avis-tous'); if (!d) return;
-        /* Les boutons Judge.me sont des liens « # » : sans ceci, le navigateur remonte en haut de la page. */
-        d.addEventListener('click', function (e) {
-          var a = e.target.closest('a[href="#"]');
-          if (a && d.contains(a)) e.preventDefault();
-        });
-        d.addEventListener('toggle', function () {
-          if (!d.open) return;
-          var y = window.scrollY;
-          var form = d.querySelector('.jdgm-form-wrapper');
-          var lien = d.querySelector('.jdgm-write-rev-link');
-          if (lien && lien.offsetParent !== null && (!form || form.offsetParent === null)) lien.click();
-          /* garder la page à sa place, quoi que fasse Judge.me */
-          requestAnimationFrame(function () { if (Math.abs(window.scrollY - y) > 200) window.scrollTo(0, y); });
-        });
-      })();
-    </script>
+    </div>
   </div>
 </section>
 {%- endif -%}
