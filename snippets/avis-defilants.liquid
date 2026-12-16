@@ -93,6 +93,8 @@
     aller(Math.min(actuel, avis.length - 1), true); relancer();
   }
   lire(src.content); afficher();
+  /* La liste « Voir tous les avis » est plus bas dans la page : on la remplit une fois la page lue */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', afficher); else afficher();
   document.getElementById('ad-prec').addEventListener('click', function () { aller(actuel - 1); relancer(); });
   document.getElementById('ad-suiv').addEventListener('click', function () { aller(actuel + 1); relancer(); });
   points.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; aller(Array.prototype.indexOf.call(points.children, b)); relancer(); });
