@@ -76,7 +76,8 @@
     <h1>{{ product.title }}</h1>
     {%- comment -%} Étoiles Judge.me (ne s'affichent que s'il y a des avis) {%- endcomment -%}
     {%- if settings.avis_judgeme -%}
-      <div class="jdgm-widget jdgm-preview-badge p-etoiles" data-id="{{ product.id }}" data-auto-install="false">{{ product.metafields.judgeme.badge }}</div>
+      {%- comment -%} Note de tous les avis RHEMA (livre, pack, carnet), en étoiles et en chiffres {%- endcomment -%}
+      {%- render 'note-lecteurs', product: product, mode: 'ligne' -%}
     {%- endif -%}
     <p class="p-hook">{{ promesse }}</p>
 
@@ -253,6 +254,7 @@
       <div><b>6</b><span>années de partage quotidien</span></div>
       <div><b>+1&nbsp;000</b><span>vidéos autour de la Parole</span></div>
       <div><b>+100<small>millions</small></b><span>de personnes touchées</span></div>
+      {%- if settings.avis_judgeme -%}{%- render 'note-lecteurs', product: product, mode: 'chiffre' -%}{%- endif -%}
     </div>
     <p class="proof-note">Derrière ces chiffres, des centaines de messages reçus au fil des années : des retours à Dieu, des vies données à Jésus, de l'espérance retrouvée — souvent parce qu'un message est arrivé <em>au bon moment</em>. RHEMA rassemble l'essentiel de ces révélations, retravaillées une à une pour la page.</p>
   </div>

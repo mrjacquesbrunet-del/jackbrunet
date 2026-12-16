@@ -1,0 +1,51 @@
+{%- comment -%}
+  Note des lecteurs RHEMA (étoiles + chiffres), calculée côté serveur à partir des avis Judge.me
+  de tous les produits RHEMA (livre, pack, carnet, e-book) : un avis laissé sur le pack compte aussi
+  sur la page du livre. Rien ne s'affiche tant qu'il n'y a aucun avis.
+  Paramètre : mode = 'ligne' (sous le titre) ou 'chiffre' (dans « RHEMA en quelques chiffres »).
+{%- endcomment -%}
+{%- liquid
+  assign poignees = 'pack-rhema-livre-carnet,rhema-365-revelations-bibliques-livre,carnet-de-meditation-rhema,rhema-e-book-365-revelations-bibliques' | split: ','
+  assign total = 0
+  assign somme = 0.0
+  assign meilleur = blank
+  assign meilleur_n = 0
+  for h in poignees
+    assign pr = all_products[h]
+    assign badge = pr.metafields.judgeme.badge | append: ''
+    if badge contains 'data-number-of-reviews'
+      assign n = badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0
+      assign moy = badge | split: "data-average-rating='" | last | split: "'" | first | times: 1.0
+      if n > 0
+        assign total = total | plus: n
+        assign somme = moy | times: n | plus: somme
+        if n > meilleur_n
+          assign meilleur_n = n
+          assign meilleur = pr
+        endif
+      endif
+    endif
+  endfor
+-%}
+{%- if total > 0 -%}
+  {%- liquid
+    assign note = somme | divided_by: total | round: 1
+    assign note_txt = note | append: '' | replace: '.', ','
+    unless note_txt contains ','
+      assign note_txt = note_txt | append: ',0'
+    endunless
+    assign pleines = note | round
+    assign lien = '#avis'
+    if product.metafields.judgeme.badge == blank or product.metafields.judgeme.badge contains "data-number-of-reviews='0'"
+      assign lien = meilleur.url | append: '#avis'
+    endif
+  -%}
+  {%- capture etoiles -%}<span class="nl-etoiles" aria-hidden="true">{%- for i in (1..5) -%}<svg viewBox="0 0 24 24" class="{% if i <= pleines %}on{% endif %}"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"/></svg>{%- endfor -%}</span>{%- endcapture -%}
+  {%- if mode == 'chiffre' -%}
+    <div class="nl-chiffre"><b>{{ note_txt }}<small>sur 5</small></b>{{ etoiles }}<span>note des lecteurs · {{ total }} avis vérifié{% if total > 1 %}s{% endif %}</span></div>
+  {%- else -%}
+    <a class="note-lecteurs" href="{{ lien }}" aria-label="Note des lecteurs : {{ note_txt }} sur 5, {{ total }} avis vérifiés">
+      {{ etoiles }}<span class="nl-note">{{ note_txt }}/5</span><span class="nl-sep">·</span><span class="nl-txt">Testé et approuvé · {{ total }} avis vérifié{% if total > 1 %}s{% endif %}</span>
+    </a>
+  {%- endif -%}
+{%- endif -%}
