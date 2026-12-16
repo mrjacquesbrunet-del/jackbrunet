@@ -74,6 +74,10 @@
 
   <div class="p-info">
     <h1>{{ product.title }}</h1>
+    {%- comment -%} Étoiles Judge.me (ne s'affichent que s'il y a des avis) {%- endcomment -%}
+    {%- if settings.avis_judgeme -%}
+      <div class="jdgm-widget jdgm-preview-badge p-etoiles" data-id="{{ product.id }}" data-auto-install="false">{{ product.metafields.judgeme.badge }}</div>
+    {%- endif -%}
     <p class="p-hook">{{ promesse }}</p>
 
     <ul class="mini-benefits">
@@ -253,6 +257,17 @@
     <p class="proof-note">Derrière ces chiffres, des centaines de messages reçus au fil des années : des retours à Dieu, des vies données à Jésus, de l'espérance retrouvée — souvent parce qu'un message est arrivé <em>au bon moment</em>. RHEMA rassemble l'essentiel de ces révélations, retravaillées une à une pour la page.</p>
   </div>
 </section>
+
+{%- comment -%} ÉCRAN 6 bis — Avis vérifiés des lecteurs (Judge.me) {%- endcomment -%}
+{%- if settings.avis_judgeme -%}
+<section class="p-section p-avis" id="avis">
+  <div class="wrap narrow">
+    <p class="eyebrow">Avis vérifiés</p>
+    <h2 class="p-h2">Ce qu'en disent les lecteurs</h2>
+    <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}" data-auto-install="false">{{ product.metafields.judgeme.widget }}</div>
+  </div>
+</section>
+{%- endif -%}
 
 {%- comment -%} ÉCRAN 7 — L'offre : trois choix, décision facile {%- endcomment -%}
 <section class="p-section p-section--alt">

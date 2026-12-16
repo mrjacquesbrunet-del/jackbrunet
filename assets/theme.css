@@ -572,3 +572,10 @@ input:focus, textarea:focus { outline: 2px solid rgba(92, 107, 0, 0.45); border-
 .cart-plus-note { font-size: 13px; color: var(--ink-50); margin: 2px 0 0; }
 .cart-plus .btn { padding: 10px 18px; font-size: 14px; }
 @media (max-width: 520px) { .cart-plus { grid-template-columns: 1fr auto; } .cart-plus img { display: none; } }
+
+/* ---------- Avis clients (Judge.me) ---------- */
+.p-etoiles { margin: 6px 0 2px; min-height: 0; }
+.p-etoiles:empty { display: none; }
+.product-hero .p-etoiles, .product-hero .p-etoiles a { color: var(--cream-60); }
+.p-avis .jdgm-widget { margin-top: 18px; }
+.p-avis:has(.jdgm-review-widget:empty) { display: none; }   /* rien tant que Judge.me n'a pas chargé le bloc */

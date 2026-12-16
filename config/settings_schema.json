@@ -41,6 +41,13 @@
         "default": true
       },
       {
+        "type": "checkbox",
+        "id": "avis_judgeme",
+        "label": "Afficher les avis clients (Judge.me)",
+        "info": "Étoiles sous le titre et bloc d'avis sur les fiches produit. Nécessite l'application Judge.me, activée dans Intégrations d'applications.",
+        "default": true
+      },
+      {
         "type": "text",
         "id": "annonce_texte",
         "label": "Texte de la barre d'annonce (en haut du site)",
