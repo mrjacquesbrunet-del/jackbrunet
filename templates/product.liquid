@@ -1,11 +1,13 @@
 {%- comment -%}
   RHEMA (livre, carnet, pack, e-book) : fiche de vente complète (snippets/fiche-produit).
-  Livres de Josy (collection « livres-josy ») : fiche simple (snippets/fiche-simple).
+  Livres de Josy (collection « livres-josy », ou tout produit dont l'adresse ne contient pas « rhema ») : fiche simple.
 {%- endcomment -%}
 {%- assign est_josy = false -%}
 {%- for c in product.collections -%}
   {%- if c.handle == 'livres-josy' -%}{%- assign est_josy = true -%}{%- endif -%}
 {%- endfor -%}
+{%- comment -%} Filet de sécurité : tout produit qui n'est pas RHEMA est un livre de Josy, même hors collection. {%- endcomment -%}
+{%- unless product.handle contains 'rhema' -%}{%- assign est_josy = true -%}{%- endunless -%}
 {%- if est_josy -%}
   {%- render 'fiche-simple', product: product -%}
 {%- else -%}

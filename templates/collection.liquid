@@ -60,6 +60,7 @@
           {%- for c in product.collections -%}
             {%- if c.handle == 'livres-josy' -%}{%- assign in_josy = true -%}{%- endif -%}
           {%- endfor -%}
+          {%- unless product.handle contains 'rhema' -%}{%- assign in_josy = true -%}{%- endunless -%}
           {%- assign pkind = 'livre' -%}
           {%- if product.handle contains 'pack' -%}{%- assign pkind = 'pack' -%}
           {%- elsif product.handle contains 'carnet' -%}{%- assign pkind = 'carnet' -%}
@@ -76,6 +77,7 @@
         {%- for c in product.collections -%}
           {%- if c.handle == 'livres-josy' -%}{%- assign in_josy = true -%}{%- endif -%}
         {%- endfor -%}
+        {%- unless product.handle contains 'rhema' -%}{%- assign in_josy = true -%}{%- endunless -%}
         {%- if in_josy -%}
           {%- render 'product-card', product: product -%}
         {%- endif -%}

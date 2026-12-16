@@ -282,6 +282,7 @@
           {%- for c in p.collections -%}
             {%- if c.handle == 'livres-josy' -%}{%- assign p_josy = true -%}{%- endif -%}
           {%- endfor -%}
+          {%- unless p.handle contains 'rhema' -%}{%- assign p_josy = true -%}{%- endunless -%}
           {%- assign p_kind = 'livre' -%}
           {%- if p.handle contains 'pack' -%}{%- assign p_kind = 'pack' -%}
           {%- elsif p.handle contains 'carnet' -%}{%- assign p_kind = 'carnet' -%}
