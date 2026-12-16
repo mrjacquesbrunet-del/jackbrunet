@@ -69,7 +69,7 @@
           {%- if n_prop < 2 and jp.available and jp.selected_or_first_available_variant.requires_shipping -%}
             {%- unless poignees contains cle -%}
               {%- capture t -%}{{ jp.title }} · {{ jp.price | money }}{%- endcapture -%}
-              {%- render 'panier-suggestion', produit: jp, titre: t, note: "Par Josy W.Brunet, mon épouse. C'est elle qui signe la préface de RHEMA." -%}
+              {%- render 'panier-suggestion', produit: jp, titre: t, note: "Par Josy W.Brunet, mon épouse, à mes côtés dans le ministère." -%}
               {%- assign n_prop = n_prop | plus: 1 -%}
               {%- break -%}
             {%- endunless -%}

@@ -3,13 +3,13 @@
 <section class="products josy josy-page">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Par mon épouse</p>
+      <p class="eyebrow">Mon épouse, à mes côtés dans le ministère</p>
       <h1>Les livres de Josy W.Brunet</h1>
       {%- if collection.image -%}
         <img class="josy-photo" src="{{ collection.image | image_url: width: 360 }}" alt="Josy W.Brunet" width="180" height="180">
       {%- endif -%}
       <div class="sub-note">
-        {%- if collection.description != blank -%}{{ collection.description }}{%- else -%}{{ settings.josy_presentation | default: "Josy est mon épouse, et c'est elle qui signe la préface de RHEMA. Passionnée par les prophéties bibliques, elle étudie le livre de l'Apocalypse depuis 2017. Elle a aussi écrit plusieurs livres pour les enfants. Je te recommande ses livres de tout cœur. Jack" }}{%- endif -%}
+        {%- if collection.description != blank -%}{{ collection.description }}{%- else -%}{{ settings.josy_presentation | default: "Josy est mon épouse. Nous portons ce ministère ensemble : elle est à mes côtés dans tout ce que nous faisons, et c'est elle qui signe la préface de RHEMA. Passionnée par les prophéties bibliques, elle étudie le livre de l'Apocalypse depuis 2017, et elle écrit aussi pour les enfants. Je te recommande ses livres de tout cœur. Jack" }}{%- endif -%}
       </div>
     </div>
     <div class="grid">
