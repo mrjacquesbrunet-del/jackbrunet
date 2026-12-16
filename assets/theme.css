@@ -174,7 +174,9 @@ h1, h2, h3 { font-weight: 900; letter-spacing: -0.01em; line-height: 1.05; margi
 .products .head { text-align: center; margin-bottom: 40px; }
 .products h2 { font-size: clamp(30px, 5vw, 46px); }
 .products .sub-note { margin: 14px auto 0; max-width: 520px; font-size: 15px; color: var(--ink-70); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 280px)); justify-content: center; gap: 18px; }   /* cartes centrées, même quand il y en a peu */
+.card > .btn:last-child { margin-top: auto; }   /* boutons « Commander » alignés en bas des cartes */
+.card .c-price { margin-bottom: 18px; }
 .card {
   background: var(--paper); border: 1px solid var(--border-l);
   border-radius: var(--radius); padding: 24px 20px;
