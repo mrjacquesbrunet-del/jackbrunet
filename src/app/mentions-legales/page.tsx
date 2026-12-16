@@ -15,24 +15,26 @@ export default function MentionsLegalesPage() {
 
       <section className="container-x py-12">
         <div className="mx-auto max-w-3xl space-y-8 text-night-900/80 leading-relaxed">
-          <p className="text-sm text-night-900/50">Dernière mise à jour: août 2026</p>
+          <p className="text-sm text-night-900/50">Dernière mise à jour: décembre 2026</p>
 
           <div>
             <h2 className="font-display text-2xl font-bold text-night-900">Éditeur du site</h2>
             <p className="mt-3">
-              Le présent site est édité par Jack Brunet, entrepreneur individuel (micro-entreprise).
+              Le présent site est édité par JB WORKS, société par actions simplifiée unipersonnelle
+              (SASU) au capital de 10 €.
             </p>
             <ul className="mt-3 list-disc pl-5 space-y-1.5">
-              <li>Nom: Jack Brunet</li>
-              <li>Adresse: 24 rue Maurice Ravel, 64000 Pau</li>
-              <li>SIRET: 80263958300029</li>
+              <li>Dénomination: JB WORKS (SASU)</li>
+              <li>Président: Jacques Brunet</li>
+              <li>Siège social: 24 rue Maurice Ravel, 64000 Pau, France</li>
+              <li>SIRET: 131 309 437 00013 (RCS Pau)</li>
               <li>
                 Email:{" "}
                 <a href={`mailto:${siteConfig.contactEmail}`} className="underline underline-offset-2">
                   {siteConfig.contactEmail}
                 </a>
               </li>
-              <li>TVA: TVA non applicable, article 293 B du Code général des impôts.</li>
+              <li>TVA intracommunautaire: FR71131309437</li>
             </ul>
           </div>
 
@@ -40,7 +42,7 @@ export default function MentionsLegalesPage() {
             <h2 className="font-display text-2xl font-bold text-night-900">
               Directeur de la publication
             </h2>
-            <p className="mt-3">Jack Brunet.</p>
+            <p className="mt-3">Jacques Brunet, président de JB WORKS.</p>
           </div>
 
           <div>

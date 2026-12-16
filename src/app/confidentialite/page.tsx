@@ -36,8 +36,8 @@ export default function ConfidentialitePage() {
             </h2>
             <p className="mt-3">
               Les données personnelles collectées sur le site et dans
-              l'application sont traitées par Jack Brunet (micro-entreprise, SIRET
-              802 639 583 00029). Pour toute question, contactez:{" "}
+              l'application sont traitées par JB WORKS (SASU, SIRET
+              131 309 437 00013, 24 rue Maurice Ravel, 64000 Pau). Pour toute question, contactez:{" "}
               <a href={`mailto:${siteConfig.contactEmail}`} className="underline underline-offset-2">
                 {siteConfig.contactEmail}
               </a>

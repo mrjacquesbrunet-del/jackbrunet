@@ -3565,9 +3565,6 @@
  "Adresse email": [
   "components/ui/NewsletterForm.tsx:97"
  ],
- "Adresse: 24 rue Maurice Ravel, 64000 Pau": [
-  "app/mentions-legales/page.tsx:27"
- ],
  "Adversaire connecté ! La partie démarre…": [
   "components/games/DuelLive.tsx:551"
  ],
@@ -8829,6 +8826,9 @@
  "Démineur": [
   "lib/badges.ts:126"
  ],
+ "Dénomination: JB WORKS (SASU)": [
+  "app/mentions-legales/page.tsx:27"
+ ],
  "Déplacer vers «": [
   "components/audio/PodcastsAdmin.tsx:1059"
  ],
@@ -8890,7 +8890,9 @@
   "content/plans.json"
  ],
  "Dernière mise à jour: août 2026": [
-  "app/confidentialite/page.tsx:25",
+  "app/confidentialite/page.tsx:25"
+ ],
+ "Dernière mise à jour: décembre 2026": [
   "app/mentions-legales/page.tsx:18"
  ],
  "Dernière mise à jour: juin 2026": [
@@ -9482,7 +9484,7 @@
   "app/suppression-compte/page.tsx:28"
  ],
  "Directeur de la publication": [
-  "app/mentions-legales/page.tsx:41"
+  "app/mentions-legales/page.tsx:43"
  ],
  "Direction": [
   "components/community/ProfileActivity.tsx:36"
@@ -10406,7 +10408,7 @@
   "app/api/newsletter/route.ts:25"
  ],
  "Email:": [
-  "app/mentions-legales/page.tsx:30"
+  "app/mentions-legales/page.tsx:32"
  ],
  "Émeraude": [
   "lib/verse-image.ts:12"
@@ -12597,7 +12599,7 @@
   "config/chemin/chapitre-elie.ts:99"
  ],
  "Hébergement": [
-  "app/mentions-legales/page.tsx:47"
+  "app/mentions-legales/page.tsx:49"
  ],
  "hébreu": [
   "components/bible/VersetOutils.tsx:785"
@@ -12739,7 +12741,7 @@
   "components/audio/ListenScreen.tsx:556"
  ],
  "https://github.com": [
-  "app/mentions-legales/page.tsx:57"
+  "app/mentions-legales/page.tsx:59"
  ],
  "Huit": [
   "config/chemin/chapitre-noe.ts:47"
@@ -15075,9 +15077,6 @@
  "Jack Brunet lisant RHEMA dans le fauteuil de la couverture": [
   "components/boutique/RhemaShowcase.tsx:308"
  ],
- "Jack Brunet.": [
-  "app/mentions-legales/page.tsx:43"
- ],
  "Jack en parle": [
   "components/bible/BibleVideos.tsx:92",
   "components/bible/BibleVideos.tsx:110"
@@ -15165,6 +15164,9 @@
  ],
  "Jacques appelle « loi royale » le commandement d'aimer son prochain comme soi-même.": [
   "config/chemin/chapitre-jacques.ts:61"
+ ],
+ "Jacques Brunet, président de JB WORKS.": [
+  "app/mentions-legales/page.tsx:45"
  ],
  "Jacques oppose la foi et les œuvres comme deux chemins au choix.": [
   "config/chemin/chapitre-jacques.ts:72"
@@ -16844,7 +16846,7 @@
   "config/chemin/chapitre-nehemie.ts:99"
  ],
  "L'éditeur s'efforce d'assurer l'exactitude des informations diffusées, mais ne saurait être tenu responsable des erreurs, omissions ou indisponibilités du site. Le site peut contenir des liens vers des sites tiers dont l'éditeur n'est pas responsable du contenu.": [
-  "app/mentions-legales/page.tsx:77"
+  "app/mentions-legales/page.tsx:79"
  ],
  "L'Église disparaît": [
   "config/chemin/chapitre-eglise.ts:99"
@@ -16877,7 +16879,7 @@
   "config/chemin/chapitre-pentecote.ts:98"
  ],
  "L'ensemble des contenus présents sur ce site (textes, images, vidéos, logos, éléments graphiques) est protégé par le droit d'auteur. Toute reproduction ou utilisation sans autorisation préalable est interdite.": [
-  "app/mentions-legales/page.tsx:68"
+  "app/mentions-legales/page.tsx:70"
  ],
  "L'entrée à Jérusalem": [
   "config/chemin/chapitre-rameaux.ts:6"
@@ -18860,7 +18862,7 @@
  "Le prenant par la main droite, Pierre le fit lever. Au même instant, ses pieds et ses chevilles devinrent fermes ; d'un saut il fut debout et se mit à marcher. Il entra avec eux dans le temple, marchant, sautant et louant Dieu. Tout le peuple, le reconnaissant, fut rempli d'étonnement.": [
   "config/chemin/chapitre-eglise.ts:32"
  ],
- "Le présent site est édité par Jack Brunet, entrepreneur individuel (micro-entreprise).": [
+ "Le présent site est édité par JB WORKS, société par actions simplifiée unipersonnelle (SASU) au capital de 10 €.": [
   "app/mentions-legales/page.tsx:23"
  ],
  "Le pressoir": [
@@ -19140,7 +19142,7 @@
   "config/chemin/chapitre-rome.ts:50"
  ],
  "Le site est hébergé par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ,": [
-  "app/mentions-legales/page.tsx:49"
+  "app/mentions-legales/page.tsx:51"
  ],
  "Le sixième jour": [
   "config/chemin/chapitre-resurrection.ts:27"
@@ -19607,7 +19609,7 @@
  "Les données du site sont conservées tant que vous restez abonné(e) ou jusqu'à votre demande de suppression; vous pouvez vous désinscrire à tout moment via le lien présent dans chaque email. Les données de votre compte dans l'application sont conservées tant que votre compte existe. Vous pouvez supprimer votre compte et toutes les données associées à tout moment, directement depuis l'application (onglet Profil → « Supprimer mon compte »), ce qui efface définitivement vos données.": [
   "app/confidentialite/page.tsx:163"
  ],
- "Les données personnelles collectées sur le site et dans l'application sont traitées par Jack Brunet (micro-entreprise, SIRET 802 639 583 00029). Pour toute question, contactez:": [
+ "Les données personnelles collectées sur le site et dans l'application sont traitées par JB WORKS (SASU, SIRET 131 309 437 00013, 24 rue Maurice Ravel, 64000 Pau). Pour toute question, contactez:": [
   "app/confidentialite/page.tsx:38"
  ],
  "Les dons faits au temple": [
@@ -22117,9 +22119,6 @@
  ],
  "Nom propre": [
   "components/ecole/LexiqueView.tsx:206"
- ],
- "Nom: Jack Brunet": [
-  "app/mentions-legales/page.tsx:26"
  ],
  "Nommer modérateur/modératrice": [
   "components/community/MemberView.tsx:451"
@@ -24842,6 +24841,9 @@
   "components/home/EventsView.tsx:12",
   "components/home/EventsView.tsx:111"
  ],
+ "Président: Jacques Brunet": [
+  "app/mentions-legales/page.tsx:28"
+ ],
  "Presque tout": [
   "app/memoriser/page.tsx:39"
  ],
@@ -25047,7 +25049,7 @@
   "lib/quiz.ts:155"
  ],
  "Propriété intellectuelle": [
-  "app/mentions-legales/page.tsx:65"
+  "app/mentions-legales/page.tsx:67"
  ],
  "prospérait": [
   "config/chemin/chapitre-joseph.ts:46"
@@ -28452,7 +28454,7 @@
   "config/chemin/chapitre-paul.ts:26"
  ],
  "Responsabilité": [
-  "app/mentions-legales/page.tsx:75"
+  "app/mentions-legales/page.tsx:77"
  ],
  "Responsable du traitement": [
   "app/confidentialite/page.tsx:35"
@@ -29648,6 +29650,9 @@
  "Si un compte existe avec {0}, tu viens de recevoir un e-mail (pense aux indésirables). Entre ici le code qu'il contient et choisis ton nouveau mot de passe, ou touche simplement le lien de l'e-mail.": [
   "components/community/EmailPasswordAuth.tsx:275"
  ],
+ "Siège social: 24 rue Maurice Ravel, 64000 Pau, France": [
+  "app/mentions-legales/page.tsx:29"
+ ],
  "Sign in to find your progress, your journal and your favorites.": [
   "components/app/AppOnboarding.tsx:150"
  ],
@@ -29711,8 +29716,8 @@
  "sincères": [
   "config/chemin/chapitre-ecclesiaste.ts:78"
  ],
- "SIRET: 80263958300029": [
-  "app/mentions-legales/page.tsx:28"
+ "SIRET: 131 309 437 00013 (RCS Pau)": [
+  "app/mentions-legales/page.tsx:30"
  ],
  "site": [
   "app/confidentialite/page.tsx:51"
@@ -31692,8 +31697,8 @@
  "Tué au combat": [
   "config/chemin/chapitre-esther.ts:97"
  ],
- "TVA: TVA non applicable, article 293 B du Code général des impôts.": [
-  "app/mentions-legales/page.tsx:35"
+ "TVA intracommunautaire: FR71131309437": [
+  "app/mentions-legales/page.tsx:37"
  ],
  "Tychique": [
   "config/chemin/chapitre-lettres-paul.ts:102"
