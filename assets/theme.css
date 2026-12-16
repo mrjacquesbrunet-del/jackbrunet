@@ -590,6 +590,9 @@ input:focus, textarea:focus { outline: 2px solid rgba(92, 107, 0, 0.45); border-
 .nl-chiffre .nl-etoiles { justify-content: center; margin: 8px 0 6px; }
 .nl-chiffre .nl-etoiles svg { width: 20px; height: 20px; }
 .nl-chiffre > span:last-child { display: block; }
+/* Avec la note des lecteurs, 4 chiffres : une ligne sur ordinateur, 2 × 2 sur téléphone */
+.proof:has(.nl-chiffre) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 20px; align-items: start; }
+@media (max-width: 700px) { .proof:has(.nl-chiffre) { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- Avis clients (Judge.me) ---------- */
 .p-etoiles { margin: 6px 0 2px; min-height: 0; }
