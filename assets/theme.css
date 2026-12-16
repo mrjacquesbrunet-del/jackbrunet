@@ -785,7 +785,8 @@ html.ap-ouvert { overflow: hidden; }
 @keyframes ap-tiroir { from { transform: translateY(100%); } }
 /* Points du carrousel : zone de clic plus grande (le point reste petit) */
 .ad-points { gap: 0; }
-.ad-points button { box-sizing: content-box; padding: 12px 5px; background-clip: content-box; }
+.ad-points button { box-sizing: content-box; padding: 12px 5px; background-clip: content-box !important; }
+.ad-points button.on { background-color: var(--lime); background-clip: content-box !important; }
 
 /* Audit parcours d'achat : cibles tactiles plus confortables */
 .line .l-remove { display: inline-block; padding: 8px 0 4px; font-size: 13px; }
