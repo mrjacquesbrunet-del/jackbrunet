@@ -172,6 +172,18 @@
       });
     })();
   </script>
+  <script>
+    /* Boutons − / + des sélecteurs de quantité (fiches produit et panier) */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pas]'); if (!b) return;
+      var champ = b.parentNode.querySelector('input'); if (!champ) return;
+      var min = parseInt(champ.min || '0', 10), max = parseInt(champ.max || '99', 10);
+      var v = Math.min(max, Math.max(min, (parseInt(champ.value, 10) || 0) + parseInt(b.getAttribute('data-pas'), 10)));
+      if (String(v) === champ.value) return;
+      champ.value = v;
+      champ.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  </script>
   {%- unless template.name == 'cart' -%}{%- render 'ajout-panier' -%}{%- endunless -%}
 </body>
 </html>

@@ -113,9 +113,7 @@
 
     {%- form 'product', product, class: 'p-form', id: 'buy-form' -%}
       <input type="hidden" name="id" value="{{ achat_id }}">
-      <div class="qty">
-        <input type="number" name="quantity" value="1" min="1" aria-label="Quantité">
-      </div>
+      {%- render 'quantite', nom: 'quantity', valeur: 1, min: 1, etiquette: 'Quantité' -%}
       <button type="submit" class="btn btn--big" {% unless v.available %}disabled{% endunless %}>
         {%- if v.available -%}{{ cta }}{%- else -%}Épuisé{%- endif -%}
       </button>

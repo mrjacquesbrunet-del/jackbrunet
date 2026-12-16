@@ -75,11 +75,16 @@
       port.classList.toggle('ap-port--ok', reste <= 0);
     } else { port.hidden = true; }
     // Propositions (2 au plus, jamais un produit déjà dans le panier)
-    var liste = PROPS.filter(function (p) {
+    var dispo = PROPS.filter(function (p) {
       if (dedans[p.h]) return false;
       if (p.k === 'carnet') return livreSeul && !aPack && !aCarnet;
       return true;
-    }).slice(0, 2);
+    });
+    /* Le carnet d'abord s'il manque au livre ; sinon on varie : livres de Josy et e-book dans un ordre différent à chaque fois */
+    var carnet = dispo.filter(function (p) { return p.k === 'carnet'; });
+    var autres = dispo.filter(function (p) { return p.k !== 'carnet'; });
+    for (var i = autres.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = autres[i]; autres[i] = autres[j]; autres[j] = x; }
+    var liste = carnet.concat(autres).slice(0, 2);
     var bloc = document.getElementById('ap-props-bloc');
     bloc.hidden = liste.length === 0;
     document.getElementById('ap-props-titre').textContent = (SEUIL > 0 && aExpedier && SEUIL - panier.total_price > 0) ? 'Pour atteindre la livraison offerte' : 'Tu aimeras aussi';

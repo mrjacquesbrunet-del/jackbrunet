@@ -1,4 +1,4 @@
-<div class="cart">
+<div class="cart" id="panier">
   <h1>Ton panier</h1>
 
   {%- if cart.item_count == 0 -%}
@@ -21,9 +21,8 @@
               <p class="l-price">{{ item.final_price | money }} l'unité</p>
               <a class="l-remove" href="{{ item.url_to_remove }}">Retirer</a>
             </div>
-            <div class="qty">
-              <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantité pour {{ item.product.title | escape }}">
-            </div>
+            {%- capture etiq -%}Quantité pour {{ item.product.title }}{%- endcapture -%}
+            {%- render 'quantite', nom: 'updates[]', valeur: item.quantity, min: 0, etiquette: etiq -%}
           </div>
         {%- endfor -%}
       </div>
@@ -110,9 +109,44 @@
       <p class="cart-total">Total : <b>{{ cart.total_price | money }}</b></p>
       <div class="cart-actions">
         <button type="submit" name="checkout" class="btn btn--big">Passer au paiement</button>
-        <button type="submit" name="update" class="btn btn--ghost">Mettre à jour le panier</button>
+        <button type="submit" name="update" class="btn btn--ghost js-cache">Mettre à jour le panier</button>
       </div>
       <p class="cart-note">{% if cart.requires_shipping and settings.livraison_texte != blank %}{{ settings.livraison_texte | escape }}. {% endif %}Taxes incluses, livraison calculée au paiement.</p>
     </form>
   {%- endif -%}
 </div>
+
+<script>
+/* Panier : chaque changement de quantité est enregistré tout de suite, puis le panier
+   (total, livraison offerte, propositions) est recalculé sans recharger la page. */
+(function () {
+  var zone = document.getElementById('panier'); if (!zone || !window.fetch) return;
+  document.documentElement.classList.add('panier-auto');
+  var minuteur = null, enCours = false;
+  function rafraichir() {
+    return fetch('{{ routes.cart_url }}', { headers: { 'Accept': 'text/html' } })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var neuf = doc.getElementById('panier');
+        if (neuf) zone.innerHTML = neuf.innerHTML;
+        var compte = doc.querySelector('.cart-count');
+        document.querySelectorAll('.cart-link .cart-count').forEach(function (c) { if (compte) c.textContent = compte.textContent; else c.remove(); });
+      });
+  }
+  function enregistrer() {
+    if (enCours) { clearTimeout(minuteur); minuteur = setTimeout(enregistrer, 300); return; }
+    var champs = zone.querySelectorAll('input[name="updates[]"]');
+    var quantites = Array.prototype.map.call(champs, function (c) { return Math.max(0, parseInt(c.value, 10) || 0); });
+    enCours = true; zone.classList.add('maj');
+    fetch('{{ routes.cart_update_url }}.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ updates: quantites }) })
+      .then(function (r) { if (!r.ok) throw new Error('maj'); return rafraichir(); })
+      .catch(function () { var f = zone.querySelector('form'); if (f) { var b = f.querySelector('button[name="update"]'); if (b) b.click(); } })
+      .then(function () { enCours = false; zone.classList.remove('maj'); });
+  }
+  zone.addEventListener('change', function (e) {
+    if (e.target.name !== 'updates[]') return;
+    clearTimeout(minuteur); minuteur = setTimeout(enregistrer, 450);
+  });
+})();
+</script>

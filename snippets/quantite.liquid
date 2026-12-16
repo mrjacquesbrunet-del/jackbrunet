@@ -1,0 +1,8 @@
+{%- comment -%}
+  Sélecteur de quantité « − 1 + ». Paramètres : nom (name du champ), valeur, min, etiquette.
+{%- endcomment -%}
+<div class="qty" data-qty>
+  <button type="button" class="qty-btn" data-pas="-1" aria-label="Un de moins"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+  <input type="number" name="{{ nom | default: 'quantity' }}" value="{{ valeur | default: 1 }}" min="{{ min | default: 1 }}" max="99" inputmode="numeric" aria-label="{{ etiquette | default: 'Quantité' | escape }}">
+  <button type="button" class="qty-btn" data-pas="1" aria-label="Un de plus"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button>
+</div>
