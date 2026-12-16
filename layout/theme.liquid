@@ -40,7 +40,7 @@
   {%- comment -%} Barre d'annonce lime, cliquable vers les offres {%- endcomment -%}
   {%- assign seuil_port = settings.livraison_offerte_des | default: 0 -%}
   {%- if settings.annonce_texte != blank -%}
-  <a class="annonce" href="{{ all_products['pack-rhema-livre-carnet'].url | default: routes.all_products_collection_url }}">{{ settings.annonce_texte | escape }}{% if seuil_port > 0 %} · LIVRAISON OFFERTE DÈS {{ seuil_port }}&nbsp;€{% endif %}</a>
+  <a class="annonce" href="{{ all_products['pack-rhema-livre-carnet'].url | default: routes.all_products_collection_url }}">{{ settings.annonce_texte | escape }}</a>
   {%- endif -%}
 
   {%- liquid
