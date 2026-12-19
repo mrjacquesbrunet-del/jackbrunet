@@ -59,6 +59,20 @@ VILLES = {
         "fond":    "radial-gradient(120% 140% at 82% 50%, #4a1038 0%, #1a0a1e 55%, #0C0B0A 100%)",
         "bandeau": "linear-gradient(90deg, #1B2FC4 0 33.34%, #fff 33.34% 66.66%, #E4262B 66.66%)",
     },
+    # LA BANNIERE DU MERCI. La meme affiche, le meme bandeau, mais au
+    # passe : « Portes 15h, Conference 16h » dans un courriel envoye
+    # apres l'evenement sonne comme une invitation qu'on aurait ratee.
+    "tarbes-merci": {
+        "nom":     "Tarbes",
+        "sortie":  "banniere-mail-tarbes-merci",
+        "affiche": "affichetarbeslarge.webp",
+        "quand":   "C'\u00e9tait le 12 d\u00e9cembre 2026",
+        "ou":      "Ch\u00e2teau d'Orleix &middot; Tarbes",
+        "heures":  "<br>Merci d'y avoir &eacute;t&eacute;.",
+        "cle":     "&Eacute;vang&eacute;lisation &amp; Gu&eacute;rison",
+        "fond":    "radial-gradient(120% 140% at 82% 50%, #4a1038 0%, #1a0a1e 55%, #0C0B0A 100%)",
+        "bandeau": "linear-gradient(90deg, #1B2FC4 0 33.34%, #fff 33.34% 66.66%, #E4262B 66.66%)",
+    },
     "limours": {
         "nom":     "Limours",
         "sortie":  "banniere-mail-limours",

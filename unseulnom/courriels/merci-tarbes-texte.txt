@@ -1,0 +1,45 @@
+Merci d'etre venu.
+
+Bonjour {{ contact.NOM }},
+
+Le 12 decembre, vous avez fait le deplacement jusqu'au chateau
+d'Orleix. Certains de loin. Certains en amenant quelqu'un. Nous ne
+l'oublions pas, et nous tenions a vous le dire.
+
+CE QUE DIEU A FAIT
+Quand l'appel a ete lance, de nombreuses personnes se sont avancees
+pour donner leur vie a Jesus-Christ. D'autres sont venues pour recevoir
+la priere.
+
+Ce n'est pas le fruit d'une organisation, d'une affiche ou d'une salle
+bien remplie. Nous en rendons grace a Dieu, et a Lui seul.
+
+SI VOUS VOUS ETES AVANCE
+Ce que vous avez commence ce jour-la ne se vit pas seul. Nous vous
+l'avions promis : vous repartez avec ceux qui vous ont invite, dans
+leur eglise locale, pour y etre accompagne et affermi.
+
+Si personne ne vous a encore recontacte, repondez simplement a ce
+message. Nous trouverons une eglise pres de chez vous, et quelqu'un
+pour marcher avec vous.
+
+ET CE N'EST PAS FINI
+Le samedi 2 janvier 2027, Un Seul Nom est a Limours, dans l'Essonne.
+Meme appel, meme priere pour les malades, meme porte ouverte a ceux
+qui ne connaissent pas encore Jesus.
+
+Reserver pour Limours : https://unseulnom.org/evenement/limours/
+Entree libre - 16 bis rue du 8 Mai 1945, 91470 Limours
+
+Merci encore. A Dieu soit la gloire.
+
+Jack Brunet
+Chriss Campion
+et toute l'equipe d'Un Seul Nom
+
+Toutes les dates : https://unseulnom.org/evenement/
+Nous ecrire : 75unseulnomjesus@gmail.com
+
+Vous recevez ce message parce que vous avez reserve une place pour Un
+Seul Nom a Tarbes.
+Se desinscrire : {{ unsubscribe }}

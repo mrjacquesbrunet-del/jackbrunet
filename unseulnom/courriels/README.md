@@ -8,6 +8,24 @@ par *« un contact est ajouté à la liste »* :
 | Tarbes | `confirmation-tarbes-a-coller.html` |
 | Limours | `confirmation-limours-a-coller.html` |
 
+Et **après** l'événement, un courriel de remerciement, envoyé en
+**campagne** à la liste de la ville :
+
+| Ville | Fichier prêt à coller |
+|---|---|
+| Tarbes | `merci-tarbes-a-coller.html` |
+
+> **Ce n'est pas un mot de politesse, c'est un compte rendu.** Il dit ce
+> qui s'est passé, il rend grâce à Dieu, il reprend auprès des nouveaux
+> croyants la promesse faite aux pasteurs — repartir avec ceux qui les
+> ont invités, dans leur église locale — et il ouvre une porte de
+> secours pour ceux que personne n'a recontactés. Puis seulement, il
+> annonce la ville suivante.
+>
+> **Aucun chiffre n'y est inventé.** Le texte dit « de nombreuses
+> personnes ». Les gens qui reçoivent ce message étaient dans la salle :
+> un nombre faux s'y verrait tout de suite.
+
 Chacun porte la charte de son affiche : bleu-blanc-rouge pour Tarbes,
 bleu profond → prune → magenta pour Limours. Un courriel qui arrive
 dans une autre gamme que l'affiche n'a pas l'air de parler du même
