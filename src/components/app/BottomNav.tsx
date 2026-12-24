@@ -58,7 +58,8 @@ const TABS = [
 /** RHEMA Audio (365 Rhéma) : visible des administrateurs seulement, en test.
  *  Page statique hors du routeur Next : ouverte par un lien classique. */
 const RHEMA_TAB: { href: string; label: string; icon: string; img?: string; match: string[]; externe: boolean } = {
-  href: "/rhema-audio/",
+  // Fichier exact : dans l'appli, une adresse en « / » est renvoyée vers l'accueil.
+  href: "/rhema-audio/index.html",
   label: "Rhéma",
   icon: "M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",
   match: ["/rhema-audio"],
