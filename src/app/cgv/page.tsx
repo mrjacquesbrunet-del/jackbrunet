@@ -70,6 +70,33 @@ export default function CGVPage() {
 
           <div>
             <h2 className="font-display text-2xl font-bold text-night-900">
+              RHEMA Audio (contenu numérique)
+            </h2>
+            <p className="mt-3">
+              RHEMA Audio donne accès, en écoute en ligne, aux 365 méditations audio du livre RHEMA,
+              et, pour l&apos;offre Pack, au livre RHEMA au format PDF.
+            </p>
+            <ul className="mt-3 list-disc pl-5 space-y-1.5">
+              <li>Prix: indiqué sur la page d&apos;écoute, en euros, toutes taxes comprises ; paiement unique, sans abonnement</li>
+              <li>Paiement: sécurisé via Stripe (carte bancaire, Apple Pay, Google Pay)</li>
+              <li>
+                Accès: immédiat après le paiement, et confirmé par e-mail avec un code d&apos;accès
+                personnel, valable à vie
+              </li>
+              <li>
+                Code d&apos;accès: strictement personnel, utilisable sur trois (3) appareils au plus.
+                Un code partagé au-delà peut être désactivé. En cas de besoin (changement de
+                téléphone, appareil perdu), le service client libère les appareils sur simple demande
+              </li>
+              <li>
+                Mise à disposition: les méditations sont mises en ligne progressivement ; le nombre
+                de jours disponibles est indiqué sur la page d&apos;écoute
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-display text-2xl font-bold text-night-900">
               Droit de rétractation
             </h2>
             <p className="mt-3">
@@ -81,6 +108,18 @@ export default function CGVPage() {
               </a>
 . Les frais de retour sont à la charge du client. Ce droit ne s'applique pas aux dons
               ni aux produits numériques téléchargés.
+            </p>
+            <p className="mt-3">
+              Pour RHEMA Audio, contenu numérique fourni sans support matériel : conformément à
+              l&apos;article L221-28, 13° du Code de la consommation, l&apos;accès est fourni
+              immédiatement après le paiement. En validant sa commande, le client demande
+              expressément cette exécution immédiate et reconnaît perdre son droit de rétractation.
+              Cette mention lui est présentée sur la page de paiement, avant la validation. Un geste
+              commercial reste possible sur simple demande à{" "}
+              <a href={`mailto:${siteConfig.contactEmail}`} className="underline underline-offset-2">
+                {siteConfig.contactEmail}
+              </a>
+              .
             </p>
           </div>
 
