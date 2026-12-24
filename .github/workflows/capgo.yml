@@ -37,8 +37,16 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
+      # Jusqu'à 3 essais : le téléchargement des polices Google (next/font)
+      # échoue parfois de façon passagère sur les machines de GitHub.
       - name: Construire l'app web (export statique)
-        run: npm run build:app
+        run: |
+          for essai in 1 2 3; do
+            if npm run build:app; then exit 0; fi
+            echo "Échec de la construction (essai $essai), nouvel essai dans 30 s…"
+            sleep 30
+          done
+          exit 1
 
       # Les gros médias (audio des dévotionnels + commentaires bibliques,
       # ~230 Mo) sont servis par le SITE (jackbrunet.com) et chargés en ligne
