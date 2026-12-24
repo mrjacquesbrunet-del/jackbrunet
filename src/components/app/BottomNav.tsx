@@ -55,7 +55,7 @@ const TABS = [
   // Soutien et « À propos » : dans le menu profil (photo en haut à gauche).
 ];
 
-/** RHEMA Audio (365 Rhéma) : visible des administrateurs seulement, en test.
+/** RHEMA Audio (365 Rhéma) : visible des administrateurs et modérateurs seulement, en test.
  *  Page statique hors du routeur Next : ouverte par un lien classique. */
 const RHEMA_TAB: { href: string; label: string; icon: string; img?: string; match: string[]; externe: boolean } = {
   // Fichier exact : dans l'appli, une adresse en « / » est renvoyée vers l'accueil.
@@ -70,7 +70,8 @@ export function BottomNav() {
   const pathname = usePathname();
   // Podcasts et vidéos (onglet Écouter) : en français uniquement.
   const avVideo = contenuAudioVideoDispo(useLangue());
-  const { isAdmin } = useAuth();
+  // Onglet Rhéma : administrateurs et modérateurs seulement (phase de test).
+  const { isModerator } = useAuth();
   const rowRef = useRef<HTMLDivElement>(null);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -97,7 +98,7 @@ export function BottomNav() {
             const base: Onglet[] = TABS.filter((t) => avVideo || t.href !== "/ecouter");
             // Juste après « Profil » (5e onglet).
             const iProfil = base.findIndex((t) => t.href === "/profil") + 1 || base.length;
-            return isAdmin ? [...base.slice(0, iProfil), RHEMA_TAB, ...base.slice(iProfil)] : base;
+            return isModerator ? [...base.slice(0, iProfil), RHEMA_TAB, ...base.slice(iProfil)] : base;
           })().map((t) => {
             const active = isActive(t.match);
             if (t.externe) {
