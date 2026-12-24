@@ -1,0 +1,16 @@
+{
+  "1": {
+    "titre": "La voix que tu choisis",
+    "ref": "Jean 11:43",
+    "verset": "« Lazare, sors ! »",
+    "parts": [["La Parole", 0], ["La Méditation", 20.5], ["Incarne la révélation", 199.5], ["Questions", 233.4], ["La Prière", 282.6]],
+    "verse": [15.65, 37.55],
+    "amen": 316.43,
+    "ovl": [
+      [233.4, 240.8, "Prends un instant. Ferme les yeux, si tu peux…", 0],
+      [240.9, 254.1, "Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?", 1],
+      [254.2, 269.1, "Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?", 1],
+      [269.2, 281.5, "Il se tient devant ta tombe… et Il t'appelle par ton nom.", 0]
+    ]
+  }
+}

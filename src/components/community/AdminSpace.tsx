@@ -54,6 +54,7 @@ const RUBRIQUES: RubriqueDef[] = [
   { id: "medias", titre: "Médias", icone: <IconeMedias /> },
   { id: "annonces", titre: "Annonces", icone: <MegaphoneGlyph /> },
   { id: "podcasts", titre: "Podcasts", icone: <HeadphonesGlyph /> },
+  { id: "rhema-audio", titre: "RHEMA Audio", icone: <HeadphonesGlyph /> },
   { id: "batisseurs", titre: "Bâtisseurs", icone: <IconeBatisseur /> },
   { id: "mission", titre: "Mission", icone: <GiftGlyph /> },
   { id: "bible-audio", titre: "Bible audio", icone: <MusicGlyph /> },
@@ -146,6 +147,22 @@ export function AdminSpace() {
               </p>
               <Link href="/admin/podcasts/" className="btn-primary mt-3 inline-flex">
                 Ouvrir la console Podcasts
+              </Link>
+            </div>
+          </Rubrique>
+
+          {/* RHEMA Audio : ventes, codes d'accès */}
+          <Rubrique def={R["rhema-audio"]}>
+            <div className="mt-6 rounded-3xl border border-night-900/10 bg-white p-5 sm:p-6">
+              <h2 className="flex items-center gap-2 font-display text-xl font-bold">
+                <HeadphonesGlyph className="h-5 w-5 text-spirit-600" />
+                RHEMA Audio
+              </h2>
+              <p className="mt-1 text-sm text-night-900/60">
+                Ouvrir ou fermer les ventes, les prix, les jours en ligne, et tous les codes d&apos;accès (acheteurs, invités).
+              </p>
+              <Link href="/admin/rhema-audio/" className="btn-primary mt-3 inline-flex">
+                Ouvrir la console RHEMA Audio
               </Link>
             </div>
           </Rubrique>

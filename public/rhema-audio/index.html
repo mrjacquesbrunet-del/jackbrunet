@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>RHEMA Audio · Jack Brunet</title>
+<meta name="description" content="RHEMA Audio, de Jack Brunet : 365 révélations bibliques à écouter chaque matin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f4f2ee;--mute:#8d8a85;--dim:#4a4846;--line:#262524;--card:#0d0d0d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#0a0a0a;color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.review{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:14px max(16px,env(safe-area-inset-left,0px)) 10px max(16px,env(safe-area-inset-right,0px));padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.review span{width:100%;text-align:center;color:var(--mute);font-size:12px;letter-spacing:.25em;text-transform:uppercase}
+.review button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#111;color:var(--ink);font:600 14px "Nunito Sans",sans-serif;cursor:pointer}
+.review button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.phone{position:relative;margin:4px auto 32px;width:min(100%,410px);height:min(860px,calc(100vh - 110px));min-height:640px;background:var(--bg);border-radius:44px;border:1px solid #222;overflow:clip;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@media(max-width:520px){.phone{border-radius:0;border:0;width:100%;margin:0;height:calc(100vh - 96px)}}
+body.immersive{overflow:hidden}body.immersive .review{display:none}
+body.immersive .phone{position:fixed;inset:0;width:100%;height:100%;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none;z-index:10}
+body.immersive .ptop{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}body.immersive .pbottom{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
+.screen{position:absolute;inset:0;overflow-y:auto;padding:26px 24px 28px;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.caps{letter-spacing:.42em;text-transform:uppercase;font-size:11px;color:var(--mute);font-weight:600}
+.center{text-align:center}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--mute);font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+.rule::before,.rule::after{content:"";height:1px;width:38px;background:var(--dim)}
+.lockup{display:block;width:100%;height:auto}
+#entree{padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+#entreeOrb{position:absolute;inset:0;width:100%;height:100%}
+.e-top{position:relative;padding:calc(env(safe-area-inset-top,0px) + 54px) 24px 0}
+.e-top p{margin:0;font:500 12px Montserrat,sans-serif;letter-spacing:.18em}
+.e-bottom{position:relative;padding:0 24px calc(env(safe-area-inset-bottom,0px) + 34px)}
+.enter{width:84px;height:84px;border-radius:50%;border:1px solid rgba(244,242,238,.55);background:rgba(255,255,255,.06);color:var(--ink);display:grid;place-items:center;margin:0 auto;cursor:pointer;backdrop-filter:blur(6px)}
+.enter svg{width:28px;height:28px;margin-left:3px}
+.e-hint{margin:16px 0 6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.e-links{display:flex;justify-content:center;align-items:center;gap:4px;color:var(--dim)}
+.e-links button{background:none;border:0;color:var(--mute);font:600 13px "Nunito Sans",sans-serif;min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+.e-in{opacity:0;animation:eIn 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.e1{animation-delay:.3s}.e2{animation-delay:.7s}.e3{animation-delay:1.3s}.e4{animation-delay:1.9s}
+@keyframes eIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.enter{animation:pulse 3.2s ease-in-out 3s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,250,240,.0)}50%{box-shadow:0 0 0 14px rgba(255,250,240,.08)}}
+#entree.leaving .e-top,#entree.leaving .e-bottom{transition:opacity .7s,transform .7s;opacity:0;transform:scale(.96)}
+}
+.wordmark{font-weight:300;font-size:58px;letter-spacing:.32em;line-height:1;margin:22px 0 10px;padding-left:.32em}
+.sub{font-weight:800;font-size:15px;letter-spacing:.06em;margin:0 0 10px}
+.quote{font-size:12.5px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;line-height:1.7;margin:22px auto 0;max-width:30ch}
+.quote b{display:block;color:var(--ink);font-weight:800;margin-top:4px}
+canvas{display:block}
+.mini{margin:22px auto 6px;width:150px;height:150px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:28px;border:1px solid var(--ink);background:var(--ink);color:#000;font:800 15px "Nunito Sans",sans-serif;letter-spacing:.04em;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--dim)}
+.btn svg{width:18px;height:18px}
+.offers{display:grid;gap:12px;margin:24px 0 16px}
+.offer{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 12px;text-align:left;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.offer[aria-checked=true]{border-color:var(--ink)}
+.offer h3{margin:0;font-size:16px;font-weight:800}
+.offer .p{font-size:20px;font-weight:800;align-self:start}
+.offer ul{grid-column:1/-1;margin:6px 0 0;padding:0;list-style:none;color:var(--mute);font-size:14px}
+.offer li{padding-left:18px;position:relative}
+.offer li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:1px;background:var(--mute)}
+.badge{position:absolute;top:-10px;right:16px;background:var(--ink);color:#000;font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:3px 10px;border-radius:10px}
+.small{font-size:12.5px;color:var(--mute);text-align:center;margin-top:12px}
+.link{background:none;border:0;color:var(--mute);font:600 13px "Nunito Sans",sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;width:100%}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.top .caps{color:var(--ink)}
+.ico{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:22px}
+.ico svg{width:22px;height:22px}
+.today{border:1px solid var(--line);border-radius:26px;padding:22px;background:var(--card)}
+.dayhead{display:flex;align-items:center;gap:18px;margin:10px 0 16px}
+.num{font-size:64px;font-weight:300;line-height:.9;letter-spacing:-.02em}
+.vr{width:1px;align-self:stretch;background:var(--dim)}
+.dayhead h2{margin:0;font-size:21px;font-weight:800;line-height:1.2}
+.dayhead p{margin:4px 0 0;color:var(--mute);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.verse{font-size:15px;color:var(--mute);font-style:italic;margin:0 0 18px}
+.bar{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.resume{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin:8px 0 16px}
+h4{margin:28px 0 12px;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.year{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:3px}
+.year i{aspect-ratio:1;border-radius:50%;background:#1d1c1b}
+.year i.lock{background:#121212}.year i.done{background:var(--ink)}.year i.now{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.yearlegend{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:8px}
+.rows{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:64px}
+.row svg{width:22px;height:22px;flex:none}
+.row b{display:block;font-weight:800;font-size:15px}
+.row small{color:var(--mute);font-size:13px}
+.row .chev{margin-left:auto;color:var(--dim)}
+#player{padding:0;display:flex;flex-direction:column;overflow:clip}
+.ptop{display:flex;align-items:center;justify-content:space-between;padding:18px 14px 0}
+.ptitle{text-align:center;padding:4px 24px 0}
+.ptitle h2{margin:8px 0 0;font-weight:300;font-size:22px;letter-spacing:.04em}
+.stage{position:relative;flex:1;min-height:250px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.part{text-align:center;min-height:20px}
+.parts{display:flex;gap:6px;justify-content:center;margin:12px 0 0}
+.parts i{width:34px;height:2px;border-radius:2px;background:var(--dim)}
+.parts i.on{background:var(--ink)}.parts i.past{background:#9a9792}
+.overlay{position:absolute;left:24px;right:24px;bottom:4px;text-align:center;font-size:19px;line-height:1.45;font-weight:300;opacity:0;transform:translateY(8px);pointer-events:none}
+.overlay.show{opacity:1;transform:none;pointer-events:auto}
+.overlay button{margin-top:12px;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--dim);background:rgba(0,0,0,.5);color:var(--ink);font:600 13px "Nunito Sans",sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.overlay{transition:opacity .9s,transform .9s}}
+.pbottom{padding:16px 24px 26px}
+.time{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:8px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#f4f2ee;height:28px}
+.ctrls{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:6px}
+.play{width:76px;height:76px;border-radius:50%;border:0;background:var(--ink);color:#000;display:grid;place-items:center;cursor:pointer}
+.play svg{width:30px;height:30px}
+.skip{position:relative}
+.skip span{position:absolute;font-size:9px;font-weight:800;top:50%;left:50%;transform:translate(-50%,-40%)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:16px;scrollbar-width:none}
+.chips button{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:none;color:var(--mute);font:600 12px "Nunito Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.chips button.on{color:var(--ink);border-color:var(--ink)}
+#parts{display:none!important}#chapBtn{visibility:hidden}
+.segbar{display:flex;gap:4px;height:22px;align-items:center;cursor:pointer;margin-top:18px;touch-action:none}
+.segbar .sg{position:relative;height:3px;border-radius:2px;background:rgba(244,242,238,.18);overflow:hidden}
+.segbar .sg i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink)}
+.segbar .sg.on{height:5px}
+#player .play{width:64px;height:64px}
+#player .ctrls{margin:0}
+#player .chips{justify-content:space-between;gap:0;margin-top:8px;overflow:visible}
+#player .chips button{border:0;padding:0 4px;min-height:40px;font-size:10px;letter-spacing:.14em;color:var(--dim)}
+#player .chips button.on{color:var(--ink)}
+#player .time{margin-top:2px;opacity:.7}
+#player .ptop,#player .ptitle,#player .pbottom,#player .part{transition:opacity 1.4s}
+#player.calm .ptop,#player.calm .ptitle,#player.calm .pbottom,#player.calm .part,#player.calm #ovBtn{opacity:0;pointer-events:none}
+#player.calm{cursor:none}
+.verse-ov{position:absolute;left:24px;right:24px;top:1%;text-align:center;opacity:0;transform:translateY(10px);pointer-events:none}
+.verse-ov p{margin:0;font:300 clamp(24px,7vw,32px)/1.3 "Nunito Sans",sans-serif;letter-spacing:.01em}
+.verse-ov span{display:block;margin-top:10px;font:600 11px Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.verse-ov.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){.verse-ov{transition:opacity 1.6s,transform 1.6s}}
+#ov{bottom:-64px;z-index:2}
+@media(prefers-reduced-motion:no-preference){body.immersive #player:not([hidden]){animation:pIn .45s ease-out}@keyframes pIn{from{opacity:0}to{opacity:1}}}
+.payopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.popt{display:grid;gap:2px;text-align:left;padding:14px;border-radius:16px;border:1px solid var(--line);background:#000;color:var(--ink);font:inherit;cursor:pointer;min-height:88px}
+.popt b{font-weight:800;font-size:15px}.popt small{color:var(--mute);font-size:12.5px}.popt span{font-weight:800;font-size:18px;margin-top:4px}
+.popt[aria-checked=true]{border-color:var(--ink)}
+.tomorrow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;color:var(--mute);font-size:13px}
+.tomorrow b{color:var(--ink);font-weight:700}
+.overlay{visibility:hidden}.overlay.show{visibility:visible}
+@media(prefers-reduced-motion:no-preference){.overlay{transition:opacity .9s,transform .9s,visibility 0s .9s}.overlay.show{transition:opacity .9s,transform .9s,visibility 0s}}
+#accueil{padding:0;overflow:clip;display:flex;flex-direction:column;justify-content:flex-start;text-align:center}
+#entree{overflow:clip}
+.h-top>span:last-child{display:flex}
+#homeOrb{position:absolute;inset:0;width:100%;height:100%}
+.h-top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 12px 0 24px}
+.h-top .caps{color:var(--ink)}
+.h-day{position:relative;padding:22px 24px 0}
+.h-day .num{font-size:58px}.h-day h2{font-size:19px;max-width:16ch}
+.h-bottom{position:relative;margin-top:auto;padding:0 24px calc(env(safe-area-inset-bottom,0px) + 22px)}
+.h-meta{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.sheet.tall{max-height:88%;overflow-y:auto}
+.sh-head{display:flex;justify-content:space-between;align-items:center}
+.notif{display:flex;gap:12px;align-items:center;margin:16px 0;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.08);text-align:left}
+.notif b{display:block;font-size:13px}.notif small{color:var(--mute);font-size:13px}
+.nicon{width:36px;height:36px;border-radius:9px;background:var(--ink);color:#000;display:grid;place-items:center;font:800 15px Montserrat,sans-serif;flex:none}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+.times button,.times input{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:#000;color:var(--ink);font:600 15px "Nunito Sans",sans-serif;cursor:pointer}
+.times button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.year i{cursor:pointer}
+.jchip{display:inline-flex;align-items:center;gap:8px;margin:0 auto 18px;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid rgba(244,242,238,.35);background:rgba(255,255,255,.06);color:var(--ink);font:600 13px "Nunito Sans",sans-serif;cursor:pointer}
+.jchip svg{width:16px;height:16px}
+.mslist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ms{display:grid;grid-template-columns:62px 1fr 44px;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;color:var(--dim)}
+.ms.open{color:var(--ink);border-color:rgba(244,242,238,.4)}
+.msd{font:600 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.mst{font-size:14.5px;text-align:left}
+.msb{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.msb svg{width:18px;height:18px}
+.ms.open .msb{background:var(--ink);color:#000;border-color:var(--ink)}
+.sheet{position:absolute;inset:auto 0 0 0;background:#111;border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:20px 22px 26px;transform:translateY(105%)}
+.sheet.open{transform:none}
+.sheet:not(.open){visibility:hidden;transition:transform .35s,visibility 0s .35s}
+@media(prefers-reduced-motion:no-preference){.sheet{transition:transform .35s}}
+textarea{width:100%;min-height:110px;border-radius:16px;border:1px solid var(--line);background:#000;color:var(--ink);font:16px/1.5 "Nunito Sans",sans-serif;padding:12px 14px;margin:10px 0 12px;resize:vertical}
+.done-mark{width:120px;height:120px;margin:30px auto 8px}
+.share{margin:22px 0;padding:26px 22px;border:1px solid var(--line);border-radius:22px;text-align:center;background:#050505}
+.share p{font-size:20px;font-weight:300;margin:10px 0}
+.share b{font-size:11px;letter-spacing:.32em;font-weight:800}
+.note{font-size:12px;color:var(--dim);text-align:center;margin-top:18px}
+:focus-visible{outline:2px solid #f4f2ee;outline-offset:2px}
+
+body:not(.web) .only-web{display:none!important}body.web .only-app{display:none!important}
+.urlbar{position:absolute;top:0;left:0;right:0;height:30px;z-index:9;display:none;align-items:center;justify-content:center;gap:6px;background:#1b1b1b;border-bottom:1px solid #2a2a2a;color:#cfccc7;font:500 12.5px system-ui,sans-serif}
+.urlbar svg{width:12px;height:12px}
+body.web .urlbar{display:flex}body.web.onmail .urlbar{display:none}
+body.web:not(.onmail) .phone .screen{top:30px}
+body.immersive.web .urlbar{padding-top:env(safe-area-inset-top,0px);height:calc(30px + env(safe-area-inset-top,0px))}
+.bens{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px}
+.bens li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);text-align:left}
+.bens svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--mute)}
+.popt{position:relative}.pcov{position:absolute;top:10px;right:10px;width:30px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.endlock{width:44%;margin:0 auto 16px;color:var(--ink)}
+.cd{display:inline-flex;align-items:center;gap:6px}.cd button{margin:0;min-height:32px;padding:0 12px;font-size:12px}
+#mail{background:#0a0a0a}
+.mailcard{background:#f4f2ee;color:#111;border-radius:22px;padding:20px 18px 18px}
+.mfrom{display:flex;gap:12px;align-items:center;margin-bottom:14px}.mfrom b{display:block;font-size:14px}.mfrom small{color:#6d6a66;font-size:12.5px}
+.mfrom .nicon{background:#000;color:#f4f2ee}
+.mailcard h3{margin:0 0 8px;font:800 19px/1.3 Montserrat,sans-serif}
+.mailcard p{margin:0 0 14px;font-size:15px;line-height:1.55;color:#2a2927}
+.mailcard .btn{background:#000;color:#f4f2ee;border-color:#000;text-decoration:none}
+.mcode{background:#fff;border:1px solid #dcd8d2;border-radius:14px;padding:12px 14px;font-size:13.5px!important}
+.mcode b{letter-spacing:.1em;white-space:nowrap}
+.codebox{margin:14px 0 10px;padding:14px;border:1px dashed var(--dim);border-radius:14px;text-align:center;font:700 18px 'Nunito Sans',sans-serif;letter-spacing:.14em}
+.storebtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.storebtns .btn{min-height:48px;font-size:14px}
+body:has(.sheet.open) #mq{display:none}
+#mq{position:fixed;left:0;top:42%;z-index:40;opacity:.7;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 3px;border:1px solid #333;border-left:0;border-radius:0 10px 10px 0;background:rgba(17,17,17,.85);color:#9a9792;font:700 10px "Nunito Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
+#mqPanel{position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+#mqPanel .mqbox{width:min(100%,380px);max-height:90vh;overflow:auto;background:#111;border:1px solid #2a2a2a;border-radius:22px;padding:18px}
+#mqPanel h5{margin:14px 0 6px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);font-weight:700}
+#mqPanel button.mqi{display:block;width:100%;text-align:left;min-height:44px;margin:0 0 6px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:#000;color:var(--ink);font:600 14px "Nunito Sans",sans-serif;cursor:pointer}
+#mqPanel button.mqi small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+#player .stage canvas{transition:transform .9s ease}
+#player.ended .stage canvas{transform:translateY(-24%) scale(.62)}
+@media(max-height:700px){.endlock{width:36%;margin-bottom:10px}}
+/* page en ligne */
+.review,#mq,#mqPanel,.note,.urlbar,#hMsgChip,#jJackMsg,#hRemind,#jRemind,#jCarnet,#jMp3,#hApp,#payRestore,#payRestore+span{display:none!important}
+#paySheet div.only-web{display:none!important}
+body.web:not(.onmail) .phone .screen{top:0}
+#payBtn[disabled]{opacity:.55;cursor:default}
+.codemail{display:flex;gap:8px;margin-top:6px}.codemail input{flex:1;min-width:0;min-height:46px;border-radius:14px;border:1px solid var(--line);background:#000;color:var(--ink);font:16px 'Nunito Sans',sans-serif;padding:0 12px}.codemail button{min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--ink);background:var(--ink);color:#000;font:800 14px 'Nunito Sans',sans-serif;cursor:pointer}
+.year i.soon{background:#0c0c0c;opacity:.6}
+</style>
+</head>
+<body>
+
+<div class="review" hidden></div><button id="mq" hidden></button><div id="mqPanel" hidden><button id="mqClose" hidden></button></div>
+
+<div class="phone">
+<div class="urlbar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>jackbrunet.com/rhema-audio</div>
+
+<section class="screen" id="entree">
+<canvas id="entreeOrb" aria-hidden="true"></canvas>
+<div class="e-top"><p class="e-in e1">JACK BRUNET</p>
+<div class="e-in e2" style="width:78%;margin:22px auto 12px"><svg class="lockup" viewBox="0 0 400 96" role="img" aria-label="RHEMA, 365 révélations bibliques"><text x="0" y="58" textLength="400" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="800" font-size="66" fill="currentColor">RHEMA</text><text x="1" y="89" textLength="398" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="500" font-size="25" fill="currentColor">365 REVELATIONS BIBLIQUES</text></svg></div>
+<div class="rule e-in e3" style="font-family:Montserrat,sans-serif;letter-spacing:.14em;color:var(--ink);font-size:10.5px">À méditer chaque jour</div></div>
+<div class="e-bottom e-in e4">
+<div id="eFirst"><button class="enter" id="enterBtn" aria-label="Commencer l'expérience"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+<p class="e-hint">Touche pour commencer</p>
+<button class="btn ghost" id="eUnlock" style="width:auto;margin:18px auto 0;padding:0 22px;min-height:46px;font-size:14px;border-color:rgba(244,242,238,.45)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Débloquer les 365 jours · dès 14,90 €</button>
+<div class="e-links"><button id="codeBtn2">J'ai un code</button></div></div>
+<div id="eAgain" hidden>
+<div class="tomorrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:16px;height:16px;flex:none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Demain · <b>Jour 2</b> · Disponible, pas parfait</span></div>
+<button class="btn" id="eDaily" style="width:auto;margin:14px auto 0;padding:0 28px;min-height:54px">Vivre RHEMA chaque jour</button>
+<div class="e-links" style="margin-top:6px"><button id="eReplay">Revivre mon premier Rhéma</button><span>·</span><button id="codeBtn3">J'ai un code</button></div></div>
+</div>
+</section>
+
+<section class="screen" id="vente" hidden>
+<div id="after1" hidden style="text-align:center;margin:8px 0 18px"><p class="caps" style="color:var(--ink);margin:0">Ton premier Rhéma est vécu</p><p style="margin:8px auto 0;max-width:30ch;color:var(--mute);font-size:15px">Continue le chemin : débloque les 364 autres jours et vis chaque matin ton moment avec Dieu.</p></div>
+<p class="center" style="margin:10px 0 0;font:500 12px Montserrat,sans-serif;letter-spacing:.18em">JACK BRUNET</p>
+<h1 style="margin:34px auto 14px;width:86%"><svg class="lockup" viewBox="0 0 400 96" role="img" aria-label="RHEMA, 365 révélations bibliques"><text x="0" y="58" textLength="400" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="800" font-size="66" fill="currentColor">RHEMA</text><text x="1" y="89" textLength="398" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="500" font-size="25" fill="currentColor">365 REVELATIONS BIBLIQUES</text></svg></h1>
+<div class="rule" style="font-family:Montserrat,sans-serif;letter-spacing:.14em;color:var(--ink);font-size:10.5px">À méditer chaque jour</div>
+<canvas class="mini" id="miniOrb" width="300" height="300" aria-hidden="true"></canvas>
+<button class="btn ghost" id="essaiBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 5v14l11-7z"/></svg><span>Vivre mon premier jour, offert</span></button>
+<p class="small" style="margin-top:8px">Vis le jour 1 en entier, sans engagement. Les 364 autres jours se débloquent à l'achat.</p>
+<div class="offers" role="radiogroup" aria-label="Choisir une offre">
+<button class="offer" role="radio" aria-checked="true" data-prix="17,90 €"><span class="badge">Le plus complet</span><h3>Le pack</h3><span class="p">17,90 €</span><ul><li>Le livre RHEMA en PDF</li><li>L'expérience audio des 365 jours</li><li>Les MP3 à télécharger</li></ul></button>
+<button class="offer" role="radio" aria-checked="false" data-prix="14,90 €"><h3>L'expérience audio</h3><span class="p">14,90 €</span><ul><li>Les 365 Rhéma dans le lecteur immersif</li><li>Les MP3 à télécharger</li><li>Accès à vie, sur tous tes appareils</li></ul></button>
+</div>
+<button class="btn" id="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="buyLbl">Débloquer 365 Rhéma · 17,90 €</span></button>
+<p class="small">Paiement unique et sécurisé via l'App Store ou Google Play.</p>
+<button class="btn ghost" id="codeBtn" style="margin-top:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>J'ai un code d'accès</button>
+<p class="small">Tu as acheté le livre ou le pack sur la boutique ? Ton code t'a été envoyé par mail.</p>
+<button class="link" id="restore">Restaurer mes achats</button><p class="small" id="restoreMsg" style="min-height:1.2em;margin:0"></p>
+<p class="quote">« L'homme ne vivra pas de pain seulement, mais de toute parole (rhema) qui sort de la bouche de Dieu. »<b>Matthieu 4:4</b></p>
+</section>
+
+<section class="screen" id="accueil" hidden>
+<canvas id="homeOrb" aria-hidden="true"></canvas>
+<div class="h-top"><span class="caps" id="hDate">Aujourd'hui</span><span><button class="ico" id="hRemind" aria-label="Rappel quotidien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button><button class="ico" id="hJourney" aria-label="Mon parcours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button></span></div>
+<div class="h-day"><p class="caps" style="margin:0 0 14px">Ton Rhéma du jour</p>
+<div class="dayhead" style="justify-content:center;margin:0"><span class="num">01</span><span class="vr"></span><div style="text-align:left"><h2>La voix que tu choisis</h2><p>Jean 11:43</p></div></div></div>
+<div class="h-bottom">
+<button class="jchip" id="hMsgChip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Un message de Jack t'attend</button>
+<button class="enter" id="hPlay" aria-label="Écouter mon Rhéma du jour"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+<p class="e-hint" id="hHint">Écouter · 5 min</p>
+<p class="h-meta"><span id="hStreak">Série : 1 jour</span> · <span id="hRemTxt">Rappel à 7:00</span></p>
+<button class="link" id="hJourney2" style="width:auto;margin:0 auto;display:block">Mon parcours</button>
+<button class="link only-web" id="hApp" style="width:auto;margin:0 auto;display:block;min-height:36px;font-size:12px;color:var(--dim)">Écouter aussi dans l'appli RHEMA</button>
+</div>
+</section>
+
+<section class="screen" id="player" hidden>
+<div class="ptop"><button class="ico" id="pClose" aria-label="Fermer le lecteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></button><span class="caps" id="ptCaps">Jour 01</span><button class="ico" id="chapBtn" aria-label="Parties du jour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<div class="ptitle"><h2 id="ptTitle">La voix que tu choisis</h2></div>
+<div class="stage"><canvas id="orb" aria-hidden="true"></canvas>
+<div class="verse-ov" id="verseOv"><p>« Lazare, sors ! »</p><span>Jean 11:43</span></div>
+<div class="overlay" id="nextDay" style="bottom:10px"><p class="caps" style="color:var(--ink);margin:0 0 14px">Et maintenant</p><button class="btn" id="nextBtn" style="width:auto;margin:0 auto;padding:0 26px;pointer-events:auto;background:#f4f2ee;color:#000;border-color:#f4f2ee;min-height:50px;font-weight:800">Commencer l'expérience</button><p class="small" id="cdTxt" style="margin-top:10px">Jour 1 · La voix que tu choisis · offert</p></div>
+<div class="overlay" id="endDay" style="bottom:calc(env(safe-area-inset-bottom,0px) + 18px)"><div class="endlock"><svg class="lockup" viewBox="0 0 400 96" role="img" aria-label="RHEMA, 365 révélations bibliques"><text x="0" y="58" textLength="400" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="800" font-size="66" fill="currentColor">RHEMA</text><text x="1" y="89" textLength="398" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="500" font-size="25" fill="currentColor">365 REVELATIONS BIBLIQUES</text></svg></div><p class="caps" style="color:var(--ink);margin:0 0 10px">Ton premier Rhéma est vécu</p><p style="margin:0 auto 20px;max-width:28ch;color:var(--mute);font-size:15px;font-weight:400">Et si c'était comme ça, chaque&nbsp;matin&nbsp;?</p><button class="btn" id="dailyBtn" style="width:auto;margin:0 auto;padding:0 26px;pointer-events:auto;background:#f4f2ee;color:#000;border-color:#f4f2ee;min-height:52px;font-weight:800">Vivre RHEMA chaque jour</button><div class="tomorrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:16px;height:16px;flex:none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Demain · <b>Jour 2</b> · Disponible, pas parfait</span></div></div>
+<div class="overlay" id="ov"><div id="ovText"></div><button id="ovBtn" hidden>Écrire ma réponse</button></div></div>
+<div class="part caps" id="partLbl">La Parole</div>
+<button class="link" id="skipPres" hidden style="width:auto;margin:0 auto calc(env(safe-area-inset-bottom,0px) + 18px);display:block;font-size:12px;color:var(--dim)">Passer</button>
+<div class="parts" id="parts"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="pbottom" id="pbottom">
+<div class="ctrls"><button class="play" id="play" aria-label="Lecture"><svg id="pIco" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
+<div class="segbar" id="segbar" role="slider" tabindex="0" aria-label="Position dans le jour" aria-valuemin="0" aria-valuemax="323" aria-valuenow="0"></div>
+<div class="time"><span id="tCur">0:00</span><span id="tDur">5:23</span></div>
+<div class="chips" id="chips"></div>
+<input type="range" id="seek" hidden><button id="back" hidden></button><button id="fwd" hidden></button>
+</div>
+<div class="sheet" id="paySheet" role="dialog" aria-label="Débloquer RHEMA" style="z-index:6">
+<p class="caps" style="margin:0 0 12px;color:var(--ink)">Débloquer les 365 jours</p>
+<ul class="bens"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Un Rhéma chaque matin, pendant 365 jours</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Des messages personnels de Jack aux étapes clés</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Écoute hors connexion · accès à vie</li></ul>
+<div class="payopts" role="radiogroup" aria-label="Offre">
+<button class="popt" role="radio" aria-checked="true" data-p="14,90 €" data-offre="audio"><b>Livre audio</b><small>Les 365 Rhéma + MP3</small><span>14,90 €</span></button>
+<button class="popt" role="radio" aria-checked="false" data-p="17,90 €" data-offre="pack"><img class="pcov" src="couverture.webp" alt=""><b>Pack</b><small>Audio + livre PDF</small><span>17,90 €</span></button>
+</div>
+<div class="only-web"><label for="payMail" class="small" style="display:block;text-align:left;margin:14px 0 6px">Ton e-mail, pour recevoir ton accès</label>
+<input id="payMail" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.com" style="width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:#000;color:var(--ink);font:16px 'Nunito Sans',sans-serif;padding:0 14px"></div>
+<p id="payMsg" class="small" style="min-height:1.4em;margin:6px 0 8px"></p>
+<button class="btn" id="payBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="payLbl">Acheter · 14,90 €</span></button>
+
+<p class="small" style="margin-top:8px">Paiement unique et sécurisé · Apple Pay, Google Pay ou carte · moins de 5 centimes par jour · sans abonnement</p>
+<div class="e-links" style="margin-top:4px;flex-wrap:wrap"><button id="payCode">J'ai déjà un code</button><span class="only-app">·</span><button class="only-app" id="payRestore">Restaurer mes achats</button><span>·</span><button id="payLater">Plus tard</button></div>
+</div>
+<div class="sheet" id="sheet"><p class="caps" style="margin:0">Mon carnet · Jour 01</p><p id="sheetQ" style="margin:10px 0 0;font-weight:300"></p><textarea id="rep" placeholder="Ce que Dieu met sur ton cœur…"></textarea><button class="btn" id="sheetOk">Garder dans mon carnet</button></div>
+</section>
+
+<section class="screen" id="mail" hidden>
+<div class="top"><span style="width:44px"></span><span class="caps">Boîte de réception</span><span style="width:44px"></span></div>
+<div class="mailcard">
+<div class="mfrom"><span class="nicon">R</span><span><b>Jack Brunet · RHEMA</b><small>à toi · à l'instant</small></span></div>
+<h3>Ton accès RHEMA Audio est prêt</h3>
+<p>Merci pour ton achat ! Tes 365 Rhéma t'attendent. Touche le bouton : ton premier Rhéma s'ouvre directement, sans compte et sans appli à installer.</p>
+<button class="btn" id="mailGo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Écouter mon premier Rhéma</button>
+<p class="mcode" style="margin-top:14px">Ton code personnel : <b>RHEMA-7K2P-9QXA</b><br>Il ne s'active qu'une seule fois. Sur un autre appareil, ton e-mail suffit pour retrouver ton accès.</p>
+<p style="margin:0;font-size:13px;color:#6d6a66">Garde ce mail : le lien te ramène à tes Rhéma à tout moment.</p>
+</div>
+</section>
+
+<section class="screen" id="fin" hidden>
+<div class="top"><button class="ico" data-go="accueil" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button><span class="caps">Jour 01</span><span style="width:44px"></span></div>
+<canvas class="done-mark" id="doneOrb" width="240" height="240" aria-hidden="true"></canvas>
+<p class="caps center" style="color:var(--ink);margin:0">Rhéma vécu</p>
+<p class="center" style="color:var(--mute);margin:6px 0 0" id="finMeta">Jour 1 sur 365 · série 1 jour · à demain</p>
+<div class="share"><b>JEAN 11:43</b><p>« Lazare, sors ! »</p><span class="caps" style="font-size:9.5px">RHEMA · Jack Brunet</span></div>
+<button class="btn ghost" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Partager le verset</button>
+<h4>Un mot pour Jack</h4>
+<p class="small" style="text-align:left;margin:-4px 0 6px">Un témoignage, un sujet de prière, un merci : Jack le reçoit sur <a href="mailto:contact@jackbrunet.com?subject=T%C3%A9moignage%20RHEMA" style="color:var(--ink)">contact@jackbrunet.com</a></p>
+<textarea placeholder="Ce que ce Rhéma a touché en toi, un témoignage, un sujet de prière…"></textarea>
+<textarea id="jackMsg" hidden></textarea><button class="btn" id="sendJack">Envoyer à Jack</button><p class="small" id="finMsg" style="min-height:1.4em"></p>
+<h4>Demain</h4>
+<div class="row" style="cursor:default"><span class="num" style="font-size:34px">02</span><span><b>Disponible, pas parfait</b><small>Ton prochain Rhéma</small></span></div>
+</section>
+
+</div>
+<div class="sheet" id="codeSheet" style="z-index:5" role="dialog" aria-label="Entrer mon code d'accès">
+<p class="caps" style="margin:0">Code d'accès</p>
+<p style="margin:10px 0 0;font-weight:300">Entre le code reçu par e-mail après ton achat.</p>
+<input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RHEMA-XXXX-XXXX" style="width:100%;min-height:54px;margin:14px 0 6px;border-radius:16px;border:1px solid var(--line);background:#000;color:var(--ink);font:600 18px 'Nunito Sans',sans-serif;letter-spacing:.14em;text-align:center;text-transform:uppercase">
+<p id="codeMsg" class="small" style="min-height:1.5em;margin:4px 0 10px"></p>
+<button class="btn" id="codeOk">Activer mon accès</button>
+<button class="link" id="codeMail" style="min-height:36px">Code perdu ? Le recevoir à nouveau par e-mail</button>
+<div class="codemail" id="codeMailBox" hidden><input id="codeMailIn" type="email" inputmode="email" autocomplete="email" placeholder="L'e-mail de ton achat" aria-label="L'e-mail de ton achat"><button id="codeMailGo">Envoyer</button></div>
+<button class="link" id="codeCancel">Annuler</button>
+</div>
+<div class="sheet tall" id="journeySheet" role="dialog" aria-label="Mon parcours" style="z-index:6">
+<div class="sh-head"><p class="caps" style="margin:0;color:var(--ink)">Mon parcours</p><button class="link" id="jClose" style="width:auto;min-height:40px">Fermer</button></div>
+<p class="small" style="text-align:left;margin:4px 0 12px" id="jProg">Jour 1 sur 365 · 0 jour vécu · série 1 jour</p>
+<div class="year" id="year" aria-label="Les 365 jours"></div>
+<p class="small" style="text-align:left;margin:8px 0 16px">Touche un jour pour l'écouter.</p>
+<div class="rows">
+<button class="row" id="jCarnet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h7M8 12h7"/></svg><span><b>Mon carnet</b><small>Tes réponses aux questions</small></span><span class="chev">›</span></button>
+<button class="row" id="jMp3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Télécharger les MP3</b><small>Pour écouter hors connexion</small></span><span class="chev">›</span></button>
+<button class="row" id="jRemind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span><b>Rappel quotidien</b><small id="jRemTxt">Chaque jour à 7:00</small></span><span class="chev">›</span></button>
+<button class="row" id="jLivre" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span><b>Mon livre RHEMA en PDF</b><small>Le livre complet, à lire et garder</small></span><span class="chev">›</span></button>
+<button class="row" id="jJack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span><b>Un mot pour Jack</b><small>Partage ce que Dieu te dit</small></span><span class="chev">›</span></button>
+<button class="row" id="jJackMsg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><b>Messages de Jack</b><small>1 débloqué · 8 à découvrir en chemin</small></span><span class="chev">›</span></button>
+</div>
+<p class="small" id="jToast" style="min-height:1.4em;margin-top:10px"></p>
+</div>
+<div class="sheet tall" id="msgSheet" role="dialog" aria-label="Messages de Jack" style="z-index:7">
+<div class="sh-head"><p class="caps" style="margin:0;color:var(--ink)">Messages de Jack</p><button class="link" id="msClose" style="width:auto;min-height:40px">Fermer</button></div>
+<p class="small" style="text-align:left;margin:4px 0 12px">Un message vocal personnel se débloque à chaque étape de ton chemin.</p>
+<ul class="mslist" id="mslist"><li class="ms open" data-d="1"><span class="msd">Jour 1</span><span class="mst">Bienvenue dans le voyage</span><button class="msb" aria-label="Écouter : Bienvenue dans le voyage"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></li><li class="ms" data-d="7"><span class="msd">Jour 7</span><span class="mst">Ta première semaine</span><button class="msb" aria-label="Verrouillé : Ta première semaine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></li><li class="ms" data-d="21"><span class="msd">Jour 21</span><span class="mst">21 jours : l'habitude prend racine</span><button class="msb" aria-label="Verrouillé : 21 jours : l'habitude prend racine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></li><li class="ms" data-d="40"><span class="msd">Jour 40</span><span class="mst">40 jours, un chiffre biblique</span><button class="msb" aria-label="Verrouillé : 40 jours, un chiffre biblique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></li><li class="ms" data-d="66"><span class="msd">Jour 66</span><span class="mst">66 jours : c'est devenu une partie de toi</span><button class="msb" aria-label="Verrouillé : 66 jours : c'est devenu une partie de toi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></li><li class="ms" data-d="100"><span class="msd">Jour 100</span><span class="mst">100 matins avec Dieu</span><button class="msb" aria-label="Verrouillé : 100 matins avec Dieu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></li><li class="ms" data-d="183"><span class="msd">Jour 183</span><span class="mst">Au milieu de l'année</span><button class="msb" aria-label="Verrouillé : La moitié du chemin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></li><li class="ms" data-d="300"><span class="msd">Jour 300</span><span class="mst">La parole de ton témoignage</span><button class="msb" aria-label="Verrouillé : Plus que 65 jours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></li><li class="ms" data-d="365"><span class="msd">Jour 365</span><span class="mst">Tu l'as fait</span><button class="msb" aria-label="Verrouillé : Tu l'as fait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></li></ul>
+<p class="small" id="msToast" style="min-height:1.4em;margin-top:8px"></p>
+</div>
+<div class="sheet" id="laterSheet" role="dialog" aria-label="Te rappeler demain" style="z-index:7">
+<p class="caps" style="margin:0;color:var(--ink)">Pas de souci</p>
+<p style="margin:10px 0 0;font-weight:300">Veux-tu que je te rappelle demain matin, pour un nouveau moment avec Dieu ?</p>
+<div class="only-web"><input id="laterMail" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.com" aria-label="Ton e-mail" style="width:100%;min-height:52px;margin-top:14px;border-radius:14px;border:1px solid var(--line);background:#000;color:var(--ink);font:16px 'Nunito Sans',sans-serif;padding:0 14px"></div>
+<button class="btn" id="laterYes" style="margin-top:14px"><span class="only-app">Oui, rappelle-moi à 7:00</span><span class="only-web">Oui, écris-moi demain matin</span></button>
+<p id="laterMsg" class="small" style="min-height:1.4em;margin:8px 0 0"></p>
+<button class="link" id="laterNo">Non merci</button>
+</div>
+<div class="sheet" id="appSheet" role="dialog" aria-label="Écouter aussi dans l'appli" style="z-index:7">
+<p class="caps" style="margin:0;color:var(--ink)">Aussi dans l'appli RHEMA</p>
+<p style="margin:10px 0 0;font-weight:300">Ton accès est lié à ton e-mail. Installe l'appli RHEMA (gratuite), touche « J'ai déjà acheté » et entre cet e-mail : tu reçois un lien, et tes 365 jours sont là.</p>
+<div class="codebox" style="letter-spacing:.02em;font-size:16px">ton@email.com</div>
+<div class="storebtns"><button class="btn ghost" id="appIos">App Store</button><button class="btn ghost" id="appAnd">Google Play</button></div>
+<p id="appMsg" class="small" style="min-height:1.4em"></p>
+<button class="link" id="appClose">Fermer</button>
+</div>
+<div class="sheet" id="remindSheet" role="dialog" aria-label="Rappel quotidien" style="z-index:7">
+<p class="caps" style="margin:0;color:var(--ink)">Commence ta journée avec ton Rhéma</p>
+<div class="notif"><span class="nicon">R</span><span><b>RHEMA</b><small>Ton Rhéma du jour t'attend · Jour 2 : Disponible, pas parfait</small></span></div>
+<p class="small" style="text-align:left;margin:4px 0 8px">À quelle heure veux-tu le recevoir ?</p>
+<div class="times" id="times"><button>6:30</button><button aria-pressed="true">7:00</button><button>7:30</button><button>8:00</button><input type="time" id="tCustom" value="07:00" aria-label="Autre heure"></div>
+<p class="small only-web" style="text-align:left;margin:10px 0 0">Sur le web, ton rappel arrive par e-mail chaque matin.</p>
+<button class="btn" id="remOk" style="margin-top:16px">Activer le rappel</button>
+<button class="link" id="remLater">Plus tard</button>
+</div>
+<audio id="aud" src="jour1-essai.mp3" preload="auto"></audio>
+<audio id="ext" src="extrait.mp3" preload="auto"></audio>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let OFF=11.55;
+let PARTS=[["La Parole",0],["La Méditation",20.5-OFF],["Incarne la révélation",199.5-OFF],["Questions",233.4-OFF],["La Prière",282.6-OFF]];
+let VERSE=[4.1,26];
+let AMEN=316.43-OFF;
+let endShown=false;
+// Jour 1 en temps « fichier complet » ; l'essai est le même fichier sans les 11,55 premières secondes.
+const J1={n:1,titre:'La voix que tu choisis',ref:'Jean 11:43',verset:'« Lazare, sors ! »',
+  parts:[["La Parole",0],["La Méditation",20.5],["Incarne la révélation",199.5],["Questions",233.4],["La Prière",282.6]],
+  verse:[15.65,37.55],amen:316.43,
+  ovl:[[233.4,240.8,"Prends un instant. Ferme les yeux, si tu peux…",0],[240.9,254.1,"Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",1],[254.2,269.1,"Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",1],[269.2,281.5,"Il se tient devant ta tombe… et Il t'appelle par ton nom.",0]]};
+let META={1:J1},JOUR=J1;
+let OVL=[[233.4-OFF,240.8-OFF,"Prends un instant. Ferme les yeux, si tu peux…",0],[240.9-OFF,254.1-OFF,"Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",1],[254.2-OFF,269.1-OFF,"Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",1],[269.2-OFF,281.5-OFF,"Il se tient devant ta tombe… et Il t'appelle par ton nom.",0]];
+const aud=$('aud'),ext=$('ext');
+let ctx=null,an=null,an2=null,buf=null,td=null,level=0,level2=0;
+const BANDS=[[3,8],[8,14],[14,22],[22,34],[34,52],[52,80]],bandS=[0,0,0,0,0,0],ZERO=[0,0,0,0,0,0];
+
+function show(s){
+  document.querySelectorAll('.screen').forEach(e=>e.hidden=e.id!==s);
+  document.querySelectorAll('.review button[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));document.body.classList.toggle('onmail',s==='mail');
+  if(s!=='player'){if(!aud.paused)aud.pause();if(!ext.paused)ext.pause()}
+  try{history.replaceState(null,'','#'+s)}catch(e){}
+  document.body.classList.toggle('immersive',s==='player'||s==='entree'||s==='accueil');
+  if(s!=='player'&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});
+  if(s==='player'||s==='entree'||s==='accueil')requestAnimationFrame(sizeOrb);
+  if(s==='accueil'){const r=aud.currentTime>2&&!aud.ended&&mode==='jour';$('hHint').textContent=r?'Reprendre · '+fmt(aud.currentTime):'Écouter · 5 min'}
+  if(s==='entree'){try{aud.load();ext.load()}catch(x){};const e=$('entree');e.classList.remove('leaving');e.querySelectorAll('.e-in').forEach(x=>{x.style.animation='none';x.offsetWidth;x.style.animation=''})}
+}
+document.querySelector('.review').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ctx){setCtx(b.dataset.ctx);return}if(b.dataset.s==='player'&&mode!=='jour')setMode('jour');show(b.dataset.s)};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+show('entree');
+
+// offres
+document.querySelectorAll('.offer').forEach(o=>o.onclick=()=>{document.querySelectorAll('.offer').forEach(x=>x.setAttribute('aria-checked',x===o));$('buyLbl').textContent='Débloquer 365 Rhéma · '+o.dataset.prix});
+$('buy').onclick=()=>{$('buyLbl').textContent='Merci ! 365 Rhéma est débloqué';setTimeout(()=>{afterUnlock();$('buyLbl').textContent='Débloquer 365 Rhéma · '+document.querySelector('.offer[aria-checked=true]').dataset.prix},900)};
+
+// entrée immersive
+let mode='jour',curOv=-1;
+function setMode(m){
+  mode=m;aud.pause();ext.pause();$('player').classList.remove('ended');if(typeof cdT!=='undefined'&&cdT){clearInterval(cdT);cdT=0;$('cdTxt').textContent='Jour 1 · La voix que tu choisis · offert'}
+  $('ptCaps').textContent=m==='pres'?'Bienvenue':'Jour 01';
+  $('ptTitle').textContent=m==='pres'?'Bienvenue dans RHEMA':'La voix que tu choisis';
+  $('partLbl').textContent=m==='pres'?'Présentation':'La Parole';
+  $('parts').hidden=$('chips').hidden=$('pbottom').hidden=$('partLbl').hidden=m==='pres';$('chapBtn').style.visibility=m==='pres'?'hidden':'';$('skipPres').hidden=m!=='pres';
+  endShown=false;$('nextDay').classList.remove('show');$('endDay').classList.remove('show');$('paySheet').classList.remove('open');$('ov').classList.remove('show');$('verseOv').classList.remove('show');curOv=-1;
+}
+let cdT=0,cdN=0;const CD0='Jour 1 · La voix que tu choisis · offert';
+function cdStop(){clearInterval(cdT);cdT=0;$('cdTxt').textContent=CD0}
+function startDay(){cdStop();setMode('jour');aud.currentTime=0;aud.play().catch(()=>{});buildSeg()}
+function endPres(){ext.pause();$('nextDay').classList.add('show');$('skipPres').hidden=true;
+  cdN=4;const tick=()=>{if(cdN<=0){startDay();return}$('cdTxt').innerHTML='<span class="cd">Ton premier Rhéma commence dans '+cdN+' s <button id="cdWait">Attendre</button></span>';$('cdWait').onclick=e=>{e.stopPropagation();cdStop()};cdN--};
+  clearInterval(cdT);tick();cdT=setInterval(tick,1000)}
+$('skipPres').onclick=endPres;
+$('nextBtn').onclick=startDay;
+ext.onended=()=>{if(mode==='pres'&&!$('player').hidden)endPres();else document.querySelectorAll('.ms.open .msb').forEach(b=>b.innerHTML=PLAYI)};
+$('enterBtn').onclick=()=>{audioInit();ctx?.resume?.();setMode('pres');try{aud.currentTime=0;aud.muted=true;const pr=aud.play();const un=()=>{aud.pause();aud.currentTime=0;aud.muted=false};pr&&pr.then?pr.then(un,()=>{aud.muted=false}):un()}catch(x){aud.muted=false}ext.currentTime=0;ext.play().catch(()=>{});show('player');
+  try{const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(x){}};
+$('codeBtn2').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent='';setTimeout(()=>$('codeIn').focus(),300)};
+// code d'accès
+$('codeBtn').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent='';setTimeout(()=>$('codeIn').focus(),300)};
+$('codeMail').onclick=()=>{$('codeMailBox').hidden=false;$('codeMsg').textContent='';setTimeout(()=>$('codeMailIn').focus(),50)};
+$('codeMailGo').onclick=()=>window.__R.retrouver();
+$('codeCancel').onclick=()=>$('codeSheet').classList.remove('open');
+$('codeIn').oninput=e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.startsWith('RHEMA'))v=v.slice(5);v=v.slice(0,8);e.target.value='RHEMA-'+v.slice(0,4)+(v.length>4?'-'+v.slice(4):'')};
+$('codeOk').onclick=()=>window.__R.activerSaisi();
+
+// année
+let bought=false,trialDone=false;
+function updEntree(){const again=trialDone&&!bought;$('eFirst').hidden=again;$('eAgain').hidden=!again}
+function year(){const dispo=(window.__R&&window.__R.dispo)||1,cur=(window.__R&&window.__R.jour)||1;$('year').innerHTML=Array.from({length:365},(_,i)=>`<i data-d="${i+1}" title="Jour ${i+1}" class="${i+1===cur?'now':(!bought?(i>0?'lock':''):(i+1>dispo?'soon':''))}"></i>`).join('');}
+$('essaiBtn').onclick=()=>show('entree');
+// --- acheteurs ---
+let remTime='7:00';
+try{$('hDate').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}catch(x){}
+function setRem(t){remTime=t;$('hRemTxt').textContent='Rappel à '+t;$('jRemTxt').textContent='Chaque jour à '+t}
+function afterUnlock(){bought=true;year();updEntree();show('accueil')}
+function playToday(){if(bought&&window.__R&&!window.__R.pret){window.__R.jouer(window.__R.jour);return}audioInit();ctx?.resume?.();if(mode!=='jour'){setMode('jour');aud.currentTime=0}if(aud.ended)aud.currentTime=0;aud.play().catch(()=>{});show('player');buildSeg()}
+$('hPlay').onclick=playToday;
+$('pClose').onclick=()=>show(bought?'accueil':'entree');
+const openJ=()=>{$('jToast').textContent='';$('journeySheet').classList.add('open')};
+$('hJourney').onclick=openJ;$('hJourney2').onclick=openJ;
+$('jClose').onclick=()=>$('journeySheet').classList.remove('open');
+$('year').onclick=e=>{const d=e.target.closest('i');if(!d||!bought)return;const n=+d.dataset.d;if(n>((window.__R&&window.__R.dispo)||1)){toast('Le Jour '+n+' arrive bientôt.');return}$('journeySheet').classList.remove('open');window.__R.jouer(n)};
+const toast=t=>{$('jToast').textContent=t};
+$('jCarnet').onclick=()=>toast('Ton carnet : tes réponses du jour 1 apparaîtront ici.');
+$('jLivre').onclick=()=>window.__R.livre();
+$('jRemind').onclick=$('hRemind').onclick=()=>{$('journeySheet').classList.remove('open');$('remindSheet').classList.add('open')};
+$('jJack').onclick=()=>{$('journeySheet').classList.remove('open');show('fin')};
+const openMs=()=>{$('journeySheet').classList.remove('open');$('msToast').textContent='';$('msgSheet').classList.add('open')};
+$('jJackMsg').onclick=openMs;$('hMsgChip').onclick=openMs;
+$('msClose').onclick=()=>{$('msgSheet').classList.remove('open');ext.pause()};
+const PLAYI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PAUSEI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+$('mslist').onclick=e=>{const li=e.target.closest('li');if(!li)return;const d=+li.dataset.d;
+  if(!li.classList.contains('open')){$('msToast').textContent='Se débloque au jour '+d+' · dans '+(d-1)+' jours.';return}
+  audioInit();ctx?.resume?.();const b=li.querySelector('.msb');
+  if(ext.paused){aud.pause();ext.currentTime=0;ext.play().catch(()=>{});b.innerHTML=PAUSEI;$('msToast').textContent='Message de Jack · Bienvenue dans le voyage (démo)';$('hMsgChip').hidden=true}
+  else{ext.pause();b.innerHTML=PLAYI}};
+$('times').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('times').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));$('tCustom').value=b.textContent.padStart(5,'0')};
+$('tCustom').onchange=e=>{[...$('times').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed','false'))};
+$('remOk').onclick=()=>{const v=$('tCustom').value||'07:00';setRem(v.replace(/^0/,''));$('remOk').textContent='Rappel activé à '+remTime;setTimeout(()=>{$('remindSheet').classList.remove('open');$('remOk').textContent='Activer le rappel'},900)};
+$('remLater').onclick=()=>$('remindSheet').classList.remove('open');
+
+$('shareBtn').onclick=async()=>{const t=JOUR.verset+' '+JOUR.ref+' · RHEMA, Jack Brunet';try{if(navigator.share){await navigator.share({text:t});return}}catch(x){return}try{await navigator.clipboard.writeText(t);$('finMsg').textContent='Le verset est copié, colle-le où tu veux.'}catch(x){$('finMsg').textContent=t}};
+$('sendJack').onclick=()=>{const t=document.querySelector('#fin textarea:not([hidden])');if(!t.value.trim()){$('finMsg').textContent='Écris quelques mots pour Jack.';t.focus();return}location.href='mailto:contact@jackbrunet.com?subject='+encodeURIComponent('Témoignage RHEMA')+'&body='+encodeURIComponent(t.value);$('finMsg').textContent='Ton application mail s\'ouvre pour l\'envoyer à Jack.'};
+// lecture en arrière-plan : écran verrouillé
+function mediaMeta(){try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:mode==='pres'?'Bienvenue dans RHEMA':'Jour '+String(JOUR.n).padStart(2,'0')+' · '+JOUR.titre,artist:'Jack Brunet',album:'RHEMA · 365 révélations bibliques'});
+  navigator.mediaSession.setActionHandler('play',()=>aud.play());navigator.mediaSession.setActionHandler('pause',()=>aud.pause());
+  navigator.mediaSession.setActionHandler('seekbackward',()=>{aud.currentTime=Math.max(0,aud.currentTime-15)});navigator.mediaSession.setActionHandler('seekforward',()=>{aud.currentTime+=15})}}catch(x){}}
+
+year();
+// audio + analyse
+function audioInit(){
+  if(ctx)return;
+  try{
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const mk=el=>{const s=ctx.createMediaElementSource(el),a=ctx.createAnalyser();a.fftSize=1024;a.smoothingTimeConstant=.35;s.connect(a);a.connect(ctx.destination);return a};
+    an=mk(aud);an2=mk(ext);buf=new Uint8Array(an.frequencyBinCount);td=new Uint8Array(an.fftSize);
+  }catch(e){ctx=null}
+}
+function lvl(a){
+  if(!a)return 0;
+  a.getByteTimeDomainData(td);let q=0;for(let i=0;i<td.length;i++){const v=(td[i]-128)/128;q+=v*v}
+  const rms=Math.sqrt(q/td.length);
+  a.getByteFrequencyData(buf);
+  BANDS.forEach((b,k)=>{let m=0;for(let i=b[0];i<b[1];i++)m+=buf[i];m=m/((b[1]-b[0])*255);const tgt=Math.min(1,m*1.6);bandS[k]+=(tgt-bandS[k])*(tgt>bandS[k]?.6:.2)});
+  return Math.min(1,rms*4.2);
+}
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+$('play').onclick=()=>{try{const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(e){};audioInit();ctx?.resume?.();if(aud.paused){ext.pause();aud.play().catch(()=>{})}else aud.pause()};
+aud.onplay=()=>{mediaMeta();wake();$('pIco').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';$('play').setAttribute('aria-label','Pause')};
+aud.onpause=()=>{clearTimeout(calmT);$('player').classList.remove('calm');$('pIco').innerHTML='<path d="M8 5v14l11-7z"/>';$('play').setAttribute('aria-label','Lecture')};
+function endTrial(){if(endShown||mode!=='jour')return;endShown=true;$('player').classList.add('ended');trialDone=true;updEntree();clearTimeout(calmT);$('player').classList.remove('calm');$('ov').classList.remove('show');$('pbottom').hidden=$('partLbl').hidden=true;$('endDay').classList.add('show');
+  setTimeout(()=>{if(endShown&&!bought)$('paySheet').classList.add('open')},1200)}
+aud.onended=()=>{if(mode!=='jour')return;if(!bought)endTrial();else{$('finMeta').textContent='Jour '+JOUR.n+' sur 365 · à demain';show('fin')}};
+$('eUnlock').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
+['paySheet','codeSheet','journeySheet','remindSheet','msgSheet','laterSheet','appSheet'].forEach(id=>document.querySelector('.phone').appendChild($(id)));
+$('eDaily').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
+$('eReplay').onclick=()=>{audioInit();ctx?.resume?.();setMode('jour');aud.currentTime=0;aud.play().catch(()=>{});show('player');buildSeg()};
+$('codeBtn3').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent=''};
+$('dailyBtn').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
+let ctxW='app';
+const payLabel=()=>(ctxW==='web'?'Payer ':'Acheter · ')+document.querySelector('.popt[aria-checked=true]').dataset.p;
+function setCtx(c){ctxW=c;document.body.classList.toggle('web',c==='web');document.querySelectorAll('.review button[data-ctx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ctx===c));$('payLbl').textContent=payLabel();$('payMsg').textContent=''}
+setCtx('web');
+document.querySelectorAll('.popt').forEach(o=>o.onclick=()=>{document.querySelectorAll('.popt').forEach(x=>x.setAttribute('aria-checked',x===o));$('payLbl').textContent=payLabel()});
+$('payBtn').onclick=()=>window.__R.payer();
+$('payLater').onclick=()=>{$('paySheet').classList.remove('open')};
+$('laterYes').onclick=()=>{if(ctxW==='web'){const m=$('laterMail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('laterMsg').textContent='Entre ton e-mail pour recevoir le rappel.';$('laterMail').focus();return}}
+  $('laterMsg').textContent=ctxW==='web'?'C\'est noté : je t\'écris demain matin.':'C\'est noté : je te rappelle demain à 7:00.';setTimeout(()=>$('laterSheet').classList.remove('open'),1300)};
+$('laterNo').onclick=()=>$('laterSheet').classList.remove('open');
+$('mailGo').onclick=()=>{setCtx('web');afterUnlock()};
+$('hApp').onclick=()=>{$('appMsg').textContent='';$('appSheet').classList.add('open')};
+$('appClose').onclick=()=>$('appSheet').classList.remove('open');
+$('appIos').onclick=()=>window.open('https://apps.apple.com/fr/app/id6784931618','_blank','noopener');$('appAnd').onclick=()=>window.open('https://play.google.com/store/apps/details?id=com.jackbrunet.app','_blank','noopener');
+
+// ===== RHEMA Audio en ligne : paiement, codes, écoute =====
+const API='https://gymddrjmlhjhjlnuedma.supabase.co/functions/v1/rhema-audio';
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(x){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(x){}},del:k=>{try{localStorage.removeItem(k)}catch(x){}}};
+let APP=LS.get('rhema.appareil');if(!APP){APP=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^A-Za-z0-9-]/g,'').slice(0,40);LS.set('rhema.appareil',APP)}
+const api=async(action,data)=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data})});let d={};try{d=await r.json()}catch(x){}return d};
+const ERR={format:'Ce code est incomplet. Il ressemble à RHEMA-7K2P-9QXA.',inconnu:'Ce code n\'existe pas. Vérifie-le dans ton e-mail.',limite:'Ce code est déjà utilisé sur 3 appareils. Écris à contact@jackbrunet.com pour libérer un appareil.',desactive:'Ce code n\'est plus actif. Écris à contact@jackbrunet.com.',rembourse:'Cet achat a été remboursé.'};
+const eur=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',')+' €';
+const R=window.__R={dispo:1,jour:1,pret:false,acces:null,ventes:true};
+function joursDepuis(){let d=LS.get('rhema.debut');if(!d){d=new Date().toISOString().slice(0,10);LS.set('rhema.debut',d)}return Math.floor((Date.parse(new Date().toISOString().slice(0,10))-Date.parse(d))/864e5)}
+function appliquerJour(m,off){JOUR=m;OFF=off;PARTS=m.parts.map((p,i)=>[p[0],i?Math.max(0,p[1]-off):0]);VERSE=m.verse?[m.verse[0]-off,m.verse[1]-off]:[-1,-1];AMEN=m.amen?m.amen-off:1e9;OVL=(m.ovl||[]).map(o=>[o[0]-off,o[1]-off,o[2],o[3]]);
+  const n2=String(m.n).padStart(2,'0');$('verseOv').innerHTML=m.verset?'<p>'+m.verset+'</p><span>'+m.ref+'</span>':'';
+  const ac=document.querySelector('#accueil .dayhead');if(ac){ac.querySelector('.num').textContent=n2;ac.querySelector('h2').textContent=m.titre;ac.querySelector('p').textContent=m.ref||''}
+  const sh=document.querySelector('#fin .share');if(sh){sh.querySelector('b').textContent=(m.ref||'').toUpperCase();sh.querySelector('p').textContent=m.verset||''}
+  const ft=document.querySelector('#fin .top .caps');if(ft)ft.textContent='Jour '+n2;
+  if(mode==='jour'){$('ptCaps').textContent='Jour '+n2;$('ptTitle').textContent=m.titre}
+  $('chips').hidden=$('parts').hidden=PARTS.length<2;try{buildSeg()}catch(x){}}
+function metaJour(n){return META[n]||{n,titre:'Jour '+n,ref:'',verset:'',parts:[['Le Rhéma',0]],verse:null,amen:null,ovl:[]}}
+R.jouer=async n=>{audioInit();ctx?.resume?.();if(!R.acces)return;
+  // Lecture dans le geste : on prépare le lecteur tout de suite, l'audio arrive juste après.
+  setMode('jour');show('player');$('partLbl').textContent='Chargement…';
+  const d=await api('audio',{code:R.acces.code,appareil:APP,jour:n});
+  if(!d.url){$('partLbl').textContent=d.erreur==='fichier-absent'||d.erreur==='jour-indisponible'?'Ce jour arrive bientôt':'Écoute indisponible, réessaie';if(ERR[d.erreur])sortir(ERR[d.erreur]);return}
+  appliquerJour(metaJour(n),0);aud.src=d.url;aud.currentTime=0;R.pret=true;R.joue=n;aud.play().catch(()=>{});buildSeg()};
+function entrer(a,silencieux){R.acces=a;R.dispo=a.jours_disponibles||1;R.jour=Math.min(R.dispo,joursDepuis()+1);LS.set('rhema.code',a.code);
+  appliquerJour(metaJour(R.jour),0);R.pret=false;$('jLivre').hidden=a.offre!=='pack';
+  $('hStreak').textContent=a.type==='invite'?'Accès invité':'Accès à vie';$('hRemTxt').textContent=R.dispo>=365?'Les 365 jours':R.dispo+' jour'+(R.dispo>1?'s':'')+' disponible'+(R.dispo>1?'s':'');
+  afterUnlock()}
+function sortir(msg){LS.del('rhema.code');R.acces=null;bought=false;year();updEntree();show('entree');if(msg){$('codeSheet').classList.add('open');$('codeMsg').textContent=msg}}
+R.activerSaisi=async()=>{const v=$('codeIn').value;if(!/^RHEMA-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v)){$('codeMsg').textContent=ERR.format;return}
+  $('codeOk').disabled=true;$('codeMsg').textContent='Vérification…';
+  try{const d=await api('activer',{code:v,appareil:APP});if(d.ok){$('codeMsg').textContent='Code valide : bienvenue dans les 365 jours.';setTimeout(()=>{$('codeSheet').classList.remove('open');entrer(d)},700)}else $('codeMsg').textContent=ERR[d.erreur]||'Vérification impossible, réessaie dans un instant.'}
+  catch(x){$('codeMsg').textContent='Pas de connexion. Réessaie dans un instant.'}finally{$('codeOk').disabled=false}};
+R.retrouver=async()=>{const m=$('codeMailIn').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('codeMsg').textContent='Entre l\'e-mail utilisé pour ton achat.';return}
+  try{await api('retrouver',{email:m})}catch(x){}$('codeMsg').textContent='Si un achat existe avec cet e-mail, ton code vient d\'y être envoyé. Pense à regarder les indésirables.'};
+R.payer=async()=>{if(!R.ventes){$('payMsg').textContent='Les ventes ouvrent très bientôt.';return}
+  const offre=document.querySelector('.popt[aria-checked=true]').dataset.offre||'audio';
+  $('payBtn').disabled=true;$('payLbl').textContent='Ouverture du paiement…';$('payMsg').textContent='';
+  try{const d=await api('checkout',{offre});if(d.url){location.href=d.url;return}$('payMsg').textContent=d.erreur==='ventes-fermees'?'Les ventes ouvrent très bientôt.':'Le paiement est indisponible pour le moment. Réessaie dans un instant.'}
+  catch(x){$('payMsg').textContent='Pas de connexion. Réessaie dans un instant.'}
+  $('payBtn').disabled=false;$('payLbl').textContent=payLabel()};
+R.livre=async()=>{if(!R.acces)return;toast('Préparation de ton livre…');const d=await api('livre',{code:R.acces.code,appareil:APP});if(d.url){location.href=d.url;toast('')}else toast('Le livre PDF arrive très bientôt.')};
+// prix et ouverture des ventes
+api('etat',{}).then(e=>{if(!e||e.prix_audio==null)return;R.ventes=!!e.ventes_ouvertes;
+  const [a,p]=document.querySelectorAll('.popt');a.dataset.p=eur(e.prix_audio);a.querySelector('span').textContent=eur(e.prix_audio);p.dataset.p=eur(e.prix_pack);p.querySelector('span').textContent=eur(e.prix_pack);
+  $('payLbl').textContent=payLabel();const u=$('eUnlock');if(u)u.lastChild.textContent='Débloquer les 365 jours · dès '+eur(Math.min(e.prix_audio,e.prix_pack));
+  if(!R.ventes){$('payBtn').disabled=true;$('payLbl').textContent='Bientôt disponible';const n=document.createElement('p');n.id='payClosed';n.className='small';n.style.margin='0 0 10px';n.textContent='Les ventes ouvrent très bientôt. Tu as un code ? Touche « J\'ai déjà un code ».';$('payBtn').before(n)}}).catch(()=>{});
+// métadonnées des 365 jours (titres, versets, parties), si le fichier est en ligne
+fetch('jours.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){for(const k in j)META[+k]={n:+k,...j[k]};if(R.acces&&!R.pret)appliquerJour(metaJour(R.jour),0)}}).catch(()=>{});
+// arrivée : retour de Stripe, lien de l'e-mail, ou accès déjà enregistré sur cet appareil
+(async()=>{const q=new URLSearchParams(location.search);const nettoie=()=>{try{history.replaceState(null,'',location.pathname)}catch(x){}};
+  try{
+    if(q.get('session')){nettoie();show('accueil');$('hHint').textContent='Validation de ton paiement…';
+      const d=await api('session',{session_id:q.get('session'),appareil:APP});
+      if(d.ok){entrer(d);$('hHint').textContent='Merci ! Ton code t\'a aussi été envoyé par e-mail.';return}
+      show('entree');$('codeSheet').classList.add('open');$('codeMsg').textContent=ERR[d.erreur]||'Ton paiement est bien reçu ? Ton code arrive par e-mail dans quelques minutes : entre-le ici.';return}
+    const c=q.get('code');if(c){nettoie();const d=await api('activer',{code:c,appareil:APP});if(d.ok){entrer(d);return}
+      $('codeSheet').classList.add('open');$('codeIn').value=c.toUpperCase();$('codeMsg').textContent=ERR[d.erreur]||'Vérification impossible, réessaie.';return}
+    if(q.get('annule')){nettoie();$('paySheet').classList.add('open');$('payMsg').textContent='Paiement annulé. Tu peux reprendre quand tu veux.';return}
+    const s=LS.get('rhema.code');if(s){const d=await api('activer',{code:s,appareil:APP});if(d.ok)entrer(d);else if(d.erreur&&ERR[d.erreur])sortir(ERR[d.erreur])}
+  }catch(x){}})();
+
+// menu maquette
+const mqOpen=()=>{$('mqPanel').hidden=false};$('mq').onclick=mqOpen;$('mqClose').onclick=()=>{$('mqPanel').hidden=true};
+$('mqPanel').onclick=e=>{if(e.target===$('mqPanel')){$('mqPanel').hidden=true;return}const b=e.target.closest('[data-mq]');if(!b)return;$('mqPanel').hidden=true;
+  document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));const k=b.dataset.mq,w=k.endsWith('-web');
+  const reset=()=>{bought=false;trialDone=false;year();updEntree();aud.pause();try{aud.currentTime=0}catch(x){}};
+  if(k.startsWith('essai')){setCtx(w?'web':'app');reset();setMode('jour');show('entree')}
+  else if(k.startsWith('finessai')){setCtx(w?'web':'app');reset();setMode('jour');show('player');endTrial()}
+  else if(k.startsWith('acheteur')){setCtx(w?'web':'app');bought=true;year();updEntree();setMode('jour');show('accueil')}
+  else if(k==='mail'){setCtx('web');show('mail')}
+  else show(k)};
+$('payCode').onclick=()=>{$('paySheet').classList.remove('open');$('codeSheet').classList.add('open');$('codeMsg').textContent=''};
+$('back').onclick=()=>{aud.currentTime=Math.max(0,aud.currentTime-15)};
+$('fwd').onclick=()=>{aud.currentTime=Math.min(aud.duration||323,aud.currentTime+15)};
+$('seek').oninput=e=>{aud.currentTime=+e.target.value};
+aud.onloadedmetadata=()=>{$('tDur').textContent=fmt(aud.duration);if(mode==='jour')buildSeg()};
+const SHORT=['Parole','Méditation','Incarne','Questions','Prière'];
+$('chips').innerHTML=SHORT.map((p,i)=>`<button data-i="${i}">${p}</button>`).join('');
+let DUR=311;
+function segBounds(){const d=aud.duration&&mode==='jour'?aud.duration:DUR;return PARTS.map((p,i)=>[p[1],i<PARTS.length-1?PARTS[i+1][1]:d])}
+function buildSeg(){$('segbar').innerHTML=segBounds().map(([a,b],i)=>`<div class="sg" style="flex:${(b-a).toFixed(1)}"><i></i></div>`).join('')}
+buildSeg();
+function paintSeg(t){const sgs=$('segbar').children;segBounds().forEach(([a,b],i)=>{const f=Math.max(0,Math.min(1,(t-a)/(b-a)));if(sgs[i]){sgs[i].firstChild.style.width=(f*100)+'%';sgs[i].classList.toggle('on',t>=a&&t<b)}});$('segbar').setAttribute('aria-valuenow',Math.round(t))}
+function seekX(e){const r=$('segbar').getBoundingClientRect(),[s0]=segBounds()[0],end=segBounds().at(-1)[1];
+  // position proportionnelle à la largeur réelle des segments (gaps inclus)
+  const x=Math.max(0,Math.min(r.width,e.clientX-r.left));let acc=0;const sgs=[...$('segbar').children];
+  for(let i=0;i<sgs.length;i++){const w=sgs[i].getBoundingClientRect();if(e.clientX<=w.right+2||i===sgs.length-1){const [a,b]=segBounds()[i];const f=Math.max(0,Math.min(1,(e.clientX-w.left)/w.width));aud.currentTime=a+f*(b-a);paintSeg(aud.currentTime);return}}}
+let dragging=false;
+$('segbar').addEventListener('pointerdown',e=>{dragging=true;$('segbar').setPointerCapture(e.pointerId);seekX(e)});
+$('segbar').addEventListener('pointermove',e=>{if(dragging)seekX(e)});
+$('segbar').addEventListener('pointerup',()=>dragging=false);
+$('segbar').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')aud.currentTime=Math.max(0,aud.currentTime-10);if(e.key==='ArrowRight')aud.currentTime+=10});
+// calme : les commandes s'effacent pendant l'écoute
+let calmT=0;
+function wake(){$('player').classList.remove('calm');clearTimeout(calmT);if(!aud.paused&&mode==='jour')calmT=setTimeout(()=>{if(!$('sheet').classList.contains('open'))$('player').classList.add('calm')},3000)}
+$('player').addEventListener('click',e=>{if($('player').classList.contains('calm')){e.stopPropagation();e.preventDefault();wake();return}wake()},true);
+$('player').addEventListener('pointermove',()=>{if(!$('player').classList.contains('calm'))return;wake()});
+$('orb').parentElement.addEventListener('click',e=>{if(e.target.closest('button'))return;if(mode!=='jour')return;audioInit();ctx?.resume?.();aud.paused?aud.play().catch(()=>{}):aud.pause()});
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;audioInit();ctx?.resume?.();aud.currentTime=PARTS[+b.dataset.i][1]+.05;if(aud.paused)aud.play().catch(()=>{})};
+$('chapBtn').onclick=()=>$('chips').scrollIntoView({block:'nearest'});
+aud.ontimeupdate=()=>{
+  const t=aud.currentTime;$('tCur').textContent=fmt(t);$('seek').value=t;
+  if(mode==='pres')return;
+  paintSeg(t);
+  if(!bought&&t>=AMEN+.3){endTrial();return}
+  $('verseOv').classList.toggle('show',t>=VERSE[0]&&t<VERSE[1]);
+  let pi=0;PARTS.forEach((p,i)=>{if(t>=p[1])pi=i});
+  $('partLbl').textContent=PARTS[pi][0];
+  [...$('parts').children].forEach((x,i)=>x.className=i<pi?'past':i===pi?'on':'');
+  [...$('chips').children].forEach((x,i)=>x.classList.toggle('on',i===pi));
+  const k=OVL.findIndex(o=>t>=o[0]&&t<o[1]);
+  if(k!==curOv){curOv=k;const ov=$('ov');if(k<0){ov.classList.remove('show')}else{$('ovText').textContent=OVL[k][2];$('ovBtn').hidden=!OVL[k][3];ov.classList.add('show')}}
+};
+$('ovBtn').onclick=()=>{aud.pause();$('sheetQ').textContent=$('ovText').textContent;$('sheet').classList.add('open');setTimeout(()=>$('rep').focus(),300)};
+$('sheetOk').onclick=()=>{$('sheet').classList.remove('open');aud.play().catch(()=>{})};
+
+// orbe de lumière
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawOrb(c,lv,t,scale,bands){
+  const g=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2,R=Math.min(W,H)*scale;
+  bands=bands||ZERO;
+  g.clearRect(0,0,W,H);
+  const halo=g.createRadialGradient(cx,cy,R*.2,cx,cy,R*(2+lv*1.4));
+  halo.addColorStop(0,`rgba(255,248,236,${.15+lv*.35})`);halo.addColorStop(.45,`rgba(255,244,228,${.05+lv*.14})`);halo.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=halo;g.fillRect(0,0,W,H);
+  const breath=reduce?0:Math.sin(t*.9)*.02;
+  for(let layer=0;layer<3;layer++){
+    const rr=R*(1+breath+lv*.32-layer*.05);
+    g.beginPath();
+    for(let i=0;i<=144;i++){
+      const a=i/144*Math.PI*2;
+      let n=0;
+      if(!reduce){
+        n+=Math.sin(a*2+t*.5+layer)*.012+Math.sin(a*3-t*.7+layer*2)*.01;
+        for(let k=0;k<6;k++){const h=k+2;n+=bands[k]*(.055-k*.006)*(1+layer*.3)*Math.sin(h*a+t*(.8+k*.35)*(k%2?1:-1)+layer*1.3)}
+      }
+      const r=rr*(1+n),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+      i?g.lineTo(x,y):g.moveTo(x,y);
+    }
+    g.closePath();
+    if(layer===0){
+      const f=g.createRadialGradient(cx-R*.25,cy-R*.3,R*.05,cx,cy,rr*1.1);
+      f.addColorStop(0,'rgba(255,255,255,1)');f.addColorStop(.5,`rgba(248,243,234,${.9+lv*.1})`);f.addColorStop(1,'rgba(205,198,186,.5)');
+      g.fillStyle=f;g.fill();
+    }else{
+      g.strokeStyle=`rgba(255,250,240,${.18-layer*.04+lv*.35})`;g.lineWidth=Math.max(1,W/300);g.stroke();
+    }
+  }
+}
+const orb=$('orb'),mini=$('miniOrb'),done=$('doneOrb');
+const eOrb=$('entreeOrb'),hOrb=$('homeOrb');
+function sizeOrb(){const d=Math.min(2,devicePixelRatio||1);[orb,eOrb,hOrb].forEach(c=>{const r=c.getBoundingClientRect();if(r.width){c.width=r.width*d;c.height=r.height*d}})}
+const roOrb=new ResizeObserver(sizeOrb);roOrb.observe(orb);roOrb.observe(eOrb);roOrb.observe(hOrb);
+const motes=Array.from({length:46},()=>({a:Math.random()*6.283,d:.35+Math.random()*1.4,s:.02+Math.random()*.06,z:.4+Math.random()*1.2,p:Math.random()*6.283}));
+function drawEntree(t,c){
+  c=c||eOrb;const W=c.width,H=c.height;if(!W)return;
+  const g=c.getContext('2d'),cx=W/2,cy=H/2,R=Math.min(W,H)*.2;
+  const fake=reduce?0:(Math.sin(t*1.3)*.5+.5)*.25+(Math.sin(t*3.1)*.5+.5)*.08;
+  const bands=reduce?ZERO:[0,1,2,3,4,5].map(k=>(Math.sin(t*(.6+k*.23)+k)*.5+.5)*.55);
+  drawOrb(c,fake,t,.2,bands);
+  // anneaux lents
+  for(let k=0;k<3;k++){const rr=R*(1.55+k*.38+(reduce?0:Math.sin(t*.4+k)*.04));g.beginPath();g.ellipse(cx,cy,rr,rr*(.92+k*.03),t*.05*(k%2?1:-1)+k,0,6.283);g.strokeStyle=`rgba(255,250,240,${.10-k*.025})`;g.lineWidth=Math.max(1,W/420);g.stroke()}
+  // poussière de lumière
+  motes.forEach(m=>{if(!reduce){m.d+=m.s*.004;m.a+=m.s*.003;if(m.d>1.9){m.d=.35;m.a=Math.random()*6.283}}
+    const r=R*(1.1+m.d*1.4),x=cx+Math.cos(m.a)*r,y=cy+Math.sin(m.a)*r*.9,al=Math.max(0,Math.min(1,(1.9-m.d)))*(.35+.35*Math.sin(t*2+m.p));
+    g.beginPath();g.arc(x,y,m.z*W/400,0,6.283);g.fillStyle=`rgba(255,250,240,${al})`;g.fill()});
+}
+function loop(ts){
+  const t=ts/1000;
+  const a=aud.paused?0:lvl(an),b=ext.paused?0:lvl(an2);
+  level+=(a-level)*(a>level?.55:.14);level2+=(b-level2)*(b>level2?.55:.14);
+  if(aud.paused&&ext.paused)for(let k=0;k<6;k++)bandS[k]*=.9;
+  if(!$('player').hidden)drawOrb(orb,mode==='pres'?level2:level,t,.22,bandS);
+  if(!$('entree').hidden)drawEntree(t);
+  if(!$('accueil').hidden)drawEntree(t,hOrb);
+  if(!$('vente').hidden)drawOrb(mini,level2,t,.25,bandS);
+  if(!$('fin').hidden)drawOrb(done,0,t,.25);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

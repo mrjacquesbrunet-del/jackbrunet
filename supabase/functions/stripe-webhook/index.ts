@@ -77,6 +77,8 @@ Deno.serve(async (req) => {
       // Les abonnements sont comptés par invoice.paid (pour ne rien compter deux fois).
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded": {
+        // Achats RHEMA Audio : gérés par la fonction « rhema-audio », ce ne sont pas des dons.
+        if (o.metadata?.source === "rhema-audio") return ok("rhema-audio");
         if (o.mode !== "payment" || o.payment_status !== "paid") return ok("ignoré");
         if (String(o.currency).toLowerCase() !== "eur") return ok("devise ignorée");
         await enregistrer({
