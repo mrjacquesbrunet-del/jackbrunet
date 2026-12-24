@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RHEMA">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>RHEMA Audio · Jack Brunet</title>
 <meta name="description" content="RHEMA Audio, de Jack Brunet : 365 révélations bibliques à écouter chaque matin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -229,6 +236,10 @@ body:has(.sheet.open) #mq{display:none}
 #player,#player .stage{cursor:pointer}#player.calm{cursor:none}
 /* questions : un moment seul avec soi-même, sans carnet */
 #ovBtn{display:none!important}
+.fsSteps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.fsSteps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;text-align:left}
+.fsSteps svg{width:26px;height:26px;flex:none;padding:5px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.fsSteps b{color:var(--ink)}
 /* page en ligne */
 .review,#mq,#mqPanel,.note,.urlbar,#hMsgChip,#jJackMsg,#hRemind,#jRemind,#jCarnet,#jMp3,#hApp,#payRestore,#payRestore+span{display:none!important}
 #paySheet div.only-web{display:none!important}
@@ -298,7 +309,7 @@ body.web:not(.onmail) .phone .screen{top:0}
 </section>
 
 <section class="screen" id="player" hidden>
-<div class="ptop"><button class="ico" id="pClose" aria-label="Fermer le lecteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></button><span class="caps" id="ptCaps">Jour 01</span><button class="ico" id="chapBtn" aria-label="Parties du jour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<div class="ptop"><button class="ico" id="pClose" aria-label="Fermer le lecteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></button><span class="caps" id="ptCaps">Jour 01</span><button class="ico" id="fsBtn" aria-label="Plein écran"><svg id="fsIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="chapBtn" hidden></button></div>
 <div class="ptitle"><h2 id="ptTitle">La voix que tu choisis</h2></div>
 <div class="stage"><canvas id="orb" aria-hidden="true"></canvas>
 <div class="verse-ov" id="verseOv"><p>« Lazare, sors ! »</p><span>Jean 11:43</span></div>
@@ -408,6 +419,17 @@ body.web:not(.onmail) .phone .screen{top:0}
 <p id="appMsg" class="small" style="min-height:1.4em"></p>
 <button class="link" id="appClose">Fermer</button>
 </div>
+<div class="sheet" id="fsSheet" role="dialog" aria-label="Plein écran sur iPhone" style="z-index:8">
+<p class="caps" style="margin:0;color:var(--ink)">Le plein écran sur iPhone</p>
+<p style="margin:10px 0 0;font-weight:300">Sur iPhone, le plein écran passe par l'écran d'accueil : RHEMA s'ouvre alors comme une appli, sans aucune barre.</p>
+<ol class="fsSteps">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Touche <b>Partager</b> : en bas de Safari, ou en haut à droite dans Chrome.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span>Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9" opacity=".4"/></svg><span>Ouvre <b>RHEMA</b> depuis ton écran d'accueil.</span></li>
+</ol>
+<p class="small" id="fsCode" style="text-align:left;margin:6px 0 0" hidden></p>
+<button class="btn" id="fsOk" style="margin-top:14px">J'ai compris</button>
+</div>
 <div class="sheet" id="remindSheet" role="dialog" aria-label="Rappel quotidien" style="z-index:7">
 <p class="caps" style="margin:0;color:var(--ink)">Commence ta journée avec ton Rhéma</p>
 <div class="notif"><span class="nicon">R</span><span><b>RHEMA</b><small>Ton Rhéma du jour t'attend · Jour 2 : Disponible, pas parfait</small></span></div>
@@ -425,13 +447,13 @@ body.web:not(.onmail) .phone .screen{top:0}
 const $=id=>document.getElementById(id);
 let OFF=11.55;
 let PARTS=[["La Parole",0],["La Méditation",20.5-OFF],["Incarne la révélation",199.5-OFF],["Questions",233.4-OFF],["La Prière",282.6-OFF]];
-let VERSE=[4.1,199.5-OFF];
+let VERSE=[4.1,26];
 let AMEN=316.43-OFF;
 let endShown=false;
 // Jour 1 en temps « fichier complet » ; l'essai est le même fichier sans les 11,55 premières secondes.
 const J1={n:1,titre:'La voix que tu choisis',ref:'Jean 11:43',verset:'« Lazare, sors ! »',
   parts:[["La Parole",0],["La Méditation",20.5],["Incarne la révélation",199.5],["Questions",233.4],["La Prière",282.6]],
-  verse:[15.65,199.5],amen:316.43,
+  verse:[15.65,37.55],amen:316.43,
   ovl:[[233.4,240.8,"Prends un instant. Ferme les yeux, si tu peux…",0],[240.9,254.1,"Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",1],[254.2,269.1,"Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",1],[269.2,281.5,"Il se tient devant ta tombe… et Il t'appelle par ton nom.",0]]};
 let META={1:J1},JOUR=J1;
 let OVL=[[233.4-OFF,240.8-OFF,"Prends un instant. Ferme les yeux, si tu peux…",0],[240.9-OFF,254.1-OFF,"Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",1],[254.2-OFF,269.1-OFF,"Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",1],[269.2-OFF,281.5-OFF,"Il se tient devant ta tombe… et Il t'appelle par ton nom.",0]];
@@ -557,7 +579,7 @@ function endTrial(){if(endShown||mode!=='jour')return;endShown=true;$('player').
   setTimeout(()=>{if(endShown&&!bought)$('paySheet').classList.add('open')},1200)}
 aud.onended=()=>{if(mode!=='jour')return;if(!bought)endTrial();else{$('finMeta').textContent='Jour '+JOUR.n+' sur 365 · à demain';show('fin')}};
 $('eUnlock').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
-['paySheet','codeSheet','journeySheet','remindSheet','msgSheet','laterSheet','appSheet'].forEach(id=>document.querySelector('.phone').appendChild($(id)));
+['paySheet','codeSheet','journeySheet','remindSheet','msgSheet','laterSheet','appSheet','fsSheet'].forEach(id=>document.querySelector('.phone').appendChild($(id)));
 $('eDaily').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
 $('eReplay').onclick=()=>{audioInit();ctx?.resume?.();setMode('jour');aud.currentTime=0;aud.play().catch(()=>{});show('player');buildSeg()};
 $('codeBtn3').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent=''};
@@ -679,7 +701,21 @@ $('player').addEventListener('click',e=>{if(Date.now()<avaler||$('player').class
 $('player').addEventListener('pointermove',()=>{if(!$('player').classList.contains('calm'))return;wake()});
 $('orb').parentElement.addEventListener('click',e=>{if(e.target.closest('button'))return;if(mode!=='jour')return;audioInit();ctx?.resume?.();aud.paused?aud.play().catch(()=>{}):aud.pause()});
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;audioInit();ctx?.resume?.();aud.currentTime=PARTS[+b.dataset.i][1]+.05;if(aud.paused)aud.play().catch(()=>{})};
-$('chapBtn').onclick=()=>$('chips').scrollIntoView({block:'nearest'});
+// plein écran : direct sur ordinateur et Android ; sur iPhone, l'écran d'accueil
+const IOS=/iP(hone|od)/.test(navigator.userAgent);
+const SEUL=(()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){return false}})();
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const fsPeut=()=>{const el=document.documentElement;return !!(el.requestFullscreen||el.webkitRequestFullscreen)&&!IOS};
+const FS_IN='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',FS_OUT='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+const fsMaj=()=>{$('fsIco').innerHTML=fsEl()?FS_OUT:FS_IN;$('fsBtn').setAttribute('aria-label',fsEl()?'Quitter le plein écran':'Plein écran')};
+document.addEventListener('fullscreenchange',fsMaj);document.addEventListener('webkitfullscreenchange',fsMaj);
+if(SEUL)$('fsBtn').style.visibility='hidden';
+$('fsBtn').onclick=()=>{if(fsPeut()){const el=document.documentElement;
+    if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    else{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);r&&r.catch&&r.catch(()=>{})}return}
+  const c=(window.__R&&window.__R.acces&&window.__R.acces.code)||'';$('fsCode').hidden=!c;if(c)$('fsCode').innerHTML='Ton code, à entrer une fois dans l\'icône : <b style="color:var(--ink);letter-spacing:.1em;white-space:nowrap">'+c+'</b>';
+  $('fsSheet').classList.add('open')};
+$('fsOk').onclick=()=>$('fsSheet').classList.remove('open');
 aud.ontimeupdate=()=>{
   const t=aud.currentTime;$('tCur').textContent=fmt(t);$('seek').value=t;
   if(mode==='pres')return;

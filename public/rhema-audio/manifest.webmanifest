@@ -1,0 +1,18 @@
+{
+  "name": "RHEMA Audio · Jack Brunet",
+  "short_name": "RHEMA",
+  "description": "365 révélations bibliques à écouter chaque matin.",
+  "start_url": "/rhema-audio/",
+  "scope": "/rhema-audio/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "fr",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
