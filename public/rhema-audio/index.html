@@ -251,6 +251,7 @@ body.web:not(.onmail) .phone .screen{top:0}
 #retourApp svg{width:18px;height:18px}
 html.natif body:not(.onplayer) #retourApp{display:flex}
 html.natif #fsBtn{visibility:hidden}
+html.natif #paySheet a[href^="/cgv"]{display:none}
 </style>
 </head>
 <body>
@@ -565,6 +566,8 @@ function mediaMeta(){try{if('mediaSession' in navigator){navigator.mediaSession.
 year();
 // audio + analyse
 function audioInit(){
+  // iPhone : sans ce réglage, le son qui passe par l'orbe (Web Audio) est coupé quand le téléphone est en mode silencieux.
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(x){}
   if(ctx)return;
   try{
     ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -648,7 +651,7 @@ R.payer=async()=>{if(NATIF){$('payMsg').textContent='L\'achat dans l\'appli arri
   try{const d=await api('checkout',{offre});if(d.url){location.href=d.url;return}$('payMsg').textContent=d.erreur==='ventes-fermees'?'Les ventes ouvrent très bientôt.':'Le paiement est indisponible pour le moment. Réessaie dans un instant.'}
   catch(x){$('payMsg').textContent='Pas de connexion. Réessaie dans un instant.'}
   $('payBtn').disabled=false;$('payLbl').textContent=payLabel()};
-R.livre=async()=>{if(!R.acces)return;toast('Préparation de ton livre…');const d=await api('livre',{code:R.acces.code,appareil:APP});if(d.url){location.href=d.url;toast('')}else toast('Le livre PDF arrive très bientôt.')};
+R.livre=async()=>{if(!R.acces)return;toast('Préparation de ton livre…');const d=await api('livre',{code:R.acces.code,appareil:APP});if(d.url){if(NATIF)window.open(d.url,'_blank');else location.href=d.url;toast('')}else toast('Le livre PDF arrive très bientôt.')};
 if(NATIF){$('payBtn').disabled=true;$('payLbl').textContent='Bientôt dans l\'appli';R.ventes=false}
 // prix et ouverture des ventes
 api('etat',{}).then(e=>{if(!e||e.prix_audio==null)return;R.ventes=!!e.ventes_ouvertes;
