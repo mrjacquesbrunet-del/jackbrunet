@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { asset } from "@/lib/asset";
 import { contenuAudioVideoDispo, useLangue } from "@/lib/i18n";
+import { useAuth } from "@/components/community/useAuth";
 
 function Icon({ d, className }: { d: string; className?: string }) {
   return (
@@ -54,10 +55,21 @@ const TABS = [
   // Soutien et « À propos » : dans le menu profil (photo en haut à gauche).
 ];
 
+/** RHEMA Audio (365 Rhéma) : visible des administrateurs seulement, en test.
+ *  Page statique hors du routeur Next : ouverte par un lien classique. */
+const RHEMA_TAB: { href: string; label: string; icon: string; img?: string; match: string[]; externe: boolean } = {
+  href: "/rhema-audio/",
+  label: "Rhéma",
+  icon: "M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",
+  match: ["/rhema-audio"],
+  externe: true,
+};
+
 export function BottomNav() {
   const pathname = usePathname();
   // Podcasts et vidéos (onglet Écouter) : en français uniquement.
   const avVideo = contenuAudioVideoDispo(useLangue());
+  const { isAdmin } = useAuth();
   const rowRef = useRef<HTMLDivElement>(null);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -79,8 +91,27 @@ export function BottomNav() {
           onScroll={onScroll}
           className="no-scrollbar flex snap-x snap-mandatory items-stretch overflow-x-auto"
         >
-          {TABS.filter((t) => avVideo || t.href !== "/ecouter").map((t) => {
+          {(() => {
+            type Onglet = { href: string; label: string; icon: string; img?: string; match: string[]; externe?: boolean };
+            const base: Onglet[] = TABS.filter((t) => avVideo || t.href !== "/ecouter");
+            // Juste après « Profil » (5e onglet).
+            const iProfil = base.findIndex((t) => t.href === "/profil") + 1 || base.length;
+            return isAdmin ? [...base.slice(0, iProfil), RHEMA_TAB, ...base.slice(iProfil)] : base;
+          })().map((t) => {
             const active = isActive(t.match);
+            if (t.externe) {
+              return (
+                <a
+                  key={t.href}
+                  href={t.href}
+                  style={{ WebkitTapHighlightColor: "transparent" }}
+                  className="flex shrink-0 basis-1/5 snap-start select-none flex-col items-center gap-1 py-2.5 text-[10px] font-semibold text-cream/55 transition-colors touch-manipulation"
+                >
+                  <Icon d={t.icon} className="h-6 w-6" />
+                  {t.label}
+                </a>
+              );
+            }
             return (
               <Link
                 key={t.href}

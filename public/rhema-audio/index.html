@@ -247,6 +247,10 @@ body.web:not(.onmail) .phone .screen{top:0}
 #payBtn[disabled]{opacity:.55;cursor:default}
 .codemail{display:flex;gap:8px;margin-top:6px}.codemail input{flex:1;min-width:0;min-height:46px;border-radius:14px;border:1px solid var(--line);background:#000;color:var(--ink);font:16px 'Nunito Sans',sans-serif;padding:0 12px}.codemail button{min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--ink);background:var(--ink);color:#000;font:800 14px 'Nunito Sans',sans-serif;cursor:pointer}
 .year i.soon{background:#0c0c0c;opacity:.6}
+#retourApp{display:none;position:absolute;z-index:9;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;align-items:center;gap:4px;min-height:40px;padding:0 12px 0 6px;border-radius:20px;background:rgba(17,17,17,.7);color:var(--ink);font:700 13px 'Nunito Sans',sans-serif;letter-spacing:.06em;text-decoration:none}
+#retourApp svg{width:18px;height:18px}
+html.natif body:not(.onplayer) #retourApp{display:flex}
+html.natif #fsBtn{visibility:hidden}
 </style>
 </head>
 <body>
@@ -254,6 +258,7 @@ body.web:not(.onmail) .phone .screen{top:0}
 <div class="review" hidden></div><button id="mq" hidden></button><div id="mqPanel" hidden><button id="mqClose" hidden></button></div>
 
 <div class="phone">
+<a id="retourApp" href="/" aria-label="Revenir à RHEMA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg>RHEMA</a>
 <div class="urlbar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>jackbrunet.com/rhema-audio</div>
 
 <section class="screen" id="entree">
@@ -439,8 +444,8 @@ body.web:not(.onmail) .phone .screen{top:0}
 <button class="btn" id="remOk" style="margin-top:16px">Activer le rappel</button>
 <button class="link" id="remLater">Plus tard</button>
 </div>
-<audio id="aud" src="jour1-essai.mp3" preload="auto"></audio>
-<audio id="ext" src="extrait.mp3" preload="auto"></audio>
+<audio id="aud" src="jour1-essai.mp3" preload="auto" crossorigin="anonymous"></audio>
+<audio id="ext" src="extrait.mp3" preload="auto" crossorigin="anonymous"></audio>
 
 <script>
 {
@@ -458,12 +463,16 @@ const J1={n:1,titre:'La voix que tu choisis',ref:'Jean 11:43',verset:'« Lazare,
 let META={1:J1},JOUR=J1;
 let OVL=[[233.4-OFF,240.8-OFF,"Prends un instant. Ferme les yeux, si tu peux…",0],[240.9-OFF,254.1-OFF,"Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",1],[254.2-OFF,269.1-OFF,"Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",1],[269.2-OFF,281.5-OFF,"Il se tient devant ta tombe… et Il t'appelle par ton nom.",0]];
 const aud=$('aud'),ext=$('ext');
+// Dans l'appli RHEMA : les MP3 ne sont pas dans la mise à jour de l'appli, on les lit sur le site.
+const NATIF=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||location.protocol==='capacitor:';
+const SITE_AUDIO='https://jackbrunet.com/rhema-audio/';
+if(NATIF){document.documentElement.classList.add('natif');aud.src=SITE_AUDIO+'jour1-essai.mp3';ext.src=SITE_AUDIO+'extrait.mp3'}
 let ctx=null,an=null,an2=null,buf=null,td=null,level=0,level2=0;
 const BANDS=[[3,8],[8,14],[14,22],[22,34],[34,52],[52,80]],bandS=[0,0,0,0,0,0],ZERO=[0,0,0,0,0,0];
 
 function show(s){
   document.querySelectorAll('.screen').forEach(e=>e.hidden=e.id!==s);
-  document.querySelectorAll('.review button[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));document.body.classList.toggle('onmail',s==='mail');
+  document.querySelectorAll('.review button[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));document.body.classList.toggle('onmail',s==='mail');document.body.classList.toggle('onplayer',s==='player');
   if(s!=='player'){if(!aud.paused)aud.pause();if(!ext.paused)ext.pause()}
   try{history.replaceState(null,'','#'+s)}catch(e){}
   document.body.classList.toggle('immersive',s==='player'||s==='entree'||s==='accueil');
@@ -633,18 +642,19 @@ R.activerSaisi=async()=>{const v=$('codeIn').value;if(!/^RHEMA-[A-Z0-9]{4}-[A-Z0
   catch(x){$('codeMsg').textContent='Pas de connexion. Réessaie dans un instant.'}finally{$('codeOk').disabled=false}};
 R.retrouver=async()=>{const m=$('codeMailIn').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('codeMsg').textContent='Entre l\'e-mail utilisé pour ton achat.';return}
   try{await api('retrouver',{email:m})}catch(x){}$('codeMsg').textContent='Si un achat existe avec cet e-mail, ton code vient d\'y être envoyé. Pense à regarder les indésirables.'};
-R.payer=async()=>{if(!R.ventes){$('payMsg').textContent='Les ventes ouvrent très bientôt.';return}
+R.payer=async()=>{if(NATIF){$('payMsg').textContent='L\'achat dans l\'appli arrive très bientôt. Tu as un code ? Touche « J\'ai déjà un code ».';return}if(!R.ventes){$('payMsg').textContent='Les ventes ouvrent très bientôt.';return}
   const offre=document.querySelector('.popt[aria-checked=true]').dataset.offre||'audio';
   $('payBtn').disabled=true;$('payLbl').textContent='Ouverture du paiement…';$('payMsg').textContent='';
   try{const d=await api('checkout',{offre});if(d.url){location.href=d.url;return}$('payMsg').textContent=d.erreur==='ventes-fermees'?'Les ventes ouvrent très bientôt.':'Le paiement est indisponible pour le moment. Réessaie dans un instant.'}
   catch(x){$('payMsg').textContent='Pas de connexion. Réessaie dans un instant.'}
   $('payBtn').disabled=false;$('payLbl').textContent=payLabel()};
 R.livre=async()=>{if(!R.acces)return;toast('Préparation de ton livre…');const d=await api('livre',{code:R.acces.code,appareil:APP});if(d.url){location.href=d.url;toast('')}else toast('Le livre PDF arrive très bientôt.')};
+if(NATIF){$('payBtn').disabled=true;$('payLbl').textContent='Bientôt dans l\'appli';R.ventes=false}
 // prix et ouverture des ventes
 api('etat',{}).then(e=>{if(!e||e.prix_audio==null)return;R.ventes=!!e.ventes_ouvertes;
   const [a,p]=document.querySelectorAll('.popt');a.dataset.p=eur(e.prix_audio);a.querySelector('span').textContent=eur(e.prix_audio);p.dataset.p=eur(e.prix_pack);p.querySelector('span').textContent=eur(e.prix_pack);
   $('payLbl').textContent=payLabel();const u=$('eUnlock');if(u)u.lastChild.textContent='Débloquer les 365 jours · dès '+eur(Math.min(e.prix_audio,e.prix_pack));
-  if(!R.ventes){$('payBtn').disabled=true;$('payLbl').textContent='Bientôt disponible';const n=document.createElement('p');n.id='payClosed';n.className='small';n.style.margin='0 0 10px';n.textContent='Les ventes ouvrent très bientôt. Tu as un code ? Touche « J\'ai déjà un code ».';$('payBtn').before(n)}}).catch(()=>{});
+  if(!R.ventes||NATIF){$('payBtn').disabled=true;$('payLbl').textContent=NATIF?'Bientôt dans l\'appli':'Bientôt disponible';const n=document.createElement('p');n.id='payClosed';n.className='small';n.style.margin='0 0 10px';n.textContent='Les ventes ouvrent très bientôt. Tu as un code ? Touche « J\'ai déjà un code ».';$('payBtn').before(n)}}).catch(()=>{});
 // métadonnées des 365 jours (titres, versets, parties), si le fichier est en ligne
 fetch('jours.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){for(const k in j)META[+k]={n:+k,...j[k]};if(R.acces&&!R.pret)appliquerJour(metaJour(R.jour),0)}}).catch(()=>{});
 // arrivée : retour de Stripe, lien de l'e-mail, ou accès déjà enregistré sur cet appareil
