@@ -506,7 +506,7 @@ function setMode(m){
 }
 let cdT=0,cdN=0;const CD0='Jour 1 · La voix que tu choisis · offert';
 function cdStop(){clearInterval(cdT);cdT=0;$('cdTxt').textContent=CD0}
-function startDay(){cdStop();setMode('jour');aud.currentTime=0;aud.play().catch(()=>{});buildSeg()}
+function startDay(){cdStop();setMode('jour');aud.currentTime=0;HZ.base=0;HZ.t0=performance.now();aud.play().catch(()=>{});buildSeg()}
 function endPres(){ext.pause();$('nextDay').classList.add('show');$('skipPres').hidden=true;
   cdN=2;const tick=()=>{if(cdN<=0){startDay();return}$('cdTxt').innerHTML='<span class="cd">Ton premier Rhéma commence dans '+cdN+' s <button id="cdWait">Attendre</button></span>';$('cdWait').onclick=e=>{e.stopPropagation();cdStop()};cdN--};
   clearInterval(cdT);tick();cdT=setInterval(tick,1000)}
@@ -719,6 +719,9 @@ $('player').addEventListener('pointermove',()=>{if(!$('player').classList.contai
 $('orb').parentElement.addEventListener('click',e=>{if(e.target.closest('button'))return;if(mode!=='jour')return;audioInit();ctx?.resume?.();aud.paused?aud.play().catch(()=>{}):aud.pause()});
 let dernierSaut=0;
 function sauter(cible){audioInit();ctx?.resume?.();cible=Math.max(0,cible);
+  HZ.base=cible;HZ.t0=performance.now();
+  if(HZ.bloque){// l'iPhone ne suit plus le temps : on recharge le fichier à la bonne seconde
+    const u=aud.src.split('#')[0];HZ.force=cible;aud.src=u+'#t='+cible.toFixed(1);HZ.bloque=true;HZ.base=cible;HZ.run=false;aud.play().catch(()=>{});setTimeout(majTemps,300);return}
   try{if(typeof aud.fastSeek==='function'&&!aud.paused)aud.fastSeek(cible);else aud.currentTime=cible}catch(x){try{aud.currentTime=cible}catch(y){ERRS.push('saut: '+y.message)}}
   if(aud.paused)aud.play().catch(()=>{});
   setTimeout(()=>{if(Math.abs(aud.currentTime-cible)>3){try{aud.currentTime=cible}catch(x){}}majTemps()},450)}
@@ -739,11 +742,23 @@ $('fsBtn').onclick=()=>{if(fsPeut()){const el=document.documentElement;
   const c=(window.__R&&window.__R.acces&&window.__R.acces.code)||'';$('fsCode').hidden=!c;if(c)$('fsCode').innerHTML='Ton code, à entrer une fois dans l\'icône : <b style="color:var(--ink);letter-spacing:.1em;white-space:nowrap">'+c+'</b>';
   $('fsSheet').classList.add('open')};
 $('fsOk').onclick=()=>$('fsSheet').classList.remove('open');
+// Horloge de secours : si l'iPhone ne fait plus avancer currentTime alors que le son joue,
+// on compte le temps nous-mêmes depuis le début de la lecture.
+const HZ={base:0,t0:0,run:false,lastCT:-1,lastChange:0,bloque:false,force:null};
+aud.addEventListener('playing',()=>{if(HZ.force!=null){HZ.base=HZ.force;HZ.force=null;HZ.bloque=true;HZ.lastCT=aud.currentTime}else if(!HZ.bloque)HZ.base=aud.currentTime;HZ.t0=performance.now();HZ.run=true;HZ.lastChange=performance.now()});
+aud.addEventListener('pause',()=>{HZ.base=tempsLecture();HZ.run=false});
+aud.addEventListener('seeked',()=>{if(!HZ.bloque){HZ.base=aud.currentTime;HZ.t0=performance.now()}});
+aud.addEventListener('emptied',()=>{if(HZ.force==null){HZ.bloque=false;HZ.lastCT=-1}});
+function tempsLecture(){const ct=aud.currentTime,now=performance.now();
+  const horloge=HZ.run?HZ.base+(now-HZ.t0)/1000:HZ.base;
+  if(ct!==HZ.lastCT){HZ.lastCT=ct;HZ.lastChange=now;if(HZ.bloque&&ct>1)HZ.bloque=false}
+  else if(HZ.run&&!aud.paused&&now-HZ.lastChange>1500)HZ.bloque=true;
+  return HZ.bloque?horloge:ct}
 function majTemps(){try{majTemps2()}catch(e){ERRS.push('temps: '+e.message)}}
 let dernierMaj=0;
 aud.ontimeupdate=majTemps;
 function majTemps2(){
-  const t=aud.currentTime;$('tCur').textContent=fmt(t);$('seek').value=t;
+  const t=tempsLecture();$('tCur').textContent=fmt(t);$('seek').value=t;
   if(mode==='pres')return;
   paintSeg(t);
   if(!bought&&t>=AMEN+.3){endTrial();return}
@@ -824,7 +839,7 @@ function loop(ts){
 requestAnimationFrame(loop);
 let diagN=0,diagT=0;$('ptCaps').addEventListener('click',()=>{const n=Date.now();diagN=n-diagT<600?diagN+1:1;diagT=n;if(diagN>=5){diagN=0;$('diag').hidden=!$('diag').hidden}});
 setInterval(()=>{if($('diag').hidden)return;const sk=aud.seekable&&aud.seekable.length?aud.seekable.end(0).toFixed(0):'0';
-  $('diag').textContent='mode '+mode+' · t '+aud.currentTime.toFixed(1)+' / '+(isFinite(aud.duration)?aud.duration.toFixed(0):aud.duration)+' · prêt '+aud.readyState+' · réseau '+aud.networkState+' · saut jusqu\'à '+sk+'\nverset '+VERSE.map(v=>v.toFixed(1)).join('→')+' '+$('verseOv').className+' · partie '+$('partLbl').textContent+'\naudio '+(ctx?ctx.state:'sans')+' · session '+(navigator.audioSession?navigator.audioSession.type:'—')+' · appli '+window.__APPLI+'\n'+navigator.userAgent.slice(0,110)+'\nerreurs : '+(ERRS.slice(-4).join(' | ')||'aucune')},500);
+  $('diag').textContent='mode '+mode+' · t '+aud.currentTime.toFixed(1)+' / '+(isFinite(aud.duration)?aud.duration.toFixed(0):aud.duration)+' · prêt '+aud.readyState+' · réseau '+aud.networkState+' · saut jusqu\'à '+sk+' · horloge '+(HZ.bloque?'SECOURS '+tempsLecture().toFixed(1):'normale')+'\nverset '+VERSE.map(v=>v.toFixed(1)).join('→')+' '+$('verseOv').className+' · partie '+$('partLbl').textContent+'\naudio '+(ctx?ctx.state:'sans')+' · session '+(navigator.audioSession?navigator.audioSession.type:'—')+' · appli '+window.__APPLI+'\n'+navigator.userAgent.slice(0,110)+'\nerreurs : '+(ERRS.slice(-4).join(' | ')||'aucune')},500);
 }
 </script>
 </body>
