@@ -222,6 +222,13 @@ body:has(.sheet.open) #mq{display:none}
 #player .stage canvas{transition:transform .9s ease}
 #player.ended .stage canvas{transform:translateY(-24%) scale(.62)}
 @media(max-height:700px){.endlock{width:36%;margin-bottom:10px}}
+/* iPhone : verset et questions toujours au-dessus de l'orbe */
+.stage canvas{z-index:0}
+.stage .verse-ov,.stage .overlay{z-index:3;-webkit-transform:translateZ(0)}
+.stage .verse-ov.show,.stage .overlay.show{-webkit-transform:translateZ(0)}
+#player,#player .stage{cursor:pointer}#player.calm{cursor:none}
+/* questions : un moment seul avec soi-même, sans carnet */
+#ovBtn{display:none!important}
 /* page en ligne */
 .review,#mq,#mqPanel,.note,.urlbar,#hMsgChip,#jJackMsg,#hRemind,#jRemind,#jCarnet,#jMp3,#hApp,#payRestore,#payRestore+span{display:none!important}
 #paySheet div.only-web{display:none!important}
@@ -418,13 +425,13 @@ body.web:not(.onmail) .phone .screen{top:0}
 const $=id=>document.getElementById(id);
 let OFF=11.55;
 let PARTS=[["La Parole",0],["La Méditation",20.5-OFF],["Incarne la révélation",199.5-OFF],["Questions",233.4-OFF],["La Prière",282.6-OFF]];
-let VERSE=[4.1,26];
+let VERSE=[4.1,199.5-OFF];
 let AMEN=316.43-OFF;
 let endShown=false;
 // Jour 1 en temps « fichier complet » ; l'essai est le même fichier sans les 11,55 premières secondes.
 const J1={n:1,titre:'La voix que tu choisis',ref:'Jean 11:43',verset:'« Lazare, sors ! »',
   parts:[["La Parole",0],["La Méditation",20.5],["Incarne la révélation",199.5],["Questions",233.4],["La Prière",282.6]],
-  verse:[15.65,37.55],amen:316.43,
+  verse:[15.65,199.5],amen:316.43,
   ovl:[[233.4,240.8,"Prends un instant. Ferme les yeux, si tu peux…",0],[240.9,254.1,"Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",1],[254.2,269.1,"Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",1],[269.2,281.5,"Il se tient devant ta tombe… et Il t'appelle par ton nom.",0]]};
 let META={1:J1},JOUR=J1;
 let OVL=[[233.4-OFF,240.8-OFF,"Prends un instant. Ferme les yeux, si tu peux…",0],[240.9-OFF,254.1-OFF,"Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",1],[254.2-OFF,269.1-OFF,"Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",1],[269.2-OFF,281.5-OFF,"Il se tient devant ta tombe… et Il t'appelle par ton nom.",0]];
@@ -465,7 +472,7 @@ let cdT=0,cdN=0;const CD0='Jour 1 · La voix que tu choisis · offert';
 function cdStop(){clearInterval(cdT);cdT=0;$('cdTxt').textContent=CD0}
 function startDay(){cdStop();setMode('jour');aud.currentTime=0;aud.play().catch(()=>{});buildSeg()}
 function endPres(){ext.pause();$('nextDay').classList.add('show');$('skipPres').hidden=true;
-  cdN=4;const tick=()=>{if(cdN<=0){startDay();return}$('cdTxt').innerHTML='<span class="cd">Ton premier Rhéma commence dans '+cdN+' s <button id="cdWait">Attendre</button></span>';$('cdWait').onclick=e=>{e.stopPropagation();cdStop()};cdN--};
+  cdN=2;const tick=()=>{if(cdN<=0){startDay();return}$('cdTxt').innerHTML='<span class="cd">Ton premier Rhéma commence dans '+cdN+' s <button id="cdWait">Attendre</button></span>';$('cdWait').onclick=e=>{e.stopPropagation();cdStop()};cdN--};
   clearInterval(cdT);tick();cdT=setInterval(tick,1000)}
 $('skipPres').onclick=endPres;
 $('nextBtn').onclick=startDay;
@@ -665,7 +672,10 @@ $('segbar').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')aud.currentTim
 // calme : les commandes s'effacent pendant l'écoute
 let calmT=0;
 function wake(){$('player').classList.remove('calm');clearTimeout(calmT);if(!aud.paused&&mode==='jour')calmT=setTimeout(()=>{if(!$('sheet').classList.contains('open'))$('player').classList.add('calm')},3000)}
-$('player').addEventListener('click',e=>{if($('player').classList.contains('calm')){e.stopPropagation();e.preventDefault();wake();return}wake()},true);
+// iPhone : un appui sur une zone non cliquable n'envoie pas de « click » ; on réveille donc les commandes dès le toucher.
+let avaler=0;
+$('player').addEventListener('pointerdown',()=>{if($('player').classList.contains('calm')){avaler=Date.now()+600;wake()}else wake()},true);
+$('player').addEventListener('click',e=>{if(Date.now()<avaler||$('player').classList.contains('calm')){avaler=0;e.stopPropagation();e.preventDefault();wake();return}wake()},true);
 $('player').addEventListener('pointermove',()=>{if(!$('player').classList.contains('calm'))return;wake()});
 $('orb').parentElement.addEventListener('click',e=>{if(e.target.closest('button'))return;if(mode!=='jour')return;audioInit();ctx?.resume?.();aud.paused?aud.play().catch(()=>{}):aud.pause()});
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;audioInit();ctx?.resume?.();aud.currentTime=PARTS[+b.dataset.i][1]+.05;if(aud.paused)aud.play().catch(()=>{})};
