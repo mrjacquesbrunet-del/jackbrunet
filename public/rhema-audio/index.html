@@ -240,6 +240,7 @@ body:has(.sheet.open) #mq{display:none}
 .fsSteps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;text-align:left}
 .fsSteps svg{width:26px;height:26px;flex:none;padding:5px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
 .fsSteps b{color:var(--ink)}
+#diag{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:20;background:rgba(20,20,20,.92);border:1px solid #333;border-radius:12px;padding:8px 10px;font:11px/1.45 ui-monospace,Menlo,monospace;color:#cfccc7;white-space:pre-wrap;text-align:left}
 /* page en ligne */
 .review,#mq,#mqPanel,.note,.urlbar,#hMsgChip,#jJackMsg,#hRemind,#jRemind,#jCarnet,#jMp3,#hApp,#payRestore,#payRestore+span{display:none!important}
 #paySheet div.only-web{display:none!important}
@@ -315,7 +316,7 @@ html.natif #paySheet a[href^="/cgv"]{display:none}
 </section>
 
 <section class="screen" id="player" hidden>
-<div class="ptop"><button class="ico" id="pClose" aria-label="Fermer le lecteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></button><span class="caps" id="ptCaps">Jour 01</span><button class="ico" id="fsBtn" aria-label="Plein écran"><svg id="fsIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="chapBtn" hidden></button></div>
+<div class="ptop"><button class="ico" id="pClose" aria-label="Fermer le lecteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></button><span class="caps" id="ptCaps">Jour 01</span><span id="diag" hidden></span><button class="ico" id="fsBtn" aria-label="Plein écran"><svg id="fsIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="chapBtn" hidden></button></div>
 <div class="ptitle"><h2 id="ptTitle">La voix que tu choisis</h2></div>
 <div class="stage"><canvas id="orb" aria-hidden="true"></canvas>
 <div class="verse-ov" id="verseOv"><p>« Lazare, sors ! »</p><span>Jean 11:43</span></div>
@@ -463,6 +464,9 @@ const J1={n:1,titre:'La voix que tu choisis',ref:'Jean 11:43',verset:'« Lazare,
   ovl:[[233.4,240.8,"Prends un instant. Ferme les yeux, si tu peux…",0],[240.9,254.1,"Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",1],[254.2,269.1,"Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",1],[269.2,281.5,"Il se tient devant ta tombe… et Il t'appelle par ton nom.",0]]};
 let META={1:J1},JOUR=J1;
 let OVL=[[233.4-OFF,240.8-OFF,"Prends un instant. Ferme les yeux, si tu peux…",0],[240.9-OFF,254.1-OFF,"Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",1],[254.2-OFF,269.1-OFF,"Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",1],[269.2-OFF,281.5-OFF,"Il se tient devant ta tombe… et Il t'appelle par ton nom.",0]];
+window.__APPLI=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||location.protocol==='capacitor:';
+// Journal des erreurs (affiché par le diagnostic : 5 appuis sur « Jour 01 » en haut du lecteur)
+const ERRS=[];window.addEventListener('error',e=>{ERRS.push(String(e.message||e).slice(0,90))});window.addEventListener('unhandledrejection',e=>{ERRS.push('promesse: '+String(e.reason&&e.reason.message||e.reason).slice(0,80))});
 const aud=$('aud'),ext=$('ext');
 // Dans l'appli RHEMA : les MP3 ne sont pas dans la mise à jour de l'appli, on les lit sur le site.
 const NATIF=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||location.protocol==='capacitor:';
@@ -510,7 +514,7 @@ $('skipPres').onclick=endPres;
 $('nextBtn').onclick=startDay;
 ext.onended=()=>{if(mode==='pres'&&!$('player').hidden)endPres();else document.querySelectorAll('.ms.open .msb').forEach(b=>b.innerHTML=PLAYI)};
 $('enterBtn').onclick=()=>{audioInit();ctx?.resume?.();setMode('pres');try{aud.currentTime=0;aud.muted=true;const pr=aud.play();const un=()=>{aud.pause();aud.currentTime=0;aud.muted=false};pr&&pr.then?pr.then(un,()=>{aud.muted=false}):un()}catch(x){aud.muted=false}ext.currentTime=0;ext.play().catch(()=>{});show('player');
-  try{const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(x){}};
+  try{const el=document.documentElement;if(!window.__APPLI&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(x){}};
 $('codeBtn2').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent='';setTimeout(()=>$('codeIn').focus(),300)};
 // code d'accès
 $('codeBtn').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent='';setTimeout(()=>$('codeIn').focus(),300)};
@@ -584,7 +588,7 @@ function lvl(a){
   return Math.min(1,rms*4.2);
 }
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-$('play').onclick=()=>{try{const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(e){};audioInit();ctx?.resume?.();if(aud.paused){ext.pause();aud.play().catch(()=>{})}else aud.pause()};
+$('play').onclick=()=>{try{const el=document.documentElement;if(!window.__APPLI&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(e){};audioInit();ctx?.resume?.();if(aud.paused){ext.pause();aud.play().catch(()=>{})}else aud.pause()};
 aud.onplay=()=>{mediaMeta();wake();$('pIco').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';$('play').setAttribute('aria-label','Pause')};
 aud.onpause=()=>{clearTimeout(calmT);$('player').classList.remove('calm');$('pIco').innerHTML='<path d="M8 5v14l11-7z"/>';$('play').setAttribute('aria-label','Lecture')};
 function endTrial(){if(endShown||mode!=='jour')return;endShown=true;$('player').classList.add('ended');trialDone=true;updEntree();clearTimeout(calmT);$('player').classList.remove('calm');$('ov').classList.remove('show');$('pbottom').hidden=$('partLbl').hidden=true;$('endDay').classList.add('show');
@@ -713,7 +717,13 @@ $('player').addEventListener('pointerdown',()=>{if($('player').classList.contain
 $('player').addEventListener('click',e=>{if(Date.now()<avaler||$('player').classList.contains('calm')){avaler=0;e.stopPropagation();e.preventDefault();wake();return}wake()},true);
 $('player').addEventListener('pointermove',()=>{if(!$('player').classList.contains('calm'))return;wake()});
 $('orb').parentElement.addEventListener('click',e=>{if(e.target.closest('button'))return;if(mode!=='jour')return;audioInit();ctx?.resume?.();aud.paused?aud.play().catch(()=>{}):aud.pause()});
-$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;audioInit();ctx?.resume?.();aud.currentTime=PARTS[+b.dataset.i][1]+.05;if(aud.paused)aud.play().catch(()=>{})};
+let dernierSaut=0;
+function sauter(cible){audioInit();ctx?.resume?.();cible=Math.max(0,cible);
+  try{if(typeof aud.fastSeek==='function'&&!aud.paused)aud.fastSeek(cible);else aud.currentTime=cible}catch(x){try{aud.currentTime=cible}catch(y){ERRS.push('saut: '+y.message)}}
+  if(aud.paused)aud.play().catch(()=>{});
+  setTimeout(()=>{if(Math.abs(aud.currentTime-cible)>3){try{aud.currentTime=cible}catch(x){}}majTemps()},450)}
+const choixPartie=e=>{const b=e.target.closest('button');if(!b)return;const now=Date.now();if(now-dernierSaut<500)return;dernierSaut=now;sauter(PARTS[+b.dataset.i][1]+.05)};
+$('chips').addEventListener('pointerup',choixPartie);$('chips').addEventListener('click',choixPartie);
 // plein écran : direct sur ordinateur et Android ; sur iPhone, l'écran d'accueil
 const IOS=/iP(hone|od)/.test(navigator.userAgent);
 const SEUL=(()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){return false}})();
@@ -729,7 +739,10 @@ $('fsBtn').onclick=()=>{if(fsPeut()){const el=document.documentElement;
   const c=(window.__R&&window.__R.acces&&window.__R.acces.code)||'';$('fsCode').hidden=!c;if(c)$('fsCode').innerHTML='Ton code, à entrer une fois dans l\'icône : <b style="color:var(--ink);letter-spacing:.1em;white-space:nowrap">'+c+'</b>';
   $('fsSheet').classList.add('open')};
 $('fsOk').onclick=()=>$('fsSheet').classList.remove('open');
-aud.ontimeupdate=()=>{
+function majTemps(){try{majTemps2()}catch(e){ERRS.push('temps: '+e.message)}}
+let dernierMaj=0;
+aud.ontimeupdate=majTemps;
+function majTemps2(){
   const t=aud.currentTime;$('tCur').textContent=fmt(t);$('seek').value=t;
   if(mode==='pres')return;
   paintSeg(t);
@@ -741,7 +754,7 @@ aud.ontimeupdate=()=>{
   [...$('chips').children].forEach((x,i)=>x.classList.toggle('on',i===pi));
   const k=OVL.findIndex(o=>t>=o[0]&&t<o[1]);
   if(k!==curOv){curOv=k;const ov=$('ov');if(k<0){ov.classList.remove('show')}else{$('ovText').textContent=OVL[k][2];$('ovBtn').hidden=!OVL[k][3];ov.classList.add('show')}}
-};
+}
 $('ovBtn').onclick=()=>{aud.pause();$('sheetQ').textContent=$('ovText').textContent;$('sheet').classList.add('open');setTimeout(()=>$('rep').focus(),300)};
 $('sheetOk').onclick=()=>{$('sheet').classList.remove('open');aud.play().catch(()=>{})};
 
@@ -801,7 +814,7 @@ function loop(ts){
   const a=aud.paused?0:lvl(an),b=ext.paused?0:lvl(an2);
   level+=(a-level)*(a>level?.55:.14);level2+=(b-level2)*(b>level2?.55:.14);
   if(aud.paused&&ext.paused)for(let k=0;k<6;k++)bandS[k]*=.9;
-  if(!$('player').hidden)drawOrb(orb,mode==='pres'?level2:level,t,.22,bandS);
+  if(!$('player').hidden){drawOrb(orb,mode==='pres'?level2:level,t,.22,bandS);if(!aud.paused&&ts-dernierMaj>250){dernierMaj=ts;majTemps()}}
   if(!$('entree').hidden)drawEntree(t);
   if(!$('accueil').hidden)drawEntree(t,hOrb);
   if(!$('vente').hidden)drawOrb(mini,level2,t,.25,bandS);
@@ -809,6 +822,9 @@ function loop(ts){
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+let diagN=0,diagT=0;$('ptCaps').addEventListener('click',()=>{const n=Date.now();diagN=n-diagT<600?diagN+1:1;diagT=n;if(diagN>=5){diagN=0;$('diag').hidden=!$('diag').hidden}});
+setInterval(()=>{if($('diag').hidden)return;const sk=aud.seekable&&aud.seekable.length?aud.seekable.end(0).toFixed(0):'0';
+  $('diag').textContent='mode '+mode+' · t '+aud.currentTime.toFixed(1)+' / '+(isFinite(aud.duration)?aud.duration.toFixed(0):aud.duration)+' · prêt '+aud.readyState+' · réseau '+aud.networkState+' · saut jusqu\'à '+sk+'\nverset '+VERSE.map(v=>v.toFixed(1)).join('→')+' '+$('verseOv').className+' · partie '+$('partLbl').textContent+'\naudio '+(ctx?ctx.state:'sans')+' · session '+(navigator.audioSession?navigator.audioSession.type:'—')+' · appli '+window.__APPLI+'\n'+navigator.userAgent.slice(0,110)+'\nerreurs : '+(ERRS.slice(-4).join(' | ')||'aucune')},500);
 }
 </script>
 </body>
