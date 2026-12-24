@@ -3,7 +3,6 @@
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
-import { offresFrance, useLangue } from "@/lib/i18n";
 
 const KEY = "jb.exclus.unlocked";
 
@@ -47,17 +46,9 @@ const ITEMS: Item[] = [
     desc: "Un temps de présence pour méditer et te reposer en Dieu.",
     href: "/soaking",
   },
-  {
-    tag: "Bonus",
-    title: "Premières méditations de RHEMA",
-    desc: "Un avant-goût exclusif du livre, des révélations bibliques à méditer.",
-    href: "/ebook/rhema",
-  },
 ];
 
 export function ExclusivesView() {
-  // Hors français : pas d'extrait du livre RHEMA (vendu en France seulement).
-  const langue = useLangue();
   const unlocked = useSyncExternalStore(subscribe, getSnapshot, () => false);
 
   return (
@@ -100,7 +91,7 @@ export function ExclusivesView() {
 
         {/* Contenus */}
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {ITEMS.filter((it) => offresFrance(langue) || it.href !== "/ebook/rhema").map((it) => (
+          {ITEMS.map((it) => (
             <div
               key={it.title}
               className="relative overflow-hidden rounded-3xl border border-white/10 bg-night-800/60 p-5"

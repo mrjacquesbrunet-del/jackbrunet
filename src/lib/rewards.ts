@@ -35,9 +35,9 @@ export const FIDELITY_REWARDS: Reward[] = [
     days: 30,
     emoji: "",
     title: "30 jours d'affilée",
-    blurb: "Ton cadeau: les premières méditations de RHEMA.",
-    href: "/ebook/rhema",
-    cta: "Découvrir RHEMA",
+    blurb: "Ton cadeau: toutes les exhortations du Temps avec Jésus des 90 derniers jours.",
+    href: "/exhortations",
+    cta: "Lire les exhortations",
   },
   {
     id: "d100",

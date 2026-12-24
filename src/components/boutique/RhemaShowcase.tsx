@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { NewsletterForm } from "@/components/ui/NewsletterForm";
+import { AppGratuite } from "@/components/boutique/AppGratuite";
 import { StoreBadges } from "@/components/app/StoreBadges";
 import { asset } from "@/lib/asset";
 import { RHEMA_PREORDER_URL, SHOP_LINKS } from "@/config/stripe";
@@ -807,26 +807,7 @@ function Preorder() {
             </p>
           )}
 
-          <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-widest text-cream/35">
-            <span aria-hidden className="h-px flex-1 bg-white/10" />
-            ou
-            <span aria-hidden className="h-px flex-1 bg-white/10" />
-          </div>
-
-          <p className="text-sm font-semibold text-cream/85">
-            Pas encore décidé(e) ? Laisse ton email et reçois dès maintenant{" "}
-            <span className="text-dawn-300">les 7 premières méditations offertes</span>{" "}
-            en ebook.
-          </p>
-          <div className="mt-3">
-            <NewsletterForm
-              source="rhema-precommande"
-              layout="stacked"
-              size="lg"
-              cta="Recevoir les 7 méditations"
-              note="Gratuit. Désinscription en un clic."
-            />
-          </div>
+          <AppGratuite ou />
         </div>
       </div>
     </section>

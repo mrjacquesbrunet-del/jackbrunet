@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
-import { NewsletterForm } from "@/components/ui/NewsletterForm";
+import { AppGratuite } from "@/components/boutique/AppGratuite";
 import { SectionHeader } from "@/components/ui/Section";
 import { getProducts } from "@/lib/content";
 import { asset } from "@/lib/asset";
@@ -96,27 +96,10 @@ export function Shop() {
           </div>
         </Reveal>
 
-        {/* Cadeau exclusif: les 7 premières méditations en ebook */}
+        {/* Pas les moyens d'acheter RHEMA : l'application gratuite */}
         <Reveal delay={0.15}>
-          <div className="dark-ctx mt-8 grid items-center gap-6 rounded-4xl border border-dawn-500/40 bg-night-900 p-7 text-cream sm:p-9 lg:grid-cols-[1fr_auto] lg:gap-10">
-            <div>
-              <span className="eyebrow">Cadeau gratuit</span>
-              <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight">
-                Reçois les <span className="text-gradient">7 premières méditations</span> en ebook
-              </h3>
-              <p className="mt-2 max-w-xl text-cream/70">
-                Goûte à RHEMA dès maintenant: je t'offre les 7 premières méditations
-                du livre, en format ebook. Laisse ton email, je te les envoie tout de suite.
-              </p>
-            </div>
-            <div className="w-full lg:w-80">
-              <NewsletterForm
-                source="cadeau-rhema"
-                layout="stacked"
-                cta="Recevoir les méditations RHEMA"
-                note="Gratuit. Désinscription en un clic."
-              />
-            </div>
+          <div className="dark-ctx mt-8 rounded-4xl border border-dawn-500/40 bg-night-900 p-7 text-cream sm:p-9">
+            <AppGratuite />
           </div>
         </Reveal>
       </div>
