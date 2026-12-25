@@ -6,7 +6,10 @@
 //  - Un code personnel par achat (RHEMA-XXXX-XXXX), 3 appareils max ;
 //    codes « invité » sans limite (créés dans /admin/rhema-audio).
 //  - E-mail d'accès envoyé par Brevo, avec le lien direct.
-//  - Liens d'écoute temporaires vers les MP3 du stockage PRIVÉ.
+//  - Liens d'écoute temporaires vers les MP3 du stockage PRIVÉ :
+//    jour-001.mp3 … jour-365.mp3, preface.mp3 et les mots du pasteur
+//    mot-001.mp3, mot-007.mp3, mot-021.mp3, mot-040.mp3, mot-066.mp3,
+//    mot-100.mp3, mot-183.mp3, mot-300.mp3, mot-365.mp3.
 //  - Webhook Stripe (sécurité : le code est créé même si l'acheteur
 //    ferme la page avant le retour sur le site) + remboursements.
 //
@@ -35,6 +38,28 @@ const json = (d: unknown, status = 200) =>
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
 // ---------- outils
+
+// Préface (piste n° 1000) et mots du pasteur (piste 1000 + jour) : en plus des 365 jours.
+// L'appli ne les ouvre qu'une fois tous les jours précédents écoutés.
+const MOTS = [1, 7, 21, 40, 66, 100, 183, 300, 365];
+const pad3 = (n: number) => String(n).padStart(3, "0");
+function cheminAudio(n: number, dispo: number): string | null {
+  if (n === 1000) return "preface.mp3";
+  if (n > 1000 && MOTS.includes(n - 1000) && n - 1000 <= Math.max(1, dispo)) return `mot-${pad3(n - 1000)}.mp3`;
+  if (n >= 1 && n <= dispo) return `jour-${pad3(n)}.mp3`;
+  return null;
+}
+// Quels fichiers bonus sont déjà déposés (pour afficher « bientôt disponible » sinon).
+async function bonus(): Promise<number[]> {
+  const { data } = await db.storage.from(BUCKET).list("", { limit: 1000 });
+  const l: number[] = [];
+  for (const f of data ?? []) {
+    if (f.name === "preface.mp3") l.push(1000);
+    const m = /^mot-(\d{3})\.mp3$/.exec(f.name);
+    if (m && MOTS.includes(Number(m[1]))) l.push(1000 + Number(m[1]));
+  }
+  return l.sort((a, b) => a - b);
+}
 function nouveauCode(): string {
   const b = crypto.getRandomValues(new Uint8Array(8));
   const s = Array.from(b, (x) => ALPHA[x % ALPHA.length]).join("");
@@ -255,20 +280,20 @@ Deno.serve(async (req) => {
         const code = await accesDepuisSession(s);
         if (!code) return json({ erreur: "non-paye" }, 402);
         const a = await verifier(code, b.appareil, true);
-        return json(a.ok ? { ...a, email: s.customer_details?.email ?? null } : a, a.ok ? 200 : 403);
+        return json(a.ok ? { ...a, email: s.customer_details?.email ?? null, bonus: await bonus() } : a, a.ok ? 200 : 403);
       }
 
       case "activer": {
         const a = await verifier(b.code, b.appareil, true);
-        return json(a, a.ok ? 200 : 403);
+        return json(a.ok ? { ...a, bonus: await bonus() } : a, a.ok ? 200 : 403);
       }
 
       case "audio": {
         const a = await verifier(b.code, b.appareil, false);
         if (!a.ok) return json(a, 403);
         const jour = Math.round(Number(b.jour));
-        if (!(jour >= 1 && jour <= a.jours_disponibles)) return json({ erreur: "jour-indisponible" }, 404);
-        const chemin = `jour-${String(jour).padStart(3, "0")}.mp3`;
+        const chemin = cheminAudio(jour, a.jours_disponibles);
+        if (!chemin) return json({ erreur: "jour-indisponible" }, 404);
         const { data, error } = await db.storage.from(BUCKET).createSignedUrl(chemin, 6 * 3600);
         if (error || !data?.signedUrl) return json({ erreur: "fichier-absent" }, 404);
         return json({ url: data.signedUrl, jour });
