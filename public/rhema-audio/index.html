@@ -260,6 +260,112 @@ html.natif #paySheet a[href^="/cgv"]{display:none}
   .sheet.open{transform:translate(-50%,0)}
   .sheet.tall{max-height:88%}
 }
+
+/* ===== Bibliothèque Immersion (acheteurs) : façon appli de podcasts, épurée ===== */
+#accueil{padding:0;overflow-y:auto;overflow-x:clip;display:block;text-align:left;background:#000;justify-content:normal}
+.lb-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px 22px;background:#000;border-bottom:1px solid transparent;transition:border-color .2s}
+.lb-bar.sc{border-bottom-color:#1c1b1a}
+.lb-bar .caps{font-size:10.5px;letter-spacing:.3em}
+html.natif .lb-bar{padding-left:118px}
+.lb-acts{display:flex}
+.lb{max-width:760px;margin:0 auto;padding:0 22px calc(env(safe-area-inset-bottom,0px) + 112px)}
+.lb-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;padding:2px 0 6px}
+.lb-art{position:relative;flex:none;display:flex;justify-content:center;margin-top:6px}
+.lb-art::before{content:'';position:absolute;inset:-18% -55%;background:radial-gradient(closest-side,rgba(255,246,230,.11),rgba(255,246,230,0));pointer-events:none}
+.lb-art img{position:relative;display:block;height:min(32vh,240px);width:auto;max-width:none;filter:drop-shadow(0 22px 30px rgba(0,0,0,.85))}
+.lb-info{width:100%}
+.lb-title{margin:0 auto;width:min(80%,310px);font-size:0;line-height:0}
+.lb-title .lockup{display:block;width:100%;height:auto;color:var(--ink)}
+.lb-auteur{margin:14px 0 0;padding-left:.4em;font:600 12px 'Nunito Sans',sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#bdb9b3}
+.lb-stats{margin:10px 0 0;color:var(--mute);font-size:12.5px}
+.lb-prog{display:flex;align-items:center;gap:12px;margin:14px auto 0;max-width:330px}
+.lb-prog .bar{flex:1}
+.lb-prog span{font-size:11.5px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lb-cta{display:flex;gap:10px;align-items:center;justify-content:center;margin:20px auto 0;max-width:380px}
+.lb-cta .btn{flex:1;min-height:52px}
+.lb-cta .btn svg{width:15px;height:15px}
+.lb-round{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--dim);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.lb-round svg{width:21px;height:21px}
+#accueil .jchip{display:flex;margin:22px auto 0}
+.lb-h{margin:32px 0 12px}
+.lb-now{display:block;width:100%;padding:18px 18px 16px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#131211,#090909);color:var(--ink);text-align:left;cursor:pointer}
+.lb-now .dayhead{margin:0;gap:16px}
+.lb-now .num{font-size:52px}
+.lb-now .dayhead h2{font-size:18px}
+.lb-now .dayhead p{font-size:11.5px}
+.lb-verse{margin:14px 0 0;color:#bdb9b3;font-size:14.5px;font-style:italic;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lb-nowfoot{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:12px;color:var(--mute)}
+.lb-nowbar{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.lb-nowbar i{display:block;height:100%;width:0;background:var(--ink)}
+.lb-nowgo{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#000;display:grid;place-items:center}
+.lb-nowgo svg{width:14px;height:14px;margin-left:2px}
+.lb-eph{display:flex;align-items:baseline;justify-content:space-between;margin:36px 0 12px}
+.lb-count{font-size:12px;color:var(--mute)}
+.lb-search{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:14px;background:#0f0f0f;border:1px solid #1c1b1a;color:var(--mute)}
+.lb-search svg{width:17px;height:17px;flex:none}
+.lb-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:16px "Nunito Sans",sans-serif;height:42px;-webkit-appearance:none;appearance:none}
+.lb-search input::placeholder{color:#66635f}
+.lb-seg{display:flex;gap:4px;margin-top:12px;padding:3px;border-radius:12px;background:#0f0f0f;border:1px solid #1c1b1a}
+.lb-seg button{flex:1;min-height:36px;border:0;border-radius:9px;background:none;color:var(--mute);font:700 13px "Nunito Sans",sans-serif;cursor:pointer}
+.lb-seg button[aria-pressed=true]{background:#262524;color:var(--ink)}
+.lb-seasons{display:flex;gap:8px;overflow-x:auto;margin:14px -22px 2px;padding:0 22px 2px;scrollbar-width:none}
+.lb-seasons::-webkit-scrollbar{display:none}
+.lb-seasons button{flex:none;min-height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line);background:none;color:var(--mute);font:600 12.5px "Nunito Sans",sans-serif;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lb-seasons button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#000}
+.lb-seasons button.vide{opacity:.45}
+.lb-list{list-style:none;margin:6px 0 0;padding:0}
+.ep{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #151414;cursor:pointer}
+.ep:last-child{border-bottom:0}
+.ep-art{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,#1b1a19,#0a0a0a);border:1px solid #232221;font:300 22px/1 "Nunito Sans",sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ep-art.cur{border-color:var(--ink)}
+.ep-txt{flex:1;min-width:0}
+.ep-k{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.ep-t{display:block;margin-top:2px;font-weight:700;font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-m{display:flex;align-items:center;gap:7px;margin-top:4px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden}
+.ep-m svg{width:13px;height:13px;flex:none}
+.ep-pb{flex:none;width:44px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.ep-pb i{display:block;height:100%;background:var(--ink)}
+.ep-go{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--dim);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ep-go svg{width:14px;height:14px}
+.ep-go svg[fill=currentColor]{margin-left:2px}
+.ep.done .ep-t{color:#a8a5a0}
+.ep.soon{cursor:default;opacity:.4}
+.ep.soon .ep-go{border-color:transparent;cursor:default}
+.ep:not(.soon):hover .ep-t{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--dim)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px}.eq i{width:3px;background:var(--ink);border-radius:1px;animation:eqb 1s ease-in-out infinite}.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eqb{0%,100%{height:4px}50%{height:14px}}
+.lb-empty{padding:30px 6px;text-align:center;color:var(--mute);font-size:14px}
+.mp{position:absolute;z-index:4;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;align-items:center;gap:4px;padding:8px 4px 8px 8px;border-radius:18px;background:rgba(24,23,22,.9);border:1px solid #2b2a29;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 12px 40px rgba(0,0,0,.6);overflow:hidden}
+.mp-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;padding:0;font:inherit}
+.mp-art{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(150deg,#2a2928,#0e0e0e);font:300 19px "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}
+.mp-txt{min-width:0}.mp-txt b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp-txt small{display:block;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.mp-bar{position:absolute;left:14px;right:14px;bottom:0;height:2px;background:rgba(255,255,255,.08)}.mp-bar i{display:block;height:100%;width:0;background:var(--ink)}
+.ep-sh-t{margin:14px 0 4px;font-size:22px;font-weight:800;line-height:1.25}
+.ep-sh-r{margin:0;color:var(--mute);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.ep-sh-v{margin:14px 0 0;color:#cfcbc5;font-size:15.5px;font-style:italic;line-height:1.55}
+.ep-sh-m{margin:12px 0 18px;color:var(--mute);font-size:12.5px}
+.ep-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.ep-acts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:74px;padding:10px 6px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 12px/1.25 "Nunito Sans",sans-serif;cursor:pointer;text-align:center}
+.ep-acts svg{width:20px;height:20px}
+#epFav[aria-pressed=true] svg,#epSave[aria-pressed=true] svg{fill:currentColor}
+#epDl[aria-pressed=true]{border-color:var(--dim)}
+.ep-acts button[disabled]{opacity:.7;cursor:default}
+.ep-ic{display:inline-flex;gap:5px;margin-left:7px;vertical-align:-1px}.ep-ic svg{width:11px;height:11px}.ep-ic .pl{fill:currentColor}
+.lb-msg{margin:12px auto 0;max-width:340px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;color:var(--ink);font-size:13.5px;line-height:1.45}
+.lb-seg button{font-size:12.5px;padding:0 2px}
+.lb-toast{position:absolute;z-index:6;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);transform:translate(-50%,8px);max-width:86%;padding:11px 18px;border-radius:22px;background:var(--ink);color:#000;font:700 13.5px/1.35 "Nunito Sans",sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.lb-toast.on{opacity:1;transform:translate(-50%,0)}
+#epDone[aria-pressed=true]{border-color:var(--dim)}
+@media (min-width:700px){
+  .lb-bar{padding-left:32px;padding-right:20px}
+  .lb-hero{flex-direction:row;align-items:flex-end;text-align:left;gap:32px;padding-top:16px}
+  .lb-art img{height:270px}
+  .lb-prog,.lb-cta{margin-left:0}
+  .lb-cta{justify-content:flex-start}
+  .lb-title{margin-left:0;width:340px}
+  .lb-auteur{padding-left:0}
+  .mp{left:50%;right:auto;width:min(600px,calc(100% - 40px));transform:translateX(-50%)}
+}
 </style>
 </head>
 <body>
@@ -308,17 +414,33 @@ html.natif #paySheet a[href^="/cgv"]{display:none}
 </section>
 
 <section class="screen" id="accueil" hidden>
-<canvas id="homeOrb" aria-hidden="true"></canvas>
-<div class="h-top"><span class="caps" id="hDate">Aujourd'hui</span><span><button class="ico" id="hRemind" aria-label="Rappel quotidien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button><button class="ico" id="hJourney" aria-label="Mon parcours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button></span></div>
-<div class="h-day"><p class="caps" style="margin:0 0 14px">Ton Rhéma du jour</p>
-<div class="dayhead" style="justify-content:center;margin:0"><span class="num">01</span><span class="vr"></span><div style="text-align:left"><h2>La voix que tu choisis</h2><p>Jean 11:43</p></div></div></div>
-<div class="h-bottom">
-<button class="jchip" id="hMsgChip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Un message de Jack t'attend</button>
-<button class="enter" id="hPlay" aria-label="Écouter mon Rhéma du jour"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-<p class="e-hint" id="hHint">Écouter · 5 min</p>
-<p class="h-meta"><span id="hStreak">Série : 1 jour</span> · <span id="hRemTxt">Rappel à 7:00</span></p>
-<button class="link" id="hJourney2" style="width:auto;margin:0 auto;display:block">Mon parcours</button>
-<button class="link only-web" id="hApp" style="width:auto;margin:0 auto;display:block;min-height:36px;font-size:12px;color:var(--dim)">Écouter aussi dans l'appli RHEMA</button>
+<div class="lb-bar"><span class="caps" id="hDate">Aujourd'hui</span><span class="lb-acts"><button class="ico" id="lbFind" aria-label="Rechercher un épisode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="ico" id="hRemind" aria-label="Rappel quotidien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button><button class="ico" id="hJourney" aria-label="Mon parcours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button></span></div>
+<div class="lb">
+<div class="lb-hero">
+<div class="lb-art"><canvas id="homeOrb" aria-hidden="true" hidden></canvas><img src="livre-rhema.webp" alt="Le livre RHEMA, 365 révélations bibliques, de Jack Brunet" width="386" height="600"></div>
+<div class="lb-info">
+<h1 class="lb-title"><svg class="lockup" viewBox="0 0 400 120" role="img" aria-label="RHEMA, 365 révélations bibliques, Immersion"><text x="0" y="58" textLength="400" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="800" font-size="66" fill="currentColor">RHEMA</text><text x="1" y="89" textLength="398" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="500" font-size="25" fill="currentColor" opacity=".86">365 REVELATIONS BIBLIQUES</text><g fill="currentColor"><rect x="2" y="110.6" width="112" height=".9" opacity=".55"/><rect x="286" y="110.6" width="112" height=".9" opacity=".55"/><text x="132" y="116" textLength="136" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="600" font-size="14">IMMERSION</text></g></svg></h1>
+<p class="lb-auteur">Jack Brunet</p>
+<p class="lb-stats"><span id="hStreak">Accès à vie</span> · <span id="hRemTxt">1 jour disponible</span></p>
+<p class="lb-msg" id="lbMsg" hidden></p>
+<div class="lb-prog"><div class="bar"><i id="lbBar" style="width:0"></i></div><span id="lbProgTxt">0 / 365</span></div>
+<div class="lb-cta"><button class="btn" id="hPlay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="hHint">Écouter · Jour 1</span></button><button class="lb-round" id="hJourney2" aria-label="Mon parcours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button></div>
+</div>
+</div>
+<button class="jchip" id="hMsgChip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Un message de Jack t'attend</button>
+<h4 class="lb-h">À écouter maintenant</h4>
+<div class="lb-now" id="lbNow" role="button" tabindex="0" aria-label="Écouter le Rhéma proposé">
+<div class="dayhead"><span class="num">01</span><span class="vr"></span><div><h2>La voix que tu choisis</h2><p>Jean 11:43</p></div></div>
+<p class="lb-verse" id="lbVerse"></p>
+<div class="lb-nowfoot"><span id="lbNowMeta">5 min</span><span class="lb-nowbar"><i id="lbNowBar"></i></span><span class="lb-nowgo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
+</div>
+<div class="lb-eph"><h4 class="lb-h" style="margin:0">Épisodes</h4><span class="lb-count" id="lbCount"></span></div>
+<label class="lb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="lbQ" type="search" enterkeyhint="search" placeholder="Titre, verset ou numéro du jour" autocomplete="off" aria-label="Rechercher un épisode"></label>
+<div class="lb-seg" id="lbFilt"><button aria-pressed="true" data-f="tous">Tous</button><button aria-pressed="false" data-f="enr">Enregistrés</button><button aria-pressed="false" data-f="fav">Favoris</button><button aria-pressed="false" data-f="dl">Téléchargés</button></div>
+<div class="lb-seasons" id="lbSeasons" aria-label="Par mois"></div>
+<ol class="lb-list" id="lbList"></ol>
+<button class="link only-web" id="hApp" style="margin-top:18px">Écouter aussi dans l'appli RHEMA</button>
+<button class="link" id="hJourney3" style="margin-top:6px">Mon parcours, mon livre, un mot pour Jack</button>
 </div>
 </section>
 
@@ -384,6 +506,8 @@ html.natif #paySheet a[href^="/cgv"]{display:none}
 <h4>Demain</h4>
 <div class="row" style="cursor:default"><span class="num" style="font-size:34px">02</span><span><b>Disponible, pas parfait</b><small>Ton prochain Rhéma</small></span></div>
 </section>
+<div class="lb-toast" id="lbToast" role="status" aria-live="polite"></div>
+<div class="mp" id="mp" hidden role="region" aria-label="Lecture en cours"><button class="mp-main" id="mpOpen" aria-label="Ouvrir le lecteur"><span class="mp-art" id="mpNum">01</span><span class="mp-txt"><b id="mpTitle">RHEMA</b><small id="mpMeta">Jour 1</small></span></button><button class="ico" id="mpPlay" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><span class="mp-bar"><i id="mpBar"></i></span></div>
 
 </div>
 <div class="sheet" id="codeSheet" style="z-index:5" role="dialog" aria-label="Entrer mon code d'accès">
@@ -395,6 +519,14 @@ html.natif #paySheet a[href^="/cgv"]{display:none}
 <button class="link" id="codeMail" style="min-height:36px">Code perdu ? Le recevoir à nouveau par e-mail</button>
 <div class="codemail" id="codeMailBox" hidden><input id="codeMailIn" type="email" inputmode="email" autocomplete="email" placeholder="L'e-mail de ton achat" aria-label="L'e-mail de ton achat"><button id="codeMailGo">Envoyer</button></div>
 <button class="link" id="codeCancel">Annuler</button>
+</div>
+<div class="sheet tall" id="epSheet" role="dialog" aria-label="Épisode" style="z-index:7">
+<div class="sh-head"><p class="caps" style="margin:0;color:var(--ink)" id="epK">Jour 1</p><button class="link" id="epClose" style="width:auto;min-height:40px">Fermer</button></div>
+<h3 class="ep-sh-t" id="epT"></h3><p class="ep-sh-r" id="epR"></p><p class="ep-sh-v" id="epV"></p><p class="ep-sh-m" id="epM"></p>
+<button class="btn" id="epPlay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="epPlayLbl">Écouter</span></button>
+<div class="ep-acts"><button id="epDl" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="epDlLbl">Télécharger</span></button><button id="epSave" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg><span id="epSaveLbl">Enregistrer</span></button><button id="epFav" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span id="epFavLbl">Favori</span></button><button id="epShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Envoyer</span></button></div>
+<button class="link" id="epDone" aria-pressed="false" style="margin-top:6px">Marquer comme écouté</button>
+<p class="small" id="epMsg" style="min-height:1.3em"></p>
 </div>
 <div class="sheet tall" id="journeySheet" role="dialog" aria-label="Mon parcours" style="z-index:6">
 <div class="sh-head"><p class="caps" style="margin:0;color:var(--ink)">Mon parcours</p><button class="link" id="jClose" style="width:auto;min-height:40px">Fermer</button></div>
@@ -485,12 +617,13 @@ const BANDS=[[3,8],[8,14],[14,22],[22,34],[34,52],[52,80]],bandS=[0,0,0,0,0,0],Z
 function show(s){
   document.querySelectorAll('.screen').forEach(e=>e.hidden=e.id!==s);
   document.querySelectorAll('.review button[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));document.body.classList.toggle('onmail',s==='mail');document.body.classList.toggle('onplayer',s==='player');
-  if(s!=='player'){if(!aud.paused)aud.pause();if(!ext.paused)ext.pause()}
+  if(s!=='player'){const garde=s==='accueil'&&bought&&mode==='jour'&&window.__R&&window.__R.pret;if(!aud.paused&&!garde)aud.pause();if(!ext.paused)ext.pause()}
   try{history.replaceState(null,'','#'+s)}catch(e){}
   document.body.classList.toggle('immersive',s==='player'||s==='entree'||s==='accueil');
   if(s!=='player'&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});
-  if(s==='player'||s==='entree'||s==='accueil')requestAnimationFrame(sizeOrb);
-  if(s==='accueil'){const r=aud.currentTime>2&&!aud.ended&&mode==='jour';$('hHint').textContent=r?'Reprendre · '+fmt(aud.currentTime):'Écouter · 5 min'}
+  if(s==='player'||s==='entree'||s==='accueil')requestAnimationFrame(sizeOrb);if(s==='player')requestAnimationFrame(()=>{try{fitVerse()}catch(x){}});
+  if(s==='accueil'){try{renderLib()}catch(x){}}
+  try{majMini()}catch(x){}
   if(s==='entree'){try{aud.load();ext.load()}catch(x){};const e=$('entree');e.classList.remove('leaving');e.querySelectorAll('.e-in').forEach(x=>{x.style.animation='none';x.offsetWidth;x.style.animation=''})}
 }
 document.querySelector('.review').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ctx){setCtx(b.dataset.ctx);return}if(b.dataset.s==='player'&&mode!=='jour')setMode('jour');show(b.dataset.s)};
@@ -514,12 +647,16 @@ function setMode(m){
 let cdT=0,cdN=0;const CD0='Jour 1 · La voix que tu choisis · offert';
 function cdStop(){clearInterval(cdT);cdT=0;$('cdTxt').textContent=CD0}
 function startDay(){cdStop();setMode('jour');aud.currentTime=0;HZ.base=0;HZ.t0=performance.now();aud.play().catch(()=>{});buildSeg()}
-function endPres(){ext.pause();$('nextDay').classList.add('show');$('skipPres').hidden=true;
-  cdN=2;const tick=()=>{if(cdN<=0){startDay();return}$('cdTxt').innerHTML='<span class="cd">Ton premier Rhéma commence dans '+cdN+' s <button id="cdWait">Attendre</button></span>';$('cdWait').onclick=e=>{e.stopPropagation();cdStop()};cdN--};
-  clearInterval(cdT);tick();cdT=setInterval(tick,1000)}
+// Fin de la voix de l'introduction (« … bienvenue dans RHEMA », 44,5 s dans extrait.mp3 v3) : on enchaîne
+// sans attendre que la musique finisse de s'éteindre. À ajuster si le fichier de l'introduction change.
+const PRES_FIN=45.0;
+function endPres(douce){if(!douce)ext.pause();$('nextDay').classList.add('show');$('skipPres').hidden=true;
+  clearInterval(cdT);$('cdTxt').innerHTML='<span class="cd">Ton premier Rhéma commence… <button id="cdWait">Attendre</button></span>';$('cdWait').onclick=e=>{e.stopPropagation();cdStop()};
+  cdT=setTimeout(()=>{cdT=0;startDay()},1500)}
+ext.addEventListener('timeupdate',()=>{if(mode==='pres'&&!$('player').hidden&&!$('nextDay').classList.contains('show')&&ext.currentTime>=Math.min(PRES_FIN,(ext.duration||99)-1))endPres(true)});
 $('skipPres').onclick=endPres;
 $('nextBtn').onclick=startDay;
-ext.onended=()=>{if(mode==='pres'&&!$('player').hidden)endPres();else document.querySelectorAll('.ms.open .msb').forEach(b=>b.innerHTML=PLAYI)};
+ext.onended=()=>{if(mode==='pres'&&!$('player').hidden){if(!$('nextDay').classList.contains('show'))endPres()}else document.querySelectorAll('.ms.open .msb').forEach(b=>b.innerHTML=PLAYI)};
 $('enterBtn').onclick=()=>{audioInit();ctx?.resume?.();setMode('pres');try{aud.currentTime=0;aud.muted=true;const pr=aud.play();const un=()=>{aud.pause();aud.currentTime=0;aud.muted=false};pr&&pr.then?pr.then(un,()=>{aud.muted=false}):un()}catch(x){aud.muted=false}ext.currentTime=0;ext.play().catch(()=>{});show('player');
   try{const el=document.documentElement;if(!window.__APPLI&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(x){}};
 $('codeBtn2').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent='';setTimeout(()=>$('codeIn').focus(),300)};
@@ -534,7 +671,7 @@ $('codeOk').onclick=()=>window.__R.activerSaisi();
 // année
 let bought=false,trialDone=false;
 function updEntree(){const again=trialDone&&!bought;$('eFirst').hidden=again;$('eAgain').hidden=!again}
-function year(){const dispo=(window.__R&&window.__R.dispo)||1,cur=(window.__R&&window.__R.jour)||1;$('year').innerHTML=Array.from({length:365},(_,i)=>`<i data-d="${i+1}" title="Jour ${i+1}" class="${i+1===cur?'now':(!bought?(i>0?'lock':''):(i+1>dispo?'soon':''))}"></i>`).join('');}
+function year(){const dispo=(window.__R&&window.__R.dispo)||1,cur=(window.__R&&window.__R.jour)||1;$('year').innerHTML=Array.from({length:365},(_,i)=>`<i data-d="${i+1}" title="Jour ${i+1}" class="${i+1===cur?'now':(!bought?(i>0?'lock':''):(i+1>dispo?'soon':(typeof ECOUTE==='object'&&ECOUTE&&ECOUTE[i+1]&&ECOUTE[i+1].f?'done':'')))}"></i>`).join('');}
 $('essaiBtn').onclick=()=>show('entree');
 // --- acheteurs ---
 let remTime='7:00';
@@ -602,7 +739,7 @@ function endTrial(){if(endShown||mode!=='jour')return;endShown=true;$('player').
   setTimeout(()=>{if(endShown&&!bought)$('paySheet').classList.add('open')},1200)}
 aud.onended=()=>{if(mode!=='jour')return;if(!bought)endTrial();else{$('finMeta').textContent='Jour '+JOUR.n+' sur 365 · à demain';show('fin')}};
 $('eUnlock').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
-['paySheet','codeSheet','journeySheet','remindSheet','msgSheet','laterSheet','appSheet','fsSheet'].forEach(id=>document.querySelector('.phone').appendChild($(id)));
+['paySheet','codeSheet','journeySheet','epSheet','remindSheet','msgSheet','laterSheet','appSheet','fsSheet'].forEach(id=>document.querySelector('.phone').appendChild($(id)));
 $('eDaily').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
 $('eReplay').onclick=()=>{audioInit();ctx?.resume?.();setMode('jour');aud.currentTime=0;aud.play().catch(()=>{});show('player');buildSeg()};
 $('codeBtn3').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent=''};
@@ -632,24 +769,43 @@ const eur=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',')+' €';
 const R=window.__R={dispo:1,jour:1,pret:false,acces:null,ventes:true};
 function joursDepuis(){let d=LS.get('rhema.debut');if(!d){d=new Date().toISOString().slice(0,10);LS.set('rhema.debut',d)}return Math.floor((Date.parse(new Date().toISOString().slice(0,10))-Date.parse(d))/864e5)}
 function appliquerJour(m,off){JOUR=m;OFF=off;PARTS=m.parts.map((p,i)=>[p[0],i?Math.max(0,p[1]-off):0]);VERSE=m.verse?[m.verse[0]-off,m.verse[1]-off]:[-1,-1];AMEN=m.amen?m.amen-off:1e9;OVL=(m.ovl||[]).map(o=>[o[0]-off,o[1]-off,o[2],o[3]]);
-  const n2=String(m.n).padStart(2,'0');$('verseOv').innerHTML=m.verset?'<p>'+m.verset+'</p><span>'+m.ref+'</span>':'';
+  const n2=String(m.n).padStart(2,'0');$('verseOv').innerHTML=m.verset?'<p>'+m.verset+'</p><span>'+m.ref+'</span>':'';requestAnimationFrame(fitVerse);
   const ac=document.querySelector('#accueil .dayhead');if(ac){ac.querySelector('.num').textContent=n2;ac.querySelector('h2').textContent=m.titre;ac.querySelector('p').textContent=m.ref||''}
   const sh=document.querySelector('#fin .share');if(sh){sh.querySelector('b').textContent=(m.ref||'').toUpperCase();sh.querySelector('p').textContent=m.verset||''}
   const ft=document.querySelector('#fin .top .caps');if(ft)ft.textContent='Jour '+n2;
   if(mode==='jour'){$('ptCaps').textContent='Jour '+n2;$('ptTitle').textContent=m.titre}
   $('chips').hidden=$('parts').hidden=PARTS.length<2;try{buildSeg()}catch(x){}}
+// Versets longs : la taille du texte s'adapte pour qu'il reste au-dessus de la boule, sans jamais la toucher.
+function fitVerse(){const v=$('verseOv'),p=v&&v.querySelector('p'),st=v&&v.parentElement;if(!p||!st||$('player').hidden)return;
+  const H=st.clientHeight,W=st.clientWidth;if(!H||!W)return;
+  const R=Math.min(W,H)*.22,dispo=H/2-R*1.32-v.offsetTop-14,taille=f=>{p.style.fontSize=f+'px';if(f<22)p.style.lineHeight='1.35'};
+  p.style.fontSize='';p.style.lineHeight='';let fs=parseFloat(getComputedStyle(p).fontSize)||28;
+  while(v.offsetHeight>dispo&&fs>16)taille(--fs);
+  // petit écran : si le texte ne tient toujours pas, la boule descend doucement le temps du verset
+  VSHIFT=Math.max(0,Math.min(v.offsetHeight-dispo,H/2-R*1.32-8));
+  while(v.offsetHeight>dispo+VSHIFT&&fs>14)taille(--fs);
+  v.dataset.decalage=Math.round(VSHIFT)}
+let VSHIFT=0,orbDy=0;
+window.addEventListener('resize',()=>requestAnimationFrame(fitVerse));
+try{document.fonts&&document.fonts.ready.then(()=>fitVerse())}catch(x){}
 function metaJour(n){return META[n]||{n,titre:'Jour '+n,ref:'',verset:'',parts:[['Le Rhéma',0]],verse:null,amen:null,ovl:[]}}
 R.jouer=async n=>{audioInit();ctx?.resume?.();if(!R.acces)return;
   // Lecture dans le geste : on prépare le lecteur tout de suite, l'audio arrive juste après.
   setMode('jour');show('player');$('partLbl').textContent='Chargement…';
-  const d=await api('audio',{code:R.acces.code,appareil:APP,jour:n});
-  if(!d.url){$('partLbl').textContent=d.erreur==='fichier-absent'||d.erreur==='jour-indisponible'?'Ce jour arrive bientôt':'Écoute indisponible, réessaie';if(ERR[d.erreur])sortir(ERR[d.erreur]);return}
-  appliquerJour(metaJour(n),0);aud.src=d.url;aud.currentTime=0;R.pret=true;R.joue=n;aud.play().catch(()=>{});buildSeg()};
-function entrer(a,silencieux){R.acces=a;R.dispo=a.jours_disponibles||1;R.jour=Math.min(R.dispo,joursDepuis()+1);LS.set('rhema.code',a.code);
+  try{const s0=aud.currentSrc||aud.src;aud.muted=true;const pr=aud.play();if(pr&&pr.then)pr.then(()=>{if((aud.currentSrc||aud.src)===s0)aud.pause()},()=>{})}catch(x){}
+  let src=null;const loc=DL.includes(n)?await dlGet(n):null;
+  if(loc){if(R.blob)URL.revokeObjectURL(R.blob);R.blob=src=URL.createObjectURL(loc)}
+  else{let d={};try{d=await api('audio',{code:R.acces.code,appareil:APP,jour:n})}catch(x){aud.muted=false;$('partLbl').textContent='Pas de connexion · télécharge tes épisodes pour les écouter hors ligne';return}
+    if(!d.url){aud.muted=false;$('partLbl').textContent=d.erreur==='fichier-absent'||d.erreur==='jour-indisponible'?'Ce jour arrive bientôt':'Écoute indisponible, réessaie';if(ERR[d.erreur])sortir(ERR[d.erreur]);return}src=d.url}
+  const e0=ECOUTE&&ECOUTE[n],p0=e0&&!e0.f&&e0.p>10?Math.max(0,e0.p-3):0;
+  appliquerJour(metaJour(n),0);aud.src=src+(p0?'#t='+p0.toFixed(1):'');if(!p0)aud.currentTime=0;R.pret=true;R.joue=n;
+  if(p0)aud.addEventListener('loadedmetadata',()=>{try{if(aud.currentTime<p0-5)aud.currentTime=p0}catch(x){}},{once:true});
+  aud.muted=false;const pp=aud.play();if(pp&&pp.catch)pp.catch(()=>{if(R.joue===n&&aud.paused)$('partLbl').textContent='Touche lecture pour démarrer'});buildSeg();try{renderLib()}catch(x){}};
+function entrer(a,silencieux){R.acces=a;try{lbMsg('')}catch(x){}try{LS.set('rhema.acces',JSON.stringify(a))}catch(x){}setTimeout(verifDl,800);R.dispo=a.jours_disponibles||1;R.jour=Math.min(R.dispo,joursDepuis()+1);LS.set('rhema.code',a.code);
   appliquerJour(metaJour(R.jour),0);R.pret=false;$('jLivre').hidden=a.offre!=='pack';
   $('hStreak').textContent=a.type==='invite'?'Accès invité':'Accès à vie';$('hRemTxt').textContent=R.dispo>=365?'Les 365 jours':R.dispo+' jour'+(R.dispo>1?'s':'')+' disponible'+(R.dispo>1?'s':'');
   afterUnlock()}
-function sortir(msg){LS.del('rhema.code');R.acces=null;bought=false;year();updEntree();show('entree');if(msg){$('codeSheet').classList.add('open');$('codeMsg').textContent=msg}}
+function sortir(msg){LS.del('rhema.code');LS.del('rhema.acces');R.acces=null;bought=false;year();updEntree();show('entree');if(msg){$('codeSheet').classList.add('open');$('codeMsg').textContent=msg}}
 R.activerSaisi=async()=>{const v=$('codeIn').value;if(!/^RHEMA-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v)){$('codeMsg').textContent=ERR.format;return}
   $('codeOk').disabled=true;$('codeMsg').textContent='Vérification…';
   try{const d=await api('activer',{code:v,appareil:APP});if(d.ok){$('codeMsg').textContent='Code valide : bienvenue dans les 365 jours.';setTimeout(()=>{$('codeSheet').classList.remove('open');entrer(d)},700)}else $('codeMsg').textContent=ERR[d.erreur]||'Vérification impossible, réessaie dans un instant.'}
@@ -669,19 +825,138 @@ api('etat',{}).then(e=>{if(!e||e.prix_audio==null)return;R.ventes=!!e.ventes_ouv
   const [a,p]=document.querySelectorAll('.popt');a.dataset.p=eur(e.prix_audio);a.querySelector('span').textContent=eur(e.prix_audio);p.dataset.p=eur(e.prix_pack);p.querySelector('span').textContent=eur(e.prix_pack);
   $('payLbl').textContent=payLabel();const u=$('eUnlock');if(u)u.lastChild.textContent='Débloquer les 365 jours · dès '+eur(Math.min(e.prix_audio,e.prix_pack));
   if(!R.ventes||NATIF){$('payBtn').disabled=true;$('payLbl').textContent=NATIF?'Bientôt dans l\'appli':'Bientôt disponible';const n=document.createElement('p');n.id='payClosed';n.className='small';n.style.margin='0 0 10px';n.textContent='Les ventes ouvrent très bientôt. Tu as un code ? Touche « J\'ai déjà un code ».';$('payBtn').before(n)}}).catch(()=>{});
+// ===== Bibliothèque Immersion : épisodes, reprise, favoris, mini-lecteur =====
+var LB={f:'tous',s:null,q:'',nx:1};
+const lsJ=(k,d)=>{try{return JSON.parse(LS.get(k))||d}catch(x){return d}};
+var ECOUTE=lsJ('rhema.ecoute',{}),FAV=lsJ('rhema.favoris',[]),ENR=lsJ('rhema.enregistres',[]),DL=lsJ('rhema.telecharges',[]);const DLP={};
+const saveE=()=>LS.set('rhema.ecoute',JSON.stringify(ECOUTE)),saveF=()=>LS.set('rhema.favoris',JSON.stringify(FAV)),saveS=()=>LS.set('rhema.enregistres',JSON.stringify(ENR)),saveD=()=>LS.set('rhema.telecharges',JSON.stringify(DL));
+const pad2=n=>String(n).padStart(2,'0'),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const jourLocal=(d=new Date())=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const minTxt=s=>s?Math.max(1,Math.round(s/60))+' min':'';
+const LBI={play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+const titreJ=n=>META[n]&&META[n].titre?META[n].titre:'Le Rhéma du jour '+n;
+const dureeJ=n=>(META[n]&&META[n].duree)||(ECOUTE[n]&&ECOUTE[n].d)||0;
+const fini=n=>!!(ECOUTE[n]&&ECOUTE[n].f);
+const enCours=n=>{const e=ECOUTE[n];return !!(e&&!e.f&&e.p>10)};
+function suivant(){const D=R.dispo||1;let best=0;for(const k in ECOUTE){const n=+k;if(n<=D&&enCours(n)&&(!best||ECOUTE[k].t>ECOUTE[best].t))best=n}
+  if(best)return best;for(let n=1;n<=D;n++)if(!fini(n))return n;return Math.min(D,R.jour||1)}
+function serie(){const J=new Set(Object.values(ECOUTE).filter(e=>e.f&&e.ft).map(e=>e.ft));let s=0;const d=new Date();if(!J.has(jourLocal(d)))d.setDate(d.getDate()-1);while(J.has(jourLocal(d))){s++;d.setDate(d.getDate()-1)}return s}
+function restant(n){const e=ECOUTE[n],du=dureeJ(n);return e&&du?Math.max(1,Math.round((du-e.p)/60))+' min restantes':''}
+function renderLib(){if(!bought)return;const D=R.dispo||1,nx=suivant();LB.nx=nx;
+  const vecus=Object.keys(ECOUTE).filter(k=>ECOUTE[k].f).length,se=serie();
+  $('lbBar').style.width=Math.min(100,vecus/365*100)+'%';$('lbProgTxt').textContent=vecus+' / 365';
+  $('hStreak').textContent=R.acces&&R.acces.type==='invite'?'Accès invité':'Accès à vie';
+  $('hRemTxt').textContent=(D>=365?'Les 365 jours':D+' jour'+(D>1?'s':'')+' disponible'+(D>1?'s':''))+(se>1?' · série de '+se+' jours':'');
+  $('jProg').textContent=vecus+' jour'+(vecus>1?'s':'')+' vécu'+(vecus>1?'s':'')+' sur 365'+(se>1?' · série de '+se+' jours':'');
+  $('hHint').textContent=(enCours(nx)?'Reprendre':'Écouter')+' · Jour '+nx;
+  const m=metaJour(nx),dh=document.querySelector('#accueil .dayhead');dh.querySelector('.num').textContent=pad2(nx);dh.querySelector('h2').textContent=titreJ(nx);dh.querySelector('p').textContent=m.ref||'';
+  $('lbVerse').textContent=m.verset||'';$('lbVerse').hidden=!m.verset;
+  const du=dureeJ(nx);$('lbNowMeta').textContent=enCours(nx)?restant(nx)||'En cours':(du?minTxt(du):'Jour '+nx+' sur 365');
+  $('lbNowBar').style.width=enCours(nx)&&du?Math.min(100,ECOUTE[nx].p/du*100)+'%':'0';
+  if(LB.s==null)LB.s=Math.floor((nx-1)/30);
+  $('lbSeasons').innerHTML=Array.from({length:13},(_,i)=>{const a=i*30+1,b=Math.min(365,a+29);return `<button data-s="${i}" aria-pressed="${i===LB.s}"${a>D?' class="vide"':''}>Jours ${a} à ${b}</button>`}).join('');
+  $('lbCount').textContent=D>=365?'365 épisodes':D+' sur 365';
+  const q=LB.q.trim().toLowerCase().replace(/^jour\s*/,''),tout=!!q||LB.f!=='tous';let ns=[];
+  if(tout){for(let n=1;n<=D;n++)ns.push(n)}else{const a=LB.s*30+1;for(let n=a;n<=Math.min(365,a+29);n++)ns.push(n)}
+  if(LB.f==='enr')ns=ns.filter(n=>ENR.includes(n));
+  if(LB.f==='fav')ns=ns.filter(n=>FAV.includes(n));
+  if(LB.f==='dl')ns=ns.filter(n=>DL.includes(n)||DLP[n]!=null);
+  if(q)ns=ns.filter(n=>String(n)===q||(titreJ(n)+' '+((META[n]&&META[n].ref)||'')).toLowerCase().includes(q));
+  $('lbSeasons').hidden=tout;
+  const cur=R.pret?R.joue:0,joue=!aud.paused&&mode==='jour';
+  $('lbList').innerHTML=ns.length?ns.map(n=>{
+    if(n>D)return `<li class="ep soon" data-n="${n}"><span class="ep-art">${pad2(n)}</span><span class="ep-txt"><span class="ep-k">Jour ${n}</span><span class="ep-t">Bientôt disponible</span></span><span class="ep-go">${LBI.lock}</span></li>`;
+    const e=ECOUTE[n]||{},d=dureeJ(n),f=fini(n),c=enCours(n),isCur=cur===n,ref=(META[n]&&META[n].ref)||'';
+    const info=[ref,c?restant(n):minTxt(d)].filter(Boolean).join(' · ');
+    return `<li class="ep${f?' done':''}" data-n="${n}"><span class="ep-art${isCur?' cur':''}">${pad2(n)}</span><span class="ep-txt"><span class="ep-k">Jour ${n}${icones(n)}</span><span class="ep-t">${esc(titreJ(n))}</span><span class="ep-m">${f?LBI.check+'<span>Écouté</span>'+(info?'<span>·</span>':''):''}${c&&d?`<span class="ep-pb"><i style="width:${Math.min(100,e.p/d*100).toFixed(1)}%"></i></span>`:''}<span>${esc(info)}</span></span></span><button class="ep-go" data-play="${n}" aria-label="${isCur&&joue?'Mettre en pause':'Écouter le jour '+n}">${isCur&&joue?'<span class="eq"><i></i><i></i><i></i></span>':LBI.play}</button></li>`}).join('')
+    :`<li class="lb-empty">${q?'Aucun épisode ne correspond à ta recherche.':LB.f==='fav'?'Touche un épisode puis « Favori » pour le retrouver ici.':LB.f==='enr'?'Touche un épisode puis « Enregistrer » pour le garder ici.':LB.f==='dl'?'Touche un épisode puis « Télécharger » pour l\'écouter sans connexion.':'Aucun épisode.'}</li>`;
+  majMini()}
+function majMini(){const vis=bought&&R.pret&&R.joue&&mode==='jour'&&!$('accueil').hidden;$('mp').hidden=!vis;if(!vis)return;
+  const n=R.joue,d=isFinite(aud.duration)&&aud.duration?aud.duration:dureeJ(n),p=Math.max(0,tempsLecture());
+  $('mpNum').textContent=pad2(n);$('mpTitle').textContent=titreJ(n);$('mpMeta').textContent='Jour '+n+(d?' · '+fmt(p)+' / '+fmt(d):'');
+  $('mpBar').style.width=d?Math.min(100,p/d*100)+'%':'0';$('mpPlay').innerHTML=aud.paused?LBI.play:LBI.pause;$('mpPlay').setAttribute('aria-label',aud.paused?'Lecture':'Pause')}
+function lbToast(m){const e=$('lbToast');e.textContent=m;e.classList.toggle('on',!!m);clearTimeout(lbToast.t);if(m)lbToast.t=setTimeout(()=>e.classList.remove('on'),2800)}
+function lbMsg(m){$('lbMsg').textContent=m||'';$('lbMsg').hidden=!m}
+function ouvrirEp(n){const m=metaJour(n),d=dureeJ(n);LB.ep=n;
+  $('epK').textContent='Jour '+n+' sur 365';$('epT').textContent=titreJ(n);$('epR').textContent=m.ref||'';$('epV').textContent=m.verset||'';$('epV').hidden=!m.verset;
+  $('epM').textContent=[minTxt(d),fini(n)?'Écouté':enCours(n)?restant(n):''].filter(Boolean).join(' · ');
+  $('epPlayLbl').textContent=R.pret&&R.joue===n&&!aud.paused?'Ouvrir le lecteur':enCours(n)?'Reprendre':fini(n)?'Réécouter':'Écouter';
+  majEpActs(n);$('epMsg').textContent='';$('epSheet').classList.add('open')}
+function lancer(n){if(!R.acces){playToday();return}if(R.pret&&R.joue===n&&mode==='jour'){audioInit();ctx?.resume?.();if(aud.ended)aud.currentTime=0;aud.play().catch(()=>{});show('player');buildSeg();return}R.jouer(n)}
+$('lbList').addEventListener('click',e=>{const li=e.target.closest('.ep');if(!li||li.classList.contains('soon'))return;const n=+li.dataset.n;
+  if(e.target.closest('[data-play]')){if(R.pret&&R.joue===n&&!aud.paused){aud.pause();return}lancer(n);return}ouvrirEp(n)});
+$('lbSeasons').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LB.s=+b.dataset.s;renderLib()});
+$('lbFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LB.f=b.dataset.f;document.querySelectorAll('#lbFilt button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLib()});
+$('lbQ').addEventListener('input',e=>{LB.q=e.target.value;renderLib()});
+$('accueil').addEventListener('scroll',()=>document.querySelector('#accueil .lb-bar').classList.toggle('sc',$('accueil').scrollTop>4),{passive:true});
+$('lbFind').onclick=()=>{$('lbQ').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>$('lbQ').focus(),250)};
+$('hPlay').onclick=()=>lancer(LB.nx||suivant());
+$('lbNow').onclick=()=>lancer(LB.nx||suivant());$('lbNow').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lancer(LB.nx||suivant())}};
+$('hJourney3').onclick=()=>{$('jToast').textContent='';$('journeySheet').classList.add('open')};
+$('epClose').onclick=()=>$('epSheet').classList.remove('open');
+$('epPlay').onclick=()=>{const n=LB.ep;$('epSheet').classList.remove('open');lancer(n)};
+$('epFav').onclick=()=>{const n=LB.ep,i=FAV.indexOf(n);if(i<0)FAV.push(n);else FAV.splice(i,1);saveF();majEpActs(n);$('epMsg').textContent=i<0?'Ajouté à tes favoris.':'Retiré de tes favoris.';renderLib()};
+$('epSave').onclick=()=>{const n=LB.ep,i=ENR.indexOf(n);if(i<0)ENR.push(n);else ENR.splice(i,1);saveS();majEpActs(n);$('epMsg').textContent=i<0?'Enregistré : tu le retrouves dans « Enregistrés ».':'Retiré de tes épisodes enregistrés.';renderLib()};
+$('epDl').onclick=()=>{const n=LB.ep;if(DLP[n]!=null)return;if(DL.includes(n)){supprimerDl(n);$('epMsg').textContent='Téléchargement supprimé de cet appareil.';return}telecharger(n)};
+function icones(n){const s=[];if(DL.includes(n))s.push('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Téléchargé"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>');
+  if(ENR.includes(n))s.push('<svg viewBox="0 0 24 24" class="pl" stroke="currentColor" stroke-width="1.6" aria-label="Enregistré"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg>');
+  if(FAV.includes(n))s.push('<svg viewBox="0 0 24 24" class="pl" stroke="currentColor" stroke-width="1.6" aria-label="Favori"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>');
+  return s.length?'<span class="ep-ic">'+s.join('')+'</span>':''}
+function majEpActs(n){const d=DL.includes(n),p=DLP[n];
+  $('epDl').setAttribute('aria-pressed',d);$('epDl').querySelector('svg').innerHTML=d?'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>':'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';$('epDl').disabled=p!=null;$('epDlLbl').textContent=p!=null?(p>0?Math.round(p*100)+' %':'Préparation…'):d?'Téléchargé':'Télécharger';
+  $('epSave').setAttribute('aria-pressed',ENR.includes(n));$('epSaveLbl').textContent=ENR.includes(n)?'Enregistré':'Enregistrer';
+  $('epFav').setAttribute('aria-pressed',FAV.includes(n));$('epFavLbl').textContent=FAV.includes(n)?'Favori':'Favori';
+  $('epDone').setAttribute('aria-pressed',fini(n));$('epDone').textContent=fini(n)?'Marquer comme non écouté':'Marquer comme écouté'}
+// Téléchargements : le MP3 est gardé dans l'appareil (base du navigateur ou de l'appli) et s'écoute sans connexion.
+let idbP=null;
+function idb(){if(!idbP)idbP=new Promise((res,rej)=>{try{const q=indexedDB.open('rhema-audio',1);q.onupgradeneeded=()=>q.result.createObjectStore('jours');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(x){rej(x)}});return idbP}
+async function dlGet(n){try{const db=await idb();return await new Promise(res=>{const r=db.transaction('jours').objectStore('jours').get(n);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}catch(x){return null}}
+async function dlPut(n,b){let db;try{db=await idb()}catch(x){const e=new Error('stockage');e.name='Stockage';throw e}await new Promise((res,rej)=>{const tx=db.transaction('jours','readwrite');tx.objectStore('jours').put(b,n);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
+async function dlDel(n){try{const db=await idb();await new Promise(res=>{const tx=db.transaction('jours','readwrite');tx.objectStore('jours').delete(n);tx.oncomplete=res;tx.onerror=res})}catch(x){}}
+function majDl(n,tout){if(LB.ep===n&&$('epSheet').classList.contains('open'))majEpActs(n);if(tout)renderLib()}
+async function telecharger(n){if(!R.acces||DLP[n]!=null)return;DLP[n]=0;majDl(n,true);
+  try{const d=await api('audio',{code:R.acces.code,appareil:APP,jour:n});if(!d.url)throw new Error(d.erreur||'sans-url');
+    const r=await fetch(d.url);if(!r.ok)throw new Error('http '+r.status);
+    const tot=+r.headers.get('content-length')||0;let blob;
+    if(tot&&r.body&&r.body.getReader){const rd=r.body.getReader(),morceaux=[];let recu=0,maj=0;for(;;){const {done,value}=await rd.read();if(done)break;morceaux.push(value);recu+=value.length;DLP[n]=recu/tot;const now=Date.now();if(now-maj>200){maj=now;majDl(n)}}blob=new Blob(morceaux,{type:'audio/mpeg'})}
+    else blob=await r.blob();
+    await dlPut(n,blob);if(!DL.includes(n))DL.push(n);saveD();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}
+    delete DLP[n];majDl(n,true);lbToast('Jour '+n+' téléchargé : il s\'écoute sans connexion.')}
+  catch(x){delete DLP[n];majDl(n,true);lbToast(x&&x.name==='QuotaExceededError'?'Plus assez de place sur l\'appareil.':x&&x.name==='Stockage'?'Ce navigateur ne permet pas de garder les épisodes. Ouvre RHEMA dans l\'appli.':'Téléchargement impossible. Vérifie ta connexion.')}}
+async function supprimerDl(n){await dlDel(n);const i=DL.indexOf(n);if(i>=0){DL.splice(i,1);saveD()}majDl(n,true)}
+async function verifDl(){if(!DL.length)return;const ok=[];for(const n of DL)if(await dlGet(n))ok.push(n);if(ok.length!==DL.length){DL=ok;saveD();renderLib()}}
+$('epDone').onclick=()=>{const n=LB.ep,e=ECOUTE[n]||{};if(e.f){e.f=0;e.p=0}else{e.f=1;e.ft=e.ft||jourLocal();e.p=0}e.t=Date.now();ECOUTE[n]=e;saveE();year();ouvrirEp(n);renderLib()};
+$('epShare').onclick=async()=>{const n=LB.ep,m=metaJour(n),url='https://jackbrunet.com/rhema-audio/';
+  const tx='« '+titreJ(n)+' », jour '+n+' de RHEMA, 365 révélations bibliques de Jack Brunet.'+(m.verset?'\n'+m.verset+(m.ref?' ('+m.ref+')':''):'')+'\nÉcoute le premier jour, il est offert :';
+  try{const S=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Share;if(NATIF&&S&&S.share){await S.share({title:'RHEMA · '+titreJ(n),text:tx,url,dialogTitle:'Envoyer ce Rhéma'});return}
+    if(navigator.share){await navigator.share({title:'RHEMA · '+titreJ(n),text:tx,url});return}}catch(x){if(x&&x.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(tx+' '+url);$('epMsg').textContent='Copié : colle-le dans un message.'}catch(x){$('epMsg').textContent=tx+' '+url}};
+$('mpOpen').onclick=()=>{if(mode==='jour')show('player')};
+$('mpPlay').onclick=()=>{audioInit();ctx?.resume?.();if(aud.paused)aud.play().catch(()=>{});else aud.pause()};
+let lbSave=0;
+aud.addEventListener('timeupdate',()=>{if(mode!=='jour'||!R.pret||!R.joue)return;const now=Date.now();if(now-lbSave<4000)return;lbSave=now;
+  const n=R.joue,e=ECOUTE[n]||{},p=tempsLecture();e.p=p;if(isFinite(aud.duration)&&aud.duration)e.d=aud.duration;e.t=now;
+  if(!e.f&&typeof AMEN==='number'&&AMEN<1e9&&p>=AMEN){e.f=1;e.ft=jourLocal()}ECOUTE[n]=e;saveE()});
+aud.addEventListener('ended',()=>{if(mode!=='jour'||!R.pret||!R.joue)return;const e=ECOUTE[R.joue]||{};e.f=1;e.ft=e.ft||jourLocal();e.p=0;e.t=Date.now();ECOUTE[R.joue]=e;saveE();year()});
+['play','pause'].forEach(ev=>aud.addEventListener(ev,()=>{if(!$('accueil').hidden)renderLib();else majMini()}));
+setInterval(()=>{if(!$('mp').hidden)majMini()},1000);
 // métadonnées des 365 jours (titres, versets, parties), si le fichier est en ligne
-fetch('jours.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){for(const k in j)META[+k]={n:+k,...j[k]};if(R.acces&&!R.pret)appliquerJour(metaJour(R.jour),0)}}).catch(()=>{});
+// versets, questions et chapitres : gardés aussi dans l'appareil, pour l'écoute immersive sans connexion
+const metaOk=j=>{if(!j||typeof j!=='object')return;for(const k in j)META[+k]={n:+k,...j[k]};if(R.acces&&!R.pret)appliquerJour(metaJour(R.jour),0);try{renderLib()}catch(x){}};
+try{metaOk(JSON.parse(LS.get('rhema.meta')||'null'))}catch(x){}
+fetch('jours.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){metaOk(j);try{LS.set('rhema.meta',JSON.stringify(j))}catch(x){}}}).catch(()=>{});
 // arrivée : retour de Stripe, lien de l'e-mail, ou accès déjà enregistré sur cet appareil
 (async()=>{const q=new URLSearchParams(location.search);const nettoie=()=>{try{history.replaceState(null,'',location.pathname)}catch(x){}};
   try{
-    if(q.get('session')){nettoie();show('accueil');$('hHint').textContent='Validation de ton paiement…';
+    if(q.get('session')){nettoie();show('accueil');lbMsg('Validation de ton paiement…');
       const d=await api('session',{session_id:q.get('session'),appareil:APP});
-      if(d.ok){entrer(d);$('hHint').textContent='Merci ! Ton code t\'a aussi été envoyé par e-mail.';return}
+      if(d.ok){entrer(d);lbMsg('Merci ! Ton code t\'a aussi été envoyé par e-mail.');return}
       show('entree');$('codeSheet').classList.add('open');$('codeMsg').textContent=ERR[d.erreur]||'Ton paiement est bien reçu ? Ton code arrive par e-mail dans quelques minutes : entre-le ici.';return}
     const c=q.get('code');if(c){nettoie();const d=await api('activer',{code:c,appareil:APP});if(d.ok){entrer(d);return}
       $('codeSheet').classList.add('open');$('codeIn').value=c.toUpperCase();$('codeMsg').textContent=ERR[d.erreur]||'Vérification impossible, réessaie.';return}
     if(q.get('annule')){nettoie();$('paySheet').classList.add('open');$('payMsg').textContent='Paiement annulé. Tu peux reprendre quand tu veux.';return}
-    const s=LS.get('rhema.code');if(s){const d=await api('activer',{code:s,appareil:APP});if(d.ok)entrer(d);else if(d.erreur&&ERR[d.erreur])sortir(ERR[d.erreur])}
+    const s=LS.get('rhema.code');if(s){let d=null;try{d=await api('activer',{code:s,appareil:APP})}catch(x){const c=lsJ('rhema.acces',null);if(c&&c.code===s)entrer(c,true);return}
+      if(d&&d.ok)entrer(d);else if(d&&d.erreur&&ERR[d.erreur])sortir(ERR[d.erreur])}
   }catch(x){}})();
 
 // menu maquette
@@ -782,8 +1057,8 @@ $('sheetOk').onclick=()=>{$('sheet').classList.remove('open');aud.play().catch((
 
 // orbe de lumière
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function drawOrb(c,lv,t,scale,bands){
-  const g=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2,R=Math.min(W,H)*scale;
+function drawOrb(c,lv,t,scale,bands,dy){
+  const g=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2+(dy||0),R=Math.min(W,H)*scale;
   bands=bands||ZERO;
   g.clearRect(0,0,W,H);
   const halo=g.createRadialGradient(cx,cy,R*.2,cx,cy,R*(2+lv*1.4));
@@ -837,9 +1112,9 @@ function loop(ts){
   const a=aud.paused?0:lvl(an),b=ext.paused?0:lvl(an2);
   level+=(a-level)*(a>level?.55:.14);level2+=(b-level2)*(b>level2?.55:.14);
   if(aud.paused&&ext.paused)for(let k=0;k<6;k++)bandS[k]*=.9;
-  if(!$('player').hidden){drawOrb(orb,mode==='pres'?level2:level,t,.22,bandS);if(!aud.paused&&ts-dernierMaj>250){dernierMaj=ts;majTemps()}}
+  if(!$('player').hidden){orbDy+=(($('verseOv').classList.contains('show')?VSHIFT:0)-orbDy)*.05;drawOrb(orb,mode==='pres'?level2:level,t,.22,bandS,orbDy*(orb.width/(orb.clientWidth||1)));if(!aud.paused&&ts-dernierMaj>250){dernierMaj=ts;majTemps()}}
   if(!$('entree').hidden)drawEntree(t);
-  if(!$('accueil').hidden)drawEntree(t,hOrb);
+  if(!$('accueil').hidden&&hOrb.offsetWidth)drawEntree(t,hOrb);
   if(!$('vente').hidden)drawOrb(mini,level2,t,.25,bandS);
   if(!$('fin').hidden)drawOrb(done,0,t,.25);
   requestAnimationFrame(loop);

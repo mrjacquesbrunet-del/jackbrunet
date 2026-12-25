@@ -1,16 +1,3365 @@
 {
-  "1": {
-    "titre": "La voix que tu choisis",
-    "ref": "Jean 11:43",
-    "verset": "« Lazare, sors ! »",
-    "parts": [["La Parole", 0], ["La Méditation", 20.5], ["Incarne la révélation", 199.5], ["Questions", 233.4], ["La Prière", 282.6]],
-    "verse": [15.65, 37.55],
-    "amen": 316.43,
-    "ovl": [
-      [233.4, 240.8, "Prends un instant. Ferme les yeux, si tu peux…", 0],
-      [240.9, 254.1, "Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?", 1],
-      [254.2, 269.1, "Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?", 1],
-      [269.2, 281.5, "Il se tient devant ta tombe… et Il t'appelle par ton nom.", 0]
-    ]
-  }
+ "1": {
+  "titre": "La voix que tu choisis",
+  "ref": "Jean 11:43",
+  "verset": "« Lazare, sors ! »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    20.5
+   ],
+   [
+    "Incarne la révélation",
+    199.5
+   ],
+   [
+    "Questions",
+    233.4
+   ],
+   [
+    "La Prière",
+    282.6
+   ]
+  ],
+  "verse": [
+   15.65,
+   37.55
+  ],
+  "amen": 316.43,
+  "ovl": [
+   [
+    233.4,
+    240.8,
+    "Prends un instant. Ferme les yeux, si tu peux…",
+    0
+   ],
+   [
+    240.9,
+    254.1,
+    "Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",
+    1
+   ],
+   [
+    254.2,
+    269.1,
+    "Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",
+    1
+   ],
+   [
+    269.2,
+    281.5,
+    "Il se tient devant ta tombe… et Il t'appelle par ton nom.",
+    0
+   ]
+  ],
+  "duree": 311.4
+ },
+ "2": {
+  "titre": "Disponible, pas parfait",
+  "ref": "1 Samuel 16:7",
+  "verset": "« L'Éternel ne regarde pas à ce que l'homme regarde : l'homme regarde à ce qui frappe les yeux, mais l'Éternel regarde au cœur. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    21.5
+   ],
+   [
+    "Incarne la révélation",
+    191.8
+   ],
+   [
+    "Questions",
+    226.8
+   ],
+   [
+    "La Prière",
+    277.4
+   ]
+  ],
+  "verse": [
+   8.58,
+   30.58
+  ],
+  "amen": 305.38,
+  "ovl": [
+   [
+    226.8,
+    235.2,
+    "Maintenant, ferme les yeux… et concentre-toi. Sois honnête avec toi-même.",
+    0
+   ],
+   [
+    235.3,
+    249.2,
+    "Quelle erreur de ton passé te fait encore croire que tu es disqualifié… que la porte de Dieu est fermée pour toi ?",
+    1
+   ],
+   [
+    249.3,
+    264.1,
+    "Et cette zone cachée, cette honte que tu ne montres à personne… est-ce que tu oserais, aujourd'hui, la montrer à Dieu ?",
+    1
+   ],
+   [
+    264.2,
+    276.3,
+    "Tu n'as pas besoin d'être parfait. Tu as juste besoin d'être là. Alors dis-Lui simplement, dans ton cœur : Seigneur, me voici.",
+    0
+   ]
+  ],
+  "duree": 314.3
+ },
+ "3": {
+  "titre": "L'humilité attire Dieu",
+  "ref": "Jacques 4:6",
+  "verset": "« Dieu résiste aux orgueilleux, mais Il fait grâce aux humbles. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    15.8
+   ],
+   [
+    "Incarne la révélation",
+    139.6
+   ],
+   [
+    "Questions",
+    169.0
+   ],
+   [
+    "La Prière",
+    220.0
+   ]
+  ],
+  "verse": [
+   7.42,
+   29.42
+  ],
+  "amen": 243.28,
+  "ovl": [
+   [
+    169.0,
+    177.3,
+    "Prends le temps. Ferme les yeux, si tu peux… et laisse ces questions descendre dans ton cœur.",
+    0
+   ],
+   [
+    177.4,
+    192.1,
+    "Dans quel domaine de ta vie as-tu commencé, sans t'en rendre compte, à avancer seul… à décider sans prier ?",
+    1
+   ],
+   [
+    192.2,
+    205.5,
+    "Et si tu es honnête… est-ce que ton cœur murmure parfois : j'ai compris, je gère ?",
+    1
+   ],
+   [
+    205.6,
+    218.9,
+    "Alors ce matin, dépose cette zone devant Lui. Dis-Lui simplement : Seigneur, sans Toi, je ne peux rien. Il répond toujours à la dépendance sincère.",
+    0
+   ]
+  ],
+  "duree": 252.6
+ },
+ "4": {
+  "titre": "L'arme de la distraction",
+  "ref": "Matthieu 26:41",
+  "verset": "« Veillez et priez, afin que vous ne tombiez pas dans la tentation. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    17.6
+   ],
+   [
+    "Incarne la révélation",
+    175.0
+   ],
+   [
+    "Questions",
+    206.9
+   ],
+   [
+    "La Prière",
+    254.2
+   ]
+  ],
+  "verse": [
+   8.76,
+   30.76
+  ],
+  "amen": 278.75,
+  "ovl": [
+   [
+    206.9,
+    214.5,
+    "Prends un instant. Ferme les yeux, si tu peux… et concentre-toi.",
+    0
+   ],
+   [
+    214.6,
+    227.8,
+    "Qu'est-ce qui capte ton attention en ce moment… au point de te faire oublier ce que Dieu t'a demandé de faire ?",
+    1
+   ],
+   [
+    227.8,
+    241.6,
+    "Et ce temps de prière, ce temps dans la Parole… qu'est-ce qui est venu, petit à petit, le grignoter ?",
+    1
+   ],
+   [
+    241.7,
+    253.1,
+    "Ce que tu regardes finit par diriger où tu vas. Alors ce matin, relève les yeux… et fixe-les de nouveau sur Jésus.",
+    0
+   ]
+  ],
+  "duree": 287.4
+ },
+ "5": {
+  "titre": "La solitude nécessaire",
+  "ref": "Sophonie 3:17",
+  "verset": "« L'Éternel ton Dieu est au milieu de toi, comme un guerrier qui sauve. Il fera de toi sa plus grande joie, il te renouvellera par son amour. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    22.9
+   ],
+   [
+    "Incarne la révélation",
+    155.9
+   ],
+   [
+    "Questions",
+    190.6
+   ],
+   [
+    "La Prière",
+    238.0
+   ]
+  ],
+  "verse": [
+   9.42,
+   31.42
+  ],
+  "amen": 262.31,
+  "ovl": [
+   [
+    190.6,
+    198.7,
+    "Pose ce que tu fais, juste un instant. Ferme les yeux… et laisse Dieu te parler.",
+    0
+   ],
+   [
+    198.8,
+    212.6,
+    "Est-ce que tu traverses, en ce moment, une saison où tu te sens seul… où même Dieu semble silencieux ?",
+    1
+   ],
+   [
+    212.7,
+    226.0,
+    "Et ce silence… est-ce que tu le fuis, en le remplissant de bruit, d'écrans, de monde ?",
+    1
+   ],
+   [
+    226.1,
+    236.9,
+    "Ce lieu qui semble vide est souvent le lieu où Dieu remplit. Tu n'es pas abandonné… tu es invité.",
+    0
+   ]
+  ],
+  "duree": 271.7
+ },
+ "6": {
+  "titre": "Judas fait partie du plan",
+  "ref": "Genèse 50:20",
+  "verset": "« Vous aviez médité de me faire du mal : Dieu l'a changé en bien. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    17.1
+   ],
+   [
+    "Incarne la révélation",
+    158.7
+   ],
+   [
+    "Questions",
+    191.9
+   ],
+   [
+    "La Prière",
+    241.3
+   ]
+  ],
+  "verse": [
+   8.54,
+   30.54
+  ],
+  "amen": 269.02,
+  "ovl": [
+   [
+    191.9,
+    200.0,
+    "Fais une pause. Ferme les yeux, si tu peux… et réponds dans ton cœur.",
+    0
+   ],
+   [
+    200.1,
+    215.8,
+    "Qui, ou quoi, est ton Judas aujourd'hui ? Cette trahison, cette épreuve, cette perte que tu n'arrives toujours pas à accepter ?",
+    1
+   ],
+   [
+    215.9,
+    230.7,
+    "Et ce « pourquoi » que tu portes depuis si longtemps… est-ce que tu acceptes, ce matin, de le remettre entre les mains de Dieu ?",
+    1
+   ],
+   [
+    230.8,
+    240.2,
+    "Tu ne comprends peut-être pas encore… mais Dieu, Lui, est en train d'écrire un « parce que ».",
+    0
+   ]
+  ],
+  "duree": 277.8
+ },
+ "8": {
+  "titre": "Le vrai repos",
+  "ref": "1 Pierre 5:7",
+  "verset": "« Déchargez-vous sur Lui de tous vos soucis, car Lui-même prend soin de vous. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.8
+   ],
+   [
+    "Incarne la révélation",
+    141.5
+   ],
+   [
+    "Questions",
+    171.5
+   ],
+   [
+    "La Prière",
+    218.1
+   ]
+  ],
+  "verse": [
+   9.16,
+   31.16
+  ],
+  "amen": 244.54,
+  "ovl": [
+   [
+    171.5,
+    178.8,
+    "Prends un instant. Ferme les yeux, si tu peux… et concentre-toi.",
+    0
+   ],
+   [
+    178.9,
+    191.4,
+    "Qu'est-ce que tu portes en ce moment… ce souci que tu essaies encore de contrôler tout seul ?",
+    1
+   ],
+   [
+    191.5,
+    204.6,
+    "Et ton repos… dépend-il de tes circonstances, ou de la présence de Dieu au cœur de ta vie ?",
+    1
+   ],
+   [
+    204.7,
+    217.0,
+    "Daniel était en paix au milieu des lions. Alors ce matin, dépose ce fardeau entre Ses mains… et dis-Lui : je Te fais confiance.",
+    0
+   ]
+  ],
+  "duree": 253.6
+ },
+ "9": {
+  "titre": "Ressembler à Christ",
+  "ref": "Matthieu 11:29",
+  "verset": "« Apprenez de moi, car je suis doux et humble de cœur. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    15.9
+   ],
+   [
+    "Incarne la révélation",
+    158.7
+   ],
+   [
+    "Questions",
+    191.7
+   ],
+   [
+    "La Prière",
+    241.4
+   ]
+  ],
+  "verse": [
+   7.9,
+   29.9
+  ],
+  "amen": 265.73,
+  "ovl": [
+   [
+    191.7,
+    199.8,
+    "Pose ce que tu fais, juste un instant. Ferme les yeux… et laisse Dieu te parler.",
+    0
+   ],
+   [
+    199.9,
+    213.5,
+    "Repense à ta dernière réaction vive… est-ce qu'elle venait de ta chair, ou du cœur de Christ en toi ?",
+    1
+   ],
+   [
+    213.6,
+    228.5,
+    "Et aujourd'hui, dans tes conflits… est-ce que tu ressembles davantage à Pierre avec son épée, ou à Jésus qui guérit ?",
+    1
+   ],
+   [
+    228.6,
+    240.3,
+    "Jésus ne te demande pas seulement de faire des choses pour Lui. Il t'invite à Lui ressembler. Laisse-Le transformer ton cœur… maintenant.",
+    0
+   ]
+  ],
+  "duree": 274.7
+ },
+ "10": {
+  "titre": "Jésus et le crachat",
+  "ref": "Ésaïe 61:7",
+  "verset": "« Là où tu as connu la honte, Dieu te donnera une double bénédiction. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.6
+   ],
+   [
+    "Incarne la révélation",
+    146.7
+   ],
+   [
+    "Questions",
+    176.8
+   ],
+   [
+    "La Prière",
+    225.1
+   ]
+  ],
+  "verse": [
+   9.38,
+   31.38
+  ],
+  "amen": 250.01,
+  "ovl": [
+   [
+    176.8,
+    185.2,
+    "Maintenant, ferme les yeux… et concentre-toi. Sois honnête avec toi-même.",
+    0
+   ],
+   [
+    185.3,
+    200.9,
+    "Quelle honte portes-tu depuis trop longtemps… quelque chose que d'autres ont utilisé contre toi, ou que tu retournes toi-même contre toi ?",
+    1
+   ],
+   [
+    201.0,
+    212.8,
+    "Et si Jésus prenait justement cela… pour en faire ton témoignage ?",
+    1
+   ],
+   [
+    212.9,
+    224.0,
+    "Ce que les hommes ont utilisé pour t'humilier, Jésus peut l'utiliser pour te relever. Laisse-Le redéfinir ce que tu portes.",
+    0
+   ]
+  ],
+  "duree": 259.3
+ },
+ "11": {
+  "titre": "Celui qui s'abaisse",
+  "ref": "Luc 14:11",
+  "verset": "« Quiconque s'élève sera abaissé, et quiconque s'abaisse sera élevé. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    17.4
+   ],
+   [
+    "Incarne la révélation",
+    129.6
+   ],
+   [
+    "Questions",
+    155.0
+   ],
+   [
+    "La Prière",
+    204.6
+   ]
+  ],
+  "verse": [
+   8.22,
+   30.22
+  ],
+  "amen": 229.18,
+  "ovl": [
+   [
+    155.0,
+    166.3,
+    "Avant de le vivre… regarde d'abord en toi. Ferme les yeux, si tu peux… et laisse cette parole descendre là où personne ne voit.",
+    0
+   ],
+   [
+    166.4,
+    180.9,
+    "Derrière quel visage l'orgueil se cache-t-il chez toi… l'ambition, la comparaison… ou l'impatience ?",
+    1
+   ],
+   [
+    181.0,
+    193.6,
+    "Et quelle place t'es-tu déjà donnée toi-même… une place que seul Dieu peut te donner ?",
+    1
+   ],
+   [
+    193.7,
+    203.5,
+    "Alors rends-Lui cette place… et descends sans crainte. Celui qui s'abaisse… sera élevé.",
+    0
+   ]
+  ],
+  "duree": 238.2
+ },
+ "12": {
+  "titre": "La tempête",
+  "ref": "Marc 4:39",
+  "verset": "« Il se leva, menaça le vent, et dit à la mer : Silence. Tais-toi. Le vent cessa, et il y eut un grand calme. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    21.2
+   ],
+   [
+    "Incarne la révélation",
+    196.4
+   ],
+   [
+    "Questions",
+    232.3
+   ],
+   [
+    "La Prière",
+    280.9
+   ]
+  ],
+  "verse": [
+   7.94,
+   29.94
+  ],
+  "amen": 307.19,
+  "ovl": [
+   [
+    232.3,
+    244.0,
+    "Avant de faire ce pas… laisse le bruit de la tempête s'éloigner un instant. Ferme les yeux, si tu peux. Juste toi… et Lui.",
+    0
+   ],
+   [
+    244.1,
+    257.7,
+    "Cette petite voix qui t'appelle à revenir… est-ce que tu l'entends ? Ou est-ce que tu fais tout pour ne pas l'écouter ?",
+    1
+   ],
+   [
+    257.8,
+    269.5,
+    "Et au fond de toi… qu'est-ce qui te fait peur, si tu reviens vers Lui ?",
+    1
+   ],
+   [
+    269.6,
+    279.8,
+    "Reviens à ta place, tout près de Lui… et laisse-Le dire à ta tempête : Silence, tais-toi.",
+    0
+   ]
+  ],
+  "duree": 317.0
+ },
+ "13": {
+  "titre": "Sors de cet environnement",
+  "ref": "Romains 12:2",
+  "verset": "« Ne vous conformez pas au siècle présent, mais soyez transformés par le renouvellement de l'intelligence. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    20.3
+   ],
+   [
+    "Incarne la révélation",
+    150.2
+   ],
+   [
+    "Questions",
+    183.1
+   ],
+   [
+    "La Prière",
+    236.6
+   ]
+  ],
+  "verse": [
+   9.54,
+   31.54
+  ],
+  "amen": 262.45,
+  "ovl": [
+   [
+    183.1,
+    194.7,
+    "Maintenant, laisse-Le te prendre par la main, juste un instant. Ferme les yeux, si tu peux… et suis-Le, loin du bruit du village.",
+    0
+   ],
+   [
+    194.8,
+    209.3,
+    "Quand tu quittes certains lieux, certaines conversations… est-ce que tu te sens plus vivant… ou un peu plus éteint ?",
+    1
+   ],
+   [
+    209.4,
+    223.9,
+    "Et cette porte qui s'est fermée, cette personne qui s'est éloignée… et si ce n'était pas une perte, mais ta sortie ?",
+    1
+   ],
+   [
+    224.0,
+    235.5,
+    "Ce que Dieu ferme, ce n'est pas pour te punir : c'est pour te libérer. Laisse-Le te conduire… et ne retourne pas au village.",
+    0
+   ]
+  ],
+  "duree": 272.1
+ },
+ "14": {
+  "titre": "L'autorité du croyant",
+  "ref": "Marc 9:29",
+  "verset": "« Cette espèce ne peut sortir que par la prière. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    15.4
+   ],
+   [
+    "Incarne la révélation",
+    143.2
+   ],
+   [
+    "Questions",
+    173.2
+   ],
+   [
+    "La Prière",
+    221.2
+   ]
+  ],
+  "verse": [
+   7.46,
+   29.46
+  ],
+  "amen": 245.73,
+  "ovl": [
+   [
+    173.2,
+    184.4,
+    "Avant de te relever… reste là encore un instant. Ferme les yeux, si tu peux. Ce moment avec Lui, c'est déjà de la prière.",
+    0
+   ],
+   [
+    184.5,
+    197.2,
+    "Sois honnête… est-ce que tu pries vraiment, ou est-ce que tu es surtout occupé pour Dieu ?",
+    1
+   ],
+   [
+    197.3,
+    210.8,
+    "Et qu'est-ce qui, ces derniers temps, a pris la place de ta prière… sans même que tu t'en rendes compte ?",
+    1
+   ],
+   [
+    210.9,
+    220.1,
+    "L'ennemi ne peut pas empêcher Dieu d'agir. Alors ne le laisse plus t'empêcher de prier.",
+    0
+   ]
+  ],
+  "duree": 255.1
+ },
+ "15": {
+  "titre": "La table de Jésus",
+  "ref": "Matthieu 9:12",
+  "verset": "« Ce ne sont pas les gens en bonne santé qui ont besoin de médecin, mais les malades. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.4
+   ],
+   [
+    "Incarne la révélation",
+    137.1
+   ],
+   [
+    "Questions",
+    170.4
+   ],
+   [
+    "La Prière",
+    217.2
+   ]
+  ],
+  "verse": [
+   9.54,
+   31.54
+  ],
+  "amen": 241.67,
+  "ovl": [
+   [
+    170.4,
+    181.5,
+    "Maintenant, imagine cette table. Jésus est là… et Il te fait signe de t'approcher. Ferme les yeux, si tu peux… et viens.",
+    0
+   ],
+   [
+    181.6,
+    196.1,
+    "Quand tu regardes ta vie aujourd'hui… es-tu plutôt celui qui observe de loin… ou celui qui n'ose pas s'asseoir ?",
+    1
+   ],
+   [
+    196.2,
+    207.5,
+    "Et qu'as-tu peur que Jésus voie… si tu t'assieds en face de Lui ?",
+    1
+   ],
+   [
+    207.6,
+    216.1,
+    "Il sait déjà tout… et Il t'a quand même gardé une place. Assieds-toi.",
+    0
+   ]
+  ],
+  "duree": 251.2
+ },
+ "16": {
+  "titre": "Prie et travaille",
+  "ref": "Proverbes 16:3",
+  "verset": "« Recommande à l'Éternel tes œuvres, et tes projets réussiront. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    16.4
+   ],
+   [
+    "Incarne la révélation",
+    145.2
+   ],
+   [
+    "Questions",
+    175.5
+   ],
+   [
+    "La Prière",
+    221.8
+   ]
+  ],
+  "verse": [
+   8.22,
+   30.22
+  ],
+  "amen": 245.54,
+  "ovl": [
+   [
+    175.5,
+    184.0,
+    "Avant d'avancer… dépose-Lui ce projet, juste un instant. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    184.1,
+    197.8,
+    "Qu'est-ce qui te retient vraiment d'avancer… la peur d'échouer, ou la peur de ce que Dieu pourrait te demander ?",
+    1
+   ],
+   [
+    197.9,
+    210.9,
+    "Et si tu savais que le fruit dépend de Lui… qu'est-ce que tu oserais semer dès aujourd'hui ?",
+    1
+   ],
+   [
+    211.0,
+    220.7,
+    "Sème fidèlement… et laisse-Lui le fruit. Remets-Lui tes œuvres : tes projets réussiront.",
+    0
+   ]
+  ],
+  "duree": 256.1
+ },
+ "17": {
+  "titre": "L'amour qui choisit",
+  "ref": "Romains 5:8",
+  "verset": "« Dieu prouve son amour envers nous, en ce que, lorsque nous étions encore pécheurs, Christ est mort pour nous. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    21.4
+   ],
+   [
+    "Incarne la révélation",
+    138.4
+   ],
+   [
+    "Questions",
+    168.1
+   ],
+   [
+    "La Prière",
+    215.7
+   ]
+  ],
+  "verse": [
+   10.14,
+   32.14
+  ],
+  "amen": 242.62,
+  "ovl": [
+   [
+    168.1,
+    178.1,
+    "Avant de faire ce pas… laisse-toi d'abord aimer. Ferme les yeux, si tu peux… et regarde la croix.",
+    0
+   ],
+   [
+    178.2,
+    191.2,
+    "Quand as-tu senti, pour la dernière fois, que tu étais aimé… sans l'avoir mérité ?",
+    1
+   ],
+   [
+    191.3,
+    204.2,
+    "Et qu'est-ce que ça te coûterait, aujourd'hui… de choisir d'aimer avant de ressentir ?",
+    1
+   ],
+   [
+    204.3,
+    214.6,
+    "Il ne t'a pas aimé parce que tu étais prêt. Il t'a aimé le premier. Alors aujourd'hui… aime à ton tour.",
+    0
+   ]
+  ],
+  "duree": 252.2
+ },
+ "18": {
+  "titre": "Le bois",
+  "ref": "Romains 5:20",
+  "verset": "« Là où le péché a abondé, la grâce a surabondé. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    16.3
+   ],
+   [
+    "Incarne la révélation",
+    116.7
+   ],
+   [
+    "Questions",
+    147.3
+   ],
+   [
+    "La Prière",
+    194.1
+   ]
+  ],
+  "verse": [
+   7.64,
+   29.64
+  ],
+  "amen": 218.51,
+  "ovl": [
+   [
+    147.3,
+    156.2,
+    "Avant d'écrire ces mots… viens au pied de la croix, juste un instant. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    156.2,
+    169.2,
+    "Quelle phrase te répètes-tu encore sur toi-même… une phrase qui sonne comme une condamnation ?",
+    1
+   ],
+   [
+    169.3,
+    181.9,
+    "Et si Jésus était là, en face de toi… quelle phrase écrirait-Il à la place ?",
+    1
+   ],
+   [
+    182.0,
+    193.0,
+    "Ta chute n'a pas le dernier mot. La croix l'a. Là où le péché a abondé… la grâce a surabondé.",
+    0
+   ]
+  ],
+  "duree": 228.1
+ },
+ "19": {
+  "titre": "Enlève les déchets",
+  "ref": "Psaume 51:10",
+  "verset": "« Créez en moi un cœur pur, ô Dieu, et renouvelez en moi un esprit bien disposé. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    19.2
+   ],
+   [
+    "Incarne la révélation",
+    136.0
+   ],
+   [
+    "Questions",
+    165.6
+   ],
+   [
+    "La Prière",
+    211.7
+   ]
+  ],
+  "verse": [
+   9.42,
+   31.42
+  ],
+  "amen": 236.01,
+  "ovl": [
+   [
+    165.6,
+    174.8,
+    "Avant de faire cet inventaire… laisse Sa lumière entrer doucement. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    174.9,
+    187.0,
+    "Qu'est-ce que tu as appris à cacher… même à toi-même, même dans la prière ?",
+    1
+   ],
+   [
+    187.1,
+    199.2,
+    "Et qu'est-ce qui changerait dans ta vie… si ce terrain était enfin nettoyé ?",
+    1
+   ],
+   [
+    199.3,
+    210.6,
+    "Dieu ne te repousse pas pour ce que tu caches : Il veut le purifier. Dis-Lui simplement… crée en moi un cœur pur.",
+    0
+   ]
+  ],
+  "duree": 246.0
+ },
+ "20": {
+  "titre": "Dieu regarde le cœur",
+  "ref": "1 Samuel 16:7",
+  "verset": "« L'Éternel ne regarde pas à ce que regarde l'homme : l'homme regarde à l'apparence, mais l'Éternel regarde au cœur. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    22.8
+   ],
+   [
+    "Incarne la révélation",
+    158.8
+   ],
+   [
+    "Questions",
+    189.3
+   ],
+   [
+    "La Prière",
+    236.7
+   ]
+  ],
+  "verse": [
+   9.92,
+   31.92
+  ],
+  "amen": 261.22,
+  "ovl": [
+   [
+    189.3,
+    198.8,
+    "Pose ce que tu fais, juste un instant. Ferme les yeux… et laisse Dieu regarder ton cœur, simplement.",
+    0
+   ],
+   [
+    198.9,
+    211.4,
+    "Si personne ne voyait ce que tu fais pour Dieu… qu'est-ce que tu continuerais quand même ?",
+    1
+   ],
+   [
+    211.5,
+    225.3,
+    "Et toi… quand as-tu pris le temps, pour la dernière fois, de te demander comment va ton cœur ?",
+    1
+   ],
+   [
+    225.4,
+    235.6,
+    "Les hommes regardent ce que tu fais. Dieu regarde ton cœur… et c'est ton cœur qu'Il veut, tout entier.",
+    0
+   ]
+  ],
+  "duree": 270.5
+ },
+ "21": {
+  "titre": "Les noms de Dieu",
+  "ref": "Exode 3:14",
+  "verset": "« Je suis celui qui suis. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    16.8
+   ],
+   [
+    "Incarne la révélation",
+    157.5
+   ],
+   [
+    "Questions",
+    190.5
+   ],
+   [
+    "La Prière",
+    238.3
+   ]
+  ],
+  "verse": [
+   9.74,
+   31.74
+  ],
+  "amen": 263.86,
+  "ovl": [
+   [
+    190.5,
+    199.8,
+    "Avant de L'appeler… reste un instant dans Sa présence. Ferme les yeux, si tu peux. Il est là.",
+    0
+   ],
+   [
+    199.9,
+    214.0,
+    "Comment parles-tu à Dieu, d'habitude… comme à un inconnu, ou comme à Celui qui sait exactement ce que tu vis ?",
+    1
+   ],
+   [
+    214.1,
+    226.3,
+    "Et aujourd'hui… quel visage de Dieu as-tu le plus besoin de découvrir ?",
+    1
+   ],
+   [
+    226.4,
+    237.2,
+    "Il est Celui qui est. Ton berger, ta paix, ta provision. Appelle-Le par Son nom… Il répond.",
+    0
+   ]
+  ],
+  "duree": 273.5
+ },
+ "22": {
+  "titre": "Jésus comprend ta douleur",
+  "ref": "Hébreux 4:15",
+  "verset": "« Nous n'avons pas un souverain sacrificateur qui ne puisse compatir à nos faiblesses ; au contraire, il a été tenté comme nous en toutes choses, sans commettre de péché. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    21.3
+   ],
+   [
+    "Incarne la révélation",
+    136.7
+   ],
+   [
+    "Questions",
+    164.7
+   ],
+   [
+    "La Prière",
+    208.8
+   ]
+  ],
+  "verse": [
+   7.6,
+   29.6
+  ],
+  "amen": 233.65,
+  "ovl": [
+   [
+    164.7,
+    173.7,
+    "Ne cherche pas les bons mots. Ferme les yeux, si tu peux… et laisse-Le s'approcher de ce qui te fait mal.",
+    0
+   ],
+   [
+    173.8,
+    185.1,
+    "Qu'est-ce que tu n'as jamais osé dire à personne… pas même à Lui ?",
+    1
+   ],
+   [
+    185.2,
+    198.2,
+    "Et qu'est-ce qui changerait, si tu croyais vraiment qu'Il te comprend… parce qu'Il est passé par là ?",
+    1
+   ],
+   [
+    198.3,
+    207.7,
+    "Tu n'es pas seul dans ta douleur. Il la connaît, Il la porte avec toi… et Il t'attend.",
+    0
+   ]
+  ],
+  "duree": 243.1
+ },
+ "23": {
+  "titre": "Le temps de Dieu",
+  "ref": "Proverbes 16:9",
+  "verset": "« Le cœur de l'homme médite sa voie, mais c'est l'Éternel qui affermit ses pas. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.4
+   ],
+   [
+    "Incarne la révélation",
+    209.8
+   ],
+   [
+    "Questions",
+    243.0
+   ],
+   [
+    "La Prière",
+    290.3
+   ]
+  ],
+  "verse": [
+   9.3,
+   31.3
+  ],
+  "amen": 315.89,
+  "ovl": [
+   [
+    243.0,
+    253.7,
+    "Respire. Ferme les yeux, si tu peux… et laisse cette attente devenir, juste un instant, un lieu de rencontre.",
+    0
+   ],
+   [
+    253.8,
+    267.1,
+    "Qu'est-ce que cette attente révèle en toi… de l'impatience, de la peur, ou de la confiance ?",
+    1
+   ],
+   [
+    267.2,
+    279.6,
+    "Et qu'est-ce que Dieu est peut-être en train de construire en toi… pendant que tu attends ?",
+    1
+   ],
+   [
+    279.7,
+    289.2,
+    "Rien n'est perdu. Ton cœur médite ta voie… mais c'est l'Éternel qui affermit tes pas.",
+    0
+   ]
+  ],
+  "duree": 325.1
+ },
+ "24": {
+  "titre": "L'argile et le potier",
+  "ref": "2 Corinthiens 4:7",
+  "verset": "« Nous avons ce trésor dans des vases de terre, afin que cette grande puissance soit attribuée à Dieu, et non pas à nous. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    20.7
+   ],
+   [
+    "Incarne la révélation",
+    134.2
+   ],
+   [
+    "Questions",
+    160.0
+   ],
+   [
+    "La Prière",
+    204.2
+   ]
+  ],
+  "verse": [
+   8.4,
+   30.4
+  ],
+  "amen": 229.41,
+  "ovl": [
+   [
+    160.0,
+    169.3,
+    "Avant d'écrire… dépose-toi entre Ses mains, tel que tu es. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    169.4,
+    182.2,
+    "Quelle voix t'a dit un jour que tu n'étais pas assez… et est-ce que tu l'écoutes encore ?",
+    1
+   ],
+   [
+    182.2,
+    193.8,
+    "Et si tes fissures étaient justement l'endroit par où Sa lumière veut passer ?",
+    1
+   ],
+   [
+    193.9,
+    203.1,
+    "Tu es un vase de terre… mais tu portes un trésor. Laisse le potier faire Son œuvre.",
+    0
+   ]
+  ],
+  "duree": 238.5
+ },
+ "25": {
+  "titre": "Le rejet",
+  "ref": "Genèse 50:20",
+  "verset": "« Vous aviez médité de me faire du mal : Dieu l'a changé en bien. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    16.4
+   ],
+   [
+    "Incarne la révélation",
+    142.2
+   ],
+   [
+    "Questions",
+    171.4
+   ],
+   [
+    "La Prière",
+    216.8
+   ]
+  ],
+  "verse": [
+   7.72,
+   29.72
+  ],
+  "amen": 242.21,
+  "ovl": [
+   [
+    171.4,
+    181.9,
+    "Avant d'écrire… laisse Dieu s'approcher de cette blessure. Ferme les yeux, si tu peux. Il était là, ce jour-là.",
+    0
+   ],
+   [
+    182.0,
+    192.9,
+    "Ce rejet… qu'est-ce qu'il t'a fait croire sur toi-même ?",
+    1
+   ],
+   [
+    193.0,
+    205.5,
+    "Et si Dieu était déjà en train d'écrire la suite… pourrais-tu Lui confier ce chapitre ?",
+    1
+   ],
+   [
+    205.6,
+    215.7,
+    "Le rejet des hommes n'annule pas le choix de Dieu. Ce qu'on a voulu en mal… Dieu peut le changer en bien.",
+    0
+   ]
+  ],
+  "duree": 252.2
+ },
+ "26": {
+  "titre": "Qui participe de ta destinée ?",
+  "ref": "Proverbes 13:20",
+  "verset": "« Celui qui marche avec les sages deviendra sage, mais celui qui fréquente les insensés sera dans le malheur. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    20.0
+   ],
+   [
+    "Incarne la révélation",
+    141.8
+   ],
+   [
+    "Questions",
+    172.1
+   ],
+   [
+    "La Prière",
+    219.6
+   ]
+  ],
+  "verse": [
+   8.76,
+   30.76
+  ],
+  "amen": 245.54,
+  "ovl": [
+   [
+    172.1,
+    181.5,
+    "Avant de regarder autour de toi… regarde qui marche vraiment avec toi. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    181.6,
+    196.1,
+    "Après avoir passé du temps avec certaines personnes… est-ce que tu te sens plus proche de Dieu, ou un peu plus loin ?",
+    1
+   ],
+   [
+    196.2,
+    207.7,
+    "Et toi… pour qui es-tu ce compagnon de route qui aide à grandir ?",
+    1
+   ],
+   [
+    207.8,
+    218.5,
+    "Marche avec les sages… et tu deviendras sage. Demande-Lui la sagesse d'ajuster ton cercle, avec amour.",
+    0
+   ]
+  ],
+  "duree": 254.7
+ },
+ "27": {
+  "titre": "Que maîtrises-tu ?",
+  "ref": "Proverbes 25:28",
+  "verset": "« Celui qui ne maîtrise pas son esprit est comme une ville dont les murs sont en ruine. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    19.1
+   ],
+   [
+    "Incarne la révélation",
+    160.2
+   ],
+   [
+    "Questions",
+    195.4
+   ],
+   [
+    "La Prière",
+    242.2
+   ]
+  ],
+  "verse": [
+   9.58,
+   31.58
+  ],
+  "amen": 268.2,
+  "ovl": [
+   [
+    195.4,
+    203.9,
+    "Avant de prendre cette décision… fais silence en toi. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    204.0,
+    218.0,
+    "Dans quels moments perds-tu le plus facilement le contrôle… la fatigue, la colère, la solitude ?",
+    1
+   ],
+   [
+    218.1,
+    231.0,
+    "Et quel mur de ta ville intérieure Dieu voudrait-Il reconstruire avec toi, en premier ?",
+    1
+   ],
+   [
+    231.1,
+    241.1,
+    "Ce que Dieu construit en toi en secret… sera ta force en public. Laisse-Le rebâtir tes murs.",
+    0
+   ]
+  ],
+  "duree": 277.8
+ },
+ "28": {
+  "titre": "Ce que tu mets en premier",
+  "ref": "Matthieu 6:33",
+  "verset": "« Cherchez premièrement le Royaume de Dieu et sa justice, et toutes ces choses vous seront données par-dessus. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    20.8
+   ],
+   [
+    "Incarne la révélation",
+    148.4
+   ],
+   [
+    "Questions",
+    182.4
+   ],
+   [
+    "La Prière",
+    227.7
+   ]
+  ],
+  "verse": [
+   10.0,
+   32.0
+  ],
+  "amen": 251.13,
+  "ovl": [
+   [
+    182.4,
+    191.3,
+    "Avant que ta journée ne t'emporte… donne-Lui ce premier instant. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    191.4,
+    205.4,
+    "Quelle est la première chose vers laquelle tu te tournes, le matin… ton téléphone, tes soucis, ou Lui ?",
+    1
+   ],
+   [
+    205.5,
+    218.5,
+    "Et qu'est-ce qui, dans ta vie, est peut-être en désordre… parce que Dieu n'y est pas en premier ?",
+    1
+   ],
+   [
+    218.6,
+    226.6,
+    "Cherche d'abord Son Royaume… et Il mettra de l'ordre dans tout le reste.",
+    0
+   ]
+  ],
+  "duree": 256.6
+ },
+ "29": {
+  "titre": "Fausse perfection",
+  "ref": "Matthieu 15:8",
+  "verset": "« Ce peuple m'honore des lèvres, mais son cœur est éloigné de moi. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    17.9
+   ],
+   [
+    "Incarne la révélation",
+    144.8
+   ],
+   [
+    "Questions",
+    170.8
+   ],
+   [
+    "La Prière",
+    216.8
+   ]
+  ],
+  "verse": [
+   9.22,
+   31.22
+  ],
+  "amen": 240.42,
+  "ovl": [
+   [
+    170.8,
+    180.5,
+    "Ici, personne ne te regarde. Ferme les yeux, si tu peux… et sois simplement vrai devant Lui.",
+    0
+   ],
+   [
+    180.6,
+    192.5,
+    "Devant qui as-tu le plus peur d'être vu tel que tu es… vraiment ?",
+    1
+   ],
+   [
+    192.6,
+    205.4,
+    "Et qu'est-ce que tu dirais à Dieu, là, maintenant… si tu n'avais plus besoin de paraître ?",
+    1
+   ],
+   [
+    205.5,
+    215.7,
+    "Dieu préfère une faiblesse honnête à une perfection jouée. Ta guérison commence là où le masque tombe.",
+    0
+   ]
+  ],
+  "duree": 251.7
+ },
+ "30": {
+  "titre": "La vision",
+  "ref": "1 Samuel 16:7",
+  "verset": "« L'Éternel ne considère pas ce que l'homme considère ; l'homme regarde à l'apparence, mais l'Éternel regarde au cœur. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    21.8
+   ],
+   [
+    "Incarne la révélation",
+    128.0
+   ],
+   [
+    "Questions",
+    156.3
+   ],
+   [
+    "La Prière",
+    200.3
+   ]
+  ],
+  "verse": [
+   9.4,
+   31.4
+  ],
+  "amen": 224.89,
+  "ovl": [
+   [
+    156.3,
+    165.2,
+    "Avant de la réécrire… laisse-Le te rappeler ce qu'Il t'a montré. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    165.3,
+    177.6,
+    "Quelle parole, quel regard t'a fait douter de ce que Dieu avait déposé en toi ?",
+    1
+   ],
+   [
+    177.7,
+    190.2,
+    "Et si tu ne craignais plus le jugement des autres… qu'est-ce que tu recommencerais dès demain ?",
+    1
+   ],
+   [
+    190.3,
+    199.2,
+    "Ce que les hommes ont méprisé, Dieu l'a élevé. Ne lâche pas ce qu'Il t'a montré.",
+    0
+   ]
+  ],
+  "duree": 239.6
+ },
+ "31": {
+  "titre": "Prépare les récipients",
+  "ref": "2 Rois 4:3",
+  "verset": "« Va, emprunte des récipients… et pas seulement quelques-uns. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.8
+   ],
+   [
+    "Incarne la révélation",
+    137.3
+   ],
+   [
+    "Questions",
+    168.9
+   ],
+   [
+    "La Prière",
+    211.6
+   ]
+  ],
+  "verse": [
+   9.86,
+   31.86
+  ],
+  "amen": 234.73,
+  "ovl": [
+   [
+    168.9,
+    176.8,
+    "Avant de faire ce geste… ouvre tes mains devant Lui. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    176.9,
+    188.3,
+    "Qu'est-ce que tu n'oses plus demander à Dieu… de peur d'être déçu ?",
+    1
+   ],
+   [
+    188.4,
+    200.7,
+    "Et si tu Lui faisais vraiment confiance… combien de récipients irais-tu chercher ?",
+    1
+   ],
+   [
+    200.8,
+    210.5,
+    "Tant qu'il y aura des récipients, l'huile coulera. Élargis ta foi… et laisse-Le remplir.",
+    0
+   ]
+  ],
+  "duree": 245.6
+ },
+ "32": {
+  "titre": "L'orgueil, cancer de l'âme",
+  "ref": "Proverbes 16:18",
+  "verset": "« L'orgueil précède la ruine, et l'esprit hautain précède la chute. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    19.5
+   ],
+   [
+    "Incarne la révélation",
+    147.8
+   ],
+   [
+    "Questions",
+    176.3
+   ],
+   [
+    "La Prière",
+    223.4
+   ]
+  ],
+  "verse": [
+   10.26,
+   32.26
+  ],
+  "amen": 246.28,
+  "ovl": [
+   [
+    176.3,
+    185.3,
+    "Avant de faire ce geste… descends, juste un instant, devant Lui. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    185.4,
+    198.9,
+    "Quand quelqu'un te reprend… qu'est-ce qui se passe en toi, d'abord : l'écoute, ou la défense ?",
+    1
+   ],
+   [
+    199.0,
+    210.4,
+    "Et qu'est-ce que tu as peur de perdre… si tu reconnais que tu as tort ?",
+    1
+   ],
+   [
+    210.5,
+    222.3,
+    "Satan est tombé parce qu'il a voulu monter. Jésus a été élevé parce qu'Il a accepté de descendre. Choisis Son chemin.",
+    0
+   ]
+  ],
+  "duree": 256.3
+ },
+ "33": {
+  "titre": "Mammon ou Dieu",
+  "ref": "Matthieu 6:24",
+  "verset": "« Vous ne pouvez pas servir Dieu et Mammon. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    15.4
+   ],
+   [
+    "Incarne la révélation",
+    133.8
+   ],
+   [
+    "Questions",
+    164.9
+   ],
+   [
+    "La Prière",
+    210.0
+   ]
+  ],
+  "verse": [
+   8.34,
+   30.34
+  ],
+  "amen": 234.45,
+  "ovl": [
+   [
+    164.9,
+    173.6,
+    "Avant de poser ce geste… dépose devant Lui ce qui t'inquiète. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    173.7,
+    186.5,
+    "Qu'est-ce qui t'empêche de dormir, la nuit… et est-ce que ça a un rapport avec l'argent ?",
+    1
+   ],
+   [
+    186.6,
+    199.7,
+    "Et si Dieu te demandait de Lui confier ce que tu tiens le plus fort… pourrais-tu ouvrir la main ?",
+    1
+   ],
+   [
+    199.8,
+    208.9,
+    "Tu ne peux pas servir deux maîtres. Mets ta confiance en Lui… c'est Lui, ta provision.",
+    0
+   ]
+  ],
+  "duree": 244.2
+ },
+ "34": {
+  "titre": "Un seul nom",
+  "ref": "Actes des apôtres 4:12",
+  "verset": "« Il n'y a sous le ciel aucun autre nom donné parmi les hommes par lequel nous devions être sauvés. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.4
+   ],
+   [
+    "Incarne la révélation",
+    138.4
+   ],
+   [
+    "Questions",
+    169.4
+   ],
+   [
+    "La Prière",
+    216.2
+   ]
+  ],
+  "verse": [
+   7.88,
+   29.88
+  ],
+  "amen": 241.84,
+  "ovl": [
+   [
+    169.4,
+    178.6,
+    "Prononce ce nom doucement, dans ton cœur. Ferme les yeux, si tu peux… Jésus.",
+    0
+   ],
+   [
+    178.7,
+    192.3,
+    "Quand as-tu prononcé ce nom pour la dernière fois… non pas par habitude, mais avec tout ton cœur ?",
+    1
+   ],
+   [
+    192.4,
+    206.0,
+    "Et dans quel endroit de ta vie as-tu besoin, aujourd'hui, que ce nom soit plus grand que tout le reste ?",
+    1
+   ],
+   [
+    206.1,
+    215.1,
+    "Il n'y a sous le ciel aucun autre nom. Bâtis ta vie sur Lui… Jésus.",
+    0
+   ]
+  ],
+  "duree": 251.1
+ },
+ "35": {
+  "titre": "Serviteur",
+  "ref": "Matthieu 20:27",
+  "verset": "« Celui qui veut être le premier parmi vous sera votre serviteur. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.2
+   ],
+   [
+    "Incarne la révélation",
+    159.8
+   ],
+   [
+    "Questions",
+    186.9
+   ],
+   [
+    "La Prière",
+    232.0
+   ]
+  ],
+  "verse": [
+   9.54,
+   31.54
+  ],
+  "amen": 256.11,
+  "ovl": [
+   [
+    186.9,
+    195.7,
+    "Avant d'aller servir… regarde-Le s'agenouiller devant toi. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    195.8,
+    208.8,
+    "Qu'est-ce qui te blesse le plus… ne pas être remercié, ou ne pas être vu ?",
+    1
+   ],
+   [
+    208.9,
+    221.2,
+    "Et qui, autour de toi, aurait simplement besoin que quelqu'un se baisse pour l'aider ?",
+    1
+   ],
+   [
+    221.3,
+    230.9,
+    "Le Roi de gloire a pris une bassine. Celui qui veut être le premier… qu'il soit serviteur.",
+    0
+   ]
+  ],
+  "duree": 266.0
+ },
+ "36": {
+  "titre": "L'unité, une loi spirituelle",
+  "ref": "Jean 17:21",
+  "verset": "« Afin que tous soient un… pour que le monde croie que tu m'as envoyé. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    20.5
+   ],
+   [
+    "Incarne la révélation",
+    134.3
+   ],
+   [
+    "Questions",
+    162.8
+   ],
+   [
+    "La Prière",
+    209.6
+   ]
+  ],
+  "verse": [
+   11.02,
+   33.02
+  ],
+  "amen": 233.6,
+  "ovl": [
+   [
+    162.8,
+    173.0,
+    "Avant de faire ce pas… écoute Jésus prier pour toi, la nuit où Il allait être livré. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    173.1,
+    185.3,
+    "Quel visage te vient en premier… quand tu entends le mot « réconciliation » ?",
+    1
+   ],
+   [
+    185.4,
+    198.7,
+    "Et qu'est-ce qui te retient encore… ta fierté, ta blessure, ou la peur d'être rejeté ?",
+    1
+   ],
+   [
+    198.8,
+    208.5,
+    "Jésus a prié pour que nous soyons un. Ce que tu choisis aujourd'hui… le monde pourra le voir.",
+    0
+   ]
+  ],
+  "duree": 243.3
+ },
+ "37": {
+  "titre": "Le silence de la vérité",
+  "ref": "Ésaïe 53:7",
+  "verset": "« Maltraité et opprimé, il n'a point ouvert la bouche. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    19.4
+   ],
+   [
+    "Incarne la révélation",
+    149.4
+   ],
+   [
+    "Questions",
+    177.2
+   ],
+   [
+    "La Prière",
+    224.3
+   ]
+  ],
+  "verse": [
+   10.58,
+   32.58
+  ],
+  "amen": 247.87,
+  "ovl": [
+   [
+    177.2,
+    188.1,
+    "Avant de choisir le silence… regarde-Le devant Pilate, calme au milieu des accusations. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    188.2,
+    200.2,
+    "Pourquoi as-tu tant besoin d'avoir le dernier mot… qu'as-tu peur de perdre ?",
+    1
+   ],
+   [
+    200.3,
+    213.2,
+    "Et si Dieu défendait Lui-même ce qui te concerne… que pourrais-tu enfin Lui laisser ?",
+    1
+   ],
+   [
+    213.3,
+    223.2,
+    "Il n'a point ouvert la bouche… et pourtant, Il a vaincu. Laisse ta paix répondre pour toi.",
+    0
+   ]
+  ],
+  "duree": 257.2
+ },
+ "38": {
+  "titre": "Sa pureté",
+  "ref": "Matthieu 8:3",
+  "verset": "« Jésus étendit la main, le toucha et dit : Je le veux, sois pur. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    16.9
+   ],
+   [
+    "Incarne la révélation",
+    139.5
+   ],
+   [
+    "Questions",
+    167.8
+   ],
+   [
+    "La Prière",
+    213.2
+   ]
+  ],
+  "verse": [
+   7.32,
+   29.32
+  ],
+  "amen": 237.49,
+  "ovl": [
+   [
+    167.8,
+    178.0,
+    "Avant de Lui tendre la main… regarde-Le s'approcher de cet homme que tout le monde évitait. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    178.1,
+    190.3,
+    "Quelle partie de toi caches-tu… parce que tu crois qu'elle L'éloignerait de toi ?",
+    1
+   ],
+   [
+    190.4,
+    202.8,
+    "Et si Jésus étendait la main vers cet endroit précis… Le laisserais-tu te toucher ?",
+    1
+   ],
+   [
+    202.9,
+    212.1,
+    "Je le veux, sois pur. Ce qu'Il touche ne Le salit pas… Il le rend pur.",
+    0
+   ]
+  ],
+  "duree": 246.7
+ },
+ "39": {
+  "titre": "La mer s'ouvre après le premier pas",
+  "ref": "Exode 14:15",
+  "verset": "« Dis aux Israélites de marcher. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    16.1
+   ],
+   [
+    "Incarne la révélation",
+    134.7
+   ],
+   [
+    "Questions",
+    160.2
+   ],
+   [
+    "La Prière",
+    206.7
+   ]
+  ],
+  "verse": [
+   9.18,
+   31.18
+  ],
+  "amen": 229.41,
+  "ovl": [
+   [
+    160.2,
+    169.8,
+    "Avant de faire ce pas… tiens-toi un instant au bord de la mer, avec le peuple. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    169.9,
+    181.7,
+    "Qu'attends-tu encore… pour avancer vers ce que Dieu t'a déjà montré ?",
+    1
+   ],
+   [
+    181.8,
+    194.8,
+    "Et si ce premier pas était exactement ce qui ouvrira ta mer… lequel serait-il ?",
+    1
+   ],
+   [
+    194.9,
+    205.6,
+    "Dieu a dit : marche. La mer ne s'ouvre pas avant le pas… elle s'ouvre devant toi quand tu avances.",
+    0
+   ]
+  ],
+  "duree": 238.9
+ },
+ "40": {
+  "titre": "Se cacher ou revenir",
+  "ref": "Psaume 51:19",
+  "verset": "« Le sacrifice qui plaît à Dieu, c'est un esprit brisé. Ô Dieu, tu ne dédaignes pas un cœur brisé et contrit. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    19.6
+   ],
+   [
+    "Incarne la révélation",
+    148.6
+   ],
+   [
+    "Questions",
+    179.1
+   ],
+   [
+    "La Prière",
+    224.2
+   ]
+  ],
+  "verse": [
+   8.54,
+   30.54
+  ],
+  "amen": 251.93,
+  "ovl": [
+   [
+    179.1,
+    189.6,
+    "Avant de revenir à Lui… entends Dieu appeler doucement dans le jardin : Où es-tu ? Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    189.7,
+    202.0,
+    "Qu'est-ce qui te pousse à te cacher… la honte, ou la peur de Son regard ?",
+    1
+   ],
+   [
+    202.1,
+    214.8,
+    "Et si tu Lui disais simplement la vérité, là, maintenant… que Lui dirais-tu ?",
+    1
+   ],
+   [
+    214.9,
+    223.1,
+    "Dieu ne dédaigne pas un cœur brisé. Ne te cache pas… reviens.",
+    0
+   ]
+  ],
+  "duree": 261.4
+ },
+ "41": {
+  "titre": "Dieu te transforme",
+  "ref": "Jonas 2:1",
+  "verset": "« Dieu a envoyé un grand poisson pour avaler Jonas. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    16.2
+   ],
+   [
+    "Incarne la révélation",
+    142.6
+   ],
+   [
+    "Questions",
+    171.8
+   ],
+   [
+    "La Prière",
+    218.8
+   ]
+  ],
+  "verse": [
+   8.22,
+   30.22
+  ],
+  "amen": 244.15,
+  "ovl": [
+   [
+    171.8,
+    183.5,
+    "Avant de regarder en toi… pense à Jonas, au fond de ce poisson, seul face à son propre cœur. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    183.6,
+    194.1,
+    "Qui as-tu cessé d'aimer… et depuis quand ?",
+    1
+   ],
+   [
+    194.2,
+    207.6,
+    "Et si cette personne était l'endroit précis où Dieu veut te guérir… que Lui demanderais-tu ?",
+    1
+   ],
+   [
+    207.7,
+    217.7,
+    "Dieu n'a pas envoyé Jonas seulement pour sauver Ninive. Il l'a envoyé… pour le sauver de lui-même.",
+    0
+   ]
+  ],
+  "duree": 254.0
+ },
+ "42": {
+  "titre": "L'autorité dans le secret",
+  "ref": "Matthieu 10:8",
+  "verset": "« Guérissez les malades, ressuscitez les morts, purifiez les lépreux, chassez les démons. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.9
+   ],
+   [
+    "Incarne la révélation",
+    144.9
+   ],
+   [
+    "Questions",
+    174.2
+   ],
+   [
+    "La Prière",
+    223.1
+   ]
+  ],
+  "verse": [
+   8.92,
+   30.92
+  ],
+  "amen": 247.44,
+  "ovl": [
+   [
+    174.2,
+    185.2,
+    "Avant de prier… imagine Jésus, seul sur la montagne, bien avant que le jour se lève. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    185.3,
+    197.7,
+    "Ta prière ressemble-t-elle plus à un discours… ou à une rencontre ?",
+    1
+   ],
+   [
+    197.8,
+    211.0,
+    "Et quel moment de ta journée pourrais-tu donner à Dieu… rien que pour Lui, dans le secret ?",
+    1
+   ],
+   [
+    211.1,
+    222.0,
+    "Guérissez, purifiez, libérez. Cette autorité-là… elle naît dans le secret, à genoux.",
+    0
+   ]
+  ],
+  "duree": 256.7
+ },
+ "43": {
+  "titre": "Et si c'était moi ?",
+  "ref": "1 Corinthiens 11:28",
+  "verset": "« Que chacun s'examine lui-même. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    15.9
+   ],
+   [
+    "Incarne la révélation",
+    138.6
+   ],
+   [
+    "Questions",
+    168.9
+   ],
+   [
+    "La Prière",
+    214.4
+   ]
+  ],
+  "verse": [
+   8.2,
+   30.2
+  ],
+  "amen": 235.58,
+  "ovl": [
+   [
+    168.9,
+    180.2,
+    "Avant de répondre… assieds-toi à la table avec les disciples, et entends-les demander : Est-ce moi, Seigneur ? Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    180.3,
+    192.2,
+    "Quelle déception envers Dieu as-tu laissée… sans jamais la Lui dire ?",
+    1
+   ],
+   [
+    192.3,
+    204.5,
+    "Et si tu Lui posais toi aussi la question… qu'entendrais-tu au fond de toi ?",
+    1
+   ],
+   [
+    204.6,
+    213.3,
+    "Que chacun s'examine lui-même. Pas pour te condamner… mais pour être guéri.",
+    0
+   ]
+  ],
+  "duree": 244.7
+ },
+ "44": {
+  "titre": "Combattre à genoux",
+  "ref": "Daniel 6:11",
+  "verset": "« Daniel… se mit à genoux trois fois par jour, priant et louant son Dieu, comme il le faisait auparavant. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.4
+   ],
+   [
+    "Incarne la révélation",
+    180.2
+   ],
+   [
+    "Questions",
+    215.3
+   ],
+   [
+    "La Prière",
+    263.7
+   ]
+  ],
+  "verse": [
+   7.6,
+   29.6
+  ],
+  "amen": 287.39,
+  "ovl": [
+   [
+    215.3,
+    227.0,
+    "Avant de déposer ce combat… regarde Daniel, à genoux devant sa fenêtre ouverte, alors que tout le menace. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    227.1,
+    239.7,
+    "Quelle bataille essaies-tu encore de gagner seul… debout, avec tes propres forces ?",
+    1
+   ],
+   [
+    239.8,
+    250.8,
+    "Et qu'est-ce qui changerait… si tu la menais d'abord à genoux ?",
+    1
+   ],
+   [
+    250.9,
+    262.6,
+    "Daniel s'est mis à genoux, comme il le faisait auparavant. Ce que tu appelles ta fosse… Dieu peut en faire ton témoignage.",
+    0
+   ]
+  ],
+  "duree": 296.2
+ },
+ "45": {
+  "titre": "Dormir en prison",
+  "ref": "Psaume 127:2",
+  "verset": "« Il donne le sommeil à ceux qu'il aime. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    16.0
+   ],
+   [
+    "Incarne la révélation",
+    143.6
+   ],
+   [
+    "Questions",
+    174.4
+   ],
+   [
+    "La Prière",
+    220.8
+   ]
+  ],
+  "verse": [
+   9.7,
+   31.7
+  ],
+  "amen": 247.41,
+  "ovl": [
+   [
+    174.4,
+    185.8,
+    "Avant de déposer ce fardeau… regarde Pierre, endormi entre deux soldats, la veille de son procès. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    185.9,
+    197.2,
+    "Qu'est-ce qui te réveille la nuit… ou t'empêche de t'endormir ?",
+    1
+   ],
+   [
+    197.3,
+    210.0,
+    "Et si Jésus veillait sur cela pendant que tu dors… que pourrais-tu Lui laisser ce soir ?",
+    1
+   ],
+   [
+    210.1,
+    219.7,
+    "Il donne le sommeil à ceux qu'Il aime. Tu peux te reposer… parce que Lui, Il ne dort jamais.",
+    0
+   ]
+  ],
+  "duree": 256.7
+ },
+ "46": {
+  "titre": "Moins de moi, plus de Lui",
+  "ref": "Jean 3:30",
+  "verset": "« Il faut qu'Il croisse, et que je diminue. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    17.5
+   ],
+   [
+    "Incarne la révélation",
+    146.5
+   ],
+   [
+    "Questions",
+    175.1
+   ],
+   [
+    "La Prière",
+    221.4
+   ]
+  ],
+  "verse": [
+   10.64,
+   32.64
+  ],
+  "amen": 247.18,
+  "ovl": [
+   [
+    175.1,
+    186.1,
+    "Avant de Lui remettre cette place… imagine Jean-Baptiste qui s'efface, le regard tourné vers Jésus. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    186.2,
+    199.2,
+    "Qu'est-ce qui, en toi, a encore besoin d'être vu… reconnu… applaudi ?",
+    1
+   ],
+   [
+    199.2,
+    211.5,
+    "Et que deviendrait cette zone de ta vie… si Lui seul y prenait toute la place ?",
+    1
+   ],
+   [
+    211.6,
+    220.3,
+    "Il faut qu'Il croisse, et que je diminue. Moins de toi… plus de Lui.",
+    0
+   ]
+  ],
+  "duree": 256.3
+ },
+ "47": {
+  "titre": "La descente & la montée",
+  "ref": "Genèse 50:20",
+  "verset": "« Vous aviez médité de me faire du mal, mais Dieu l'a changé en bien. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    19.6
+   ],
+   [
+    "Incarne la révélation",
+    136.8
+   ],
+   [
+    "Questions",
+    167.2
+   ],
+   [
+    "La Prière",
+    213.1
+   ]
+  ],
+  "verse": [
+   10.18,
+   32.18
+  ],
+  "amen": 237.42,
+  "ovl": [
+   [
+    167.2,
+    177.5,
+    "Avant de poser cette blessure… regarde Joseph, au fond du puits où ses frères l'ont jeté. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    177.6,
+    189.2,
+    "Quelle trahison remonte encore… quand tu repenses à ton histoire ?",
+    1
+   ],
+   [
+    189.3,
+    202.6,
+    "Et si Dieu était déjà en train de changer cela en bien… qu'est-ce que tu pourrais commencer à lâcher ?",
+    1
+   ],
+   [
+    202.7,
+    212.0,
+    "Ils avaient voulu le mal. Dieu l'a changé en bien. Ta descente prépare ta montée.",
+    0
+   ]
+  ],
+  "duree": 247.3
+ },
+ "48": {
+  "titre": "Vision & accomplissement",
+  "ref": "Genèse 50:20",
+  "verset": "« Ce que vous avez médité contre moi pour me faire du mal, Dieu l'a changé en bien. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.5
+   ],
+   [
+    "Incarne la révélation",
+    138.5
+   ],
+   [
+    "Questions",
+    166.5
+   ],
+   [
+    "La Prière",
+    212.7
+   ]
+  ],
+  "verse": [
+   8.84,
+   30.84
+  ],
+  "amen": 236.85,
+  "ovl": [
+   [
+    166.5,
+    178.2,
+    "Avant de regarder cette épreuve autrement… pense à Joseph, seul dans sa prison, avec ses rêves encore intacts. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    178.3,
+    190.1,
+    "Quelle vision Dieu t'a-t-Il donnée… que tu as presque cessé de croire ?",
+    1
+   ],
+   [
+    190.2,
+    202.3,
+    "Et si l'attaque que tu traverses était justement la preuve que cette vision est vraie ?",
+    1
+   ],
+   [
+    202.4,
+    211.6,
+    "Ce qu'on a médité contre toi, Dieu peut le changer en bien. Ne lâche pas ta vision.",
+    0
+   ]
+  ],
+  "duree": 246.2
+ },
+ "51": {
+  "titre": "Batach, l'abandon total",
+  "ref": "Proverbes 3:5-6",
+  "verset": "« Confie-toi en l'Éternel de tout ton cœur, et ne t'appuie pas sur ta propre intelligence. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    20.6
+   ],
+   [
+    "Incarne la révélation",
+    146.8
+   ],
+   [
+    "Questions",
+    177.4
+   ],
+   [
+    "La Prière",
+    225.6
+   ]
+  ],
+  "verse": [
+   10.64,
+   32.64
+  ],
+  "amen": 250.65,
+  "ovl": [
+   [
+    177.4,
+    189.3,
+    "Avant de te confier à Lui… imagine-toi te laisser tomber, sans retenue, dans des bras qui ne lâchent pas. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    189.4,
+    201.7,
+    "Sur quoi t'appuies-tu vraiment… quand tu as peur de manquer, ou de te tromper ?",
+    1
+   ],
+   [
+    201.8,
+    214.1,
+    "Et à quoi ressemblerait ta journée… si tu t'abandonnais à Lui de tout ton cœur ?",
+    1
+   ],
+   [
+    214.2,
+    224.5,
+    "Confie-toi en l'Éternel de tout ton cœur. Batach… t'abandonner entièrement, et te savoir porté.",
+    0
+   ]
+  ],
+  "duree": 260.3
+ },
+ "52": {
+  "titre": "Change ton atmosphère",
+  "ref": "Genèse 12:1",
+  "verset": "« Quitte ton pays, ta famille et la maison de ton père, et va dans le pays que je te montrerai. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.2
+   ],
+   [
+    "Incarne la révélation",
+    149.7
+   ],
+   [
+    "Questions",
+    178.2
+   ],
+   [
+    "La Prière",
+    225.8
+   ]
+  ],
+  "verse": [
+   8.14,
+   30.14
+  ],
+  "amen": 251.62,
+  "ovl": [
+   [
+    178.2,
+    190.1,
+    "Avant de répondre à cet appel… imagine Abraham, debout devant sa tente, prêt à partir sans savoir où. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    190.2,
+    203.0,
+    "Quelle atmosphère, autour de toi, étouffe peu à peu le feu que Dieu a mis en toi ?",
+    1
+   ],
+   [
+    203.1,
+    214.7,
+    "Et si Dieu t'appelait à sortir… qu'est-ce qui te retient vraiment ?",
+    1
+   ],
+   [
+    214.8,
+    224.8,
+    "Va dans le pays que je te montrerai. Dieu change parfois ton atmosphère… pour accomplir Sa promesse.",
+    0
+   ]
+  ],
+  "duree": 261.0
+ },
+ "53": {
+  "titre": "Dieu restitue avec intérêts",
+  "ref": "Job 42:12",
+  "verset": "« L'Éternel bénit les dernières années de Job plus que les premières. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    19.0
+   ],
+   [
+    "Incarne la révélation",
+    143.9
+   ],
+   [
+    "Questions",
+    174.0
+   ],
+   [
+    "La Prière",
+    220.8
+   ]
+  ],
+  "verse": [
+   10.52,
+   32.52
+  ],
+  "amen": 244.4,
+  "ovl": [
+   [
+    174.0,
+    185.2,
+    "Avant de remettre cette perte… regarde Job, assis dans la poussière, qui n'a pas lâché son Dieu. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    185.3,
+    196.9,
+    "Qu'est-ce qu'on t'a pris… et que tu n'as jamais vraiment pleuré devant Dieu ?",
+    1
+   ],
+   [
+    197.0,
+    209.1,
+    "Et si Dieu préparait déjà de te rendre plus… oserais-tu Le croire ?",
+    1
+   ],
+   [
+    209.2,
+    219.7,
+    "L'Éternel a béni les dernières années de Job plus que les premières. Ta fin peut être plus belle que ton commencement.",
+    0
+   ]
+  ],
+  "duree": 253.8
+ },
+ "54": {
+  "titre": "Doux et humble de cœur",
+  "ref": "Matthieu 11:29",
+  "verset": "« Je suis doux et humble de cœur. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    17.9
+   ],
+   [
+    "Incarne la révélation",
+    144.9
+   ],
+   [
+    "Questions",
+    173.9
+   ],
+   [
+    "La Prière",
+    221.1
+   ]
+  ],
+  "verse": [
+   10.84,
+   32.84
+  ],
+  "amen": 245.43,
+  "ovl": [
+   [
+    173.9,
+    184.8,
+    "Avant de choisir la douceur… regarde Jésus te regarder, sans dureté, sans reproche. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    184.9,
+    196.4,
+    "Envers qui es-tu devenu dur… sans même t'en rendre compte ?",
+    1
+   ],
+   [
+    196.5,
+    209.6,
+    "Et si tu laissais Sa douceur te toucher toi, d'abord… qu'est-ce qui s'adoucirait en toi ?",
+    1
+   ],
+   [
+    209.7,
+    220.0,
+    "Je suis doux et humble de cœur. C'est la seule fois où Il s'est décrit… et c'est ainsi qu'Il veut te former.",
+    0
+   ]
+  ],
+  "duree": 254.6
+ },
+ "56": {
+  "titre": "Toutes choses",
+  "ref": "Romains 8:28",
+  "verset": "« Toutes choses concourent au bien de ceux qui aiment Dieu. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    14.6
+   ],
+   [
+    "Incarne la révélation",
+    131.8
+   ],
+   [
+    "Questions",
+    158.9
+   ],
+   [
+    "La Prière",
+    206.1
+   ]
+  ],
+  "verse": [
+   6.96,
+   28.96
+  ],
+  "amen": 229.86,
+  "ovl": [
+   [
+    158.9,
+    170.6,
+    "Avant de remettre cette blessure… imagine Dieu tisser patiemment chaque fil de ton histoire, même les plus sombres. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    170.7,
+    183.7,
+    "Quelle douleur de ton passé n'as-tu jamais vue… comme quelque chose que Dieu pouvait utiliser ?",
+    1
+   ],
+   [
+    183.8,
+    196.3,
+    "Et si cette blessure devenait un jour une source de consolation pour quelqu'un d'autre ?",
+    1
+   ],
+   [
+    196.4,
+    205.0,
+    "Toutes choses concourent au bien de ceux qui aiment Dieu. Rien n'est gaspillé entre Ses mains.",
+    0
+   ]
+  ],
+  "duree": 239.4
+ },
+ "57": {
+  "titre": "Déplacé pour entrer dans sa destinée",
+  "ref": "Genèse 12:1",
+  "verset": "« L'Éternel dit à Abram : quitte ton pays, ta famille et la maison de ton père, et va dans le pays que je te montrerai. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    21.3
+   ],
+   [
+    "Incarne la révélation",
+    144.0
+   ],
+   [
+    "Questions",
+    175.0
+   ],
+   [
+    "La Prière",
+    221.8
+   ]
+  ],
+  "verse": [
+   9.58,
+   31.58
+  ],
+  "amen": 245.61,
+  "ovl": [
+   [
+    175.0,
+    187.0,
+    "Avant de lâcher ce qui se ferme… pense à Joseph, arraché à la maison de son père, et pourtant porté par Dieu. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    187.1,
+    199.8,
+    "Qu'est-ce que Dieu est en train de déplacer dans ta vie… et que tu essaies encore de retenir ?",
+    1
+   ],
+   [
+    199.9,
+    211.4,
+    "Et si ce départ était exactement le chemin vers ta destinée ?",
+    1
+   ],
+   [
+    211.5,
+    220.7,
+    "Va dans le pays que je te montrerai. Parfois, Dieu te déplace… pour te faire entrer.",
+    0
+   ]
+  ],
+  "duree": 255.1
+ },
+ "58": {
+  "titre": "Le désert",
+  "ref": "1 Corinthiens 10:31",
+  "verset": "« Que tout ce que vous faites se fasse pour la gloire de Dieu. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    17.4
+   ],
+   [
+    "Incarne la révélation",
+    133.6
+   ],
+   [
+    "Questions",
+    163.5
+   ],
+   [
+    "La Prière",
+    211.8
+   ]
+  ],
+  "verse": [
+   8.42,
+   30.42
+  ],
+  "amen": 235.1,
+  "ovl": [
+   [
+    163.5,
+    174.5,
+    "Avant de regarder où tu es… imagine Jésus, conduit par l'Esprit dans le silence du désert. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    174.6,
+    187.7,
+    "Le lieu où tu te trouves aujourd'hui te rapproche-t-il de Dieu… ou de ta propre gloire ?",
+    1
+   ],
+   [
+    187.8,
+    200.5,
+    "Et qui te conduit vraiment en ce moment… l'Esprit, ou ton envie d'être vu ?",
+    1
+   ],
+   [
+    200.6,
+    210.7,
+    "Que tout ce que vous faites se fasse pour la gloire de Dieu. Au désert comme au sommet… pour Lui seul.",
+    0
+   ]
+  ],
+  "duree": 244.1
+ },
+ "59": {
+  "titre": "Changement de mentalité",
+  "ref": "Romains 12:2",
+  "verset": "« Ne vous conformez pas au siècle présent, mais soyez transformés par le renouvellement de votre intelligence. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    18.8
+   ],
+   [
+    "Incarne la révélation",
+    133.1
+   ],
+   [
+    "Questions",
+    161.1
+   ],
+   [
+    "La Prière",
+    206.3
+   ]
+  ],
+  "verse": [
+   8.68,
+   30.68
+  ],
+  "amen": 232.11,
+  "ovl": [
+   [
+    161.1,
+    171.7,
+    "Avant de changer ton regard… tiens-toi un instant avec Josué et Caleb, face à la terre promise. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    171.8,
+    183.4,
+    "Quelle petite voix en toi dit encore : je ne suis qu'une sauterelle ?",
+    1
+   ],
+   [
+    183.5,
+    195.3,
+    "Et si tu te voyais comme Dieu te voit… qu'oserais-tu entreprendre ?",
+    1
+   ],
+   [
+    195.4,
+    205.2,
+    "Sois transformé par le renouvellement de ton intelligence. Ce que tu crois façonne ce que tu vis.",
+    0
+   ]
+  ],
+  "duree": 241.6
+ },
+ "61": {
+  "titre": "Jésus ne répondit rien",
+  "ref": "Matthieu 27:14",
+  "verset": "« Jésus ne répondit à rien, de sorte que le gouverneur fut très étonné. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    17.4
+   ],
+   [
+    "Incarne la révélation",
+    145.2
+   ],
+   [
+    "Questions",
+    177.0
+   ],
+   [
+    "La Prière",
+    224.2
+   ]
+  ],
+  "verse": [
+   2.82,
+   24.82
+  ],
+  "amen": 246.71,
+  "ovl": [
+   [
+    177.0,
+    188.6,
+    "Avant de choisir le silence… regarde Jésus devant Pilate, debout, paisible, sans un mot. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    188.7,
+    201.5,
+    "Quelle injustice te pousse encore à vouloir te justifier… encore et encore ?",
+    1
+   ],
+   [
+    201.6,
+    213.6,
+    "Et si ton silence, cette fois, laissait Dieu parler à ta place ?",
+    1
+   ],
+   [
+    213.7,
+    223.1,
+    "Jésus ne répondit à rien. Son silence n'était pas une faiblesse… c'était une confiance.",
+    0
+   ]
+  ],
+  "duree": 256.2
+ },
+ "62": {
+  "titre": "Sur ta parole",
+  "ref": "Luc 5:5",
+  "verset": "« Maître, nous avons travaillé toute la nuit sans rien prendre. Mais sur Ta parole, je jetterai le filet. »",
+  "parts": [
+   [
+    "La Parole",
+    0
+   ],
+   [
+    "La Méditation",
+    19.0
+   ],
+   [
+    "Incarne la révélation",
+    145.9
+   ],
+   [
+    "Questions",
+    176.4
+   ],
+   [
+    "La Prière",
+    222.5
+   ]
+  ],
+  "verse": [
+   8.04,
+   30.04
+  ],
+  "amen": 248.1,
+  "ovl": [
+   [
+    176.4,
+    187.2,
+    "Avant de jeter le filet… monte dans la barque avec Pierre, les mains vides après une nuit entière. Ferme les yeux, si tu peux.",
+    0
+   ],
+   [
+    187.3,
+    199.5,
+    "Dans quel domaine es-tu à deux doigts d'abandonner… après avoir tout essayé ?",
+    1
+   ],
+   [
+    199.6,
+    212.0,
+    "Et si Jésus te disait aujourd'hui : jette encore une fois… sur Ma parole ?",
+    1
+   ],
+   [
+    212.1,
+    221.4,
+    "Sur Ta parole, je jetterai le filet. Une seule parole de Lui… peut tout changer.",
+    0
+   ]
+  ],
+  "duree": 257.8
+ }
 }
