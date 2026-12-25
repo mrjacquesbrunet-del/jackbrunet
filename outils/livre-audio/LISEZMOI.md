@@ -11,3 +11,9 @@ Ils sont dans la page privée de validation (textes.json).
   applique le traitement studio, puis normalise à -16 LUFS.
 
 Réglages de voix : eleven_v4, langue fr, stabilité 0,65, similarité 0,85, 1 prise par segment.
+
+- `mixer.py` : produit fini (voix + musique + sound design). Recette du pilote : musique qui
+  démarre 0,6 s avant la méditation, lumière à la fin du verset / fin de méditation / fin de
+  « Incarne », note grave 4 s avant l'intro de la prière, 3 s de musique après l'Amen puis fondu
+  de 3,5 s. Niveau final linéaire (gain fixe vers -16 LUFS + limiteur, pas de loudnorm dynamique).
+- `compare.py` : mesure l'écart voix / musique seule. Référence pilote : **17,4 dB**.
