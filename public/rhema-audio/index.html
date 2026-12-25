@@ -253,6 +253,13 @@ body.web:not(.onmail) .phone .screen{top:0}
 html.natif body:not(.onplayer) #retourApp{display:flex}
 html.natif #fsBtn{visibility:hidden}
 html.natif #paySheet a[href^="/cgv"]{display:none}
+/* grands écrans (16/9, ordinateur) : logos à taille raisonnable, volets centrés */
+.endlock{width:min(44%,260px)}
+@media (min-width:700px){
+  .sheet{left:50%;right:auto;width:min(480px,100%);border-radius:26px 26px 0 0;transform:translate(-50%,105%)}
+  .sheet.open{transform:translate(-50%,0)}
+  .sheet.tall{max-height:88%}
+}
 </style>
 </head>
 <body>
@@ -266,7 +273,7 @@ html.natif #paySheet a[href^="/cgv"]{display:none}
 <section class="screen" id="entree">
 <canvas id="entreeOrb" aria-hidden="true"></canvas>
 <div class="e-top"><p class="e-in e1">JACK BRUNET</p>
-<div class="e-in e2" style="width:78%;margin:22px auto 12px"><svg class="lockup" viewBox="0 0 400 96" role="img" aria-label="RHEMA, 365 révélations bibliques"><text x="0" y="58" textLength="400" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="800" font-size="66" fill="currentColor">RHEMA</text><text x="1" y="89" textLength="398" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="500" font-size="25" fill="currentColor">365 REVELATIONS BIBLIQUES</text></svg></div>
+<div class="e-in e2" style="width:min(78%,440px,52vh);margin:22px auto 12px"><svg class="lockup" viewBox="0 0 400 96" role="img" aria-label="RHEMA, 365 révélations bibliques"><text x="0" y="58" textLength="400" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="800" font-size="66" fill="currentColor">RHEMA</text><text x="1" y="89" textLength="398" lengthAdjust="spacing" font-family="Montserrat, sans-serif" font-weight="500" font-size="25" fill="currentColor">365 REVELATIONS BIBLIQUES</text></svg></div>
 <div class="rule e-in e3" style="font-family:Montserrat,sans-serif;letter-spacing:.14em;color:var(--ink);font-size:10.5px">À méditer chaque jour</div></div>
 <div class="e-bottom e-in e4">
 <div id="eFirst"><button class="enter" id="enterBtn" aria-label="Commencer l'expérience"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
@@ -813,10 +820,11 @@ const roOrb=new ResizeObserver(sizeOrb);roOrb.observe(orb);roOrb.observe(eOrb);r
 const motes=Array.from({length:46},()=>({a:Math.random()*6.283,d:.35+Math.random()*1.4,s:.02+Math.random()*.06,z:.4+Math.random()*1.2,p:Math.random()*6.283}));
 function drawEntree(t,c){
   c=c||eOrb;const W=c.width,H=c.height;if(!W)return;
-  const g=c.getContext('2d'),cx=W/2,cy=H/2,R=Math.min(W,H)*.2;
+  // écran large et bas (16/9) : orbe un peu plus petit pour laisser la place au titre et au bouton
+  const sc=W>H*1.3?.16:.2;const g=c.getContext('2d'),cx=W/2,cy=H/2,R=Math.min(W,H)*sc;
   const fake=reduce?0:(Math.sin(t*1.3)*.5+.5)*.25+(Math.sin(t*3.1)*.5+.5)*.08;
   const bands=reduce?ZERO:[0,1,2,3,4,5].map(k=>(Math.sin(t*(.6+k*.23)+k)*.5+.5)*.55);
-  drawOrb(c,fake,t,.2,bands);
+  drawOrb(c,fake,t,sc,bands);
   // anneaux lents
   for(let k=0;k<3;k++){const rr=R*(1.55+k*.38+(reduce?0:Math.sin(t*.4+k)*.04));g.beginPath();g.ellipse(cx,cy,rr,rr*(.92+k*.03),t*.05*(k%2?1:-1)+k,0,6.283);g.strokeStyle=`rgba(255,250,240,${.10-k*.025})`;g.lineWidth=Math.max(1,W/420);g.stroke()}
   // poussière de lumière
