@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   fetchLeagueStandings,
   leagueDivisionMeta,
@@ -96,7 +96,10 @@ export function LeagueBoard() {
   const division = vue ?? (rows && rows.length > 0 ? rows[0].division : 4);
   const autreLigue = maDivision !== null && division !== maDivision;
   const meta = leagueDivisionMeta(division);
-  const countdown = useMemo(untilSunday, []);
+  // Calculé à l'ouverture (et non à la construction du site) : sinon le texte
+  // diffère entre la page pré-rendue et l'appareil, et React refait toute la page.
+  const [countdown, setCountdown] = useState("");
+  useEffect(() => setCountdown(untilSunday()), []);
   const shown = rows ? (all ? rows : rows.slice(0, 10)) : [];
   const hasRelegation = (rows?.length ?? 0) >= 6 && division < 4;
 
@@ -111,7 +114,7 @@ export function LeagueBoard() {
               LIGUE {meta.name.toUpperCase()}
             </p>
             <p className="text-[11px] font-semibold text-white/50">
-              {autreLigue ? "Classement de cette ligue" : `Ta ligue · brassage dans ${countdown}`}
+              {autreLigue ? "Classement de cette ligue" : countdown ? `Ta ligue · brassage dans ${countdown}` : "Ta ligue"}
             </p>
           </div>
         </div>
