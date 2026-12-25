@@ -454,7 +454,7 @@ html.natif #paySheet a[href^="/cgv"]{display:none}
 <button class="link" id="remLater">Plus tard</button>
 </div>
 <audio id="aud" src="jour1-essai.mp3" preload="auto" crossorigin="anonymous"></audio>
-<audio id="ext" src="extrait.mp3" preload="auto" crossorigin="anonymous"></audio>
+<audio id="ext" src="extrait.mp3?v=3" preload="auto" crossorigin="anonymous"></audio>
 
 <script>
 {
@@ -478,7 +478,7 @@ const aud=$('aud'),ext=$('ext');
 // Dans l'appli RHEMA : les MP3 ne sont pas dans la mise à jour de l'appli, on les lit sur le site.
 const NATIF=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||location.protocol==='capacitor:';
 const SITE_AUDIO='https://jackbrunet.com/rhema-audio/';
-if(NATIF){document.documentElement.classList.add('natif');aud.src=SITE_AUDIO+'jour1-essai.mp3';ext.src=SITE_AUDIO+'extrait.mp3'}
+if(NATIF){document.documentElement.classList.add('natif');aud.src=SITE_AUDIO+'jour1-essai.mp3';ext.src=SITE_AUDIO+'extrait.mp3?v=3'}
 let ctx=null,an=null,an2=null,buf=null,td=null,level=0,level2=0;
 const BANDS=[[3,8],[8,14],[14,22],[22,34],[34,52],[52,80]],bandS=[0,0,0,0,0,0],ZERO=[0,0,0,0,0,0];
 
