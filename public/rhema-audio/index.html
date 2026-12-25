@@ -611,7 +611,7 @@ const J1={n:1,titre:'La voix que tu choisis',ref:'Jean 11:43',verset:'« Lazare,
   ovl:[[233.4,240.8,"Prends un instant. Ferme les yeux, si tu peux…",0],[240.9,254.1,"Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",1],[254.2,269.1,"Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",1],[269.2,281.5,"Il se tient devant ta tombe… et Il t'appelle par ton nom.",0]]};
 let META={1:J1},JOUR=J1;
 // Préface (piste 1000) et mots du pasteur (piste 1000 + jour) : ils s'ouvrent quand tous les jours précédents sont écoutés.
-const PREF=1000,MOTS=[[1,'Bienvenue dans le voyage'],[7,'Ta première semaine'],[21,"21 jours : l'habitude prend racine"],[40,'40 jours, un chiffre biblique'],[66,"66 jours : c'est devenu une partie de toi"],[100,'100 matins avec Dieu'],[183,"Au milieu de l'année"],[300,'La parole de ton témoignage'],[365,"Tu l'as fait"]];
+const PREF=1000,MOTS=[[1,'Bienvenue dans le voyage'],[7,'Les petits commencements'],[21,"21 jours : l'habitude prend racine"],[40,'40 jours, un chiffre biblique'],[66,"66 jours : c'est devenu une partie de toi"],[100,'100 matins avec Dieu'],[183,"Au milieu de l'année"],[300,'La parole de ton témoignage'],[365,"Tu l'as fait"]];
 const spec=n=>n>=PREF;
 META[PREF]={n:PREF,titre:'Préface',ref:'Josy W. Brunet',verset:'',parts:[['Préface',0]],verse:null,amen:null,ovl:[],duree:214,k:'Avant le jour 1'};
 MOTS.forEach(([d,ti])=>{META[PREF+d]={n:PREF+d,jour:d,titre:ti,ref:'Pasteur Jack Brunet',verset:'',parts:[['Le mot du pasteur',0]],verse:null,amen:null,ovl:[],k:'Mot du pasteur · Jour '+d}});
