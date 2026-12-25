@@ -751,7 +751,8 @@ aud.onplay=()=>{mediaMeta();wake();$('pIco').innerHTML='<path d="M7 5h4v14H7zM13
 aud.onpause=()=>{clearTimeout(calmT);$('player').classList.remove('calm');$('pIco').innerHTML='<path d="M8 5v14l11-7z"/>';$('play').setAttribute('aria-label','Lecture')};
 function endTrial(){if(endShown||mode!=='jour')return;endShown=true;$('player').classList.add('ended');trialDone=true;updEntree();clearTimeout(calmT);$('player').classList.remove('calm');$('ov').classList.remove('show');$('pbottom').hidden=$('partLbl').hidden=true;$('endDay').classList.add('show');
   setTimeout(()=>{if(endShown&&!bought)$('paySheet').classList.add('open')},1200)}
-aud.onended=()=>{if(mode!=='jour')return;if(!bought)endTrial();else if(spec(JOUR.n))show('accueil');else{$('finMeta').textContent='Jour '+JOUR.n+' sur 365 · à demain';show('fin')}};
+aud.onended=()=>{if(mode!=='jour')return;if(!bought)endTrial();else if(spec(JOUR.n)){const s=JOUR.n===PREF?(pisteDispo(PREF+1)&&!fini(PREF+1)?PREF+1:!fini(1)?1:0):JOUR.n===PREF+1&&!fini(1)?1:0;
+  if(s){$('ptCaps').textContent='À suivre';$('ptTitle').textContent=s===1?'Jour 1 · '+titreJ(1):'Le mot du pasteur';setTimeout(()=>{if(!$('player').hidden&&aud.paused)lancer(s)},1800)}else show('accueil')}else{$('finMeta').textContent='Jour '+JOUR.n+' sur 365 · à demain';show('fin')}};
 $('eUnlock').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
 ['paySheet','codeSheet','journeySheet','epSheet','remindSheet','msgSheet','laterSheet','appSheet','fsSheet'].forEach(id=>document.querySelector('.phone').appendChild($(id)));
 $('eDaily').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
@@ -856,6 +857,8 @@ const enCours=n=>{const e=ECOUTE[n];return !!(e&&!e.f&&e.p>10)};
 const motOuvert=d=>{if(d<=1)return true;for(let n=1;n<=d;n++)if(!fini(n))return false;return true};
 const motManque=d=>{let k=0;for(let n=1;n<=d;n++)if(!fini(n))k++;return k};
 const pisteDispo=n=>!!(R.acces&&Array.isArray(R.acces.bonus)&&R.acces.bonus.includes(n)); // fichiers déjà déposés dans Supabase
+// Avant le jour 1 : la préface, puis le mot du pasteur (s'ils sont déposés et pas encore écoutés).
+function avantJour1(){if(pisteDispo(PREF)&&!fini(PREF))return PREF;if(pisteDispo(PREF+1)&&!fini(PREF+1))return PREF+1;return 0}
 function motAttente(){for(const [d] of MOTS){const n=PREF+d;if(d>1&&motOuvert(d)&&!fini(n)&&pisteDispo(n))return n}return 0}
 let ANN=lsJ('rhema.motsAnnonces',[]);
 function annoncerMots(){for(const [d,ti] of MOTS){if(d<=1||ANN.includes(d)||!motOuvert(d)||!pisteDispo(PREF+d))continue;ANN.push(d);LS.set('rhema.motsAnnonces',JSON.stringify(ANN));
@@ -871,11 +874,11 @@ function renderLib(){if(!bought)return;const D=R.dispo||1,nx=suivant();LB.nx=nx;
   $('hStreak').textContent=R.acces&&R.acces.type==='invite'?'Accès invité':'Accès à vie';
   $('hRemTxt').textContent=(D>=365?'Les 365 jours':D+' jour'+(D>1?'s':'')+' disponible'+(D>1?'s':''))+(se>1?' · série de '+se+' jours':'');
   $('jProg').textContent=vecus+' jour'+(vecus>1?'s':'')+' vécu'+(vecus>1?'s':'')+' sur 365'+(se>1?' · série de '+se+' jours':'');
-  $('hHint').textContent=(enCours(nx)?'Reprendre':'Écouter')+' · Jour '+nx;
-  const mw=motAttente(),nw=mw||nx;LB.now=nw;
-  const m=metaJour(nw),dh=document.querySelector('#accueil .dayhead');dh.querySelector('.num').textContent=pad2(mw?m.jour:nx);dh.querySelector('h2').textContent=titreJ(nw);dh.querySelector('p').textContent=mw?'Mot du pasteur':m.ref||'';
+  const av=avantJour1();LB.nx=av||nx;$('hHint').textContent=(enCours(LB.nx)?'Reprendre':'Écouter')+' · '+(av===PREF?'Préface':av?'Mot du pasteur':'Jour '+nx);
+  const mw=av?0:motAttente(),nw=av||mw||nx;LB.now=nw;
+  const m=metaJour(nw),dh=document.querySelector('#accueil .dayhead');dh.querySelector('.num').textContent=pad2(av?1:mw?m.jour:nx);dh.querySelector('h2').textContent=titreJ(nw);dh.querySelector('p').textContent=av===PREF?'Josy W. Brunet':av||mw?'Mot du pasteur':m.ref||'';
   $('lbVerse').textContent=m.verset||'';$('lbVerse').hidden=!m.verset;
-  const du=dureeJ(nw);$('lbNowMeta').textContent=enCours(nw)?restant(nw)||'En cours':mw?'Ouvert pour toi'+(du?' · '+minTxt(du):''):(du?minTxt(du):'Jour '+nx+' sur 365');
+  const du=dureeJ(nw);$('lbNowMeta').textContent=enCours(nw)?restant(nw)||'En cours':av?['Avant le jour 1',du?minTxt(du):''].filter(Boolean).join(' · '):mw?'Ouvert pour toi'+(du?' · '+minTxt(du):''):(du?minTxt(du):'Jour '+nx+' sur 365');
   $('lbNowBar').style.width=enCours(nw)&&du?Math.min(100,ECOUTE[nw].p/du*100)+'%':'0';
   if(LB.s==null)LB.s=Math.floor((nx-1)/30);
   $('lbSeasons').innerHTML=Array.from({length:13},(_,i)=>{const a=i*30+1,b=Math.min(365,a+29);return `<button data-s="${i}" aria-pressed="${i===LB.s}"${a>D?' class="vide"':''}>Jours ${a} à ${b}</button>`}).join('');
