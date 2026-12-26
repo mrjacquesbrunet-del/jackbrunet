@@ -37,7 +37,7 @@
   <p style="margin:0 auto 22px;max-width:440px;font-size:14px;line-height:1.55;color:rgba(244,242,238,.78)">5 minutes, sans inscription. Mets tes écouteurs et touche lecture : écoute avant de décider.</p>
   {%- assign rhema_v = product.selected_or_first_available_variant -%}
   <div class="rhema-haut">
-    <p class="rhema-haut__prix">{{ rhema_v.price | money }}<span>{{ product.title | remove: 'RHEMA Immersion — ' }} &middot; paiement unique</span></p>
+    <p class="rhema-haut__prix">{{ rhema_v.price | money }}{%- assign rhema_ts = 'now' | date: '%s' | plus: 0 -%}{%- if product.handle == 'rhema-immersion-livre-audio' and rhema_v.price < 1990 and rhema_ts < 1799362800 -%}<span>Prix de lancement jusqu'au 7 janvier &middot; puis 19,90&nbsp;&euro;</span>{%- else -%}<span>{{ product.title | remove: 'RHEMA Immersion — ' }} &middot; paiement unique</span>{%- endif -%}</p>
     <button type="submit" form="buy-form" class="rhema-haut__btn" {% unless rhema_v.available %}disabled{% endunless %}>
       {%- if rhema_v.available -%}Ajouter au panier{%- else -%}Indisponible{%- endif -%}
     </button>
@@ -322,7 +322,7 @@
   <p class="rhema-fin__sur">R H E M A &middot; Immersion</p>
   <h2>Commence dès aujourd'hui</h2>
   <div class="rhema-haut">
-    <p class="rhema-haut__prix">{{ v.price | money }}<span>{{ product.title | remove: 'RHEMA Immersion — ' }} &middot; paiement unique</span></p>
+    <p class="rhema-haut__prix">{{ v.price | money }}{%- assign rhema_ts = 'now' | date: '%s' | plus: 0 -%}{%- if product.handle == 'rhema-immersion-livre-audio' and v.price < 1990 and rhema_ts < 1799362800 -%}<span>Prix de lancement jusqu'au 7 janvier &middot; puis 19,90&nbsp;&euro;</span>{%- else -%}<span>{{ product.title | remove: 'RHEMA Immersion — ' }} &middot; paiement unique</span>{%- endif -%}</p>
     <button type="submit" form="buy-form" class="rhema-haut__btn" {% unless v.available %}disabled{% endunless %}>
       {%- if v.available -%}Ajouter au panier{%- else -%}Indisponible{%- endif -%}
     </button>
