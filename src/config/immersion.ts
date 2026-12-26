@@ -29,10 +29,35 @@ export const TEMOIGNAGES_IMMERSION: TemoignageImmersion[] = [];
  * Règle d'affichage (droit français des réductions de prix) : le prix normal
  * n'a jamais été pratiqué, donc on ne le montre JAMAIS barré et on n'affiche
  * aucun pourcentage de remise. On l'annonce comme le prix à venir :
- * « Prix de lancement : 14,90 € · puis 19,90 € ». Pas de compte à rebours
- * tant qu'aucune date de fin n'est fixée.
+ * « Prix de lancement jusqu'au 7 janvier : 14,90 € · puis 19,90 € ».
+ * La date de fin est réelle (FIN_LANCEMENT ci-dessous) : le compte à rebours
+ * affiché sur la vitrine est donc honnête, et il disparaît de lui-même à
+ * l'échéance. Le 8 janvier, passer LANCEMENT à `false` (et le prix Shopify à
+ * 19,90 €) pour que les prix affichés basculent aussi.
  */
 export const LANCEMENT = true;
+
+/**
+ * Fin de l'offre de lancement : le 7 janvier 2027 à 23 h 59 min 59 s, heure de
+ * Paris (UTC+1 en hiver), soit le timestamp unix 1799362799.
+ * Le compte à rebours de la vitrine et la mention « jusqu'au 7 janvier »
+ * s'appuient dessus ; le simulateur Shopify utilise la même échéance.
+ */
+export const FIN_LANCEMENT = new Date("2027-01-07T23:59:59+01:00");
+
+/** « 7 janvier » : la date de fin, en toutes lettres, heure de Paris. */
+export const FIN_LANCEMENT_TEXTE = new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric",
+  month: "long",
+  timeZone: "Europe/Paris",
+}).format(FIN_LANCEMENT);
+
+/**
+ * Ouverture anticipée : on peut commencer dès l'achat. Jusqu'à cette date,
+ * la vitrine propose aussi de commencer le 1er janvier, pour ouvrir l'année
+ * avec Dieu (1er janvier 2027, 23 h 59, heure de Paris).
+ */
+export const FIN_INVITATION_1ER_JANVIER = new Date("2027-01-01T23:59:59+01:00");
 
 /** Prix en euros. `null` : aucun prix affiché pour cette offre. */
 export type PrixOffre = { lancement: number | null; normal: number | null };

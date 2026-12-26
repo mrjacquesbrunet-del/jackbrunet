@@ -626,19 +626,22 @@ window.__APPLI=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Ca
 // et le paiement s'ouvre dans la fenêtre principale (la page de paiement refuse de s'afficher dans un cadre).
 window.__CADRE=!window.__APPLI&&((()=>{try{return window.self!==window.top}catch(x){return true}})()||new URLSearchParams(location.search).has('embed'));
 if(window.__CADRE)document.documentElement.classList.add('cadre');
-// Ventes par la boutique Shopify (?boutique=1 : simulateur de la boutique ou de la vitrine /immersion,
-// ou cadre ouvert depuis boutique.jackbrunet.com) : l'achat se fait dans le panier Shopify, pas ici.
+// Ventes par la boutique Shopify : sur le web, l'achat se fait TOUJOURS dans le panier Shopify
+// (simulateur de la boutique, vitrine /immersion, ou /rhema-audio ouvert directement) ; le code
+// d'accès est envoyé par e-mail par le webhook Shopify. Ce mode ne change que l'achat (prix, bouton,
+// lien) : essai, codes, bibliothèque et lecture sont identiques.
+// Appli native : inchangée (« Bientôt dans l'appli »). ?stripe=1 : ancien paiement Stripe (tests).
 window.__ESSAI_DIRECT=location.hash==='#essai';
-window.__BOUTIQUE=!window.__APPLI&&(new URLSearchParams(location.search).has('boutique')||window.__CADRE&&(()=>{try{const o=location.ancestorOrigins;return !!(o&&[...o].some(u=>/boutique\.jackbrunet\.com|myshopify\.com/.test(u)))||/boutique\.jackbrunet\.com|myshopify\.com/.test(document.referrer)}catch(x){return false}})());
-// Fiches produits Shopify (adresses PROVISOIRES, à confirmer quand les produits seront créés dans la boutique ;
-// mêmes adresses que IMMERSION_SHOPIFY dans src/config/stripe.ts) : offre « audio » → Livre audio,
+window.__BOUTIQUE=!window.__APPLI&&!new URLSearchParams(location.search).has('stripe');
+// Fiches produits Shopify (mêmes adresses que IMMERSION_SHOPIFY dans src/config/stripe.ts) : offre « audio » → Livre audio,
 // offre « pack » → Pack numérique (livre audio + e-book).
 const SHOPIFY_AUDIO='https://boutique.jackbrunet.com/products/rhema-immersion-livre-audio';
 const SHOPIFY_PACK='https://boutique.jackbrunet.com/products/rhema-immersion-pack-numerique';
 // Identifiants de variante Shopify passés par la boutique (?va=… livre audio, ?vp=… pack numérique) :
 // l'achat mène alors directement au paiement (lien panier), sinon à la fiche produit.
 // Prix affichés en mode boutique (les mêmes que src/config/immersion.ts et que les fiches Shopify).
-// Offre de lancement : 14,90 € « prix de lancement », puis 19,90 €. Fin de l'offre : LANCEMENT_BOUTIQUE=false.
+// Offre de lancement : 14,90 € « prix de lancement » jusqu'au 7 janvier 2027 inclus (FIN_LANCEMENT de
+// src/config/immersion.ts), puis 19,90 €. Le 8 janvier : LANCEMENT_BOUTIQUE=false.
 // (Le mode Stripe normal de /rhema-audio lit toujours ses prix dans « etat », réglages admin.)
 const LANCEMENT_BOUTIQUE=true;
 const AUDIO_LANCEMENT=14.9,AUDIO_NORMAL=19.9;
@@ -728,7 +731,7 @@ $('pClose').onclick=()=>show(bought?'accueil':'entree');
 const openJ=()=>{$('jToast').textContent='';$('journeySheet').classList.add('open')};
 $('hJourney').onclick=openJ;$('hJourney2').onclick=openJ;
 $('jClose').onclick=()=>$('journeySheet').classList.remove('open');
-$('year').onclick=e=>{const d=e.target.closest('i');if(!d||!bought)return;const n=+d.dataset.d;if(n>((window.__R&&window.__R.dispo)||1)){toast('Le Jour '+n+' arrive bientôt.');return}$('journeySheet').classList.remove('open');window.__R.jouer(n)};
+$('year').onclick=e=>{const d=e.target.closest('i');if(!d||!bought)return;const n=+d.dataset.d;if(n>((window.__R&&window.__R.dispo)||1)){toast('Le Jour '+n+' arrive bientôt : les jours s\'ajoutent chaque semaine.');return}$('journeySheet').classList.remove('open');window.__R.jouer(n)};
 const toast=t=>{$('jToast').textContent=t};
 $('jCarnet').onclick=()=>toast('Ton carnet : tes réponses du jour 1 apparaîtront ici.');
 $('jLivre').onclick=()=>window.__R.livre();
@@ -797,7 +800,7 @@ document.querySelectorAll('.popt').forEach(o=>o.onclick=()=>{document.querySelec
 $('payBtn').onclick=()=>window.__R.payer();
 if(window.__BOUTIQUE){$('payMail').parentElement.hidden=true;const pk=document.querySelector('.popt[data-offre=pack]');pk.querySelector('b').textContent='Pack numérique';pk.querySelector('b').style.paddingRight='30px';pk.querySelector('small').textContent='Audio + e-book';
   const au=document.querySelector('.popt[data-offre=audio]'),pa=LANCEMENT_BOUTIQUE?AUDIO_LANCEMENT:AUDIO_NORMAL;
-  au.dataset.p=eurB(pa)+(LANCEMENT_BOUTIQUE?' · prix de lancement':'');au.querySelector('span').textContent=eurB(pa);if(LANCEMENT_BOUTIQUE)au.querySelector('small').textContent='Prix de lancement · puis '+eurB(AUDIO_NORMAL);
+  au.dataset.p=eurB(pa);au.querySelector('span').textContent=eurB(pa);if(LANCEMENT_BOUTIQUE)au.querySelector('small').textContent='Lancement jusqu\'au 7 janvier · puis '+eurB(AUDIO_NORMAL);
   $('payJour').textContent=parJourB(pa);pk.dataset.p=eurB(PACK_BOUTIQUE);pk.querySelector('span').textContent=eurB(PACK_BOUTIQUE);
   $('payLbl').textContent=payLabel();const u=$('eUnlock');if(u)u.lastChild.textContent='Débloquer les 365 jours · dès '+eurB(Math.min(pa,PACK_BOUTIQUE))}
 $('payLater').onclick=()=>{$('paySheet').classList.remove('open')};
@@ -849,7 +852,7 @@ R.jouer=async n=>{audioInit();ctx?.resume?.();if(!R.acces)return;
   let src=null;const loc=DL.includes(n)?await dlGet(n):null;
   if(loc){if(R.blob)URL.revokeObjectURL(R.blob);R.blob=src=URL.createObjectURL(loc)}
   else{let d={};try{d=await api('audio',{code:R.acces.code,appareil:APP,jour:n})}catch(x){aud.muted=false;$('partLbl').textContent='Pas de connexion · télécharge tes épisodes pour les écouter hors ligne';return}
-    if(!d.url){aud.muted=false;$('partLbl').textContent=d.erreur==='fichier-absent'||d.erreur==='jour-indisponible'?(spec(n)?'Ce mot arrive bientôt':'Ce jour arrive bientôt'):'Écoute indisponible, réessaie';if(ERR[d.erreur])sortir(ERR[d.erreur]);return}src=d.url}
+    if(!d.url){aud.muted=false;$('partLbl').textContent=d.erreur==='fichier-absent'||d.erreur==='jour-indisponible'?(spec(n)?'Ce mot arrive bientôt':'Ce jour arrive bientôt : les jours s\'ajoutent chaque semaine'):'Écoute indisponible, réessaie';if(ERR[d.erreur])sortir(ERR[d.erreur]);return}src=d.url}
   const e0=ECOUTE&&ECOUTE[n],p0=e0&&!e0.f&&e0.p>10?Math.max(0,e0.p-3):0;
   appliquerJour(metaJour(n),0);aud.src=src+(p0?'#t='+p0.toFixed(1):'');if(!p0)aud.currentTime=0;R.pret=true;R.joue=n;
   if(p0)aud.addEventListener('loadedmetadata',()=>{try{if(aud.currentTime<p0-5)aud.currentTime=p0}catch(x){}},{once:true});

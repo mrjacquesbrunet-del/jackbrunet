@@ -7,6 +7,9 @@ import { AppGratuite } from "@/components/boutique/AppGratuite";
 import { asset } from "@/lib/asset";
 import { IMMERSION_SHOPIFY, lienImmersion } from "@/config/stripe";
 import {
+  FIN_INVITATION_1ER_JANVIER,
+  FIN_LANCEMENT,
+  FIN_LANCEMENT_TEXTE,
   PRIX_IMMERSION,
   TEMOIGNAGES_IMMERSION,
   enLancement,
@@ -65,7 +68,17 @@ const PAR_JOUR = P_AUDIO != null ? parJour(P_AUDIO) : null;
  */
 const LANCEMENT_AUDIO = enLancement(PRIX_IMMERSION.livreAudio);
 const PRIX_APRES = LANCEMENT_AUDIO ? euros(PRIX_IMMERSION.livreAudio.normal as number) : null;
-const MENTION_LANCEMENT = PRIX_APRES ? `Prix de lancement : ${PRIX_AUDIO} · puis ${PRIX_APRES}` : null;
+const MENTION_LANCEMENT = PRIX_APRES
+  ? `Prix de lancement jusqu'au ${FIN_LANCEMENT_TEXTE} : ${PRIX_AUDIO} · puis ${PRIX_APRES}`
+  : null;
+/** « Prix de lancement jusqu'au 7 janvier » (null hors lancement). */
+const LANCEMENT_JUSQUAU = LANCEMENT_AUDIO ? `Prix de lancement jusqu'au ${FIN_LANCEMENT_TEXTE}` : null;
+/**
+ * Ouverture anticipée : on commence dès l'achat, les jours suivants
+ * s'ajoutent chaque semaine (365 jours au plus tard fin janvier 2027, cf. CGV).
+ */
+const ACCES_IMMEDIAT =
+  "Accès immédiat : tu commences dès aujourd'hui. Plus de 100 jours sont déjà en ligne, les suivants arrivent chaque semaine.";
 const CONTACT = "contact@jackbrunet.com";
 
 /** Boutons de la page, à la manière du lecteur : pilule blanche, ou contour blanc. */
@@ -121,6 +134,68 @@ function Lueur({ className }: { className: string }) {
       style={{ background: LUEUR }}
     />
   );
+}
+
+/* ------------------------------------------------------------------ */
+/* Fin du prix de lancement : compte à rebours honnête (date réelle)   */
+/* ------------------------------------------------------------------ */
+/**
+ * Heure actuelle, côté navigateur seulement : null au premier rendu (page
+ * statique, pas d'écart d'hydratation), puis rafraîchie toutes les 30 s.
+ */
+function useMaintenant(): number | null {
+  const [t, setT] = useState<number | null>(null);
+  useEffect(() => {
+    setT(Date.now());
+    const id = window.setInterval(() => setT(Date.now()), 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+  return t;
+}
+
+/** Temps restant avant la fin du prix de lancement (ms), ou null s'il n'y a rien à afficher. */
+function useResteLancement(): number | null {
+  const t = useMaintenant();
+  if (!LANCEMENT_AUDIO || t == null) return null;
+  const reste = FIN_LANCEMENT.getTime() - t;
+  return reste > 0 ? reste : null;
+}
+
+const deux = (n: number) => String(n).padStart(2, "0");
+
+/** 11 j 05 h 32 min ; sous un jour : 05 h 32 min ; sous une heure : 32 min. */
+function dureeTexte(ms: number, minutes = true): string {
+  const totalMin = Math.max(1, Math.ceil(ms / 60_000));
+  const j = Math.floor(totalMin / 1440);
+  const h = Math.floor((totalMin % 1440) / 60);
+  const m = totalMin % 60;
+  if (j > 0) return minutes ? `${j} j ${deux(h)} h ${deux(m)} min` : `${j} j ${deux(h)} h`;
+  if (h > 0) return `${deux(h)} h ${deux(m)} min`;
+  return `${m} min`;
+}
+
+/**
+ * « Fin du prix de lancement dans 11 j 05 h 32 min ». Rien tant que la page
+ * n'est pas montée, après l'échéance, ou hors lancement. Aucune animation.
+ */
+function CompteARebours({ className = "" }: { className?: string }) {
+  const reste = useResteLancement();
+  if (reste == null) return null;
+  return (
+    <p role="timer" className={`flex items-center justify-center gap-1.5 text-xs font-semibold text-cream/80 ${className}`}>
+      <Icon name="clock" className="h-3.5 w-3.5 shrink-0 text-white" />
+      <span>
+        Fin du prix de lancement dans <span className="tabular-nums text-white">{dureeTexte(reste)}</span>
+      </span>
+    </p>
+  );
+}
+
+/** « …ou le 1er janvier, pour ouvrir l'année avec Dieu. » : visible jusqu'au 1er janvier inclus. */
+function Invitation1erJanvier({ className = "" }: { className?: string }) {
+  const t = useMaintenant();
+  if (t == null || t > FIN_INVITATION_1ER_JANVIER.getTime()) return null;
+  return <p className={className}>Ou commence le 1er janvier, pour ouvrir l&apos;année avec Dieu.</p>;
 }
 
 /** Icônes en trait (charte du site : pas d'emojis). */
@@ -521,10 +596,11 @@ function Relance() {
         <>
           {commander}
           <p className="mt-2.5 text-xs text-cream/70">
-            {[LANCEMENT_AUDIO ? "Prix de lancement" : null, PAR_JOUR, "satisfait ou remboursé 14 jours"]
+            {[LANCEMENT_JUSQUAU, PAR_JOUR, "satisfait ou remboursé 14 jours"]
               .filter(Boolean)
               .join(" · ")}
           </p>
+          <CompteARebours className="mt-2" />
         </>
       ) : (
         <>
@@ -620,8 +696,11 @@ function Hero() {
             <a href="#offres" className="font-semibold text-white underline underline-offset-4">
               {COMMANDER}
             </a>
-            {LANCEMENT_AUDIO ? <span className="whitespace-nowrap"> · prix de lancement</span> : null}
+            {LANCEMENT_AUDIO ? (
+              <span className="whitespace-nowrap"> · prix de lancement jusqu&apos;au {FIN_LANCEMENT_TEXTE}</span>
+            ) : null}
           </p>
+          <CompteARebours className="mt-2 md:justify-start" />
           <Confiance className="mt-6 md:justify-start" />
         </div>
 
@@ -1046,7 +1125,15 @@ function Offres() {
           {MENTION_LANCEMENT ? (
             <p className="mx-auto mt-1 max-w-md text-sm text-cream/75">{MENTION_LANCEMENT}</p>
           ) : null}
-          <p className="mx-auto mt-1.5 max-w-md text-sm text-cream/70">
+          <CompteARebours className="mt-2" />
+          <div className="mx-auto mt-4 max-w-md rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-cream/80">
+            <p className="flex items-start justify-center gap-2 text-left sm:items-center">
+              <Icon name="play" className="mt-0.5 h-4 w-4 shrink-0 text-white sm:mt-0" />
+              <span>{ACCES_IMMEDIAT}</span>
+            </p>
+            <Invitation1erJanvier className="mt-1 text-xs text-cream/70" />
+          </div>
+          <p className="mx-auto mt-3 max-w-md text-sm text-cream/70">
             Choisis ton offre : tu finalises ta commande en toute sécurité sur la
             boutique RHEMA.
           </p>
@@ -1082,7 +1169,7 @@ function Offres() {
                   </p>
                   {PRIX_APRES ? (
                     <p className="mt-0.5 text-[11px] font-semibold text-white/85">
-                      Prix de lancement · puis {PRIX_APRES}
+                      Prix de lancement jusqu&apos;au {FIN_LANCEMENT_TEXTE} · puis {PRIX_APRES}
                     </p>
                   ) : null}
                 </div>
@@ -1244,6 +1331,10 @@ const FAQ: { q: string; r: React.ReactNode }[] = [
     r: "Rien n'est perdu. Le lecteur te propose toujours le prochain jour que tu n'as pas encore écouté, et chaque jour reste dans ta bibliothèque, à réécouter quand tu veux. Tu avances à ton rythme.",
   },
   {
+    q: "Les 365 jours sont-ils déjà tous disponibles ?",
+    r: "Tu peux commencer dès aujourd'hui : plus de 100 jours sont déjà en ligne, et les suivants s'ajoutent chaque semaine, toujours bien en avance sur ton parcours. Les 365 jours seront tous disponibles d'ici fin janvier 2027.",
+  },
+  {
     q: "Combien de temps chaque matin ?",
     r: "Environ 4 à 5 minutes, jamais plus de 6. Si tu dois t'arrêter en route, le lecteur garde ta place : tu reprends exactement là où tu en étais.",
   },
@@ -1287,7 +1378,7 @@ const FAQ: { q: string; r: React.ReactNode }[] = [
   },
   {
     q: "Comment je reçois mon accès ?",
-    r: "Dès ta commande validée sur la boutique, tu reçois un e-mail avec ton code d'accès personnel et un bouton : touche-le, et tes 365 jours s'ouvrent.",
+    r: "Dès ta commande validée sur la boutique, tu reçois un e-mail avec ton code d'accès personnel et un bouton : touche-le, et ton accès s'ouvre. Tu peux commencer tout de suite.",
   },
   {
     q: "Faut-il installer une application ?",
@@ -1424,6 +1515,7 @@ function Final() {
 function BarreMobile() {
   const natif = useNatif();
   const { essaye } = useContext(EssaiCtx);
+  const reste = useResteLancement();
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     let rafId = 0;
@@ -1467,7 +1559,11 @@ function BarreMobile() {
           <p className="truncate text-sm font-bold leading-tight text-white">RHEMA Immersion</p>
           {essaye ? (
             <p className="mt-0.5 truncate text-xs text-cream/75">
-              {LANCEMENT_AUDIO ? "Prix de lancement · accès à vie" : "Accès à vie · sans abonnement"}
+              {reste != null
+                ? `Prix de lancement · fin dans ${dureeTexte(reste, false)}`
+                : LANCEMENT_AUDIO
+                  ? "Prix de lancement · accès à vie"
+                  : "Accès à vie · sans abonnement"}
             </p>
           ) : (
             <a href="#offres" tabIndex={lien} className="mt-0.5 block truncate text-xs text-cream/75 underline underline-offset-2">
