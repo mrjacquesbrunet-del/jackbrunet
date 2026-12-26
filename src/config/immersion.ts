@@ -72,10 +72,9 @@ export type PrixOffre = { lancement: number | null; normal: number | null };
 export const PRIX_IMMERSION: Record<"livreAudio" | "packNumerique" | "maxiPack", PrixOffre> = {
   // Livre audio : 14,90 € pendant l'offre de lancement, puis 19,90 €.
   livreAudio: { lancement: 14.9, normal: 19.9 },
-  // Packs : pas d'offre de lancement annoncée, même prix pendant et après.
-  // (Pour leur en donner une un jour : baisser `lancement` sous `normal`.)
-  // Pack numérique : livre audio + e-book.
-  packNumerique: { lancement: 22.9, normal: 22.9 },
+  // Pack numérique (livre audio + e-book) : 17,90 € pendant l'offre de lancement, puis 22,90 €.
+  packNumerique: { lancement: 17.9, normal: 22.9 },
+  // Maxi pack : pas d'offre de lancement, même prix pendant et après.
   // Maxi pack : livre papier + carnet de méditation + e-book + livre audio.
   maxiPack: { lancement: 54.9, normal: 54.9 },
 };

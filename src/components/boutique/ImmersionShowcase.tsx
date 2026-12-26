@@ -41,7 +41,7 @@ const PLEIN_ECRAN = `${LECTEUR}?boutique=1`;
 const ESSAI_PLEIN_ECRAN = `${LECTEUR}?boutique=1#essai`;
 /** Ce que le lecteur mémorise quand l'essai a vraiment démarré (« commence ») ou s'est terminé (« fini »). */
 const CLE_ESSAI = "rhema.essai";
-const SOUS_TITRE_ESSAI = "Le jour 1 offert, en entier · 5 min · sans inscription";
+const SOUS_TITRE_ESSAI = "Le jour 1 offert · 5 min · sans inscription";
 
 /**
  * Prix affichés : tout vient de src/config/immersion.ts (offre de lancement,
@@ -1194,6 +1194,9 @@ function Offres() {
                   <p className="text-sm font-bold text-white">Le pack numérique</p>
                   <p className="text-[11px] text-cream/70">
                     Le livre audio + l&apos;e-book RHEMA (PDF)
+                    {enLancement(PRIX_IMMERSION.packNumerique)
+                      ? ` · puis ${euros(PRIX_IMMERSION.packNumerique.normal as number)}`
+                      : null}
                   </p>
                 </div>
               </div>
