@@ -894,7 +894,7 @@ function Contenu() {
 /* ------------------------------------------------------------------ */
 const FAITS = [
   "Pasteur dans une église à Pau, consacré en 2021",
-  "Plus de 100 millions de vues sur ses vidéos depuis 2020",
+  "Plus de mille vidéos, qui ont touché plus de 100 millions de personnes",
   "RHEMA, le livre : 740 pages, sortie le 17 octobre 2026",
 ];
 

@@ -117,8 +117,11 @@ async function envoyerMail(email: string, codes: { code: string; offre: string }
     `<h1 style="font-size:24px;margin:0 0 14px">Ton accès RHEMA Audio est prêt</h1>` +
     `<p style="font-size:15px;line-height:1.6">Merci pour ton achat ! Tes 365 Rhéma t'attendent. Touche le bouton : ton premier Rhéma s'ouvre directement, sans compte et sans appli à installer.</p>` +
     `<p style="margin:26px 0"><a href="${esc(lien)}" style="background:#000;color:#f4f2ee;text-decoration:none;font-weight:bold;padding:15px 26px;border-radius:30px;display:inline-block">Écouter mon premier Rhéma</a></p>` +
-    `<div style="border:1px solid #ddd;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6">Ton code personnel :<br>${liste}<br>` +
-    `<span style="color:#666">Il fonctionne sur 3 de tes appareils (téléphone, tablette, ordinateur). Garde-le précieusement, il est à toi seul.</span></div>` +
+    (codes.length > 1
+      ? `<div style="border:1px solid #ddd;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6">Tes ${codes.length} codes (un par exemplaire commandé) :<br>${liste}<br>` +
+        `<span style="color:#666">Le bouton ci-dessus ouvre le premier. Pour offrir RHEMA, transmets simplement un autre code : la personne l'entre sur jackbrunet.com/rhema-audio (« J'ai déjà un code »). Chaque code fonctionne sur 3 appareils.</span></div>`
+      : `<div style="border:1px solid #ddd;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6">Ton code personnel :<br>${liste}<br>` +
+        `<span style="color:#666">Il fonctionne sur 3 de tes appareils (téléphone, tablette, ordinateur). Garde-le précieusement, il est à toi seul.</span></div>`) +
     (pack ? `<p style="font-size:14px;line-height:1.6;margin-top:16px">Ton livre RHEMA en PDF est dans « Mon parcours », sur la page d'écoute.</p>` : "") +
     `<p style="font-size:13px;color:#777;margin-top:20px">Garde ce mail : le lien te ramène à tes Rhéma à tout moment. Une question, un témoignage ? Réponds simplement à ce mail.</p>` +
     `<p style="font-size:15px">Que Dieu te bénisse,<br>Pasteur Jack Brunet</p></div>`;
