@@ -65,6 +65,19 @@
     .rhema-essai .rhema-essai__bouton { display: inline-flex !important; }
     .rhema-essai .rhema-essai__sous { display: block !important; }
   }
+
+  /* Fiche Immersion en noir et blanc : fond noir partout, textes blancs, boutons blancs à texte noir. */
+  body, main, .product-hero, .p-section { background: #000 !important; }
+  .rhema-essai { border-radius: 0 !important; }
+  .product-hero, .p-info, .p-info h1, .p-section, .p-desc, .p-desc h3, .p-desc p, .p-desc li, .p-desc strong { color: #f4f2ee !important; }
+  .p-info .eyebrow, .p-reassure, .p-reassure span { color: rgba(244, 242, 238, .72) !important; }
+  .p-info .p-price { color: #fff !important; }
+  .p-desc a { color: inherit !important; }
+  .p-form .btn, .sticky-buy .btn { background: #fff !important; color: #000 !important; border-color: #fff !important; box-shadow: none !important; }
+  .p-form .btn:hover, .sticky-buy .btn:hover { background: #e9e7e2 !important; }
+  .p-form .quantite, .p-form .quantite button, .p-form .quantite input, .p-form label { color: #f4f2ee !important; border-color: rgba(244, 242, 238, .35) !important; background: transparent !important; }
+  .sticky-buy { background: #000 !important; color: #f4f2ee !important; border-top: 1px solid rgba(244, 242, 238, .18) !important; }
+  .sticky-buy .sb-title, .sticky-buy .sb-price, .sticky-buy .sb-price b { color: #f4f2ee !important; }
 </style>
 
 {%- comment -%} ===== 2. BLOC D'ACHAT (mêmes classes que les autres fiches du thème) ===== {%- endcomment -%}
