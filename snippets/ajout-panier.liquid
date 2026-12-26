@@ -25,6 +25,7 @@
     <button class="ap-x" type="button" data-ap-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <p class="ap-ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span id="ap-titre">Ajouté à ton panier</span></p>
     <p class="ap-produit" id="ap-produit"></p>
+    <p class="ap-remise" id="ap-remise" hidden style="margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--lime,#c8f000);color:#000;font-size:14px;line-height:1.35;font-weight:600"></p>
     <div class="ap-port" id="ap-port" hidden>
       <p class="ap-port-txt" id="ap-port-txt"></p>
       <div class="ap-barre"><span id="ap-barre"></span></div>
@@ -69,6 +70,21 @@
       if (it.handle.indexOf('carnet') > -1) aCarnet = true;
       if (it.handle === LIVRE) livreSeul = true;
     });
+    // Remise « Le 2e article à -10 % » : annoncée dès le premier ajout, confirmée une fois appliquée.
+    var nbArticles = 0, aRemisable = false;
+    panier.items.forEach(function (it) {
+      nbArticles += it.quantity;
+      if (it.handle.indexOf('immersion') > -1 || it.handle.indexOf('carnet-de-meditation') > -1) aRemisable = true;
+    });
+    var gain = panier.total_discount || 0, rem = document.getElementById('ap-remise');
+    if (rem) {
+      rem.hidden = false;
+      rem.textContent = gain > 0
+        ? 'Ta remise de 10 % est appliquée : tu économises ' + euro(gain) + '.'
+        : (aRemisable && nbArticles < 2
+          ? '-10 % sur ton 2e article : ajoute un autre produit, la remise se fait toute seule.'
+          : '-10 % sur ton 2e article : ajoute le carnet ou RHEMA Immersion, la remise se fait toute seule.');
+    }
     // Livraison offerte
     var port = document.getElementById('ap-port');
     if (SEUIL > 0 && aExpedier) {
@@ -97,7 +113,7 @@
     bloc.hidden = liste.length === 0;
     document.getElementById('ap-props-titre').textContent = (SEUIL > 0 && aExpedier && SEUIL - panier.total_price > 0) ? 'Pour atteindre la livraison offerte' : 'Tu aimeras aussi';
     document.getElementById('ap-props').innerHTML = liste.map(function (p) {
-      return '<div class="ap-prop"><a href="' + p.u + '"><img src="' + p.i + '" alt="" loading="lazy"></a><div class="ap-prop-txt"><a class="ap-prop-t" href="' + p.u + '">' + esc(p.t) + '</a><span>' + esc(p.n) + '</span><b>' + euro(p.p) + '</b></div><button type="button" class="ap-ajouter" data-v="' + p.v + '" data-t="' + esc(p.t) + '">Ajouter</button></div>';
+      return '<div class="ap-prop"><a href="' + p.u + '"><img src="' + p.i + '" alt="" loading="lazy"></a><div class="ap-prop-txt"><a class="ap-prop-t" href="' + p.u + '">' + esc(p.t) + '</a><span>' + esc(p.n) + '</span>' + ((gain === 0 && (p.k === 'immersion' || p.k === 'carnet')) ? '<b><s style="font-weight:400;opacity:.55">' + euro(p.p) + '</s> ' + euro(Math.round(p.p * 0.9)) + ' <small style="font-weight:700">-10 %</small></b>' : '<b>' + euro(p.p) + '</b>') + '</div><button type="button" class="ap-ajouter" data-v="' + p.v + '" data-t="' + esc(p.t) + '">Ajouter</button></div>';
     }).join('');
   }
   function ouvrir() { box.hidden = false; document.documentElement.classList.add('ap-ouvert'); var b = box.querySelector('.ap-actions .btn'); if (b) b.focus({ preventScroll: true }); }
