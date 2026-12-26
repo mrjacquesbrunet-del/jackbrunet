@@ -42,7 +42,18 @@ DEUX CHOSES À NE PAS OUBLIER
    personne ne recopie une adresse à la main. Sans ce lien dans la bio,
    « lien en bio » ne mène nulle part.
 
-2. LA PREMIÈRE LIGNE PORTE TOUT
+2. NIKITA DANS LA LÉGENDE, LINOÏ PARTOUT AILLEURS — C'EST VOULU
+   Décision du 22 décembre : la légende nomme Nikita Heugebaert à la
+   louange, tandis que la page de Limours, la page « événement », la
+   lettre aux pasteurs, le billet et le courriel de confirmation
+   nomment toujours Linoï Chabot.
+
+   Ce n'est donc pas un oubli à corriger. Mais c'est une divergence
+   visible : quelqu'un qui lit la légende puis ouvre la page lira deux
+   noms différents. Le jour où l'affiche est tranchée, il y a dix-sept
+   fichiers à aligner — `grep -ril linoi` les donne tous.
+
+3. LA PREMIÈRE LIGNE PORTE TOUT
    Instagram n'en montre que deux avant « …plus ». La date et la ville
    y sont pour cette raison, et pas par hasard : qui ne déplie pas la
    légende doit déjà savoir quand et où.
