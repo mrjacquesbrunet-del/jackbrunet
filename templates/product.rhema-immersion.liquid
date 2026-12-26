@@ -37,7 +37,7 @@
   <p style="margin:0 auto 22px;max-width:440px;font-size:14px;line-height:1.55;color:rgba(244,242,238,.78)">5 minutes, sans inscription. Mets tes écouteurs et touche lecture : écoute avant de décider.</p>
   {%- assign rhema_v = product.selected_or_first_available_variant -%}
   <div class="rhema-haut">
-    <p class="rhema-haut__prix">{{ rhema_v.price | money }}{%- assign rhema_ts = 'now' | date: '%s' | plus: 0 -%}{%- if product.handle == 'rhema-immersion-livre-audio' and rhema_v.price < 1990 and rhema_ts < 1799362800 -%}<span>Prix de lancement jusqu'au 7 janvier &middot; puis 19,90&nbsp;&euro;</span>{%- else -%}<span>{{ product.title | remove: 'RHEMA Immersion — ' }} &middot; paiement unique</span>{%- endif -%}</p>
+    <p class="rhema-haut__prix">{{ rhema_v.price | money }}{%- assign rhema_ts = 'now' | date: '%s' | plus: 0 -%}{%- if product.handle == 'rhema-immersion-livre-audio' and rhema_v.price < 1990 and rhema_ts < 1799362800 -%}<span>Prix de lancement jusqu'au 7 janvier &middot; puis 19,90&nbsp;&euro;</span>{%- elsif product.handle == 'rhema-immersion-pack-numerique' and rhema_v.price < 2290 and rhema_ts < 1799362800 -%}<span>Prix de lancement jusqu'au 7 janvier &middot; puis 22,90&nbsp;&euro;</span>{%- else -%}<span>{{ product.title | remove: 'RHEMA Immersion — ' }} &middot; paiement unique</span>{%- endif -%}</p>
     <button type="submit" form="buy-form" class="rhema-haut__btn" {% unless rhema_v.available %}disabled{% endunless %}>
       {%- if rhema_v.available -%}Ajouter au panier{%- else -%}Indisponible{%- endif -%}
     </button>
@@ -236,7 +236,15 @@
       </div>
       <p class="rhema-preuve__texte">RHEMA n'est pas né en un jour. Ces 365 révélations viennent d'années d'étude de la Parole, avec un seul but : t'aider à entrer dans l'intimité avec Dieu, chaque matin.</p>
     </div>
-    <div class="p-desc">{{ product.description }}</div>
+    {%- comment -%} Pendant le prix de lancement, la phrase « X € pour 365 jours » de la description suit le prix réel. {%- endcomment -%}
+{%- assign rhema_desc = product.description -%}
+{%- assign rhema_prix = product.selected_or_first_available_variant.price -%}
+{%- if product.handle == 'rhema-immersion-livre-audio' and rhema_prix == 1490 -%}
+  {%- assign rhema_desc = rhema_desc | replace: '19,90 € pour 365 jours : moins de 6 centimes par jour.', '14,90 € pour 365 jours : à peine 4 centimes par jour.' -%}
+{%- elsif product.handle == 'rhema-immersion-pack-numerique' and rhema_prix == 1790 -%}
+  {%- assign rhema_desc = rhema_desc | replace: '22,90 € pour 365 jours : moins de 7 centimes par jour.', '17,90 € pour 365 jours : moins de 5 centimes par jour.' -%}
+{%- endif -%}
+<div class="p-desc">{{ rhema_desc }}</div>
   </div>
 </section>
 {%- endif -%}
@@ -322,7 +330,7 @@
   <p class="rhema-fin__sur">R H E M A &middot; Immersion</p>
   <h2>Commence dès aujourd'hui</h2>
   <div class="rhema-haut">
-    <p class="rhema-haut__prix">{{ v.price | money }}{%- assign rhema_ts = 'now' | date: '%s' | plus: 0 -%}{%- if product.handle == 'rhema-immersion-livre-audio' and v.price < 1990 and rhema_ts < 1799362800 -%}<span>Prix de lancement jusqu'au 7 janvier &middot; puis 19,90&nbsp;&euro;</span>{%- else -%}<span>{{ product.title | remove: 'RHEMA Immersion — ' }} &middot; paiement unique</span>{%- endif -%}</p>
+    <p class="rhema-haut__prix">{{ v.price | money }}{%- assign rhema_ts = 'now' | date: '%s' | plus: 0 -%}{%- if product.handle == 'rhema-immersion-livre-audio' and v.price < 1990 and rhema_ts < 1799362800 -%}<span>Prix de lancement jusqu'au 7 janvier &middot; puis 19,90&nbsp;&euro;</span>{%- elsif product.handle == 'rhema-immersion-pack-numerique' and v.price < 2290 and rhema_ts < 1799362800 -%}<span>Prix de lancement jusqu'au 7 janvier &middot; puis 22,90&nbsp;&euro;</span>{%- else -%}<span>{{ product.title | remove: 'RHEMA Immersion — ' }} &middot; paiement unique</span>{%- endif -%}</p>
     <button type="submit" form="buy-form" class="rhema-haut__btn" {% unless v.available %}disabled{% endunless %}>
       {%- if v.available -%}Ajouter au panier{%- else -%}Indisponible{%- endif -%}
     </button>
