@@ -12,11 +12,17 @@
 //    mot-100.mp3, mot-183.mp3, mot-300.mp3, mot-365.mp3.
 //  - Webhook Stripe (sécurité : le code est créé même si l'acheteur
 //    ferme la page avant le retour sur le site) + remboursements.
+//  - Webhook Shopify (boutique.jackbrunet.com) : « Paiement de commande »
+//    crée un code par exemplaire des produits RHEMA-AUDIO / RHEMA-PACK /
+//    RHEMA-MAXI et l'envoie par e-mail ; « Création de remboursement »
+//    désactive les codes remboursés. Même URL que la fonction.
 //
 //  Secrets Supabase requis (Edge Functions → Secrets) :
 //    STRIPE_SECRET_KEY      (déjà en place pour les dons)
 //    BREVO_API_KEY          (déjà en place)
 //    RHEMA_WEBHOOK_SECRET   (whsec_… du webhook Stripe « rhema-audio »)
+//    SHOPIFY_WEBHOOK_SECRET (clé de signature affichée sous la liste des
+//                            webhooks : Shopify → Paramètres → Notifications)
 //  Déploiement : nom « rhema-audio », « Verify JWT » DÉCOCHÉ.
 // ============================================================
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -229,9 +235,102 @@ async function webhook(req: Request) {
   }
 }
 
+// ---------- commandes de la boutique Shopify (boutique.jackbrunet.com)
+// Un produit Shopify ouvre l'accès RHEMA Audio s'il porte l'un de ces SKU
+// (Shopify → Produit → Inventaire → « SKU (unité de gestion des stocks) ») :
+const SKU_SHOPIFY: Record<string, "audio" | "pack"> = {
+  "RHEMA-AUDIO": "audio", // Livre audio seul
+  "RHEMA-PACK": "pack",   // Pack numérique : livre audio + e-book (PDF dans « Mon parcours »)
+  "RHEMA-MAXI": "pack",   // Maxi pack : livre papier (expédié par Shopify) + e-book + livre audio
+};
+
+async function hmacShopifyValide(corps: Uint8Array, entete: string, secret: string): Promise<boolean> {
+  if (!entete) return false;
+  const cle = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", cle, corps));
+  const attendu = btoa(String.fromCharCode(...sig));
+  return entete.length === attendu.length && [...entete].every((c, i) => c === attendu[i]);
+}
+
+// Commande payée : un code par exemplaire acheté (idempotent), puis un seul e-mail avec tous les codes.
+// deno-lint-ignore no-explicit-any
+async function commandeShopify(o: any) {
+  const commande = String(o?.id ?? "");
+  if (!/^\d+$/.test(commande)) return;
+  const email = String(o.email ?? o.contact_email ?? o.customer?.email ?? "").trim().toLowerCase() || null;
+  const paiement = `shopify:${commande}`;
+  for (const l of o.line_items ?? []) {
+    const offre = SKU_SHOPIFY[String(l?.sku ?? "").trim().toUpperCase()];
+    if (!offre) continue;
+    const n = Math.min(Math.max(1, Math.round(Number(l.quantity) || 1)), 20);
+    for (let i = 1; i <= n; i++) {
+      const ref = `${paiement}:${l.id}:${i}`;
+      const deja = await db.from("rhema_audio_codes").select("code").eq("shopify_ref", ref).maybeSingle();
+      if (deja.data) continue;
+      for (let essai = 0; essai < 5; essai++) {
+        const { error } = await db.from("rhema_audio_codes").insert({
+          code: nouveauCode(), type: "achat", email, offre,
+          nom: o.test ? "Boutique Shopify (test)" : "Boutique Shopify",
+          montant_eur: Number(l.price ?? 0) || null,
+          shopify_ref: ref, paiement, max_appareils: 3,
+        });
+        if (!error) break;
+        // Course avec un renvoi de Shopify : cet exemplaire a déjà son code.
+        const re = await db.from("rhema_audio_codes").select("code").eq("shopify_ref", ref).maybeSingle();
+        if (re.data) break;
+        if (essai === 4) throw new Error("création du code impossible");
+      }
+    }
+  }
+  if (!email) return;
+  // On marque d'abord (évite un double envoi si Shopify renvoie la notification).
+  const { data: pris } = await db.from("rhema_audio_codes").update({ email_envoye: true })
+    .eq("paiement", paiement).eq("email_envoye", false).select("code,offre");
+  if (pris?.length && !(await envoyerMail(email, pris))) {
+    await db.from("rhema_audio_codes").update({ email_envoye: false }).in("code", pris.map((p) => p.code));
+  }
+}
+
+// Remboursement : les codes des exemplaires remboursés sont désactivés.
+// deno-lint-ignore no-explicit-any
+async function remboursementShopify(r: any) {
+  const commande = String(r?.order_id ?? "");
+  if (!/^\d+$/.test(commande)) return;
+  for (const rl of r.refund_line_items ?? []) {
+    const ligne = String(rl?.line_item_id ?? rl?.line_item?.id ?? "");
+    const n = Math.max(0, Math.round(Number(rl?.quantity) || 0));
+    if (!/^\d+$/.test(ligne) || !n) continue;
+    const { data } = await db.from("rhema_audio_codes").select("code")
+      .like("shopify_ref", `shopify:${commande}:${ligne}:%`).eq("rembourse", false)
+      .order("shopify_ref", { ascending: false }).limit(n);
+    if (data?.length) await db.from("rhema_audio_codes").update({ rembourse: true }).in("code", data.map((d) => d.code));
+  }
+}
+
+async function webhookShopify(req: Request) {
+  const secret = Deno.env.get("SHOPIFY_WEBHOOK_SECRET");
+  if (!secret) return new Response("SHOPIFY_WEBHOOK_SECRET manquant", { status: 500 });
+  const brut = new Uint8Array(await req.arrayBuffer());
+  if (!(await hmacShopifyValide(brut, req.headers.get("x-shopify-hmac-sha256") ?? "", secret))) {
+    return new Response("signature invalide", { status: 401 });
+  }
+  // deno-lint-ignore no-explicit-any
+  let o: any;
+  try { o = JSON.parse(new TextDecoder().decode(brut)); } catch { return new Response("json invalide", { status: 400 }); }
+  const sujet = req.headers.get("x-shopify-topic") ?? "";
+  try {
+    if (sujet === "orders/paid") await commandeShopify(o);
+    else if (sujet === "refunds/create") await remboursementShopify(o);
+    return new Response("ok");
+  } catch (e) {
+    return new Response(`erreur : ${(e as Error).message}`, { status: 500 }); // Shopify réessaiera
+  }
+}
+
 // ---------- point d'entrée
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.headers.get("x-shopify-hmac-sha256")) return webhookShopify(req);
   if (req.headers.get("stripe-signature")) return webhook(req);
   if (req.method === "GET") {
     const r = await reglages();
