@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { asset } from "@/lib/asset";
 import { contenuAudioVideoDispo, useLangue } from "@/lib/i18n";
-import { useAuth } from "@/components/community/useAuth";
 
 function Icon({ d, className }: { d: string; className?: string }) {
   return (
@@ -55,23 +54,10 @@ const TABS = [
   // Soutien et « À propos » : dans le menu profil (photo en haut à gauche).
 ];
 
-/** RHEMA Audio (365 Rhéma) : visible des administrateurs et modérateurs seulement, en test.
- *  Page statique hors du routeur Next : ouverte par un lien classique. */
-const RHEMA_TAB: { href: string; label: string; icon: string; img?: string; match: string[]; externe: boolean } = {
-  // Fichier exact : dans l'appli, une adresse en « / » est renvoyée vers l'accueil.
-  href: "/rhema-audio/index.html",
-  label: "Rhéma",
-  icon: "M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",
-  match: ["/rhema-audio"],
-  externe: true,
-};
-
 export function BottomNav() {
   const pathname = usePathname();
   // Podcasts et vidéos (onglet Écouter) : en français uniquement.
   const avVideo = contenuAudioVideoDispo(useLangue());
-  // Onglet Rhéma : administrateurs et modérateurs seulement (phase de test).
-  const { isModerator } = useAuth();
   const rowRef = useRef<HTMLDivElement>(null);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -95,10 +81,10 @@ export function BottomNav() {
         >
           {(() => {
             type Onglet = { href: string; label: string; icon: string; img?: string; match: string[]; externe?: boolean };
+            // RHEMA Immersion n'est pas dans l'appli (règles Apple et Google sur les achats
+            // numériques) : il s'écoute dans le lecteur web, jackbrunet.com/immersion.
             const base: Onglet[] = TABS.filter((t) => avVideo || t.href !== "/ecouter");
-            // Juste après « Profil » (5e onglet).
-            const iProfil = base.findIndex((t) => t.href === "/profil") + 1 || base.length;
-            return isModerator ? [...base.slice(0, iProfil), RHEMA_TAB, ...base.slice(iProfil)] : base;
+            return base;
           })().map((t) => {
             const active = isActive(t.match);
             if (t.externe) {

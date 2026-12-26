@@ -535,7 +535,7 @@ function Hero() {
         <a href="#commander" className="btn-primary">
           Commander maintenant
         </a>
-        <a href={asset(IMMERSION)} className="btn-ghost">
+        <a href={asset(IMMERSION)} className="btn-ghost hors-appli">
           L&apos;écouter en audio
         </a>
       </div>
@@ -796,7 +796,7 @@ function Preorder() {
             {/* Le livre en audio : RHEMA Immersion (sa propre vitrine, jour 1 offert) */}
             <a
               href={asset(IMMERSION)}
-              className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 transition-all hover:border-dawn-400 hover:bg-dawn-400/[0.12] active:scale-[0.99]"
+              className="hors-appli mt-4 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 transition-all hover:border-dawn-400 hover:bg-dawn-400/[0.12] active:scale-[0.99]"
             >
               <span className="flex items-center gap-3">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0 text-dawn-300" aria-hidden>

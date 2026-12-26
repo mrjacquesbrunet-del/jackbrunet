@@ -65,6 +65,14 @@
     display: none !important;
   }
 
+  /* RHEMA Immersion (achat numérique hors App Store / Google Play) : jamais dans
+     l'application, seulement sur le site (règles des stores sur les achats numériques). */
+  html[data-app] .hors-appli,
+  html[data-native] .hors-appli,
+  html.app-native .hors-appli {
+    display: none !important;
+  }
+
   html {
     scroll-behavior: smooth;
     /* Fond visible sous l'effet élastique (overscroll) : crème sur le site,
