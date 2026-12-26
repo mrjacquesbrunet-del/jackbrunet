@@ -591,14 +591,14 @@ function Hero() {
       <Lueur className="left-1/2 top-[45%] h-[1000px] w-[1000px] -translate-x-1/2 -translate-y-1/2 md:left-[70%]" />
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 md:grid-cols-[1fr_auto] md:gap-10 lg:gap-16">
         <div className="text-center md:text-left">
-          <div className="inline-flex flex-col items-center md:items-start">
-            <p className="pl-[0.62em] text-base font-extrabold uppercase tracking-[0.62em] text-white sm:text-lg md:pl-0">
+          {/* Nom du produit : « RHEMA Immersion », IMMERSION centré juste sous RHEMA.
+              (le pl-[…] compense l'espacement après la dernière lettre pour un centrage exact) */}
+          <div className="inline-flex flex-col items-center" aria-label="RHEMA Immersion">
+            <p className="pl-[0.62em] text-base font-extrabold uppercase leading-none tracking-[0.62em] text-white sm:text-lg">
               RHEMA
             </p>
-            <p className="mt-1.5 flex items-center gap-3 text-[10px] font-semibold uppercase text-cream/70">
-              <span aria-hidden className="h-px w-8 bg-white/30 md:hidden" />
-              <span className="pl-[0.42em] tracking-[0.42em] md:pl-0">Immersion</span>
-              <span aria-hidden className="h-px w-8 bg-white/30" />
+            <p className="mt-2 pl-[0.5em] text-[11px] font-semibold uppercase leading-none tracking-[0.5em] text-cream/75">
+              Immersion
             </p>
           </div>
           <h1 className="mt-7 font-display text-5xl font-extrabold leading-[1.02] text-white lg:text-6xl">
