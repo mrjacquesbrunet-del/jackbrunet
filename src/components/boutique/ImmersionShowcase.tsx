@@ -7,6 +7,7 @@ import { AppGratuite } from "@/components/boutique/AppGratuite";
 import { asset } from "@/lib/asset";
 import { IMMERSION_SHOPIFY, lienImmersion } from "@/config/stripe";
 import {
+  DISPONIBILITE,
   FIN_INVITATION_1ER_JANVIER,
   FIN_LANCEMENT,
   FIN_LANCEMENT_TEXTE,
@@ -77,8 +78,6 @@ const LANCEMENT_JUSQUAU = LANCEMENT_AUDIO ? `Prix de lancement jusqu'au ${FIN_LA
  * Ouverture anticipée : on commence dès l'achat, les jours suivants
  * s'ajoutent chaque semaine (365 jours au plus tard fin janvier 2027, cf. CGV).
  */
-const ACCES_IMMEDIAT =
-  "Accès immédiat : tu commences dès aujourd'hui. Les 100 premiers jours sont déjà en ligne, les suivants arrivent chaque semaine.";
 const CONTACT = "contact@jackbrunet.com";
 
 /** Boutons de la page, à la manière du lecteur : pilule blanche, ou contour blanc. */
@@ -1126,13 +1125,15 @@ function Offres() {
             <p className="mx-auto mt-1 max-w-md text-sm text-cream/75">{MENTION_LANCEMENT}</p>
           ) : null}
           <CompteARebours className="mt-2" />
-          <div className="mx-auto mt-4 max-w-md rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-cream/80">
-            <p className="flex items-start justify-center gap-2 text-left sm:items-center">
-              <Icon name="play" className="mt-0.5 h-4 w-4 shrink-0 text-white sm:mt-0" />
-              <span>{ACCES_IMMEDIAT}</span>
-            </p>
-            <Invitation1erJanvier className="mt-1 text-xs text-cream/70" />
-          </div>
+          {DISPONIBILITE ? (
+            <div className="mx-auto mt-4 max-w-md rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-cream/80">
+              <p className="flex items-start justify-center gap-2 text-left sm:items-center">
+                <Icon name="play" className="mt-0.5 h-4 w-4 shrink-0 text-white sm:mt-0" />
+                <span>{DISPONIBILITE}</span>
+              </p>
+              <Invitation1erJanvier className="mt-1 text-xs text-cream/70" />
+            </div>
+          ) : null}
           <p className="mx-auto mt-3 max-w-md text-sm text-cream/70">
             Choisis ton offre : tu finalises ta commande en toute sécurité sur la
             boutique RHEMA.

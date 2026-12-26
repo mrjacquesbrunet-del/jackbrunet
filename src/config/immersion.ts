@@ -35,7 +35,14 @@ export const TEMOIGNAGES_IMMERSION: TemoignageImmersion[] = [];
  * l'échéance. Le 8 janvier, passer LANCEMENT à `false` (et le prix Shopify à
  * 19,90 €) pour que les prix affichés basculent aussi.
  */
-export const LANCEMENT = true;
+export const LANCEMENT = false;
+
+/**
+ * Ce qui est en ligne aujourd'hui, affiché sous le prix dans le bloc des offres.
+ * Passer à `null` quand les 365 révélations sont toutes déposées.
+ */
+export const DISPONIBILITE: string | null =
+  "Accès immédiat : tu commences dès aujourd'hui. Les 100 premières révélations sont déjà en ligne, les suivantes arrivent chaque semaine.";
 
 /**
  * Fin de l'offre de lancement : le 7 janvier 2027 à 23 h 59 min 59 s, heure de

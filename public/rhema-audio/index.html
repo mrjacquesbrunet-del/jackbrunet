@@ -643,7 +643,7 @@ const SHOPIFY_PACK='https://boutique.jackbrunet.com/products/rhema-immersion-pac
 // Offre de lancement : 14,90 € « prix de lancement » jusqu'au 7 janvier 2027 inclus (FIN_LANCEMENT de
 // src/config/immersion.ts), puis 19,90 €. Le 8 janvier : LANCEMENT_BOUTIQUE=false.
 // (Le mode Stripe normal de /rhema-audio lit toujours ses prix dans « etat », réglages admin.)
-const LANCEMENT_BOUTIQUE=true;
+const LANCEMENT_BOUTIQUE=false;
 const AUDIO_LANCEMENT=14.9,AUDIO_NORMAL=19.9;
 const PACK_BOUTIQUE=22.9; // pack numérique : même prix pendant et après le lancement
 function eurB(v){return (Math.round(v*100)/100).toFixed(2).replace('.',',')+'\u00a0€'}
