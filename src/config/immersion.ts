@@ -32,7 +32,7 @@ export const TEMOIGNAGES_IMMERSION: TemoignageImmersion[] = [];
  * « Prix de lancement : 14,90 € · puis 19,90 € ». Pas de compte à rebours
  * tant qu'aucune date de fin n'est fixée.
  */
-export const LANCEMENT = true;
+export const LANCEMENT = false;
 
 /** Prix en euros. `null` : aucun prix affiché pour cette offre. */
 export type PrixOffre = { lancement: number | null; normal: number | null };
