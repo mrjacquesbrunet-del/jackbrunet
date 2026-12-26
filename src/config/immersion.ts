@@ -35,7 +35,7 @@ export const TEMOIGNAGES_IMMERSION: TemoignageImmersion[] = [];
  * l'échéance. Le 8 janvier, passer LANCEMENT à `false` (et le prix Shopify à
  * 19,90 €) pour que les prix affichés basculent aussi.
  */
-export const LANCEMENT = false;
+export const LANCEMENT = true;
 
 /**
  * Ce qui est en ligne aujourd'hui, affiché sous le prix dans le bloc des offres.
