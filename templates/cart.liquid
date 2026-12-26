@@ -18,7 +18,7 @@
             {%- endif -%}
             <div>
               <p class="l-title">{{ item.product.title }}</p>
-              <p class="l-price">{{ item.final_price | money }} l'unité</p>
+              <p class="l-price">{%- if item.final_line_price < item.original_line_price -%}<s style="opacity:.55">{{ item.original_price | money }}</s> <b>{{ item.final_line_price | divided_by: item.quantity | money }}</b> l'unité{%- for d in item.line_level_discount_allocations -%}{%- if d.amount > 0 -%} <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--lime);color:#000;font-size:12px;font-weight:700">{{ d.discount_application.title }}</span>{%- endif -%}{%- endfor -%}{%- else -%}{{ item.final_price | money }} l'unité{%- endif -%}</p>
               <a class="l-remove" href="{{ item.url_to_remove }}">Retirer</a>
             </div>
             {%- capture etiq -%}Quantité pour {{ item.product.title }}{%- endcapture -%}
