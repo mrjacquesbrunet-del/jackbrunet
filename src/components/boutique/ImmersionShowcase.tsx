@@ -7,6 +7,7 @@ import { AppGratuite } from "@/components/boutique/AppGratuite";
 import { asset } from "@/lib/asset";
 import { IMMERSION_SHOPIFY, lienImmersion } from "@/config/stripe";
 import {
+  DISPONIBILITE,
   PRIX_IMMERSION,
   TEMOIGNAGES_IMMERSION,
   enLancement,
@@ -1045,6 +1046,11 @@ function Offres() {
           ) : null}
           {MENTION_LANCEMENT ? (
             <p className="mx-auto mt-1 max-w-md text-sm text-cream/75">{MENTION_LANCEMENT}</p>
+          ) : null}
+          {DISPONIBILITE ? (
+            <p className="mx-auto mt-4 max-w-md rounded-2xl border border-white/30 px-4 py-2.5 text-sm text-cream">
+              {DISPONIBILITE}
+            </p>
           ) : null}
           <p className="mx-auto mt-1.5 max-w-md text-sm text-cream/70">
             Choisis ton offre : tu finalises ta commande en toute sécurité sur la

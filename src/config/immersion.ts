@@ -34,6 +34,13 @@ export const TEMOIGNAGES_IMMERSION: TemoignageImmersion[] = [];
  */
 export const LANCEMENT = false;
 
+/**
+ * Ce qui est en ligne aujourd'hui, affiché sous le prix dans le bloc des offres.
+ * Passer à `null` quand les 365 révélations sont toutes déposées.
+ */
+export const DISPONIBILITE: string | null =
+  "Les 100 premières révélations sont disponibles dès maintenant. Les suivantes arrivent dans quelques jours.";
+
 /** Prix en euros. `null` : aucun prix affiché pour cette offre. */
 export type PrixOffre = { lancement: number | null; normal: number | null };
 
