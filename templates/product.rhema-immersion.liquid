@@ -27,7 +27,7 @@
   Dans Shopify, laisse VIDE le champ « Prix avant réduction » (pas de prix
   barré : 19,90 € n'a encore jamais été pratiqué).
 {%- endcomment -%}
-{%- assign rhema_lancement = true -%}
+{%- assign rhema_lancement = false -%}
 {%- assign rhema_va = all_products['rhema-immersion-livre-audio'].selected_or_first_available_variant.id -%}
 {%- assign rhema_vp = all_products['rhema-immersion-pack-numerique'].selected_or_first_available_variant.id -%}
 {%- capture rhema_params -%}boutique=1{%- if rhema_va != blank -%}&amp;va={{ rhema_va }}{%- endif -%}{%- if rhema_vp != blank -%}&amp;vp={{ rhema_vp }}{%- endif -%}{%- endcapture -%}
