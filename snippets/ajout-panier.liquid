@@ -1,7 +1,8 @@
 {%- comment -%}
   Fenêtre « Ajouté à ton panier » : s'ouvre quand on ajoute un produit (sans quitter la page).
   - Barre « livraison offerte dès X € » si le réglage du thème « livraison_offerte_des » est renseigné.
-  - Propositions : le carnet (si le livre est seul), puis les livres de Josy, puis l'e-book.
+  - Propositions : RHEMA Immersion (si le livre ou le pack est dans le panier), le carnet (si le livre
+    est seul), puis les livres de Josy, puis l'e-book.
   Si le JavaScript échoue, l'ajout se fait normalement (redirection vers le panier).
 {%- endcomment -%}
 {%- liquid
@@ -9,8 +10,10 @@
   assign josy_ap = collections['livres-josy']
   assign carnet_ap = all_products['carnet-de-meditation-rhema']
   assign ebook_ap = all_products['rhema-e-book-365-revelations-bibliques']
+  assign immersion_ap = all_products['rhema-immersion-livre-audio']
 -%}
 {%- capture propositions -%}
+  {%- if immersion_ap.available -%}{"h":{{ immersion_ap.handle | json }},"v":{{ immersion_ap.selected_or_first_available_variant.id }},"t":{{ immersion_ap.title | json }},"p":{{ immersion_ap.price }},"i":{{ immersion_ap.featured_image | image_url: width: 160 | json }},"u":{{ immersion_ap.url | json }},"k":"immersion","n":"Écoute RHEMA chaque matin, en audio immersif."},{%- endif -%}
   {%- if carnet_ap.available -%}{"h":{{ carnet_ap.handle | json }},"v":{{ carnet_ap.selected_or_first_available_variant.id }},"t":{{ carnet_ap.title | json }},"p":{{ carnet_ap.price }},"i":{{ carnet_ap.featured_image | image_url: width: 160 | json }},"u":{{ carnet_ap.url | json }},"k":"carnet","n":"Pour écrire ce que Dieu te dit, chaque matin."},{%- endif -%}
   {%- for jp in josy_ap.products limit: 6 -%}{%- if jp.available -%}{"h":{{ jp.handle | json }},"v":{{ jp.selected_or_first_available_variant.id }},"t":{{ jp.title | json }},"p":{{ jp.price }},"i":{{ jp.featured_image | image_url: width: 160 | json }},"u":{{ jp.url | json }},"k":"josy","n":"Par Josy W.Brunet, mon épouse."},{%- endif -%}{%- endfor -%}
   {%- if ebook_ap.available -%}{"h":{{ ebook_ap.handle | json }},"v":{{ ebook_ap.selected_or_first_available_variant.id }},"t":{{ ebook_ap.title | json }},"p":{{ ebook_ap.price }},"i":{{ ebook_ap.featured_image | image_url: width: 160 | json }},"u":{{ ebook_ap.url | json }},"k":"ebook","n":"À lire tout de suite, en attendant ton colis."},{%- endif -%}
@@ -57,10 +60,11 @@
   function afficher(panier, nomAjoute) {
     if (nomAjoute) document.getElementById('ap-produit').textContent = nomAjoute;
     majCompteur(panier.item_count);
-    var dedans = {}, livreSeul = false, aPack = false, aCarnet = false, aExpedier = false;
+    var dedans = {}, livreSeul = false, aPack = false, aCarnet = false, aExpedier = false, aImmersion = false;
     panier.items.forEach(function (it) {
       dedans[it.handle] = true;
       if (it.requires_shipping) aExpedier = true;
+      if (it.handle.indexOf('immersion') > -1) aImmersion = true;
       if (it.handle.indexOf('pack') > -1) aPack = true;
       if (it.handle.indexOf('carnet') > -1) aCarnet = true;
       if (it.handle === LIVRE) livreSeul = true;
@@ -80,13 +84,15 @@
     var dispo = PROPS.filter(function (p) {
       if (dedans[p.h]) return false;
       if (p.k === 'carnet') return livreSeul && !aPack && !aCarnet;
+      if (p.k === 'immersion') return (livreSeul || aPack) && !aImmersion;
       return true;
     });
     /* Le carnet d'abord s'il manque au livre ; sinon on varie : livres de Josy et e-book dans un ordre différent à chaque fois */
+    var immersion = dispo.filter(function (p) { return p.k === 'immersion'; });
     var carnet = dispo.filter(function (p) { return p.k === 'carnet'; });
-    var autres = dispo.filter(function (p) { return p.k !== 'carnet'; });
+    var autres = dispo.filter(function (p) { return p.k !== 'carnet' && p.k !== 'immersion'; });
     for (var i = autres.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = autres[i]; autres[i] = autres[j]; autres[j] = x; }
-    var liste = carnet.concat(autres).slice(0, 2);
+    var liste = immersion.concat(carnet, autres).slice(0, 2);
     var bloc = document.getElementById('ap-props-bloc');
     bloc.hidden = liste.length === 0;
     document.getElementById('ap-props-titre').textContent = (SEUIL > 0 && aExpedier && SEUIL - panier.total_price > 0) ? 'Pour atteindre la livraison offerte' : 'Tu aimeras aussi';
