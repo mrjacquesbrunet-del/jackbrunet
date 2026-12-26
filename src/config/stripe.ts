@@ -31,6 +31,23 @@ export const SHOP_LINKS = {
     "https://boutique.jackbrunet.com/products/rhema-e-book-365-revelations-bibliques" as
       | string
       | null,
+  /**
+   * RHEMA Immersion (livre audio des 365 jours), vendu uniquement par la
+   * boutique. Adresses PROVISOIRES : à confirmer quand les trois produits
+   * seront créés dans Shopify (mettre aussi à jour SHOPIFY_AUDIO et
+   * SHOPIFY_PACK en haut du script de public/rhema-audio/index.html).
+   */
+  immersion: {
+    /** Livre audio seul (14,90 €). */
+    livreAudio:
+      "https://boutique.jackbrunet.com/products/rhema-immersion-livre-audio" as string | null,
+    /** Pack numérique : livre audio + e-book (17,90 €). */
+    packNumerique:
+      "https://boutique.jackbrunet.com/products/rhema-immersion-pack-numerique" as string | null,
+    /** Maxi pack : livre papier + e-book + livre audio (prix à fixer). */
+    maxiPack:
+      "https://boutique.jackbrunet.com/products/rhema-immersion-maxi-pack" as string | null,
+  },
 };
 
 /**

@@ -22,6 +22,8 @@ export function EmailPopup() {
     if (localStorage.getItem(STORAGE_KEY)) return;
     // Pages de don épurées : rien ne doit distraire.
     if (location.pathname.startsWith("/donner")) return;
+    // Vitrine Immersion : pas de fenêtre par-dessus le simulateur du jour 1.
+    if (location.pathname.startsWith("/immersion")) return;
     const timer = setTimeout(() => setOpen(true), DELAY_MS);
     return () => clearTimeout(timer);
   }, [isApp]);

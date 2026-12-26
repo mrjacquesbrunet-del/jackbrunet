@@ -618,6 +618,18 @@ MOTS.forEach(([d,ti])=>{META[PREF+d]={n:PREF+d,jour:d,titre:ti,ref:'Pasteur Jack
 const nomJ=n=>spec(n)?META[n].k:'Jour '+n;
 let OVL=[[233.4-OFF,240.8-OFF,"Prends un instant. Ferme les yeux, si tu peux…",0],[240.9-OFF,254.1-OFF,"Aujourd'hui, quelle voix murmure le plus fort dans ta tête… et qu'est-ce qu'elle te dit sur toi ?",1],[254.2-OFF,269.1-OFF,"Et où est ta tombe, en ce moment ? Ce rêve enterré, cette zone morte… que tu n'oses même plus présenter à Jésus ?",1],[269.2-OFF,281.5-OFF,"Il se tient devant ta tombe… et Il t'appelle par ton nom.",0]];
 window.__APPLI=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||location.protocol==='capacitor:';
+// Intégré dans une autre page (vitrine Immersion du site, boutique) : pas de plein écran automatique,
+// et le paiement s'ouvre dans la fenêtre principale (la page de paiement refuse de s'afficher dans un cadre).
+window.__CADRE=!window.__APPLI&&((()=>{try{return window.self!==window.top}catch(x){return true}})()||new URLSearchParams(location.search).has('embed'));
+if(window.__CADRE)document.documentElement.classList.add('cadre');
+// Ventes par la boutique Shopify (?boutique=1 : simulateur de la boutique ou de la vitrine /immersion,
+// ou cadre ouvert depuis boutique.jackbrunet.com) : l'achat se fait dans le panier Shopify, pas ici.
+window.__BOUTIQUE=!window.__APPLI&&(new URLSearchParams(location.search).has('boutique')||window.__CADRE&&(()=>{try{const o=location.ancestorOrigins;return !!(o&&[...o].some(u=>/boutique\.jackbrunet\.com|myshopify\.com/.test(u)))||/boutique\.jackbrunet\.com|myshopify\.com/.test(document.referrer)}catch(x){return false}})());
+// Fiches produits Shopify (adresses PROVISOIRES, à confirmer quand les produits seront créés dans la boutique ;
+// mêmes adresses que SHOP_LINKS.immersion dans src/config/stripe.ts) : offre « audio » → Livre audio,
+// offre « pack » → Pack numérique (livre audio + e-book).
+const SHOPIFY_AUDIO='https://boutique.jackbrunet.com/products/rhema-immersion-livre-audio';
+const SHOPIFY_PACK='https://boutique.jackbrunet.com/products/rhema-immersion-pack-numerique';
 // Journal des erreurs (affiché par le diagnostic : 5 appuis sur « Jour 01 » en haut du lecteur)
 const ERRS=[];window.addEventListener('error',e=>{ERRS.push(String(e.message||e).slice(0,90))});window.addEventListener('unhandledrejection',e=>{ERRS.push('promesse: '+String(e.reason&&e.reason.message||e.reason).slice(0,80))});
 const aud=$('aud'),ext=$('ext');
@@ -672,7 +684,7 @@ $('skipPres').onclick=endPres;
 $('nextBtn').onclick=startDay;
 ext.onended=()=>{if(mode==='pres'&&!$('player').hidden){if(!$('nextDay').classList.contains('show'))endPres()}else document.querySelectorAll('.ms.open .msb').forEach(b=>b.innerHTML=PLAYI)};
 $('enterBtn').onclick=()=>{audioInit();ctx?.resume?.();setMode('pres');try{aud.currentTime=0;aud.muted=true;const pr=aud.play();const un=()=>{aud.pause();aud.currentTime=0;aud.muted=false};pr&&pr.then?pr.then(un,()=>{aud.muted=false}):un()}catch(x){aud.muted=false}ext.currentTime=0;ext.play().catch(()=>{});show('player');
-  try{const el=document.documentElement;if(!window.__APPLI&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(x){}};
+  try{const el=document.documentElement;if(!window.__APPLI&&!window.__CADRE&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(x){}};
 $('codeBtn2').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent='';setTimeout(()=>$('codeIn').focus(),300)};
 // code d'accès
 $('codeBtn').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent='';setTimeout(()=>$('codeIn').focus(),300)};
@@ -746,7 +758,7 @@ function lvl(a){
   return Math.min(1,rms*4.2);
 }
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-$('play').onclick=()=>{try{const el=document.documentElement;if(!window.__APPLI&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(e){};audioInit();ctx?.resume?.();if(aud.paused){ext.pause();aud.play().catch(()=>{})}else aud.pause()};
+$('play').onclick=()=>{try{const el=document.documentElement;if(!window.__APPLI&&!window.__CADRE&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(e){};audioInit();ctx?.resume?.();if(aud.paused){ext.pause();aud.play().catch(()=>{})}else aud.pause()};
 aud.onplay=()=>{mediaMeta();wake();$('pIco').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';$('play').setAttribute('aria-label','Pause')};
 aud.onpause=()=>{clearTimeout(calmT);$('player').classList.remove('calm');$('pIco').innerHTML='<path d="M8 5v14l11-7z"/>';$('play').setAttribute('aria-label','Lecture')};
 function endTrial(){if(endShown||mode!=='jour')return;endShown=true;$('player').classList.add('ended');trialDone=true;updEntree();clearTimeout(calmT);$('player').classList.remove('calm');$('ov').classList.remove('show');$('pbottom').hidden=$('partLbl').hidden=true;$('endDay').classList.add('show');
@@ -760,11 +772,12 @@ $('eReplay').onclick=()=>{audioInit();ctx?.resume?.();setMode('jour');aud.curren
 $('codeBtn3').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent=''};
 $('dailyBtn').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
 let ctxW='app';
-const payLabel=()=>(ctxW==='web'?'Payer ':'Acheter · ')+document.querySelector('.popt[aria-checked=true]').dataset.p;
+const payLabel=()=>(window.__BOUTIQUE?'Commander · ':ctxW==='web'?'Payer ':'Acheter · ')+document.querySelector('.popt[aria-checked=true]').dataset.p;
 function setCtx(c){ctxW=c;document.body.classList.toggle('web',c==='web');document.querySelectorAll('.review button[data-ctx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ctx===c));$('payLbl').textContent=payLabel();$('payMsg').textContent=''}
 setCtx('web');
 document.querySelectorAll('.popt').forEach(o=>o.onclick=()=>{document.querySelectorAll('.popt').forEach(x=>x.setAttribute('aria-checked',x===o));$('payLbl').textContent=payLabel()});
 $('payBtn').onclick=()=>window.__R.payer();
+if(window.__BOUTIQUE){$('payMail').parentElement.hidden=true;const pk=document.querySelector('.popt[data-offre=pack]');pk.querySelector('b').textContent='Pack numérique';pk.querySelector('small').textContent='Audio + e-book'}
 $('payLater').onclick=()=>{$('paySheet').classList.remove('open')};
 $('laterYes').onclick=()=>{if(ctxW==='web'){const m=$('laterMail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('laterMsg').textContent='Entre ton e-mail pour recevoir le rappel.';$('laterMail').focus();return}}
   $('laterMsg').textContent=ctxW==='web'?'C\'est noté : je t\'écris demain matin.':'C\'est noté : je te rappelle demain à 7:00.';setTimeout(()=>$('laterSheet').classList.remove('open'),1300)};
@@ -827,16 +840,24 @@ R.activerSaisi=async()=>{const v=$('codeIn').value;if(!/^RHEMA-[A-Z0-9]{4}-[A-Z0
   catch(x){$('codeMsg').textContent='Pas de connexion. Réessaie dans un instant.'}finally{$('codeOk').disabled=false}};
 R.retrouver=async()=>{const m=$('codeMailIn').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('codeMsg').textContent='Entre l\'e-mail utilisé pour ton achat.';return}
   try{await api('retrouver',{email:m})}catch(x){}$('codeMsg').textContent='Si un achat existe avec cet e-mail, ton code vient d\'y être envoyé. Pense à regarder les indésirables.'};
-R.payer=async()=>{if(NATIF){$('payMsg').textContent='L\'achat dans l\'appli arrive très bientôt. Tu as un code ? Touche « J\'ai déjà un code ».';return}if(!R.ventes){$('payMsg').textContent='Les ventes ouvrent très bientôt.';return}
+// Ouvre une adresse hors du cadre : la fenêtre principale si possible, sinon un nouvel onglet,
+// et en dernier recours un lien à toucher (un autre site peut refuser la navigation sans geste récent).
+function ouvrirHors(url,lien){if(!window.__CADRE){location.href=url;return}
+  let onglet=false;try{window.top.location.href=url}catch(x){try{const w=window.open(url,'_blank');if(w){w.opener=null;onglet=true}}catch(y){}}
+  $('payBtn').disabled=false;$('payLbl').textContent=payLabel();
+  if(onglet){$('payMsg').textContent=window.__BOUTIQUE?'La boutique s\'ouvre dans un nouvel onglet.':'Le paiement s\'ouvre dans un nouvel onglet.';return}
+  setTimeout(()=>{const a=document.createElement('a');a.href=url;a.target='_top';a.rel='noopener';a.textContent=lien||'Continuer vers le paiement sécurisé';a.style.color='var(--ink)';a.style.fontWeight='700';$('payMsg').replaceChildren(a)},2500)}
+R.payer=async()=>{if(window.__BOUTIQUE){const o=document.querySelector('.popt[aria-checked=true]').dataset.offre||'audio';ouvrirHors(o==='pack'?SHOPIFY_PACK:SHOPIFY_AUDIO,'Continuer vers la boutique');return}
+  if(NATIF){$('payMsg').textContent='L\'achat dans l\'appli arrive très bientôt. Tu as un code ? Touche « J\'ai déjà un code ».';return}if(!R.ventes){$('payMsg').textContent='Les ventes ouvrent très bientôt.';return}
   const offre=document.querySelector('.popt[aria-checked=true]').dataset.offre||'audio';
   $('payBtn').disabled=true;$('payLbl').textContent='Ouverture du paiement…';$('payMsg').textContent='';
-  try{const d=await api('checkout',{offre});if(d.url){location.href=d.url;return}$('payMsg').textContent=d.erreur==='ventes-fermees'?'Les ventes ouvrent très bientôt.':'Le paiement est indisponible pour le moment. Réessaie dans un instant.'}
+  try{const d=await api('checkout',{offre});if(d.url){ouvrirHors(d.url);return}$('payMsg').textContent=d.erreur==='ventes-fermees'?'Les ventes ouvrent très bientôt.':'Le paiement est indisponible pour le moment. Réessaie dans un instant.'}
   catch(x){$('payMsg').textContent='Pas de connexion. Réessaie dans un instant.'}
   $('payBtn').disabled=false;$('payLbl').textContent=payLabel()};
 R.livre=async()=>{if(!R.acces)return;toast('Préparation de ton livre…');const d=await api('livre',{code:R.acces.code,appareil:APP});if(d.url){if(NATIF)window.open(d.url,'_blank');else location.href=d.url;toast('')}else toast('Le livre PDF arrive très bientôt.')};
 if(NATIF){$('payBtn').disabled=true;$('payLbl').textContent='Bientôt dans l\'appli';R.ventes=false}
 // prix et ouverture des ventes
-api('etat',{}).then(e=>{if(!e||e.prix_audio==null)return;R.ventes=!!e.ventes_ouvertes;
+api('etat',{}).then(e=>{if(!e||e.prix_audio==null)return;R.ventes=window.__BOUTIQUE||!!e.ventes_ouvertes;
   const [a,p]=document.querySelectorAll('.popt');a.dataset.p=eur(e.prix_audio);a.querySelector('span').textContent=eur(e.prix_audio);p.dataset.p=eur(e.prix_pack);p.querySelector('span').textContent=eur(e.prix_pack);
   $('payLbl').textContent=payLabel();const u=$('eUnlock');if(u)u.lastChild.textContent='Débloquer les 365 jours · dès '+eur(Math.min(e.prix_audio,e.prix_pack));
   if(!R.ventes||NATIF){$('payBtn').disabled=true;$('payLbl').textContent=NATIF?'Bientôt dans l\'appli':'Bientôt disponible';const n=document.createElement('p');n.id='payClosed';n.className='small';n.style.margin='0 0 10px';n.textContent='Les ventes ouvrent très bientôt. Tu as un code ? Touche « J\'ai déjà un code ».';$('payBtn').before(n)}}).catch(()=>{});
@@ -1055,6 +1076,8 @@ const FS_IN='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',FS_OUT='<path d
 const fsMaj=()=>{$('fsIco').innerHTML=fsEl()?FS_OUT:FS_IN;$('fsBtn').setAttribute('aria-label',fsEl()?'Quitter le plein écran':'Plein écran')};
 document.addEventListener('fullscreenchange',fsMaj);document.addEventListener('webkitfullscreenchange',fsMaj);
 if(SEUL)$('fsBtn').style.visibility='hidden';
+// Dans un cadre : pas de bouton plein écran si le cadre ne l'autorise pas (ni de conseil « écran d'accueil » sur iPhone).
+if(window.__CADRE&&(!fsPeut()||!(document.fullscreenEnabled||document.webkitFullscreenEnabled)))$('fsBtn').style.visibility='hidden';
 $('fsBtn').onclick=()=>{if(fsPeut()){const el=document.documentElement;
     if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);
     else{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);r&&r.catch&&r.catch(()=>{})}return}
