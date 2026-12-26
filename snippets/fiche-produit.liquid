@@ -294,6 +294,8 @@
             {%- if c.handle == 'livres-josy' -%}{%- assign p_josy = true -%}{%- endif -%}
           {%- endfor -%}
           {%- unless p.handle contains 'rhema' -%}{%- assign p_josy = true -%}{%- endunless -%}
+          {%- comment -%} RHEMA Immersion a sa propre fiche : pas dans « Choisis ta formule » {%- endcomment -%}
+          {%- if p.handle contains 'immersion' -%}{%- assign p_josy = true -%}{%- endif -%}
           {%- assign p_kind = 'livre' -%}
           {%- if p.handle contains 'pack' -%}{%- assign p_kind = 'pack' -%}
           {%- elsif p.handle contains 'carnet' -%}{%- assign p_kind = 'carnet' -%}
