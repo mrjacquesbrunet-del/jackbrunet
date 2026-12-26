@@ -35,6 +35,13 @@
   <p style="margin:0;font-size:11px;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:rgba(244,242,238,.72)">R H E M A &middot; Immersion</p>
   <h2 style="margin:12px auto 8px;max-width:520px;font-size:26px;line-height:1.2;font-weight:800;color:#fff">Teste Immersion : le jour 1 offert, en entier</h2>
   <p style="margin:0 auto 22px;max-width:440px;font-size:14px;line-height:1.55;color:rgba(244,242,238,.78)">5 minutes, sans inscription. Mets tes écouteurs et touche lecture : écoute avant de décider.</p>
+  {%- assign rhema_v = product.selected_or_first_available_variant -%}
+  <div class="rhema-haut">
+    <p class="rhema-haut__prix">{{ rhema_v.price | money }}<span>{{ product.title | remove: 'RHEMA Immersion — ' }} &middot; paiement unique</span></p>
+    <button type="submit" form="buy-form" class="rhema-haut__btn" {% unless rhema_v.available %}disabled{% endunless %}>
+      {%- if rhema_v.available -%}Ajouter au panier{%- else -%}Indisponible{%- endif -%}
+    </button>
+  </div>
   {%- if rhema_lancement and product.handle == 'rhema-immersion-livre-audio' -%}
   <p style="margin:-8px auto 22px;font-size:13px;font-weight:700;color:#fff"><span style="display:inline-block;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 10px;margin-right:8px;font-size:10px;letter-spacing:.16em;text-transform:uppercase">Offre de lancement</span>Prix de lancement : 14,90 € &middot; puis 19,90 €</p>
   {%- endif -%}
@@ -81,6 +88,36 @@
   .p-form .quantite, .p-form .quantite button, .p-form .quantite input, .p-form label { color: #f4f2ee !important; border-color: rgba(244, 242, 238, .35) !important; background: transparent !important; }
   .sticky-buy { background: #000 !important; color: #f4f2ee !important; border-top: 1px solid rgba(244, 242, 238, .18) !important; }
   .sticky-buy .sb-title, .sticky-buy .sb-price, .sticky-buy .sb-price b { color: #f4f2ee !important; }
+
+  /* Prix et bouton d'achat sous le titre de l'essai (et repris en bas de page). */
+  .rhema-haut { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; margin: 0 auto 26px; max-width: 520px; }
+  .rhema-haut__prix { margin: 0; text-align: left; color: #fff; font-size: 28px; font-weight: 800; line-height: 1.1; }
+  .rhema-haut__prix span { display: block; margin-top: 5px; font-size: 12px; font-weight: 500; letter-spacing: .02em; color: rgba(244, 242, 238, .72); }
+  .rhema-haut__btn { -webkit-appearance: none; appearance: none; border: 0; cursor: pointer; min-height: 54px; padding: 0 32px; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 16px; font-weight: 800; transition: background .15s ease, transform .15s ease; }
+  .rhema-haut__btn:hover { background: #e9e7e2; }
+  .rhema-haut__btn:active { transform: scale(.98); }
+  .rhema-haut__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .rhema-haut__btn:disabled { opacity: .5; cursor: not-allowed; }
+  @media (max-width: 480px) {
+    .rhema-haut { flex-direction: column; }
+    .rhema-haut__prix { text-align: center; }
+    .rhema-haut__btn { width: 100%; }
+  }
+  /* Un seul bouton plein par écran : l'achat. « Tester Immersion » passe en contour. */
+  .rhema-essai .rhema-essai__bouton { background: transparent !important; color: #fff !important; border: 1.5px solid rgba(255, 255, 255, .6); }
+
+  /* Description : colonne centrée sur une carte blanche arrondie. La carte « Écoute avant de décider »
+     est masquée ici : elle répète le simulateur du haut et faisait quitter la boutique. */
+  .p-section { border-radius: 28px; padding-top: 56px !important; padding-bottom: 56px !important; }
+  .p-desc > div { margin-left: auto !important; margin-right: auto !important; }
+  .p-desc > div > div:first-of-type { display: none !important; }
+
+  /* Rappel d'achat en bas de page. */
+  .rhema-fin { background: #000; color: #f4f2ee; text-align: center; padding: 64px 20px 72px; }
+  .rhema-fin__sur { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .42em; text-transform: uppercase; color: rgba(244, 242, 238, .72); }
+  .rhema-fin h2 { margin: 12px auto 20px; max-width: 520px; font-size: 26px; line-height: 1.2; font-weight: 800; color: #fff; }
+  .rhema-fin .rhema-haut { margin-bottom: 18px; }
+  .rhema-fin__note { margin: 0 auto; max-width: 520px; font-size: 12.5px; line-height: 1.7; color: rgba(244, 242, 238, .78); }
 </style>
 
 {%- comment -%} ===== 2. BLOC D'ACHAT (mêmes classes que les autres fiches du thème) ===== {%- endcomment -%}
@@ -134,6 +171,19 @@
   </div>
 </section>
 {%- endif -%}
+
+{%- comment -%} Rappel d'achat en bas de page : après une longue description, pas besoin de remonter. {%- endcomment -%}
+<section class="rhema-fin">
+  <p class="rhema-fin__sur">R H E M A &middot; Immersion</p>
+  <h2>Commence dès aujourd'hui</h2>
+  <div class="rhema-haut">
+    <p class="rhema-haut__prix">{{ v.price | money }}<span>{{ product.title | remove: 'RHEMA Immersion — ' }} &middot; paiement unique</span></p>
+    <button type="submit" form="buy-form" class="rhema-haut__btn" {% unless v.available %}disabled{% endunless %}>
+      {%- if v.available -%}Ajouter au panier{%- else -%}Indisponible{%- endif -%}
+    </button>
+  </div>
+  <p class="rhema-fin__note">Accès au livre audio immédiat par e-mail &middot; Sans abonnement &middot; Satisfait ou remboursé 14 jours</p>
+</section>
 
 {%- comment -%} Barre d'achat collante (mobile) {%- endcomment -%}
 <div class="sticky-buy" id="sticky-buy">
