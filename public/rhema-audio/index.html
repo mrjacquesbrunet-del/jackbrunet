@@ -645,7 +645,8 @@ const SHOPIFY_PACK='https://boutique.jackbrunet.com/products/rhema-immersion-pac
 // (Le mode Stripe normal de /rhema-audio lit toujours ses prix dans « etat », réglages admin.)
 const LANCEMENT_BOUTIQUE=true;
 const AUDIO_LANCEMENT=14.9,AUDIO_NORMAL=19.9;
-const PACK_BOUTIQUE=22.9; // pack numérique : même prix pendant et après le lancement
+const PACK_LANCEMENT=17.9,PACK_NORMAL=22.9; // pack numérique : 17,90 € jusqu'au 7 janvier, puis 22,90 € (comme src/config/immersion.ts)
+const PACK_BOUTIQUE=LANCEMENT_BOUTIQUE?PACK_LANCEMENT:PACK_NORMAL;
 function eurB(v){return (Math.round(v*100)/100).toFixed(2).replace('.',',')+'\u00a0€'}
 function parJourB(v){const c=v*100/365,e=Math.floor(c);return c-e<.15?'à peine '+e+' centime'+(e>1?'s':'')+' par jour':'moins de '+(e+1)+' centimes par jour'}
 const PARAMS0=new URLSearchParams(location.search);
@@ -810,7 +811,7 @@ $('payBtn').onclick=()=>window.__R.payer();
 if(window.__BOUTIQUE){$('payMail').parentElement.hidden=true;const pk=document.querySelector('.popt[data-offre=pack]');pk.querySelector('b').textContent='Pack numérique';pk.querySelector('b').style.paddingRight='30px';pk.querySelector('small').textContent='Audio + e-book';
   const au=document.querySelector('.popt[data-offre=audio]'),pa=LANCEMENT_BOUTIQUE?AUDIO_LANCEMENT:AUDIO_NORMAL;
   au.dataset.p=eurB(pa);au.querySelector('span').textContent=eurB(pa);if(LANCEMENT_BOUTIQUE)au.querySelector('small').textContent='Lancement jusqu\'au 7 janvier · puis '+eurB(AUDIO_NORMAL);
-  $('payJour').textContent=parJourB(pa);pk.dataset.p=eurB(PACK_BOUTIQUE);pk.querySelector('span').textContent=eurB(PACK_BOUTIQUE);
+  $('payJour').textContent=parJourB(pa);pk.dataset.p=eurB(PACK_BOUTIQUE);pk.querySelector('span').textContent=eurB(PACK_BOUTIQUE);if(LANCEMENT_BOUTIQUE)pk.querySelector('small').textContent='Audio + e-book · puis '+eurB(PACK_NORMAL);
   $('payLbl').textContent=payLabel();const u=$('eUnlock');if(u)u.lastChild.textContent='Débloquer les 365 jours · dès '+eurB(Math.min(pa,PACK_BOUTIQUE))}
 $('payLater').onclick=()=>{$('paySheet').classList.remove('open')};
 $('laterYes').onclick=()=>{if(ctxW==='web'){const m=$('laterMail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('laterMsg').textContent='Entre ton e-mail pour recevoir le rappel.';$('laterMail').focus();return}}

@@ -60,12 +60,12 @@ export function Header() {
           )}
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 xl:flex 2xl:gap-1">
           {mainNav.filter((item) => offresFrance(langue) || !lienFranceSeulement(item.href)).map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold uppercase tracking-wide text-night-900/70 transition-colors hover:bg-night-900/5 hover:text-night-900"
+              className="whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-semibold uppercase tracking-normal text-night-900/70 transition-colors hover:bg-night-900/5 hover:text-night-900 2xl:px-3 2xl:text-sm 2xl:tracking-wide"
             >
               {item.label}
             </Link>
@@ -91,7 +91,7 @@ export function Header() {
             aria-label={open? "Fermer le menu": "Ouvrir le menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) =>!v)}
-            className="grid h-10 w-10 place-items-center rounded-full border border-night-900/20 bg-night-900/[0.03] lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-night-900/20 bg-night-900/[0.03] xl:hidden"
           >
             <span className="relative block h-4 w-5">
               <span
@@ -121,7 +121,7 @@ export function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-night-900/10 bg-cream/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-night-900/10 bg-cream/95 backdrop-blur-xl xl:hidden"
           >
             <nav className="container-x flex flex-col gap-1 py-5">
               {mainNav.filter((item) => offresFrance(langue) || !lienFranceSeulement(item.href)).map((item) => (

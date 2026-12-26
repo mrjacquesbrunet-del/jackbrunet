@@ -2,6 +2,7 @@ import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/ui/Marquee";
 import { AppDownloadBanner } from "@/components/home/AppDownloadBanner";
 import { RhemaBanner } from "@/components/home/RhemaBanner";
+import { ImmersionBanner } from "@/components/home/ImmersionBanner";
 import { MissionBanner } from "@/components/home/MissionBanner";
 import { NextLiveBanner } from "@/components/home/NextLiveBanner";
 import { DailyHub } from "@/components/home/DailyHub";
@@ -33,6 +34,9 @@ export default function HomePage() {
           ]}
         />
         <RhemaBanner />
+        <div className="fr-seulement">
+          <ImmersionBanner />
+        </div>
         <AppDownloadBanner />
         <MissionBanner />
         <NextLiveBanner events={events} />

@@ -39,6 +39,7 @@ export const mainNav = [
   { label: "Madagascar", href: "/mission-madagascar" },
   { label: "Vidéos", href: "/videos" },
   { label: "Livre RHEMA", href: "/boutique" },
+  { label: "Immersion", href: "/immersion" },
   { label: "Boutique", href: "https://boutique.jackbrunet.com/" },
   { label: "Actualités", href: "/actualite" },
   { label: "À propos", href: "/a-propos" },
