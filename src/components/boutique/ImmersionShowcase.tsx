@@ -78,7 +78,7 @@ const LANCEMENT_JUSQUAU = LANCEMENT_AUDIO ? `Prix de lancement jusqu'au ${FIN_LA
  * s'ajoutent chaque semaine (365 jours au plus tard fin janvier 2027, cf. CGV).
  */
 const ACCES_IMMEDIAT =
-  "Accès immédiat : tu commences dès aujourd'hui. Plus de 100 jours sont déjà en ligne, les suivants arrivent chaque semaine.";
+  "Accès immédiat : tu commences dès aujourd'hui. Les 100 premiers jours sont déjà en ligne, les suivants arrivent chaque semaine.";
 const CONTACT = "contact@jackbrunet.com";
 
 /** Boutons de la page, à la manière du lecteur : pilule blanche, ou contour blanc. */
@@ -1332,7 +1332,7 @@ const FAQ: { q: string; r: React.ReactNode }[] = [
   },
   {
     q: "Les 365 jours sont-ils déjà tous disponibles ?",
-    r: "Tu peux commencer dès aujourd'hui : plus de 100 jours sont déjà en ligne, et les suivants s'ajoutent chaque semaine, toujours bien en avance sur ton parcours. Les 365 jours seront tous disponibles d'ici fin janvier 2027.",
+    r: "Tu peux commencer dès aujourd'hui : les 100 premiers jours sont déjà en ligne, et les suivants s'ajoutent chaque semaine, toujours bien en avance sur ton parcours. Les 365 jours seront tous disponibles d'ici fin janvier 2027.",
   },
   {
     q: "Combien de temps chaque matin ?",

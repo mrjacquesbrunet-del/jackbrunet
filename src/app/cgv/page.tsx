@@ -91,7 +91,7 @@ export default function CGVPage() {
               </li>
               <li>
                 Mise à disposition: les méditations sont mises en ligne progressivement. À
-                l&apos;ouverture des ventes, plus de 100 jours sont disponibles ; les suivants
+                l&apos;ouverture des ventes, les 100 premiers jours sont disponibles ; les suivants
                 sont ajoutés chaque semaine, et l&apos;ensemble des 365 jours est disponible au plus
                 tard le 31 janvier 2027. L&apos;accès acheté couvre les 365 jours, y compris ceux mis
                 en ligne après l&apos;achat ; le nombre de jours disponibles est indiqué sur la page
