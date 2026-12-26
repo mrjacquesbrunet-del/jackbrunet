@@ -18,5 +18,11 @@
 
 - **Tutoiement** dans toutes les communications avec Jack.
 
+- **Production des jours RHEMA Immersion : ne jamais s'arrêter.** L'objectif
+  est de produire les 365 jours le plus vite possible. Dès qu'un blocage
+  survient (limite ElevenLabs, limite d'utilisation, erreur), mettre en pause,
+  retester toutes les heures, et dès que ça repart, reprendre à plein régime
+  (voix, musique, mixage, livraison) sans attendre de nouvelle demande.
+
 - **Ne jamais afficher/coller de secrets** (clés API Capgo, Brevo, Stripe,
   OneSignal…) dans le chat, les commits ou le code.
