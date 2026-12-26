@@ -8,6 +8,8 @@ import { asset } from "@/lib/asset";
 import { RHEMA_PREORDER_URL, SHOP_LINKS } from "@/config/stripe";
 
 const COVER = "/img/rhema-cover.webp";
+/** RHEMA Immersion : le livre en audio (vitrine /immersion, avec le jour 1 offert). */
+const IMMERSION = "/immersion/";
 
 /** Sortie officielle du livre (le compte à rebours ne s'affiche plus une fois la date passée). */
 const RELEASE_AT = new Date("2026-10-17T00:00:00+02:00");
@@ -529,9 +531,12 @@ function Hero() {
         <p className="mt-1 text-xs font-semibold text-cream/55">Sorti le {RELEASE_LABEL}</p>
         <Countdown />
       </div>
-      <div className="mt-7 flex items-center gap-3">
+      <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         <a href="#commander" className="btn-primary">
           Commander maintenant
+        </a>
+        <a href={asset(IMMERSION)} className="btn-ghost">
+          L&apos;écouter en audio
         </a>
       </div>
 
@@ -787,6 +792,29 @@ function Preorder() {
             <p className="mt-3 text-center text-xs font-semibold text-cream/55">
               Livraison : 10,99 €, offerte dès 75 € d'achat
             </p>
+
+            {/* Le livre en audio : RHEMA Immersion (sa propre vitrine, jour 1 offert) */}
+            <a
+              href={asset(IMMERSION)}
+              className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 transition-all hover:border-dawn-400 hover:bg-dawn-400/[0.12] active:scale-[0.99]"
+            >
+              <span className="flex items-center gap-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0 text-dawn-300" aria-hidden>
+                  <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+                  <rect x="3" y="14" width="4.5" height="6.5" rx="1.5" />
+                  <rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5" />
+                </svg>
+                <span>
+                  <span className="block text-sm font-bold">RHEMA Immersion, le livre en audio</span>
+                  <span className="block text-[11px] text-cream/55">
+                    Les 365 révélations à écouter chaque matin · le jour 1 offert
+                  </span>
+                </span>
+              </span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0 text-cream/70" aria-hidden>
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
           </div>
         </div>
 

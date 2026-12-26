@@ -72,6 +72,7 @@ export const footerNav = [
     links: [
       { label: "Notre histoire", href: "/a-propos" },
       { label: "Livre RHEMA", href: "/boutique" },
+      { label: "RHEMA Immersion (audio)", href: "/immersion" },
       { label: "Boutique", href: "https://boutique.jackbrunet.com/" },
       { label: "Soutenir la mission", href: "/dons" },
       { label: "Contact", href: `mailto:${siteConfig.contactEmail}` },

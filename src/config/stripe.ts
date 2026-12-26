@@ -37,9 +37,10 @@ export const SHOP_LINKS = {
  * RHEMA Immersion (livre audio des 365 jours), vendu uniquement par la
  * boutique Shopify, en trois produits.
  *
- * - `produit` : la fiche produit. Adresses PROVISOIRES, à confirmer quand les
- *   produits seront créés (mettre aussi à jour SHOPIFY_AUDIO et SHOPIFY_PACK
- *   en haut du script de public/rhema-audio/index.html).
+ * - `produit` : la fiche produit (identifiants d'URL créés dans Shopify :
+ *   rhema-immersion-livre-audio, -pack-numerique, -maxi-pack ; garder
+ *   SHOPIFY_AUDIO et SHOPIFY_PACK identiques, en haut du script de
+ *   public/rhema-audio/index.html).
  * - `variante` (facultatif) : l'identifiant de variante Shopify. Une fois
  *   renseigné, le bouton mène DIRECTEMENT au paiement (lien panier
  *   « /cart/<variante>:1 ») au lieu de la fiche produit.
