@@ -66,10 +66,13 @@
     .rhema-essai .rhema-essai__sous { display: block !important; }
   }
 
-  /* Fiche Immersion en noir et blanc : fond noir partout, textes blancs, boutons blancs à texte noir. */
-  body, main, .product-hero, .p-section { background: #000 !important; }
+  /* Fiche Immersion en noir et blanc, par blocs alternés : essai et achat sur fond noir (textes blancs,
+     boutons blancs à texte noir), description sur fond blanc (textes noirs). */
+  body, main, .product-hero { background: #000 !important; }
+  .p-section { background: #fff !important; color: #000 !important; }
+  .p-desc, .p-desc h3 { color: #000 !important; }
   .rhema-essai { border-radius: 0 !important; }
-  .product-hero, .p-info, .p-info h1, .p-section, .p-desc, .p-desc h3, .p-desc p, .p-desc li, .p-desc strong { color: #f4f2ee !important; }
+  .product-hero, .p-info, .p-info h1 { color: #f4f2ee !important; }
   .p-info .eyebrow, .p-reassure, .p-reassure span { color: rgba(244, 242, 238, .72) !important; }
   .p-info .p-price { color: #fff !important; }
   .product-hero .p-reassure span::before { color: #fff !important; }
