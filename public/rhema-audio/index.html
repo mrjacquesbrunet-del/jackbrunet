@@ -53,6 +53,9 @@ body.immersive .ptop{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}body.
 .e1{animation-delay:.3s}.e2{animation-delay:.7s}.e3{animation-delay:1.3s}.e4{animation-delay:1.9s}
 @keyframes eIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .enter{animation:pulse 3.2s ease-in-out 3s infinite}
+.enter.appel{animation:appel 1.3s ease-in-out infinite}
+@keyframes appel{0%,100%{box-shadow:0 0 0 0 rgba(255,250,240,.4);transform:scale(1)}50%{box-shadow:0 0 0 20px rgba(255,250,240,0);transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.enter.appel{animation:none;box-shadow:0 0 0 3px rgba(255,250,240,.6)}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,250,240,.0)}50%{box-shadow:0 0 0 14px rgba(255,250,240,.08)}}
 #entree.leaving .e-top,#entree.leaving .e-bottom{transition:opacity .7s,transform .7s;opacity:0;transform:scale(.96)}
 }
@@ -480,8 +483,9 @@ html.natif .lb-bar{padding-left:118px}
 <input id="payMail" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.com" style="width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:#000;color:var(--ink);font:16px 'Nunito Sans',sans-serif;padding:0 14px"></div>
 <p id="payMsg" class="small" style="min-height:1.4em;margin:6px 0 8px"></p>
 <button class="btn" id="payBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="payLbl">Acheter · 14,90 €</span></button>
+<p class="small" id="payGarantie" style="margin:8px 0 0;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="width:15px;height:15px;flex:none"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Satisfait ou remboursé 14 jours</p>
 
-<p class="small" style="margin-top:8px">Paiement unique et sécurisé · Apple Pay, Google Pay ou carte · moins de 5 centimes par jour · sans abonnement · <a href="/cgv/" target="_blank" rel="noopener" style="color:var(--mute)">Conditions de vente</a></p>
+<p class="small" style="margin-top:8px">Paiement unique et sécurisé · Apple Pay, Google Pay ou carte · <span id="payJour">moins de 5 centimes par jour</span> · sans abonnement · <a href="/cgv/" target="_blank" rel="noopener" style="color:var(--mute)">Conditions de vente</a></p>
 <div class="e-links" style="margin-top:4px;flex-wrap:wrap"><button id="payCode">J'ai déjà un code</button><span class="only-app">·</span><button class="only-app" id="payRestore">Restaurer mes achats</button><span>·</span><button id="payLater">Plus tard</button></div>
 </div>
 <div class="sheet" id="sheet"><p class="caps" style="margin:0">Mon carnet · Jour 01</p><p id="sheetQ" style="margin:10px 0 0;font-weight:300"></p><textarea id="rep" placeholder="Ce que Dieu met sur ton cœur…"></textarea><button class="btn" id="sheetOk">Garder dans mon carnet</button></div>
@@ -624,12 +628,25 @@ window.__CADRE=!window.__APPLI&&((()=>{try{return window.self!==window.top}catch
 if(window.__CADRE)document.documentElement.classList.add('cadre');
 // Ventes par la boutique Shopify (?boutique=1 : simulateur de la boutique ou de la vitrine /immersion,
 // ou cadre ouvert depuis boutique.jackbrunet.com) : l'achat se fait dans le panier Shopify, pas ici.
+window.__ESSAI_DIRECT=location.hash==='#essai';
 window.__BOUTIQUE=!window.__APPLI&&(new URLSearchParams(location.search).has('boutique')||window.__CADRE&&(()=>{try{const o=location.ancestorOrigins;return !!(o&&[...o].some(u=>/boutique\.jackbrunet\.com|myshopify\.com/.test(u)))||/boutique\.jackbrunet\.com|myshopify\.com/.test(document.referrer)}catch(x){return false}})());
 // Fiches produits Shopify (adresses PROVISOIRES, à confirmer quand les produits seront créés dans la boutique ;
-// mêmes adresses que SHOP_LINKS.immersion dans src/config/stripe.ts) : offre « audio » → Livre audio,
+// mêmes adresses que IMMERSION_SHOPIFY dans src/config/stripe.ts) : offre « audio » → Livre audio,
 // offre « pack » → Pack numérique (livre audio + e-book).
 const SHOPIFY_AUDIO='https://boutique.jackbrunet.com/products/rhema-immersion-livre-audio';
 const SHOPIFY_PACK='https://boutique.jackbrunet.com/products/rhema-immersion-pack-numerique';
+// Identifiants de variante Shopify passés par la boutique (?va=… livre audio, ?vp=… pack numérique) :
+// l'achat mène alors directement au paiement (lien panier), sinon à la fiche produit.
+// Prix affichés en mode boutique (les mêmes que src/config/immersion.ts et que les fiches Shopify).
+// Offre de lancement : 14,90 € « prix de lancement », puis 19,90 €. Fin de l'offre : LANCEMENT_BOUTIQUE=false.
+// (Le mode Stripe normal de /rhema-audio lit toujours ses prix dans « etat », réglages admin.)
+const LANCEMENT_BOUTIQUE=true;
+const AUDIO_LANCEMENT=14.9,AUDIO_NORMAL=19.9;
+const PACK_BOUTIQUE=22.9; // pack numérique : même prix pendant et après le lancement
+function eurB(v){return (Math.round(v*100)/100).toFixed(2).replace('.',',')+'\u00a0€'}
+function parJourB(v){const c=v*100/365,e=Math.floor(c);return c-e<.15?'à peine '+e+' centime'+(e>1?'s':'')+' par jour':'moins de '+(e+1)+' centimes par jour'}
+const PARAMS0=new URLSearchParams(location.search);
+const lienBoutique=o=>{const v=PARAMS0.get(o==='pack'?'vp':'va')||'';return /^\d{1,20}$/.test(v)?'https://boutique.jackbrunet.com/cart/'+v+':1':(o==='pack'?SHOPIFY_PACK:SHOPIFY_AUDIO)};
 // Journal des erreurs (affiché par le diagnostic : 5 appuis sur « Jour 01 » en haut du lecteur)
 const ERRS=[];window.addEventListener('error',e=>{ERRS.push(String(e.message||e).slice(0,90))});window.addEventListener('unhandledrejection',e=>{ERRS.push('promesse: '+String(e.reason&&e.reason.message||e.reason).slice(0,80))});
 const aud=$('aud'),ext=$('ext');
@@ -655,6 +672,7 @@ function show(s){if(s!=='accueil')try{$('lbToast').classList.remove('on')}catch(
 document.querySelector('.review').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ctx){setCtx(b.dataset.ctx);return}if(b.dataset.s==='player'&&mode!=='jour')setMode('jour');show(b.dataset.s)};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
 show('entree');
+if(window.__ESSAI_DIRECT)$('enterBtn').classList.add('appel');
 
 // offres
 document.querySelectorAll('.offer').forEach(o=>o.onclick=()=>{document.querySelectorAll('.offer').forEach(x=>x.setAttribute('aria-checked',x===o));$('buyLbl').textContent='Débloquer 365 Rhéma · '+o.dataset.prix});
@@ -683,7 +701,7 @@ ext.addEventListener('timeupdate',()=>{if(mode==='pres'&&!$('player').hidden&&!$
 $('skipPres').onclick=endPres;
 $('nextBtn').onclick=startDay;
 ext.onended=()=>{if(mode==='pres'&&!$('player').hidden){if(!$('nextDay').classList.contains('show'))endPres()}else document.querySelectorAll('.ms.open .msb').forEach(b=>b.innerHTML=PLAYI)};
-$('enterBtn').onclick=()=>{audioInit();ctx?.resume?.();setMode('pres');try{aud.currentTime=0;aud.muted=true;const pr=aud.play();const un=()=>{aud.pause();aud.currentTime=0;aud.muted=false};pr&&pr.then?pr.then(un,()=>{aud.muted=false}):un()}catch(x){aud.muted=false}ext.currentTime=0;ext.play().catch(()=>{});show('player');
+$('enterBtn').onclick=()=>{audioInit();ctx?.resume?.();setMode('pres');try{aud.currentTime=0;aud.muted=true;const pr=aud.play();const un=()=>{aud.pause();aud.currentTime=0;aud.muted=false};pr&&pr.then?pr.then(un,()=>{aud.muted=false}):un()}catch(x){aud.muted=false}ext.currentTime=0;$('enterBtn').classList.remove('appel');ext.play().then(()=>{if(!bought)signalEssai('commence')}).catch(()=>{});show('player');
   try{const el=document.documentElement;if(!window.__APPLI&&!window.__CADRE&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(x){}};
 $('codeBtn2').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent='';setTimeout(()=>$('codeIn').focus(),300)};
 // code d'accès
@@ -761,7 +779,7 @@ const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 $('play').onclick=()=>{try{const el=document.documentElement;if(!window.__APPLI&&!window.__CADRE&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(e){};audioInit();ctx?.resume?.();if(aud.paused){ext.pause();aud.play().catch(()=>{})}else aud.pause()};
 aud.onplay=()=>{mediaMeta();wake();$('pIco').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';$('play').setAttribute('aria-label','Pause')};
 aud.onpause=()=>{clearTimeout(calmT);$('player').classList.remove('calm');$('pIco').innerHTML='<path d="M8 5v14l11-7z"/>';$('play').setAttribute('aria-label','Lecture')};
-function endTrial(){if(endShown||mode!=='jour')return;endShown=true;$('player').classList.add('ended');trialDone=true;updEntree();clearTimeout(calmT);$('player').classList.remove('calm');$('ov').classList.remove('show');$('pbottom').hidden=$('partLbl').hidden=true;$('endDay').classList.add('show');
+function endTrial(){if(endShown||mode!=='jour')return;endShown=true;if(!bought)signalEssai('fini');$('player').classList.add('ended');trialDone=true;updEntree();clearTimeout(calmT);$('player').classList.remove('calm');$('ov').classList.remove('show');$('pbottom').hidden=$('partLbl').hidden=true;$('endDay').classList.add('show');
   setTimeout(()=>{if(endShown&&!bought)$('paySheet').classList.add('open')},1200)}
 aud.onended=()=>{if(mode!=='jour')return;if(!bought)endTrial();else if(spec(JOUR.n)){const s=JOUR.n===PREF?(pisteDispo(PREF+1)&&!fini(PREF+1)?PREF+1:!fini(1)?1:0):JOUR.n===PREF+1&&!fini(1)?1:0;
   if(s){$('ptCaps').textContent='À suivre';$('ptTitle').textContent=s===1?'Jour 1 · '+titreJ(1):'Le mot du pasteur';setTimeout(()=>{if(!$('player').hidden&&aud.paused)lancer(s)},1800)}else show('accueil')}else{$('finMeta').textContent='Jour '+JOUR.n+' sur 365 · à demain';show('fin')}};
@@ -777,7 +795,11 @@ function setCtx(c){ctxW=c;document.body.classList.toggle('web',c==='web');docume
 setCtx('web');
 document.querySelectorAll('.popt').forEach(o=>o.onclick=()=>{document.querySelectorAll('.popt').forEach(x=>x.setAttribute('aria-checked',x===o));$('payLbl').textContent=payLabel()});
 $('payBtn').onclick=()=>window.__R.payer();
-if(window.__BOUTIQUE){$('payMail').parentElement.hidden=true;const pk=document.querySelector('.popt[data-offre=pack]');pk.querySelector('b').textContent='Pack numérique';pk.querySelector('small').textContent='Audio + e-book'}
+if(window.__BOUTIQUE){$('payMail').parentElement.hidden=true;const pk=document.querySelector('.popt[data-offre=pack]');pk.querySelector('b').textContent='Pack numérique';pk.querySelector('b').style.paddingRight='30px';pk.querySelector('small').textContent='Audio + e-book';
+  const au=document.querySelector('.popt[data-offre=audio]'),pa=LANCEMENT_BOUTIQUE?AUDIO_LANCEMENT:AUDIO_NORMAL;
+  au.dataset.p=eurB(pa)+(LANCEMENT_BOUTIQUE?' · prix de lancement':'');au.querySelector('span').textContent=eurB(pa);if(LANCEMENT_BOUTIQUE)au.querySelector('small').textContent='Prix de lancement · puis '+eurB(AUDIO_NORMAL);
+  $('payJour').textContent=parJourB(pa);pk.dataset.p=eurB(PACK_BOUTIQUE);pk.querySelector('span').textContent=eurB(PACK_BOUTIQUE);
+  $('payLbl').textContent=payLabel();const u=$('eUnlock');if(u)u.lastChild.textContent='Débloquer les 365 jours · dès '+eurB(Math.min(pa,PACK_BOUTIQUE))}
 $('payLater').onclick=()=>{$('paySheet').classList.remove('open')};
 $('laterYes').onclick=()=>{if(ctxW==='web'){const m=$('laterMail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('laterMsg').textContent='Entre ton e-mail pour recevoir le rappel.';$('laterMail').focus();return}}
   $('laterMsg').textContent=ctxW==='web'?'C\'est noté : je t\'écris demain matin.':'C\'est noté : je te rappelle demain à 7:00.';setTimeout(()=>$('laterSheet').classList.remove('open'),1300)};
@@ -789,6 +811,9 @@ $('appIos').onclick=()=>window.open('https://apps.apple.com/fr/app/id6784931618'
 
 // ===== RHEMA Audio en ligne : paiement, codes, écoute =====
 const API='https://gymddrjmlhjhjlnuedma.supabase.co/functions/v1/rhema-audio';
+// Essai du jour 1 : mémorisé (rhema.essai = commence | fini) et signalé à la page qui encadre le
+// lecteur (vitrine /immersion : la barre d'achat passe de « Tester » à « Commander »).
+function signalEssai(e){if(e==='commence'&&LS.get('rhema.essai')==='fini')e='fini';LS.set('rhema.essai',e);try{if(window.__CADRE&&window.parent!==window)window.parent.postMessage({rhema:'essai',etat:e},'*')}catch(x){}}
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(x){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(x){}},del:k=>{try{localStorage.removeItem(k)}catch(x){}}};
 let APP=LS.get('rhema.appareil');if(!APP){APP=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^A-Za-z0-9-]/g,'').slice(0,40);LS.set('rhema.appareil',APP)}
 const api=async(action,data)=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data})});let d={};try{d=await r.json()}catch(x){}return d};
@@ -847,7 +872,7 @@ function ouvrirHors(url,lien){if(!window.__CADRE){location.href=url;return}
   $('payBtn').disabled=false;$('payLbl').textContent=payLabel();
   if(onglet){$('payMsg').textContent=window.__BOUTIQUE?'La boutique s\'ouvre dans un nouvel onglet.':'Le paiement s\'ouvre dans un nouvel onglet.';return}
   setTimeout(()=>{const a=document.createElement('a');a.href=url;a.target='_top';a.rel='noopener';a.textContent=lien||'Continuer vers le paiement sécurisé';a.style.color='var(--ink)';a.style.fontWeight='700';$('payMsg').replaceChildren(a)},2500)}
-R.payer=async()=>{if(window.__BOUTIQUE){const o=document.querySelector('.popt[aria-checked=true]').dataset.offre||'audio';ouvrirHors(o==='pack'?SHOPIFY_PACK:SHOPIFY_AUDIO,'Continuer vers la boutique');return}
+R.payer=async()=>{if(window.__BOUTIQUE){const o=document.querySelector('.popt[aria-checked=true]').dataset.offre||'audio';ouvrirHors(lienBoutique(o),'Continuer vers la boutique');return}
   if(NATIF){$('payMsg').textContent='L\'achat dans l\'appli arrive très bientôt. Tu as un code ? Touche « J\'ai déjà un code ».';return}if(!R.ventes){$('payMsg').textContent='Les ventes ouvrent très bientôt.';return}
   const offre=document.querySelector('.popt[aria-checked=true]').dataset.offre||'audio';
   $('payBtn').disabled=true;$('payLbl').textContent='Ouverture du paiement…';$('payMsg').textContent='';
@@ -858,8 +883,8 @@ R.livre=async()=>{if(!R.acces)return;toast('Préparation de ton livre…');const
 if(NATIF){$('payBtn').disabled=true;$('payLbl').textContent='Bientôt dans l\'appli';R.ventes=false}
 // prix et ouverture des ventes
 api('etat',{}).then(e=>{if(!e||e.prix_audio==null)return;R.ventes=window.__BOUTIQUE||!!e.ventes_ouvertes;
-  const [a,p]=document.querySelectorAll('.popt');a.dataset.p=eur(e.prix_audio);a.querySelector('span').textContent=eur(e.prix_audio);p.dataset.p=eur(e.prix_pack);p.querySelector('span').textContent=eur(e.prix_pack);
-  $('payLbl').textContent=payLabel();const u=$('eUnlock');if(u)u.lastChild.textContent='Débloquer les 365 jours · dès '+eur(Math.min(e.prix_audio,e.prix_pack));
+  if(!window.__BOUTIQUE){const [a,p]=document.querySelectorAll('.popt');a.dataset.p=eur(e.prix_audio);a.querySelector('span').textContent=eur(e.prix_audio);p.dataset.p=eur(e.prix_pack);p.querySelector('span').textContent=eur(e.prix_pack);
+  $('payLbl').textContent=payLabel();const u=$('eUnlock');if(u)u.lastChild.textContent='Débloquer les 365 jours · dès '+eur(Math.min(e.prix_audio,e.prix_pack))}
   if(!R.ventes||NATIF){$('payBtn').disabled=true;$('payLbl').textContent=NATIF?'Bientôt dans l\'appli':'Bientôt disponible';const n=document.createElement('p');n.id='payClosed';n.className='small';n.style.margin='0 0 10px';n.textContent='Les ventes ouvrent très bientôt. Tu as un code ? Touche « J\'ai déjà un code ».';$('payBtn').before(n)}}).catch(()=>{});
 // ===== Bibliothèque Immersion : épisodes, reprise, favoris, mini-lecteur =====
 var LB={f:'tous',s:null,q:'',nx:1};

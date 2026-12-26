@@ -31,24 +31,58 @@ export const SHOP_LINKS = {
     "https://boutique.jackbrunet.com/products/rhema-e-book-365-revelations-bibliques" as
       | string
       | null,
-  /**
-   * RHEMA Immersion (livre audio des 365 jours), vendu uniquement par la
-   * boutique. Adresses PROVISOIRES : à confirmer quand les trois produits
-   * seront créés dans Shopify (mettre aussi à jour SHOPIFY_AUDIO et
-   * SHOPIFY_PACK en haut du script de public/rhema-audio/index.html).
-   */
-  immersion: {
-    /** Livre audio seul (14,90 €). */
-    livreAudio:
-      "https://boutique.jackbrunet.com/products/rhema-immersion-livre-audio" as string | null,
-    /** Pack numérique : livre audio + e-book (17,90 €). */
-    packNumerique:
-      "https://boutique.jackbrunet.com/products/rhema-immersion-pack-numerique" as string | null,
-    /** Maxi pack : livre papier + e-book + livre audio (prix à fixer). */
-    maxiPack:
-      "https://boutique.jackbrunet.com/products/rhema-immersion-maxi-pack" as string | null,
+};
+
+/**
+ * RHEMA Immersion (livre audio des 365 jours), vendu uniquement par la
+ * boutique Shopify, en trois produits.
+ *
+ * - `produit` : la fiche produit. Adresses PROVISOIRES, à confirmer quand les
+ *   produits seront créés (mettre aussi à jour SHOPIFY_AUDIO et SHOPIFY_PACK
+ *   en haut du script de public/rhema-audio/index.html).
+ * - `variante` (facultatif) : l'identifiant de variante Shopify. Une fois
+ *   renseigné, le bouton mène DIRECTEMENT au paiement (lien panier
+ *   « /cart/<variante>:1 ») au lieu de la fiche produit.
+ *   Où le trouver : ouvre la fiche produit de la boutique dans le navigateur et
+ *   ajoute « .js » à la fin de l'adresse
+ *   (ex. https://boutique.jackbrunet.com/products/rhema-immersion-livre-audio.js) :
+ *   le nombre qui suit "variants":[{"id": est la variante. Ou, dans l'admin
+ *   Shopify : Produits → le produit → la variante → le dernier nombre de
+ *   l'adresse (…/variants/<variante>).
+ */
+type OffreShopify = { produit: string | null; variante: string | null };
+
+export const IMMERSION_SHOPIFY: Record<"livreAudio" | "packNumerique" | "maxiPack", OffreShopify> = {
+  /** Livre audio seul (prix : PRIX_IMMERSION dans src/config/immersion.ts). */
+  livreAudio: {
+    produit: "https://boutique.jackbrunet.com/products/rhema-immersion-livre-audio",
+    variante: null,
+  },
+  /** Pack numérique : livre audio + e-book. */
+  packNumerique: {
+    produit: "https://boutique.jackbrunet.com/products/rhema-immersion-pack-numerique",
+    variante: null,
+  },
+  /** Maxi pack : livre papier + carnet de méditation + e-book + livre audio. */
+  maxiPack: {
+    produit: "https://boutique.jackbrunet.com/products/rhema-immersion-maxi-pack",
+    variante: null,
   },
 };
+
+const BOUTIQUE_SHOPIFY = "https://boutique.jackbrunet.com";
+
+/**
+ * Lien d'achat d'une offre Immersion : le paiement direct (lien panier, avec la
+ * quantité : 2 pour offrir) si la variante est connue, sinon la fiche produit,
+ * où l'on choisit la quantité.
+ */
+export function lienImmersion(o: OffreShopify, quantite = 1): string | null {
+  if (o.variante && /^\d+$/.test(o.variante)) {
+    return `${BOUTIQUE_SHOPIFY}/cart/${o.variante}:${quantite}`;
+  }
+  return o.produit;
+}
 
 /**
  * Lien du bouton « Commander maintenant » de la page /boutique : le PACK

@@ -533,6 +533,44 @@ html.page-epuree main {
   padding-bottom: 0 !important;
 }
 
+/* Vitrine RHEMA Immersion (/immersion) : noir pur du lecteur RHEMA Audio
+   derrière toute la page. Classes posées par ImmersionShowcase, rien ailleurs. */
+html.page-immersion,
+html.page-immersion body {
+  background-color: #000 !important;
+  background-image: none !important;
+}
+/* En haut de page, l'en-tête (transparent) passe en clair sur le noir ; dès
+   qu'on défile, il redevient l'en-tête normal du site. Seule la barre du haut
+   est visée (pas le menu déroulant mobile, qui reste sur fond crème). */
+html.immersion-haut .site-header > .container-x [class*="text-night-900"] {
+  color: rgb(255 255 255 / 0.92) !important;
+}
+html.immersion-haut .site-header > .container-x nav a {
+  color: rgb(255 255 255 / 0.78) !important;
+}
+html.immersion-haut .site-header > .container-x nav a:hover {
+  color: #fff !important;
+  background-color: rgb(255 255 255 / 0.08) !important;
+}
+html.immersion-haut .site-header > .container-x [class*="border-night-900"] {
+  border-color: rgb(255 255 255 / 0.3) !important;
+  background-color: rgb(255 255 255 / 0.06) !important;
+}
+html.immersion-haut .site-header > .container-x .h-0\.5 {
+  background-color: #fff !important;
+}
+/* Bloc « application gratuite » (composant partagé) : sans lime, lisible sur noir. */
+html.page-immersion .immersion-app .text-dawn-400 {
+  color: #fff !important;
+}
+html.page-immersion .immersion-app [class*="text-cream/35"] {
+  color: rgb(243 243 237 / 0.6) !important;
+}
+html.page-immersion .immersion-app a[class*="bg-night-950"] {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+
 /* Pages entièrement sombres (À propos…) : fond nuit derrière tout. */
 html.page-nuit,
 html.page-nuit body {

@@ -22,7 +22,7 @@ export default function CGVPage() {
 
       <section className="container-x py-12">
         <div className="mx-auto max-w-3xl space-y-8 text-night-900/80 leading-relaxed">
-          <p className="text-sm text-night-900/50">Dernière mise à jour: juin 2026</p>
+          <p className="text-sm text-night-900/50">Dernière mise à jour: décembre 2026</p>
 
           <p>
             Les présentes conditions régissent les dons effectués en faveur du ministère ainsi que,
@@ -73,12 +73,13 @@ export default function CGVPage() {
               RHEMA Audio (contenu numérique)
             </h2>
             <p className="mt-3">
-              RHEMA Audio donne accès, en écoute en ligne, aux 365 méditations audio du livre RHEMA,
-              et, pour l&apos;offre Pack, au livre RHEMA au format PDF.
+              RHEMA Audio, aussi présenté sous le nom RHEMA Immersion, donne accès, en écoute en
+              ligne, aux 365 méditations audio du livre RHEMA, et, pour les offres Pack et Pack
+              numérique, au livre RHEMA au format PDF.
             </p>
             <ul className="mt-3 list-disc pl-5 space-y-1.5">
-              <li>Prix: indiqué sur la page d&apos;écoute, en euros, toutes taxes comprises ; paiement unique, sans abonnement</li>
-              <li>Paiement: sécurisé via Stripe (carte bancaire, Apple Pay, Google Pay)</li>
+              <li>Prix: indiqué sur la page d&apos;écoute ou sur la boutique en ligne, en euros, toutes taxes comprises ; paiement unique, sans abonnement</li>
+              <li>Paiement: sécurisé via Stripe (carte bancaire, Apple Pay, Google Pay) ou via la boutique en ligne boutique.jackbrunet.com</li>
               <li>
                 Accès: immédiat après le paiement, et confirmé par e-mail avec un code d&apos;accès
                 personnel, valable à vie
@@ -114,12 +115,41 @@ export default function CGVPage() {
               l&apos;article L221-28, 13° du Code de la consommation, l&apos;accès est fourni
               immédiatement après le paiement. En validant sa commande, le client demande
               expressément cette exécution immédiate et reconnaît perdre son droit de rétractation.
-              Cette mention lui est présentée sur la page de paiement, avant la validation. Un geste
-              commercial reste possible sur simple demande à{" "}
-              <a href={`mailto:${siteConfig.contactEmail}`} className="underline underline-offset-2">
-                {siteConfig.contactEmail}
-              </a>
-              .
+              Cette mention lui est présentée sur la page de paiement, avant la validation. Cette
+              renonciation est sans effet sur la garantie commerciale « Satisfait ou remboursé »
+              décrite ci-dessous, accordée en plus, à titre volontaire.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-2xl font-bold text-night-900">
+              Garantie « Satisfait ou remboursé » 14 jours (RHEMA Audio)
+            </h2>
+            <p className="mt-3">
+              En plus des droits prévus par la loi, RHEMA Audio (RHEMA Immersion) bénéficie
+              d&apos;une garantie commerciale volontaire « Satisfait ou remboursé ».
+            </p>
+            <ul className="mt-3 list-disc pl-5 space-y-1.5">
+              <li>Durée: quatorze (14) jours à compter de l&apos;achat</li>
+              <li>
+                Demande: par e-mail à{" "}
+                <a href={`mailto:${siteConfig.contactEmail}`} className="underline underline-offset-2">
+                  {siteConfig.contactEmail}
+                </a>
+                , en indiquant l&apos;adresse e-mail de la commande, sans avoir à justifier de motif
+              </li>
+              <li>Remboursement: effectué par le moyen de paiement utilisé lors de l&apos;achat</li>
+              <li>Accès: le code d&apos;accès est désactivé après le remboursement</li>
+              <li>
+                Maxi pack: la garantie porte sur l&apos;accès numérique ; le livre papier et le
+                carnet de méditation relèvent des conditions habituelles de retour de la boutique
+                (droit de rétractation ci-dessus)
+              </li>
+            </ul>
+            <p className="mt-3">
+              Cette garantie s&apos;ajoute aux garanties légales, sans les remplacer, et reste
+              indépendante du droit de rétractation auquel le client renonce pour le contenu
+              numérique fourni immédiatement.
             </p>
           </div>
 
