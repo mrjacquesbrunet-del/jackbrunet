@@ -54,6 +54,7 @@
     <nav class="nav">
       <a href="{{ routes.all_products_collection_url }}">La boutique</a>
       <a href="{% if livre_p.url != blank %}{{ livre_p.url }}{% else %}/products/rhema-365-revelations-bibliques-livre{% endif %}">Le livre</a>
+      {%- assign immersion_p = all_products['rhema-immersion-livre-audio'] -%}{%- if immersion_p.handle == 'rhema-immersion-livre-audio' and immersion_p.available -%}<a href="{{ immersion_p.url }}">Immersion</a>{%- endif -%}
       {%- if collections['livres-josy'].products.size > 0 -%}<a href="{{ collections['livres-josy'].url }}">Les livres de Josy</a>{%- endif -%}
       <a href="https://jackbrunet.com">Le site</a>
     </nav>
@@ -66,6 +67,7 @@
       <nav class="mnav-panel">
         <a class="mnav-strong" href="{{ routes.all_products_collection_url }}">Tous les produits</a>
         <a href="{% if livre_p.url != blank %}{{ livre_p.url }}{% else %}/products/rhema-365-revelations-bibliques-livre{% endif %}">Le livre RHEMA</a>
+        {%- if immersion_p.handle == 'rhema-immersion-livre-audio' and immersion_p.available -%}<a href="{{ immersion_p.url }}">RHEMA Immersion, le livre audio</a>{%- endif -%}
         <a href="{% if carnet_p.url != blank %}{{ carnet_p.url }}{% else %}/products/carnet-de-meditation-rhema{% endif %}">Le carnet de méditation</a>
         <a href="{% if pack_p.url != blank %}{{ pack_p.url }}{% else %}/products/pack-rhema-livre-carnet{% endif %}">Le pack livre + carnet</a>
         <a href="{% if ebook_p.url != blank %}{{ ebook_p.url }}{% else %}/products/rhema-e-book-365-revelations-bibliques{% endif %}">L'e-book</a>
