@@ -9,7 +9,7 @@
  */
 {
   "current": {
-    "livraison_offerte_des": 75,
+    "livraison_offerte_des": 59.9,
     "offre_carnet": true,
     "avis_judgeme": true,
     "avis_boutique": "André GBENOUGA | 5 | 2026-12-16 | Ce sont des méditations vraiment inspirés par le Saint-Esprit qui désaltèrent l'âme et permettent à notre esprit de nous connecter au divin Amour. Gloire à Dieu pour cette oeuvre. Merci à vous. Soyez bénis",
@@ -19,11 +19,6 @@
     "blocks": {
       "14060646107696862457": {
         "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-        "disabled": false,
-        "settings": {}
-      },
-      "10974556588217313781": {
-        "type": "shopify://apps/nabu-for-fb-pixel/blocks/script-block/692d25a0-75b7-4cff-b3eb-8f1d8e1670bf",
         "disabled": false,
         "settings": {}
       },
