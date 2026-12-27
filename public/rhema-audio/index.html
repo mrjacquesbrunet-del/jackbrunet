@@ -248,6 +248,10 @@ body:has(.sheet.open) #mq{display:none}
 .review,#mq,#mqPanel,.note,.urlbar,#hMsgChip,#jJackMsg,#hRemind,#jRemind,#jCarnet,#jMp3,#hApp,#payRestore,#payRestore+span{display:none!important}
 #paySheet div.only-web{display:none!important}
 body.web:not(.onmail) .phone .screen{top:0}
+#fin .top{position:sticky;top:0;z-index:5;margin:0 -24px 22px;padding:calc(env(safe-area-inset-top,0px) + 14px) 24px 10px;background:#000;border-bottom:1px solid #141414}
+#lbList .ep{scroll-margin-top:96px}
+#vente,#mail{padding-top:calc(env(safe-area-inset-top,0px) + 26px)}
+#fin{padding-top:0}#fin,#vente,#mail{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
 #payBtn[disabled]{opacity:.55;cursor:default}
 .codemail{display:flex;gap:8px;margin-top:6px}.codemail input{flex:1;min-width:0;min-height:46px;border-radius:14px;border:1px solid var(--line);background:#000;color:var(--ink);font:16px 'Nunito Sans',sans-serif;padding:0 12px}.codemail button{min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--ink);background:var(--ink);color:#000;font:800 14px 'Nunito Sans',sans-serif;cursor:pointer}
 .year i.soon{background:#0c0c0c;opacity:.6}
@@ -509,14 +513,15 @@ html.natif .lb-bar{padding-left:118px}
 <p class="caps center" style="color:var(--ink);margin:0">Rhéma vécu</p>
 <p class="center" style="color:var(--mute);margin:6px 0 0" id="finMeta">Jour 1 sur 365 · série 1 jour · à demain</p>
 <button class="btn fin-mot" id="finMot" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Écouter le mot du pasteur<small id="finMotT"></small></span></button>
+<h4 id="finSuivH" style="margin-top:22px">Demain</h4>
+<button class="row" id="finSuiv" type="button" style="width:100%"><span class="num" style="font-size:34px" id="finSuivN">02</span><span style="flex:1;min-width:0"><b id="finSuivT">Disponible, pas parfait</b><small id="finSuivS">Ton prochain Rhéma</small></span><svg id="finSuivI" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
 <div class="share"><b>JEAN 11:43</b><p>« Lazare, sors ! »</p><span class="caps" style="font-size:9.5px">RHEMA · Jack Brunet</span></div>
 <button class="btn ghost" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Partager le verset</button>
 <h4>Un mot pour Jack</h4>
 <p class="small" style="text-align:left;margin:-4px 0 6px">Un témoignage, un sujet de prière, un merci : Jack le reçoit sur <a href="mailto:contact@jackbrunet.com?subject=T%C3%A9moignage%20RHEMA" style="color:var(--ink)">contact@jackbrunet.com</a></p>
 <textarea placeholder="Ce que ce Rhéma a touché en toi, un témoignage, un sujet de prière…"></textarea>
 <textarea id="jackMsg" hidden></textarea><button class="btn" id="sendJack">Envoyer à Jack</button><p class="small" id="finMsg" style="min-height:1.4em"></p>
-<h4>Demain</h4>
-<div class="row" style="cursor:default"><span class="num" style="font-size:34px">02</span><span><b>Disponible, pas parfait</b><small>Ton prochain Rhéma</small></span></div>
+<button class="btn ghost" data-go="accueil" style="margin-top:18px">Retour à mes épisodes</button>
 </section>
 <div class="lb-toast" id="lbToast" role="status" aria-live="polite"></div>
 <div class="mp" id="mp" hidden role="region" aria-label="Lecture en cours"><button class="mp-main" id="mpOpen" aria-label="Ouvrir le lecteur"><span class="mp-art" id="mpNum">01</span><span class="mp-txt"><b id="mpTitle">RHEMA</b><small id="mpMeta">Jour 1</small></span></button><button class="ico" id="mpPlay" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><span class="mp-bar"><i id="mpBar"></i></span></div>
@@ -738,7 +743,7 @@ const toast=t=>{$('jToast').textContent=t};
 $('jCarnet').onclick=()=>toast('Ton carnet : tes réponses du jour 1 apparaîtront ici.');
 $('jLivre').onclick=()=>window.__R.livre();
 $('jRemind').onclick=$('hRemind').onclick=()=>{$('journeySheet').classList.remove('open');$('remindSheet').classList.add('open')};
-$('jJack').onclick=()=>{$('journeySheet').classList.remove('open');show('fin')};
+$('jJack').onclick=()=>{$('journeySheet').classList.remove('open');try{majFin(JOUR.n)}catch(x){}show('fin')};
 const openMs=()=>{$('journeySheet').classList.remove('open');$('msToast').textContent='';$('msgSheet').classList.add('open')};
 $('jJackMsg').onclick=openMs;$('hMsgChip').onclick=openMs;
 $('msClose').onclick=()=>{$('msgSheet').classList.remove('open');ext.pause()};
@@ -794,8 +799,18 @@ aud.onplay=()=>{mediaMeta();wake();$('pIco').innerHTML='<path d="M7 5h4v14H7zM13
 aud.onpause=()=>{clearTimeout(calmT);$('player').classList.remove('calm');$('pIco').innerHTML='<path d="M8 5v14l11-7z"/>';$('play').setAttribute('aria-label','Lecture')};
 function endTrial(){if(endShown||mode!=='jour')return;endShown=true;if(!bought)signalEssai('fini');$('player').classList.add('ended');trialDone=true;updEntree();clearTimeout(calmT);$('player').classList.remove('calm');$('ov').classList.remove('show');$('pbottom').hidden=$('partLbl').hidden=true;$('endDay').classList.add('show');
   setTimeout(()=>{if(endShown&&!bought)$('paySheet').classList.add('open')},1200)}
-aud.onended=()=>{if(mode!=='jour')return;if(!bought)endTrial();else if(spec(JOUR.n)){const s=JOUR.n===PREF?(pisteDispo(PREF+1)&&!fini(PREF+1)?PREF+1:!fini(1)?1:0):JOUR.n===PREF+1&&!fini(1)?1:0;
-  if(s){$('ptCaps').textContent='À suivre';$('ptTitle').textContent=s===1?'Jour 1 · '+titreJ(1):'Le mot du pasteur';setTimeout(()=>{if(!$('player').hidden&&aud.paused)lancer(s)},1800)}else show('accueil')}else{$('finMeta').textContent='Jour '+JOUR.n+' sur 365 · à demain';show('fin')}};
+aud.onended=()=>{if(mode!=='jour')return;if(window.__R&&window.__R.charge)return;if(!bought)endTrial();else if(spec(JOUR.n)){const s=JOUR.n===PREF?(pisteDispo(PREF+1)&&!fini(PREF+1)?PREF+1:!fini(1)?1:0):JOUR.n===PREF+1&&!fini(1)?1:0;
+  if(s){$('ptCaps').textContent='À suivre';$('ptTitle').textContent=s===1?'Jour 1 · '+titreJ(1):'Le mot du pasteur';setTimeout(()=>{if(!$('player').hidden&&aud.paused)lancer(s)},1800)}else show('accueil')}else{majFin(JOUR.n);if(!$('player').hidden)show('fin');else{try{renderLib()}catch(x){}try{lbToast('Jour '+JOUR.n+' écouté. '+($('finSuiv').dataset.n?'Le jour '+(JOUR.n+1)+' t\'attend.':'À demain.'))}catch(x){}}}};
+// (si le jour se termine pendant que tu parcours la bibliothèque, l'écran ne change pas : un simple message)
+// Écran « Rhéma vécu » : le jour suivant s'écoute tout de suite s'il est en ligne, sinon il est annoncé.
+function majFin(n){const D=(window.__R&&window.__R.dispo)||1,s=n+1,ok=s<=365&&s<=D&&!!(window.__R&&window.__R.acces);
+  $('finMeta').textContent='Jour '+n+' sur 365'+(ok||s>365?'':' · à demain');
+  $('finSuiv').hidden=$('finSuivH').hidden=s>365;if(s>365)return;
+  $('finSuivH').textContent=ok?'Jour suivant':'Demain';$('finSuivN').textContent=String(s).padStart(2,'0');
+  $('finSuivT').textContent=META[s]&&META[s].titre?META[s].titre:'Jour '+s;
+  $('finSuivS').textContent=ok?'Écouter maintenant':'Bientôt disponible';
+  $('finSuivI').style.display=ok?'':'none';$('finSuiv').style.cursor=ok?'pointer':'default';$('finSuiv').dataset.n=ok?s:''}
+$('finSuiv').onclick=()=>{const n=+$('finSuiv').dataset.n;if(n)lancer(n)};
 $('eUnlock').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
 ['paySheet','codeSheet','journeySheet','epSheet','remindSheet','msgSheet','laterSheet','appSheet','fsSheet'].forEach(id=>document.querySelector('.phone').appendChild($(id)));
 $('eDaily').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
@@ -858,19 +873,23 @@ function metaJour(n){return META[n]||{n,titre:'Jour '+n,ref:'',verset:'',parts:[
 R.jouer=async n=>{audioInit();ctx?.resume?.();if(!R.acces)return;
   // Lecture dans le geste : on prépare le lecteur tout de suite, l'audio arrive juste après.
   setMode('jour');show('player');$('partLbl').textContent='Chargement…';
-  try{const s0=aud.currentSrc||aud.src;aud.muted=true;const pr=aud.play();if(pr&&pr.then)pr.then(()=>{if((aud.currentSrc||aud.src)===s0)aud.pause()},()=>{})}catch(x){}
+  R.charge=true;
+  try{const s0=aud.currentSrc||aud.src;aud.muted=true;try{if(aud.ended||(aud.duration&&aud.duration-aud.currentTime<20))aud.currentTime=0}catch(x){}const pr=aud.play();if(pr&&pr.then)pr.then(()=>{if((aud.currentSrc||aud.src)===s0)aud.pause()},()=>{})}catch(x){}
   let src=null;const loc=DL.includes(n)?await dlGet(n):null;
   if(loc){if(R.blob)URL.revokeObjectURL(R.blob);R.blob=src=URL.createObjectURL(loc)}
-  else{let d={};try{d=await api('audio',{code:R.acces.code,appareil:APP,jour:n})}catch(x){aud.muted=false;$('partLbl').textContent='Pas de connexion · télécharge tes épisodes pour les écouter hors ligne';return}
-    if(!d.url){aud.muted=false;$('partLbl').textContent=d.erreur==='fichier-absent'||d.erreur==='jour-indisponible'?(spec(n)?'Ce mot arrive bientôt':'Ce jour arrive bientôt : les jours s\'ajoutent chaque semaine'):'Écoute indisponible, réessaie';if(ERR[d.erreur])sortir(ERR[d.erreur]);return}src=d.url}
+  else{let d={};try{d=await api('audio',{code:R.acces.code,appareil:APP,jour:n})}catch(x){aud.muted=false;R.charge=false;$('partLbl').textContent='Pas de connexion · télécharge tes épisodes pour les écouter hors ligne';return}
+    if(!d.url){aud.muted=false;R.charge=false;$('partLbl').textContent=d.erreur==='fichier-absent'||d.erreur==='jour-indisponible'?(spec(n)?'Ce mot arrive bientôt':'Ce jour arrive bientôt : les jours s\'ajoutent chaque semaine'):'Écoute indisponible, réessaie';if(ERR[d.erreur])sortir(ERR[d.erreur]);return}src=d.url}
   const e0=ECOUTE&&ECOUTE[n],p0=e0&&!e0.f&&e0.p>10?Math.max(0,e0.p-3):0;
-  appliquerJour(metaJour(n),0);aud.src=src+(p0?'#t='+p0.toFixed(1):'');if(!p0)aud.currentTime=0;R.pret=true;R.joue=n;
+  appliquerJour(metaJour(n),0);aud.src=src+(p0?'#t='+p0.toFixed(1):'');R.charge=false;if(!p0)aud.currentTime=0;R.pret=true;R.joue=n;
   if(p0)aud.addEventListener('loadedmetadata',()=>{try{if(aud.currentTime<p0-5)aud.currentTime=p0}catch(x){}},{once:true});
   aud.muted=false;const pp=aud.play();if(pp&&pp.catch)pp.catch(()=>{if(R.joue===n&&aud.paused)$('partLbl').textContent='Touche lecture pour démarrer'});buildSeg();try{renderLib()}catch(x){}};
-function entrer(a,silencieux){R.acces=a;try{lbMsg('')}catch(x){}try{LS.set('rhema.acces',JSON.stringify(a))}catch(x){}setTimeout(verifDl,800);R.dispo=a.jours_disponibles||1;R.jour=Math.min(R.dispo,joursDepuis()+1);LS.set('rhema.code',a.code);
+function entrer(a,silencieux){R.acces=a;R.verifT=Date.now();try{lbMsg('')}catch(x){}try{LS.set('rhema.acces',JSON.stringify(a))}catch(x){}setTimeout(verifDl,800);R.dispo=a.jours_disponibles||1;R.jour=Math.min(R.dispo,joursDepuis()+1);LS.set('rhema.code',a.code);
   appliquerJour(metaJour(R.jour),0);R.pret=false;$('jLivre').hidden=a.offre!=='pack';
   $('hStreak').textContent=a.type==='invite'?'Accès invité':'Accès à vie';$('hRemTxt').textContent=R.dispo>=365?'Les 365 jours':R.dispo+' jour'+(R.dispo>1?'s':'')+' disponible'+(R.dispo>1?'s':'');
   afterUnlock()}
+// retour sur l'appli (écran d'accueil, autre onglet) : les nouveaux jours mis en ligne apparaissent sans relancer
+document.addEventListener('visibilitychange',()=>{const R=window.__R;if(document.hidden||!R||!R.acces||!R.acces.code)return;const t=Date.now();if(t-(R.verifT||0)<10*60e3)return;R.verifT=t;
+  api('activer',{code:R.acces.code,appareil:APP}).then(d=>{if(!d||!d.ok)return;const avant=R.dispo;R.acces=d;R.dispo=d.jours_disponibles||R.dispo;try{LS.set('rhema.acces',JSON.stringify(d))}catch(x){}if(R.dispo!==avant){try{renderLib()}catch(x){}}}).catch(()=>{})});
 function sortir(msg){LS.del('rhema.code');LS.del('rhema.acces');R.acces=null;bought=false;year();updEntree();show('entree');if(msg){$('codeSheet').classList.add('open');$('codeMsg').textContent=msg}}
 R.activerSaisi=async()=>{const v=$('codeIn').value;if(!/^RHEMA-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v)){$('codeMsg').textContent=ERR.format;return}
   $('codeOk').disabled=true;$('codeMsg').textContent='Vérification…';
@@ -944,7 +963,7 @@ function renderLib(){if(!bought)return;const D=R.dispo||1,nx=suivant();LB.nx=nx;
   $('lbCount').textContent=D>=365?'365 épisodes':D+' sur 365';
   const q=LB.q.trim().toLowerCase().replace(/^jour\s*/,''),tout=!!q||LB.f!=='tous';let ns=[];
   const ajoute=(a,b)=>{if(a===1)ns.push(PREF,PREF+1);for(let n=a;n<=b;n++){ns.push(n);if(n>1&&META[PREF+n])ns.push(PREF+n)}};
-  if(tout)ajoute(1,D);else{const a=LB.s*30+1;ajoute(a,Math.min(365,a+29))}
+  ajoute(1,Math.min(365,D));
   if(LB.f==='enr')ns=ns.filter(n=>ENR.includes(n));
   if(LB.f==='fav')ns=ns.filter(n=>FAV.includes(n));
   if(LB.f==='dl')ns=ns.filter(n=>DL.includes(n)||DLP[n]!=null);
@@ -957,6 +976,7 @@ function renderLib(){if(!bought)return;const D=R.dispo||1,nx=suivant();LB.nx=nx;
     const e=ECOUTE[n]||{},d=dureeJ(n),f=fini(n),c=enCours(n),isCur=cur===n,ref=(META[n]&&META[n].ref)||'';
     const info=[ref,c?restant(n):minTxt(d)].filter(Boolean).join(' · ');
     return `<li class="ep${f?' done':''}" data-n="${n}"><span class="ep-art${isCur?' cur':''}">${pad2(n)}</span><span class="ep-txt"><span class="ep-k">Jour ${n}${icones(n)}</span><span class="ep-t">${esc(titreJ(n))}</span><span class="ep-m">${f?LBI.check+'<span>Écouté</span>'+(info?'<span>·</span>':''):''}${c&&d?`<span class="ep-pb"><i style="width:${Math.min(100,e.p/d*100).toFixed(1)}%"></i></span>`:''}<span>${esc(info)}</span></span></span><button class="ep-go" data-play="${n}" aria-label="${isCur&&joue?'Mettre en pause':'Écouter le jour '+n}">${isCur&&joue?'<span class="eq"><i></i><i></i><i></i></span>':LBI.play}</button></li>`}).join('')
+    +(!tout&&D<365?`<li class="ep soon lb-suite"><span class="ep-art">${pad2(D+1)}</span><span class="ep-txt"><span class="ep-k">Jours ${D+1} à 365</span><span class="ep-t">Bientôt disponibles</span></span><span class="ep-go">${LBI.lock}</span></li>`:'')
     :`<li class="lb-empty">${q?'Aucun épisode ne correspond à ta recherche.':LB.f==='fav'?'Touche un épisode puis « Favori » pour le retrouver ici.':LB.f==='enr'?'Touche un épisode puis « Enregistrer » pour le garder ici.':LB.f==='dl'?'Touche un épisode puis « Télécharger » pour l\'écouter sans connexion.':'Aucun épisode.'}</li>`;
   majMini()}
 function rangeeBonus(n,cur,joue){const m=META[n],d=m.jour||0,isCur=cur===n,art=`<span class="ep-art sp${isCur?' cur':''}">${n===PREF?LBI.livre:LBI.micro}</span>`;
@@ -979,7 +999,15 @@ function lancer(n){if(!R.acces){playToday();return}if(R.pret&&R.joue===n&&mode==
 $('lbList').addEventListener('click',e=>{const li=e.target.closest('.ep');if(!li||li.classList.contains('soon'))return;const n=+li.dataset.n;
   if(li.classList.contains('verrou')){lbToast(li.classList.contains('bientot')?'Ce mot du pasteur arrive très bientôt.':'Écoute les jours 1 à '+META[n].jour+' pour ouvrir ce mot du pasteur.');return}
   if(e.target.closest('[data-play]')){if(R.pret&&R.joue===n&&!aud.paused){aud.pause();return}lancer(n);return}ouvrirEp(n)});
-$('lbSeasons').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LB.s=+b.dataset.s;renderLib()});
+$('lbSeasons').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=+b.dataset.s,a=s*30+1,D=R.dispo||1;
+  if(a>D){lbToast('Les jours '+a+' à '+Math.min(365,a+29)+' arrivent bientôt.');return}
+  LB.s=s;document.querySelectorAll('#lbSeasons button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const li=document.querySelector('#lbList .ep[data-n="'+a+'"]');if(li)li.scrollIntoView({behavior:'smooth',block:'start'})});
+// en faisant défiler la liste, le bouton « Jours a à b » correspondant s'allume
+$('accueil').addEventListener('scroll',()=>{if(majSaison.r)return;majSaison.r=requestAnimationFrame(majSaison)},{passive:true});
+function majSaison(){majSaison.r=0;if($('lbSeasons').hidden)return;const D=R.dispo||1;let s=0;
+  for(let i=0;i*30+1<=Math.min(D,365);i++){const li=document.querySelector('#lbList .ep[data-n="'+(i*30+1)+'"]');if(li&&li.getBoundingClientRect().top<window.innerHeight*.45)s=i}
+  if(s!==LB.s){LB.s=s;document.querySelectorAll('#lbSeasons button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===s))}}
 $('lbFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LB.f=b.dataset.f;document.querySelectorAll('#lbFilt button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLib()});
 $('lbQ').addEventListener('input',e=>{LB.q=e.target.value;renderLib()});
 $('accueil').addEventListener('scroll',()=>document.querySelector('#accueil .lb-bar').classList.toggle('sc',$('accueil').scrollTop>4),{passive:true});
