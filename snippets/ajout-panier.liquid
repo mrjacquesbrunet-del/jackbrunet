@@ -1,7 +1,7 @@
 {%- comment -%}
   Fenêtre « Ajouté à ton panier » : s'ouvre quand on ajoute un produit (sans quitter la page).
   - Barre « livraison offerte dès X € » si le réglage du thème « livraison_offerte_des » est renseigné.
-  - Propositions : RHEMA Immersion (si le livre ou le pack est dans le panier), le carnet (si le livre
+  - Propositions : RHEMA Immersion (dès qu'il n'est pas dans le panier), le carnet (si le livre
     est seul), puis les livres de Josy, puis l'e-book.
   Si le JavaScript échoue, l'ajout se fait normalement (redirection vers le panier).
 {%- endcomment -%}
@@ -44,9 +44,10 @@
 </div>
 <script>
 (function () {
-  var SEUIL = {{ seuil_port | times: 100 }};
+  var SEUIL = {{ seuil_port | times: 100 | round }};
   var PROPS = [{{ propositions | strip | remove_last: ',' }}];
   var LIVRE = {{ all_products['rhema-365-revelations-bibliques-livre'].handle | json }};
+  var EBOOK = {{ ebook_ap.handle | json }};
   var box = document.getElementById('ajout-panier');
   if (!box || !window.fetch || !window.FormData) return;
   var euro = function (c) { return (c / 100).toFixed(2).replace('.', ',') + ' €'; };
@@ -61,12 +62,13 @@
   function afficher(panier, nomAjoute) {
     if (nomAjoute) document.getElementById('ap-produit').textContent = nomAjoute;
     majCompteur(panier.item_count);
-    var dedans = {}, livreSeul = false, aPack = false, aCarnet = false, aExpedier = false, aImmersion = false;
+    var dedans = {}, livreSeul = false, aPack = false, aCarnet = false, aExpedier = false, aImmersion = false, aEbook = false;
     panier.items.forEach(function (it) {
       dedans[it.handle] = true;
       if (it.requires_shipping) aExpedier = true;
       if (it.handle.indexOf('immersion') > -1) aImmersion = true;
-      if (it.handle.indexOf('pack') > -1) aPack = true;
+      if (it.handle === 'pack-rhema-livre-carnet' || it.handle === 'rhema-immersion-maxi-pack') aPack = true;
+      if (it.handle === 'rhema-immersion-pack-numerique' || it.handle === 'rhema-immersion-maxi-pack') aEbook = true;
       if (it.handle.indexOf('carnet') > -1) aCarnet = true;
       if (it.handle === LIVRE) livreSeul = true;
     });
@@ -100,7 +102,8 @@
     var dispo = PROPS.filter(function (p) {
       if (dedans[p.h]) return false;
       if (p.k === 'carnet') return livreSeul && !aPack && !aCarnet;
-      if (p.k === 'immersion') return (livreSeul || aPack) && !aImmersion;
+      if (p.k === 'immersion') return !aImmersion;
+      if (p.h === EBOOK) return !aEbook;
       return true;
     });
     /* Le carnet d'abord s'il manque au livre ; sinon on varie : livres de Josy et e-book dans un ordre différent à chaque fois */

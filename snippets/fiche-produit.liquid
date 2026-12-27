@@ -126,7 +126,7 @@
         <span>Reçu immédiatement par email, dès le paiement</span>
       {%- else -%}
         {%- if settings.livraison_texte != blank -%}<span>{{ settings.livraison_texte | escape }}</span>{%- endif -%}
-        {%- if port_offert -%}<span>Livraison offerte pour ce produit</span>{%- elsif seuil_port > 0 -%}<span>Livraison offerte dès {{ seuil_port }}&nbsp;€ d'achat</span>{%- endif -%}
+        {%- if port_offert -%}<span>Livraison offerte pour ce produit</span>{%- elsif seuil_port > 0 -%}<span>Livraison offerte dès {{ seuil_port | times: 100 | round | money_without_trailing_zeros }} d'achat</span>{%- endif -%}
       {%- endif -%}
       <span>Retour possible 14 jours après réception</span>
       <span>Paiement sécurisé — CB, Apple&nbsp;Pay, Google&nbsp;Pay, PayPal</span>
@@ -422,7 +422,7 @@
         <div><b>Livraison</b><span>Par email, immédiatement après le paiement — lien de téléchargement.</span></div>
         <div><b>Formats</b><span>Lisible sur téléphone, tablette, ordinateur et liseuse.</span></div>
       {%- else -%}
-        <div><b>Livraison</b><span>{% if settings.livraison_texte != blank %}{{ settings.livraison_texte | escape }}. {% endif %}Numéro de suivi envoyé par email.{% if seuil_port > 0 %} Offerte dès {{ seuil_port }}&nbsp;€ d'achat.{% endif %}</span></div>
+        <div><b>Livraison</b><span>{% if settings.livraison_texte != blank %}{{ settings.livraison_texte | escape }}. {% endif %}Numéro de suivi envoyé par email.{% if seuil_port > 0 %} Offerte dès {{ seuil_port | times: 100 | round | money_without_trailing_zeros }} d'achat.{% endif %}</span></div>
         <div><b>Contenu du colis</b><span>{% if kind == 'pack' %}Le livre RHEMA (740 pages) + le carnet de méditation (92 pages), emballés avec soin.{% elsif kind == 'carnet' %}Le carnet de méditation RHEMA (92 pages), emballé avec soin.{% else %}Le livre RHEMA (740 pages), emballé avec soin.{% endif %}</span></div>
       {%- endif -%}
       <div><b>Retours</b><span>14 jours après réception pour changer d'avis (droit de rétractation).</span></div>

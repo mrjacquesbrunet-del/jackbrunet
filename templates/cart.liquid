@@ -1,4 +1,4 @@
-<style>@media (max-width:520px){.line{grid-template-columns:60px 1fr;gap:10px 14px;padding:14px}.line .qty{grid-column:2;justify-self:start}.line .l-price span{display:table;margin:6px 0 0 !important;white-space:nowrap}}</style>
+<style>.cart-imm-test{margin:-4px 0 14px;font-size:14px}.cart-imm-test a{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}@media (max-width:520px){.line{grid-template-columns:60px 1fr;gap:10px 14px;padding:14px}.line .qty{grid-column:2;justify-self:start}.line .l-price span{display:table;margin:6px 0 0 !important;white-space:nowrap}}</style>
 <div class="cart" id="panier">
   <h1>Ton panier</h1>
 
@@ -30,23 +30,35 @@
 
       {%- comment -%}
         Propositions automatiques (2 au plus), selon ce que contient le panier :
-        1. le livre seul            → le carnet de méditation ;
-        2. le livre ou le pack      → un livre de Josy (collection « livres-josy », dès qu'elle existe) ;
-        3. pas encore d'e-book      → l'e-book.
+        1. pas encore d'Immersion   → le livre audio RHEMA Immersion (avec le jour 1 à écouter) ;
+        2. le livre seul            → le carnet de méditation ;
+        3. le livre ou le pack      → un livre de Josy (collection « livres-josy », dès qu'elle existe) ;
+        4. pas encore d'e-book      → l'e-book (inclus dans le pack numérique et le Maxi pack).
       {%- endcomment -%}
       {%- liquid
         assign livre_u = all_products['rhema-365-revelations-bibliques-livre']
         assign carnet_u = all_products['carnet-de-meditation-rhema']
         assign ebook_u = all_products['rhema-e-book-365-revelations-bibliques']
         assign josy_u = collections['livres-josy']
+        assign imm_u = all_products['rhema-immersion-livre-audio']
+        assign imm_pack_u = all_products['rhema-immersion-pack-numerique']
         assign p_livre = false
         assign p_pack = false
         assign p_carnet = false
         assign p_ebook = false
+        assign p_imm = false
         assign poignees = ''
         for item in cart.items
           assign poignees = poignees | append: '|' | append: item.product.handle | append: '|'
-          if item.product.handle contains 'pack'
+          if item.product.handle contains 'immersion'
+            assign p_imm = true
+          endif
+          if item.product.handle == 'rhema-immersion-pack-numerique' or item.product.handle == 'rhema-immersion-maxi-pack'
+            assign p_ebook = true
+          endif
+          if item.product.handle == 'rhema-immersion-pack-numerique' or item.product.handle == 'rhema-immersion-livre-audio'
+            continue
+          elsif item.product.handle contains 'pack'
             assign p_pack = true
           elsif item.product.handle == carnet_u.handle
             assign p_carnet = true
@@ -57,7 +69,19 @@
           endif
         endfor
         assign n_prop = 0
+        assign imm_lancement = false
+        assign aujourd_hui = 'now' | date: '%Y%m%d' | plus: 0
+        if aujourd_hui <= 20270107
+          assign imm_lancement = true
+        endif
       -%}
+      {%- if p_imm == false and imm_u.handle == 'rhema-immersion-livre-audio' and imm_u.available -%}
+        {%- capture t -%}Écoute-le aussi : RHEMA Immersion, le livre audio, {{ imm_u.price | money }}{%- endcapture -%}
+        {%- capture n -%}Les 365 révélations à écouter chaque matin : la Parole, une méditation, une prière. Accès immédiat{% if imm_lancement %}, prix de lancement jusqu'au 7 janvier{% endif %}.{%- endcapture -%}
+        {%- render 'panier-suggestion', produit: imm_u, titre: t, note: n -%}
+        <p class="cart-imm-test"><a href="https://jackbrunet.com/rhema-audio/?boutique=1&amp;va={{ imm_u.selected_or_first_available_variant.id }}{% if imm_pack_u.handle == 'rhema-immersion-pack-numerique' %}&amp;vp={{ imm_pack_u.selected_or_first_available_variant.id }}{% endif %}#essai"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Écouter le jour 1 offert (5 min)</a></p>
+        {%- assign n_prop = n_prop | plus: 1 -%}
+      {%- endif -%}
       {%- if p_livre and p_carnet == false and p_pack == false and carnet_u.available -%}
         {%- capture t -%}Ajoute le carnet de méditation pour {{ carnet_u.price | money }}{%- endcapture -%}
         {%- render 'panier-suggestion', produit: carnet_u, titre: t, note: "Chaque matin, une page guidée pour écrire ce que Dieu te dit. Le compagnon du livre." -%}
@@ -83,7 +107,7 @@
 
       {%- assign seuil_port = settings.livraison_offerte_des | default: 0 -%}
       {%- if seuil_port > 0 and cart.requires_shipping -%}
-        {%- assign seuil_cts = seuil_port | times: 100 -%}
+        {%- assign seuil_cts = seuil_port | times: 100 | round -%}
         {%- if cart.total_price >= seuil_cts -%}
           <p class="cart-ship cart-ship--ok">La livraison t'est offerte.</p>
         {%- else -%}
@@ -97,7 +121,7 @@
         assign a_pack = false
         assign a_carnet = false
         for item in cart.items
-          if item.product.handle contains 'pack'
+          if item.product.handle == 'pack-rhema-livre-carnet' or item.product.handle == 'rhema-immersion-maxi-pack'
             assign a_pack = true
           elsif item.product.handle contains 'carnet'
             assign a_carnet = true
@@ -112,8 +136,8 @@
         <button type="submit" name="checkout" class="btn btn--big">Passer au paiement</button>
         <button type="submit" name="update" class="btn btn--ghost js-cache">Mettre à jour le panier</button>
       </div>
-      {%- assign seuil_note = settings.livraison_offerte_des | default: 0 | times: 100 -%}
-      <p class="cart-note">{% if cart.requires_shipping %}{% if seuil_note > 0 and cart.total_price >= seuil_note %}Livraison offerte en France, en 3 à 5 jours ouvrés. {% elsif settings.livraison_texte != blank %}{{ settings.livraison_texte | escape }}{% if seuil_note > 0 %}, offerte dès {{ settings.livraison_offerte_des }}&nbsp;€{% endif %}. {% endif %}{% endif %}Taxes incluses, frais d'envoi confirmés au paiement.</p>
+      {%- assign seuil_note = settings.livraison_offerte_des | default: 0 | times: 100 | round -%}
+      <p class="cart-note">{% if cart.requires_shipping %}{% if seuil_note > 0 and cart.total_price >= seuil_note %}Livraison offerte en France, en 3 à 5 jours ouvrés. {% elsif settings.livraison_texte != blank %}{{ settings.livraison_texte | escape }}{% if seuil_note > 0 %}, offerte dès {{ seuil_note | money_without_trailing_zeros }}{% endif %}. {% endif %}{% endif %}Taxes incluses, frais d'envoi confirmés au paiement.</p>
     </form>
   {%- endif -%}
 </div>

@@ -1,0 +1,106 @@
+{%- comment -%}
+  Fenêtre « Écoute le jour 1, offert » : invite à tester RHEMA Immersion.
+  - S'ouvre une seule fois : après 15 s sur la page, à la moitié de la page, ou quand la souris quitte
+    la fenêtre (ordinateur). Puis plus pendant 3 jours ; plus jamais une fois le test lancé.
+  - Jamais sur les pages Immersion (elles ont déjà le test), le panier, le compte client,
+    ni si Immersion est déjà dans le panier, ni quand la fenêtre « Ajouté à ton panier » est ouverte.
+{%- endcomment -%}
+{%- liquid
+  assign inv_a = all_products['rhema-immersion-livre-audio']
+  assign inv_p = all_products['rhema-immersion-pack-numerique']
+  assign inv_ok = true
+  if inv_a.handle != 'rhema-immersion-livre-audio' or inv_a.available == false
+    assign inv_ok = false
+  endif
+  if template.name == 'cart' or template.directory == 'customers' or template.name == 'password' or template.name == 'gift_card'
+    assign inv_ok = false
+  endif
+  if template.name == 'product' and product.handle contains 'immersion'
+    assign inv_ok = false
+  endif
+  for item in cart.items
+    if item.product.handle contains 'immersion'
+      assign inv_ok = false
+    endif
+  endfor
+  assign inv_lancement = false
+  assign inv_jour = 'now' | date: '%Y%m%d' | plus: 0
+  if inv_jour <= 20270107
+    assign inv_lancement = true
+  endif
+-%}
+{%- if inv_ok -%}
+<div class="inv" id="invite-immersion" hidden>
+  <div class="inv-fond" data-inv-fermer></div>
+  <div class="inv-boite" role="dialog" aria-modal="true" aria-labelledby="inv-titre">
+    <button class="inv-x" type="button" data-inv-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    {%- if inv_a.featured_image -%}<img class="inv-img" src="{{ inv_a.featured_image | image_url: width: 240 }}" alt="" width="96" height="96" loading="lazy">{%- endif -%}
+    <p class="inv-sur">RHEMA Immersion</p>
+    <p class="inv-titre" id="inv-titre">Écoute le jour 1, offert</p>
+    <p class="inv-txt">5 minutes avec Dieu : la Parole, une méditation, une prière. Sans inscription.</p>
+    <a class="inv-btn" id="inv-ecouter" href="https://jackbrunet.com/rhema-audio/?boutique=1&amp;va={{ inv_a.selected_or_first_available_variant.id }}{% if inv_p.handle == 'rhema-immersion-pack-numerique' %}&amp;vp={{ inv_p.selected_or_first_available_variant.id }}{% endif %}#essai"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Écouter le jour 1</a>
+    <p class="inv-prix">Le livre audio complet : {{ inv_a.price | money }}{% if inv_lancement %}, prix de lancement jusqu'au 7 janvier{% endif %}.</p>
+    <button class="inv-plus-tard" type="button" data-inv-fermer>Plus tard</button>
+  </div>
+</div>
+<style>
+  .inv{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
+  .inv[hidden]{display:none}
+  .inv-fond{position:absolute;inset:0;background:rgba(10,11,7,.55)}
+  .inv-boite{position:relative;width:100%;max-width:420px;background:#000;color:#f4f2ee;border-radius:24px;padding:30px 26px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:inv-entree .28s ease-out}
+  .inv-x{position:absolute;top:12px;right:12px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:transparent;color:rgba(244,242,238,.8);cursor:pointer}
+  .inv-img{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:14px;object-fit:cover}
+  .inv-sur{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,242,238,.72)}
+  .inv-titre{margin:0;font-size:26px;line-height:1.2;font-weight:800;color:#fff}
+  .inv-txt{margin:10px 0 0;font-size:15px;line-height:1.5;color:rgba(244,242,238,.82)}
+  .inv-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:#fff;color:#000;font-size:16px;font-weight:800;text-decoration:none}
+  .inv-prix{margin:12px 0 0;font-size:13px;line-height:1.4;color:rgba(244,242,238,.7)}
+  .inv-plus-tard{margin-top:8px;min-height:44px;padding:0 16px;border:0;background:transparent;color:rgba(244,242,238,.75);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  @keyframes inv-entree{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @media (max-width:600px){
+    .inv{align-items:flex-end;padding:0}
+    .inv-boite{max-width:none;border-radius:24px 24px 0 0;padding:28px 20px calc(18px + env(safe-area-inset-bottom))}
+  }
+  @media (prefers-reduced-motion:reduce){.inv-boite{animation:none}}
+  html.inv-ouvert{overflow:hidden}
+</style>
+<script>
+(function () {
+  var box = document.getElementById('invite-immersion');
+  if (!box) return;
+  var CLE_VU = 'rhemaImmInviteVu', CLE_TESTE = 'rhemaImmTeste', TROIS_JOURS = 3 * 24 * 3600 * 1000;
+  var lire = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var ecrire = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  if (lire(CLE_TESTE)) return;
+  var vu = parseInt(lire(CLE_VU) || '0', 10);
+  if (vu && Date.now() - vu < TROIS_JOURS) return;
+  var fait = false, minuteur = null, avant = null;
+  function ouvrir() {
+    if (fait) return;
+    if (document.documentElement.classList.contains('ap-ouvert')) return;   /* fenêtre « Ajouté à ton panier » ouverte */
+    fait = true; clearTimeout(minuteur);
+    window.removeEventListener('scroll', auDefilement);
+    document.removeEventListener('mouseout', enSortie);
+    ecrire(CLE_VU, String(Date.now()));
+    avant = document.activeElement;
+    box.hidden = false; document.documentElement.classList.add('inv-ouvert');
+    var b = document.getElementById('inv-ecouter'); if (b) b.focus({ preventScroll: true });
+  }
+  function fermer() {
+    box.hidden = true; document.documentElement.classList.remove('inv-ouvert');
+    if (avant && avant.focus) avant.focus({ preventScroll: true });
+  }
+  function auDefilement() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0 && window.scrollY / h > 0.55) ouvrir();
+  }
+  function enSortie(e) { if (!e.relatedTarget && e.clientY <= 0) ouvrir(); }
+  minuteur = setTimeout(ouvrir, 15000);
+  window.addEventListener('scroll', auDefilement, { passive: true });
+  if (window.matchMedia && window.matchMedia('(pointer:fine)').matches) document.addEventListener('mouseout', enSortie);
+  box.querySelectorAll('[data-inv-fermer]').forEach(function (el) { el.addEventListener('click', fermer); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) fermer(); });
+  document.getElementById('inv-ecouter').addEventListener('click', function () { ecrire(CLE_TESTE, '1'); });
+})();
+</script>
+{%- endif -%}
