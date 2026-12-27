@@ -23,6 +23,10 @@
   survient (limite ElevenLabs, limite d'utilisation, erreur), mettre en pause,
   retester toutes les heures, et dès que ça repart, reprendre à plein régime
   (voix, musique, mixage, livraison) sans attendre de nouvelle demande.
+  La vitesse ne passe jamais avant la qualité : chaque prise est vérifiée
+  (transcription, prononciation, hauteur de voix), toute vraie erreur est
+  refaite, le mixage et le départ du verset sont contrôlés pour chaque jour
+  avant livraison.
 
 - **Ne jamais afficher/coller de secrets** (clés API Capgo, Brevo, Stripe,
   OneSignal…) dans le chat, les commits ou le code.
