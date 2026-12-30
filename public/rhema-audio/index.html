@@ -655,6 +655,15 @@ const PACK_BOUTIQUE=LANCEMENT_BOUTIQUE?PACK_LANCEMENT:PACK_NORMAL;
 function eurB(v){return (Math.round(v*100)/100).toFixed(2).replace('.',',')+'\u00a0€'}
 function parJourB(v){const c=v*100/365,e=Math.floor(c);return c-e<.15?'à peine '+e+' centime'+(e>1?'s':'')+' par jour':'moins de '+(e+1)+' centimes par jour'}
 const PARAMS0=new URLSearchParams(location.search);
+// Épisode de démo ouvert à tous : /rhema-audio/?demo=233 ouvre directement ce jour dans le lecteur (fichier public
+// jour233-demo.mp3), sans code. À l'« Amen », l'invitation à débloquer les 365 jours s'ouvre, comme après l'essai du jour 1.
+// Un acheteur déjà connecté sur l'appareil arrive, lui, sur ce jour dans sa bibliothèque.
+const DEMOS={233:'jour233-demo.mp3'};
+const DEMO=DEMOS[+PARAMS0.get('demo')]?+PARAMS0.get('demo'):0;
+let DEMO_ACTIF=0;
+// le temps de préparer le lecteur, l'écran d'entrée (essai du jour 1) ne s'affiche pas
+if(DEMO){const st=document.createElement('style');st.id='demoSt';st.textContent='#entree{visibility:hidden}';document.head.appendChild(st);setTimeout(finAttenteDemo,8000)}
+function finAttenteDemo(){const st=document.getElementById('demoSt');if(st)st.remove()}
 const lienBoutique=o=>{const v=PARAMS0.get(o==='pack'?'vp':'va')||'';return /^\d{1,20}$/.test(v)?'https://boutique.jackbrunet.com/cart/'+v+':1':(o==='pack'?SHOPIFY_PACK:SHOPIFY_AUDIO)};
 // Journal des erreurs (affiché par le diagnostic : 5 appuis sur « Jour 01 » en haut du lecteur)
 const ERRS=[];window.addEventListener('error',e=>{ERRS.push(String(e.message||e).slice(0,90))});window.addEventListener('unhandledrejection',e=>{ERRS.push('promesse: '+String(e.reason&&e.reason.message||e.reason).slice(0,80))});
@@ -668,6 +677,7 @@ const IOS_AUDIO=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platfor
 const BANDS=[[3,8],[8,14],[14,22],[22,34],[34,52],[52,80]],bandS=[0,0,0,0,0,0],ZERO=[0,0,0,0,0,0];
 
 function show(s){if(s!=='accueil')try{$('lbToast').classList.remove('on')}catch(x){}
+  if(s!=='entree')finAttenteDemo();if(DEMO_ACTIF&&s!=='player')quitterDemo();
   document.querySelectorAll('.screen').forEach(e=>e.hidden=e.id!==s);
   document.querySelectorAll('.review button[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));document.body.classList.toggle('onmail',s==='mail');document.body.classList.toggle('onplayer',s==='player');
   if(s!=='player'){const garde=s==='accueil'&&bought&&mode==='jour'&&window.__R&&window.__R.pret;if(!aud.paused&&!garde)aud.pause();if(!ext.paused)ext.pause()}
@@ -797,7 +807,7 @@ const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 $('play').onclick=()=>{try{const el=document.documentElement;if(!window.__APPLI&&!window.__CADRE&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(e){};audioInit();ctx?.resume?.();if(aud.paused){ext.pause();aud.play().catch(()=>{})}else aud.pause()};
 aud.onplay=()=>{mediaMeta();wake();$('pIco').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';$('play').setAttribute('aria-label','Pause')};
 aud.onpause=()=>{clearTimeout(calmT);$('player').classList.remove('calm');$('pIco').innerHTML='<path d="M8 5v14l11-7z"/>';$('play').setAttribute('aria-label','Lecture')};
-function endTrial(){if(endShown||mode!=='jour')return;endShown=true;if(!bought)signalEssai('fini');$('player').classList.add('ended');trialDone=true;updEntree();clearTimeout(calmT);$('player').classList.remove('calm');$('ov').classList.remove('show');$('pbottom').hidden=$('partLbl').hidden=true;$('endDay').classList.add('show');
+function endTrial(){if(endShown||mode!=='jour')return;endShown=true;if(!bought&&!DEMO_ACTIF)signalEssai('fini');$('player').classList.add('ended');if(!DEMO_ACTIF)trialDone=true;updEntree();clearTimeout(calmT);$('player').classList.remove('calm');$('ov').classList.remove('show');$('pbottom').hidden=$('partLbl').hidden=true;$('endDay').classList.add('show');
   setTimeout(()=>{if(endShown&&!bought)$('paySheet').classList.add('open')},1200)}
 aud.onended=()=>{if(mode!=='jour')return;if(window.__R&&window.__R.charge)return;if(!bought)endTrial();else if(spec(JOUR.n)){const s=JOUR.n===PREF?(pisteDispo(PREF+1)&&!fini(PREF+1)?PREF+1:!fini(1)?1:0):JOUR.n===PREF+1&&!fini(1)?1:0;
   if(s){$('ptCaps').textContent='À suivre';$('ptTitle').textContent=s===1?'Jour 1 · '+titreJ(1):'Le mot du pasteur';setTimeout(()=>{if(!$('player').hidden&&aud.paused)lancer(s)},1800)}else show('accueil')}else{majFin(JOUR.n);if(!$('player').hidden)show('fin');else{try{renderLib()}catch(x){}try{lbToast('Jour '+JOUR.n+' écouté. '+($('finSuiv').dataset.n?'Le jour '+(JOUR.n+1)+' t\'attend.':'À demain.'))}catch(x){}}}};
@@ -1080,8 +1090,19 @@ fetch('jours.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j
       $('codeSheet').classList.add('open');$('codeIn').value=c.toUpperCase();$('codeMsg').textContent=ERR[d.erreur]||'Vérification impossible, réessaie.';return}
     if(q.get('annule')){nettoie();$('paySheet').classList.add('open');$('payMsg').textContent='Paiement annulé. Tu peux reprendre quand tu veux.';return}
     const s=LS.get('rhema.code');if(s){let d=null;try{d=await api('activer',{code:s,appareil:APP})}catch(x){const c=lsJ('rhema.acces',null);if(c&&c.code===s)entrer(c,true);return}
-      if(d&&d.ok)entrer(d);else if(d&&d.erreur&&ERR[d.erreur])sortir(ERR[d.erreur])}
-  }catch(x){}})();
+      if(d&&d.ok){entrer(d);if(DEMO)R.jouer(DEMO);return}else if(d&&d.erreur&&ERR[d.erreur])sortir(ERR[d.erreur])}
+    if(DEMO){await ouvrirDemo(DEMO);return}
+  }catch(x){}finally{if(!DEMO_ACTIF&&!(R.acces&&DEMO))finAttenteDemo()}})();
+// Démo : le lecteur s'ouvre sur le jour, prêt ; la lecture démarre d'une touche (les navigateurs refusent le son sans geste).
+async function ouvrirDemo(n){let m=META[n];
+  if(!m||!m.amen){try{const j=await fetch('jours.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);if(j)metaOk(j)}catch(x){}m=META[n]}
+  if(!m||!m.amen)return;
+  setMode('jour');aud.src=(NATIF?SITE_AUDIO:'')+DEMOS[n];try{aud.load()}catch(x){}appliquerJour(m,0);DEMO_ACTIF=n;
+  const ed=$('endDay');ed.querySelector('p.caps').textContent='Le jour '+n+' est vécu';ed.querySelector('.tomorrow').hidden=true;
+  show('player');buildSeg();$('tCur').textContent='0:00';if(m.duree)$('tDur').textContent=fmt(m.duree);$('partLbl').textContent='Touche lecture pour écouter'}
+function quitterDemo(){DEMO_ACTIF=0;try{aud.pause()}catch(x){}aud.src=(NATIF?SITE_AUDIO:'')+'jour1-essai.mp3';endShown=false;$('player').classList.remove('ended');
+  const ed=$('endDay');ed.classList.remove('show');ed.querySelector('p.caps').textContent='Ton premier Rhéma est vécu';ed.querySelector('.tomorrow').hidden=false;
+  $('pbottom').hidden=$('partLbl').hidden=false;$('paySheet').classList.remove('open');appliquerJour(J1,11.55)}
 
 // menu maquette
 const mqOpen=()=>{$('mqPanel').hidden=false};$('mq').onclick=mqOpen;$('mqClose').onclick=()=>{$('mqPanel').hidden=true};
