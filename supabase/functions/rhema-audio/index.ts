@@ -12,6 +12,11 @@
 //    mot-100.mp3, mot-183.mp3, mot-300.mp3, mot-365.mp3.
 //  - Webhook Stripe (sécurité : le code est créé même si l'acheteur
 //    ferme la page avant le retour sur le site) + remboursements.
+//  - Connexion par e-mail (code à 6 chiffres envoyé par Brevo), Google ou
+//    Apple : l'adresse prouvée donne le code d'achat qui lui est lié, ensuite
+//    enregistré sur l'appareil (3 appareils max, comme avant). Les codes
+//    RHEMA-XXXX-XXXX restent acceptés (cadeaux, invités).
+//    Table rhema_audio_connexions requise (voir supabase/migration-rhema-audio-connexion.sql).
 //  - Webhook Shopify (boutique.jackbrunet.com) : « Paiement de commande »
 //    crée un code par exemplaire des produits RHEMA-AUDIO / RHEMA-PACK /
 //    RHEMA-MAXI et l'envoie par e-mail ; « Création de remboursement »
@@ -200,6 +205,67 @@ async function verifier(codeBrut: unknown, appareil: unknown, enregistrer: boole
   }
   const r = await reglages();
   return { ok: true, code, type: c.type, offre: c.type === "invite" ? "pack" : c.offre, depuis: c.cree_le, jours_disponibles: r.jours_disponibles };
+}
+
+// ---------- connexion (e-mail + code à 6 chiffres, Google, Apple)
+// Le code à 6 chiffres est créé ici et envoyé par Brevo (table rhema_audio_connexions,
+// seulement son empreinte HMAC). Google et Apple passent par l'authentification Supabase.
+const auth = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+});
+async function empreinte(email: string, code: string): Promise<string> {
+  const cle = await crypto.subtle.importKey("raw", enc.encode(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", cle, enc.encode(`rhema-connexion:${email}:${code}`)));
+}
+function codeSixChiffres(): string {
+  const b = crypto.getRandomValues(new Uint32Array(1));
+  return String(b[0] % 1000000).padStart(6, "0");
+}
+async function mailConnexion(email: string, code: string): Promise<boolean> {
+  const cle = Deno.env.get("BREVO_API_KEY");
+  if (!cle) return false;
+  const html =
+    `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#111;background:#ffffff">` +
+    `<p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#777;margin:0 0 6px">RHEMA Immersion</p>` +
+    `<h1 style="font-size:24px;margin:0 0 14px">Ton code de connexion</h1>` +
+    `<p style="font-size:15px;line-height:1.6">Entre ce code sur la page RHEMA pour retrouver tes 365 Rhéma :</p>` +
+    `<p style="margin:22px 0;font-size:34px;font-weight:bold;letter-spacing:10px;color:#000">${code}</p>` +
+    `<p style="font-size:14px;line-height:1.6;color:#555">Il est valable 10 minutes. Si tu n'as pas demandé ce code, ignore simplement ce message : personne ne peut se connecter sans lui.</p>` +
+    `<p style="font-size:15px">Que Dieu te bénisse,<br>Pasteur Jack Brunet</p></div>`;
+  const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": cle, "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({
+      sender: FROM,
+      replyTo: FROM,
+      to: [{ email }],
+      subject: `${code} · ton code de connexion RHEMA`,
+      htmlContent: html,
+      tags: ["rhema-connexion"],
+    }),
+  });
+  return r.ok;
+}
+// Le code d'achat utilisé par une connexion. Un achat de plusieurs exemplaires a plusieurs codes
+// (les autres sont à offrir) : d'abord celui déjà ouvert sur cet appareil, puis le pack (livre
+// compris), puis un code déjà activé, puis le plus ancien. Jamais un code déjà plein.
+async function codeDeLAdresse(email: string, appareil: unknown): Promise<string | null> {
+  const { data } = await db.from("rhema_audio_codes").select("code,offre,appareils,max_appareils,cree_le")
+    .eq("type", "achat").eq("actif", true).eq("rembourse", false).eq("email", email)
+    .order("cree_le", { ascending: true }).limit(20);
+  if (!data?.length) return null;
+  const ici = data.find((c) => (c.appareils ?? []).includes(appareil as string));
+  if (ici) return ici.code;
+  const libres = data.filter((c) => c.max_appareils == null || (c.appareils ?? []).length < c.max_appareils);
+  const choix = libres.length ? libres : data; // tous pleins : « limite » sera renvoyé
+  const rang = (c: { offre: string; appareils: string[] | null }) => (c.offre === "pack" ? 0 : 2) + ((c.appareils ?? []).length ? 0 : 1);
+  return [...choix].sort((x, y) => rang(x) - rang(y))[0].code;
+}
+async function accesParAdresse(email: string, appareil: unknown) {
+  const code = await codeDeLAdresse(email, appareil);
+  if (!code) return json({ erreur: "aucun-achat", email }, 404);
+  const a = await verifier(code, appareil, true);
+  return json(a.ok ? { ...a, email, bonus: await bonus() } : a, a.ok ? 200 : 403);
 }
 
 // ---------- signature du webhook Stripe
@@ -408,6 +474,67 @@ Deno.serve(async (req) => {
         const { data, error } = await db.storage.from(BUCKET).createSignedUrl("livre-rhema.pdf", 24 * 3600, { download: "RHEMA-Jack-Brunet.pdf" });
         if (error || !data?.signedUrl) return json({ erreur: "fichier-absent" }, 404);
         return json({ url: data.signedUrl });
+      }
+
+      case "connexion-code": {
+        // Envoie un code à 6 chiffres (10 minutes, 5 essais). Au plus un envoi toutes les 30 s
+        // et 5 par heure pour une même adresse.
+        const email = String(b.email ?? "").trim().toLowerCase();
+        if (!emailValide(email)) return json({ erreur: "email" }, 400);
+        const maintenant = Date.now();
+        const { data: avant } = await db.from("rhema_audio_connexions").select("*").eq("email", email).maybeSingle();
+        let envois = 1;
+        let fenetre = new Date(maintenant).toISOString();
+        if (avant) {
+          if (maintenant - Date.parse(avant.envoye_le) < 30_000) return json({ erreur: "attente" }, 429);
+          if (maintenant - Date.parse(avant.fenetre_le) < 3600_000) {
+            if (avant.envois >= 5) return json({ erreur: "trop-envois" }, 429);
+            envois = avant.envois + 1;
+            fenetre = avant.fenetre_le;
+          }
+        }
+        const code = codeSixChiffres();
+        const { error } = await db.from("rhema_audio_connexions").upsert({
+          email, code_hash: await empreinte(email, code), essais: 0, envois, fenetre_le: fenetre,
+          envoye_le: new Date(maintenant).toISOString(), expire_le: new Date(maintenant + 10 * 60_000).toISOString(),
+        });
+        if (error) return json({ erreur: "envoi" }, 500);
+        if (!(await mailConnexion(email, code))) return json({ erreur: "envoi" }, 502);
+        return json({ ok: true });
+      }
+
+      case "connexion-verifier": {
+        const email = String(b.email ?? "").trim().toLowerCase();
+        const saisi = String(b.jeton ?? "").replace(/\D/g, "");
+        if (!emailValide(email) || saisi.length !== 6) return json({ erreur: "code-connexion" }, 400);
+        const { data: c } = await db.from("rhema_audio_connexions").select("*").eq("email", email).maybeSingle();
+        if (!c || Date.parse(c.expire_le) < Date.now()) return json({ erreur: "code-expire" }, 403);
+        if (c.essais >= 5) return json({ erreur: "trop-essais" }, 403);
+        const attendu = await empreinte(email, saisi);
+        const egal = attendu.length === c.code_hash.length && [...attendu].reduce((d, x, i) => d | (x.charCodeAt(0) ^ c.code_hash.charCodeAt(i)), 0) === 0;
+        if (!egal) {
+          await db.from("rhema_audio_connexions").update({ essais: c.essais + 1 }).eq("email", email);
+          return json({ erreur: c.essais + 1 >= 5 ? "trop-essais" : "code-connexion" }, 403);
+        }
+        // Code bon : il ne resservira pas (le compteur d'envois de l'heure est gardé).
+        await db.from("rhema_audio_connexions").update({ code_hash: "", expire_le: new Date(0).toISOString() }).eq("email", email);
+        return accesParAdresse(email, b.appareil);
+      }
+
+      case "connexion-jeton": {
+        // Retour de « Continuer avec Google / Apple » : on ne croit que l'adresse prouvée par Google ou Apple
+        // (jamais celle d'un compte créé avec un mot de passe, qui n'est pas forcément vérifiée).
+        const jeton = String(b.jeton ?? "");
+        if (jeton.length < 20 || jeton.length > 5000) return json({ erreur: "session" }, 400);
+        const { data, error } = await auth().auth.getUser(jeton);
+        if (error || !data?.user) return json({ erreur: "session" }, 403);
+        const adresses = (data.user.identities ?? [])
+          .filter((i) => i.provider === "google" || i.provider === "apple")
+          .map((i) => String((i.identity_data as Record<string, unknown> | undefined)?.email ?? "").trim().toLowerCase())
+          .filter((e) => emailValide(e));
+        if (!adresses.length) return json({ erreur: "session" }, 403);
+        for (const e of adresses) if (await codeDeLAdresse(e, b.appareil)) return accesParAdresse(e, b.appareil);
+        return json({ erreur: "aucun-achat", email: adresses[0] }, 404);
       }
 
       case "retrouver": {

@@ -253,6 +253,10 @@ body.web:not(.onmail) .phone .screen{top:0}
 #vente,#mail{padding-top:calc(env(safe-area-inset-top,0px) + 26px)}
 #fin{padding-top:0}#fin,#vente,#mail{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
 #payBtn[disabled]{opacity:.55;cursor:default}
+.lgsoc{display:grid;gap:10px}.lgsoc .btn{min-height:52px}.lgsoc .btn svg{width:19px;height:19px;flex:none}
+.lgou{display:flex;align-items:center;gap:12px;margin:6px 0 4px;color:var(--mute);font:600 11px 'Nunito Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase}.lgou::before,.lgou::after{content:"";flex:1;height:1px;background:var(--line)}
+.lgin{display:block;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:#000;color:var(--ink);font:16px 'Nunito Sans',sans-serif;padding:0 14px;margin:4px 0 10px}
+.lgcode{font:700 26px 'Nunito Sans',sans-serif;letter-spacing:.45em;text-align:center;padding-left:.45em}
 .codemail{display:flex;gap:8px;margin-top:6px}.codemail input{flex:1;min-width:0;min-height:46px;border-radius:14px;border:1px solid var(--line);background:#000;color:var(--ink);font:16px 'Nunito Sans',sans-serif;padding:0 12px}.codemail button{min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--ink);background:var(--ink);color:#000;font:800 14px 'Nunito Sans',sans-serif;cursor:pointer}
 .year i.soon{background:#0c0c0c;opacity:.6}
 #retourApp{display:none;position:absolute;z-index:9;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;align-items:center;gap:4px;min-height:40px;padding:0 12px 0 6px;border-radius:20px;background:rgba(17,17,17,.7);color:var(--ink);font:700 13px 'Nunito Sans',sans-serif;letter-spacing:.06em;text-decoration:none}
@@ -399,11 +403,11 @@ html.natif .lb-bar{padding-left:118px}
 <div id="eFirst"><button class="enter" id="enterBtn" aria-label="Commencer l'expérience"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
 <p class="e-hint">Touche pour commencer</p>
 <button class="btn ghost" id="eUnlock" style="width:auto;margin:18px auto 0;padding:0 22px;min-height:46px;font-size:14px;border-color:rgba(244,242,238,.45)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Débloquer les 365 jours · dès 14,90 €</button>
-<div class="e-links"><button id="codeBtn2">J'ai un code</button></div></div>
+<div class="e-links"><button id="codeBtn2">Déjà acheté ? Me connecter</button></div></div>
 <div id="eAgain" hidden>
 <div class="tomorrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:16px;height:16px;flex:none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Demain · <b>Jour 2</b> · Disponible, pas parfait</span></div>
 <button class="btn" id="eDaily" style="width:auto;margin:14px auto 0;padding:0 28px;min-height:54px">Vivre RHEMA chaque jour</button>
-<div class="e-links" style="margin-top:6px"><button id="eReplay">Revivre mon premier Rhéma</button><span>·</span><button id="codeBtn3">J'ai un code</button></div></div>
+<div class="e-links" style="margin-top:6px"><button id="eReplay">Revivre mon premier Rhéma</button><span>·</span><button id="codeBtn3">Me connecter</button></div></div>
 </div>
 </section>
 
@@ -421,7 +425,7 @@ html.natif .lb-bar{padding-left:118px}
 </div>
 <button class="btn" id="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="buyLbl">Débloquer 365 Rhéma · 14,90 €</span></button>
 <p class="small">Paiement unique et sécurisé via l'App Store ou Google Play.</p>
-<button class="btn ghost" id="codeBtn" style="margin-top:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>J'ai un code d'accès</button>
+<button class="btn ghost" id="codeBtn" style="margin-top:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>Déjà acheté ? Me connecter</button>
 <p class="small">Tu as acheté le livre ou le pack sur la boutique ? Ton code t'a été envoyé par mail.</p>
 <button class="link" id="restore">Restaurer mes achats</button><p class="small" id="restoreMsg" style="min-height:1.2em;margin:0"></p>
 <p class="quote">« L'homme ne vivra pas de pain seulement, mais de toute parole (rhema) qui sort de la bouche de Dieu. »<b>Matthieu 4:4</b></p>
@@ -490,7 +494,7 @@ html.natif .lb-bar{padding-left:118px}
 <p class="small" id="payGarantie" style="margin:8px 0 0;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="width:15px;height:15px;flex:none"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Satisfait ou remboursé 14 jours</p>
 
 <p class="small" style="margin-top:8px">Paiement unique et sécurisé · Apple Pay, Google Pay ou carte · <span id="payJour">moins de 5 centimes par jour</span> · sans abonnement · <a href="/cgv/" target="_blank" rel="noopener" style="color:var(--mute)">Conditions de vente</a></p>
-<div class="e-links" style="margin-top:4px;flex-wrap:wrap"><button id="payCode">J'ai déjà un code</button><span class="only-app">·</span><button class="only-app" id="payRestore">Restaurer mes achats</button><span>·</span><button id="payLater">Plus tard</button></div>
+<div class="e-links" style="margin-top:4px;flex-wrap:wrap"><button id="payCode">Déjà acheté ? Me connecter</button><span class="only-app">·</span><button class="only-app" id="payRestore">Restaurer mes achats</button><span>·</span><button id="payLater">Plus tard</button></div>
 </div>
 <div class="sheet" id="sheet"><p class="caps" style="margin:0">Mon carnet · Jour 01</p><p id="sheetQ" style="margin:10px 0 0;font-weight:300"></p><textarea id="rep" placeholder="Ce que Dieu met sur ton cœur…"></textarea><button class="btn" id="sheetOk">Garder dans mon carnet</button></div>
 </section>
@@ -533,9 +537,29 @@ html.natif .lb-bar{padding-left:118px}
 <input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RHEMA-XXXX-XXXX" style="width:100%;min-height:54px;margin:14px 0 6px;border-radius:16px;border:1px solid var(--line);background:#000;color:var(--ink);font:600 18px 'Nunito Sans',sans-serif;letter-spacing:.14em;text-align:center;text-transform:uppercase">
 <p id="codeMsg" class="small" style="min-height:1.5em;margin:4px 0 10px"></p>
 <button class="btn" id="codeOk">Activer mon accès</button>
-<button class="link" id="codeMail" style="min-height:36px">Code perdu ? Le recevoir à nouveau par e-mail</button>
+<button class="link" id="codeMail" style="min-height:36px">Code perdu ? Connecte-toi avec ton e-mail</button>
 <div class="codemail" id="codeMailBox" hidden><input id="codeMailIn" type="email" inputmode="email" autocomplete="email" placeholder="L'e-mail de ton achat" aria-label="L'e-mail de ton achat"><button id="codeMailGo">Envoyer</button></div>
 <button class="link" id="codeCancel">Annuler</button>
+</div>
+<div class="sheet" id="loginSheet" style="z-index:6" role="dialog" aria-label="Me connecter">
+<p class="caps" style="margin:0;color:var(--ink)">Mon accès RHEMA</p>
+<p id="lgIntro" style="margin:10px 0 14px;font-weight:300">Connecte-toi avec l'adresse e-mail de ton achat : tes 365 Rhéma s'ouvrent sur cet appareil.</p>
+<div id="lgEtape1">
+<div class="lgsoc" id="lgSoc"><button class="btn" id="lgApple"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 1.43c.06.83-.27 1.65-.78 2.25-.55.64-1.45 1.13-2.32 1.06-.08-.8.3-1.64.8-2.18.56-.62 1.52-1.09 2.3-1.13zM19.6 17.2c-.4.93-.6 1.34-1.12 2.16-.72 1.15-1.74 2.58-3 2.59-1.12.01-1.41-.73-2.93-.72-1.52 0-1.84.73-2.96.73-1.26.01-2.22-1.3-2.95-2.44-2.02-3.2-2.23-6.96-.99-8.95.88-1.42 2.27-2.25 3.58-2.25 1.33 0 2.17.73 3.27.73 1.07 0 1.72-.73 3.26-.73 1.16 0 2.39.63 3.27 1.72-2.87 1.57-2.41 5.67.5 6.89z"/></svg>Continuer avec Apple</button>
+<button class="btn ghost" id="lgGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continuer avec Google</button>
+<p class="lgou">ou</p></div>
+<input id="lgMail" class="lgin" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.com" aria-label="Ton adresse e-mail">
+<button class="btn ghost" id="lgEnvoi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>Recevoir mon code par e-mail</button>
+</div>
+<div id="lgEtape2" hidden>
+<p class="small" id="lgEnvoye" style="margin:0 0 6px;color:var(--ink)"></p>
+<input id="lgCode" class="lgin lgcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" aria-label="Code à 6 chiffres">
+<button class="btn" id="lgValider">Valider</button>
+<div class="e-links" style="margin-top:4px"><button id="lgRenvoi">Renvoyer le code</button><span>·</span><button id="lgChanger">Changer d'adresse</button></div>
+</div>
+<p id="lgMsg" class="small" style="min-height:1.5em;margin:8px 0 2px" role="status" aria-live="polite"></p>
+<button class="link" id="lgCodeCadeau" style="min-height:36px">J'ai un code d'accès ou un code offert</button>
+<button class="link" id="lgAnnuler">Annuler</button>
 </div>
 <div class="sheet tall" id="epSheet" role="dialog" aria-label="Épisode" style="z-index:7">
 <div class="sh-head"><p class="caps" style="margin:0;color:var(--ink)" id="epK">Jour 1</p><button class="link" id="epClose" style="width:auto;min-height:40px">Fermer</button></div>
@@ -557,6 +581,7 @@ html.natif .lb-bar{padding-left:118px}
 <button class="row" id="jLivre" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span><b>Mon livre RHEMA en PDF</b><small>Le livre complet, à lire et garder</small></span><span class="chev">›</span></button>
 <button class="row" id="jJack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span><b>Un mot pour Jack</b><small>Partage ce que Dieu te dit</small></span><span class="chev">›</span></button>
 <button class="row" id="jJackMsg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><b>Messages de Jack</b><small>1 débloqué · 8 à découvrir en chemin</small></span><span class="chev">›</span></button>
+<button class="row" id="jCompte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span><b>Mon accès</b><small id="jCompteTxt">Accès à vie sur cet appareil</small></span><span class="chev">›</span></button>
 </div>
 <p class="small" id="jToast" style="min-height:1.4em;margin-top:10px"></p>
 </div>
@@ -637,6 +662,8 @@ if(window.__CADRE)document.documentElement.classList.add('cadre');
 // lien) : essai, codes, bibliothèque et lecture sont identiques.
 // Appli native : inchangée (« Bientôt dans l'appli »). ?stripe=1 : ancien paiement Stripe (tests).
 window.__ESSAI_DIRECT=location.hash==='#essai';
+// Retour de Google ou Apple : lu avant que la navigation entre écrans ne réécrive l'adresse.
+const HASH0=location.hash;
 window.__BOUTIQUE=!window.__APPLI&&!new URLSearchParams(location.search).has('stripe');
 // Fiches produits Shopify (mêmes adresses que IMMERSION_SHOPIFY dans src/config/stripe.ts) : offre « audio » → Livre audio,
 // offre « pack » → Pack numérique (livre audio + e-book).
@@ -723,10 +750,10 @@ $('nextBtn').onclick=startDay;
 ext.onended=()=>{if(mode==='pres'&&!$('player').hidden){if(!$('nextDay').classList.contains('show'))endPres()}else document.querySelectorAll('.ms.open .msb').forEach(b=>b.innerHTML=PLAYI)};
 $('enterBtn').onclick=()=>{audioInit();ctx?.resume?.();setMode('pres');try{aud.currentTime=0;aud.muted=true;const pr=aud.play();const un=()=>{aud.pause();aud.currentTime=0;aud.muted=false};pr&&pr.then?pr.then(un,()=>{aud.muted=false}):un()}catch(x){aud.muted=false}ext.currentTime=0;$('enterBtn').classList.remove('appel');ext.play().then(()=>{if(!bought)signalEssai('commence')}).catch(()=>{});show('player');
   try{const el=document.documentElement;if(!window.__APPLI&&!window.__CADRE&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(x){}};
-$('codeBtn2').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent='';setTimeout(()=>$('codeIn').focus(),300)};
+$('codeBtn2').onclick=()=>ouvrirConnexion();
 // code d'accès
-$('codeBtn').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent='';setTimeout(()=>$('codeIn').focus(),300)};
-$('codeMail').onclick=()=>{$('codeMailBox').hidden=false;$('codeMsg').textContent='';setTimeout(()=>$('codeMailIn').focus(),50)};
+$('codeBtn').onclick=()=>ouvrirConnexion();
+$('codeMail').onclick=()=>ouvrirConnexion();
 $('codeMailGo').onclick=()=>window.__R.retrouver();
 $('codeCancel').onclick=()=>$('codeSheet').classList.remove('open');
 $('codeIn').oninput=e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.startsWith('RHEMA'))v=v.slice(5);v=v.slice(0,8);e.target.value='RHEMA-'+v.slice(0,4)+(v.length>4?'-'+v.slice(4):'')};
@@ -822,10 +849,10 @@ function majFin(n){const D=(window.__R&&window.__R.dispo)||1,s=n+1,ok=s<=365&&s<
   $('finSuivI').style.display=ok?'':'none';$('finSuiv').style.cursor=ok?'pointer':'default';$('finSuiv').dataset.n=ok?s:''}
 $('finSuiv').onclick=()=>{const n=+$('finSuiv').dataset.n;if(n)lancer(n)};
 $('eUnlock').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
-['paySheet','codeSheet','journeySheet','epSheet','remindSheet','msgSheet','laterSheet','appSheet','fsSheet'].forEach(id=>document.querySelector('.phone').appendChild($(id)));
+['paySheet','codeSheet','loginSheet','journeySheet','epSheet','remindSheet','msgSheet','laterSheet','appSheet','fsSheet'].forEach(id=>document.querySelector('.phone').appendChild($(id)));
 $('eDaily').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
 $('eReplay').onclick=()=>{audioInit();ctx?.resume?.();setMode('jour');aud.currentTime=0;aud.play().catch(()=>{});show('player');buildSeg()};
-$('codeBtn3').onclick=()=>{$('codeSheet').classList.add('open');$('codeMsg').textContent=''};
+$('codeBtn3').onclick=()=>ouvrirConnexion();
 $('dailyBtn').onclick=()=>{$('paySheet').classList.add('open');$('payMsg').textContent=''};
 let ctxW='app';
 const payLabel=()=>(window.__BOUTIQUE?'Commander · ':ctxW==='web'?'Payer ':'Acheter · ')+document.querySelector('.popt[aria-checked=true]').dataset.p;
@@ -893,20 +920,73 @@ R.jouer=async n=>{audioInit();ctx?.resume?.();if(!R.acces)return;
   appliquerJour(metaJour(n),0);aud.src=src+(p0?'#t='+p0.toFixed(1):'');R.charge=false;if(!p0)aud.currentTime=0;R.pret=true;R.joue=n;
   if(p0)aud.addEventListener('loadedmetadata',()=>{try{if(aud.currentTime<p0-5)aud.currentTime=p0}catch(x){}},{once:true});
   aud.muted=false;const pp=aud.play();if(pp&&pp.catch)pp.catch(()=>{if(R.joue===n&&aud.paused)$('partLbl').textContent='Touche lecture pour démarrer'});buildSeg();try{renderLib()}catch(x){}};
-function entrer(a,silencieux){R.acces=a;R.verifT=Date.now();try{lbMsg('')}catch(x){}try{LS.set('rhema.acces',JSON.stringify(a))}catch(x){}setTimeout(verifDl,800);R.dispo=a.jours_disponibles||1;R.jour=Math.min(R.dispo,joursDepuis()+1);LS.set('rhema.code',a.code);
+function entrer(a,silencieux){R.acces=a;if(a.email)LS.set('rhema.email',String(a.email).toLowerCase());majCompte();R.verifT=Date.now();try{lbMsg('')}catch(x){}try{LS.set('rhema.acces',JSON.stringify(a))}catch(x){}setTimeout(verifDl,800);R.dispo=a.jours_disponibles||1;R.jour=Math.min(R.dispo,joursDepuis()+1);LS.set('rhema.code',a.code);
   appliquerJour(metaJour(R.jour),0);R.pret=false;$('jLivre').hidden=a.offre!=='pack';
   $('hStreak').textContent=a.type==='invite'?'Accès invité':'Accès à vie';$('hRemTxt').textContent=R.dispo>=365?'Les 365 jours':R.dispo+' jour'+(R.dispo>1?'s':'')+' disponible'+(R.dispo>1?'s':'');
   afterUnlock()}
 // retour sur l'appli (écran d'accueil, autre onglet) : les nouveaux jours mis en ligne apparaissent sans relancer
 document.addEventListener('visibilitychange',()=>{const R=window.__R;if(document.hidden||!R||!R.acces||!R.acces.code)return;const t=Date.now();if(t-(R.verifT||0)<10*60e3)return;R.verifT=t;
   api('activer',{code:R.acces.code,appareil:APP}).then(d=>{if(!d||!d.ok)return;const avant=R.dispo;R.acces=d;R.dispo=d.jours_disponibles||R.dispo;try{LS.set('rhema.acces',JSON.stringify(d))}catch(x){}if(R.dispo!==avant){try{renderLib()}catch(x){}}}).catch(()=>{})});
-function sortir(msg){LS.del('rhema.code');LS.del('rhema.acces');R.acces=null;bought=false;year();updEntree();show('entree');if(msg){$('codeSheet').classList.add('open');$('codeMsg').textContent=msg}}
+function sortir(msg){LS.del('rhema.code');LS.del('rhema.acces');LS.del('rhema.email');R.acces=null;bought=false;year();updEntree();show('entree');if(msg){$('codeSheet').classList.add('open');$('codeMsg').textContent=msg}}
 R.activerSaisi=async()=>{const v=$('codeIn').value;if(!/^RHEMA-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v)){$('codeMsg').textContent=ERR.format;return}
   $('codeOk').disabled=true;$('codeMsg').textContent='Vérification…';
-  try{const d=await api('activer',{code:v,appareil:APP});if(d.ok){$('codeMsg').textContent='Code valide : bienvenue dans les 365 jours.';setTimeout(()=>{$('codeSheet').classList.remove('open');entrer(d)},700)}else $('codeMsg').textContent=ERR[d.erreur]||'Vérification impossible, réessaie dans un instant.'}
+  try{const d=await api('activer',{code:v,appareil:APP});if(d.ok){LS.del('rhema.email');$('codeMsg').textContent='Code valide : bienvenue dans les 365 jours.';setTimeout(()=>{$('codeSheet').classList.remove('open');entrer(d)},700)}else $('codeMsg').textContent=ERR[d.erreur]||'Vérification impossible, réessaie dans un instant.'}
   catch(x){$('codeMsg').textContent='Pas de connexion. Réessaie dans un instant.'}finally{$('codeOk').disabled=false}};
 R.retrouver=async()=>{const m=$('codeMailIn').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('codeMsg').textContent='Entre l\'e-mail utilisé pour ton achat.';return}
   try{await api('retrouver',{email:m})}catch(x){}$('codeMsg').textContent='Si un achat existe avec cet e-mail, ton code vient d\'y être envoyé. Pense à regarder les indésirables.'};
+// Connexion : Apple, Google, ou e-mail + code à 6 chiffres. L'adresse prouvée ouvre l'achat qui lui
+// est lié (fonction rhema-audio) ; le code d'accès reste enregistré sur l'appareil comme avant.
+const SUPA='https://gymddrjmlhjhjlnuedma.supabase.co';
+const ERR_LG={email:'Entre une adresse e-mail valide.',attente:'Un code vient de partir : attends quelques secondes avant d\'en redemander un.','trop-envois':'Trop de codes demandés pour cette adresse. Réessaie dans une heure.',envoi:'L\'envoi a échoué. Réessaie dans un instant.','code-connexion':'Ce code ne correspond pas. Vérifie le dernier e-mail reçu.','code-expire':'Ce code a expiré. Demande-en un nouveau.','trop-essais':'Trop d\'essais avec ce code. Demande-en un nouveau.',session:'La connexion n\'a pas abouti. Réessaie, ou reçois un code par e-mail.'};
+let lgEmail='';
+function lgEtape(n){$('lgEtape1').hidden=n!==1;$('lgEtape2').hidden=n!==2;$('lgIntro').hidden=n!==1}
+function ouvrirConnexion(msg){$('codeSheet').classList.remove('open');$('paySheet').classList.remove('open');lgEtape(1);$('lgMsg').textContent=msg||'';
+  if(!$('lgMail').value)$('lgMail').value=LS.get('rhema.email')||'';$('loginSheet').classList.add('open')}
+function majCompte(){const e=LS.get('rhema.email'),a=R.acces;$('jCompteTxt').textContent=e?'Connecté avec '+e:(a&&a.code?'Code '+a.code:'Accès à vie sur cet appareil')}
+R.lgEnvoi=async renvoi=>{const m=renvoi?lgEmail:$('lgMail').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(m)){$('lgMsg').textContent=ERR_LG.email;return}
+  const b=renvoi?$('lgRenvoi'):$('lgEnvoi');b.disabled=true;$('lgMsg').textContent='Envoi du code…';
+  try{const d=await api('connexion-code',{email:m});
+    if(d.ok){lgEmail=m;lgEtape(2);$('lgEnvoye').textContent='Code envoyé à '+m+'. Pense à regarder dans les indésirables.';$('lgMsg').textContent=renvoi?'Nouveau code envoyé.':'';$('lgCode').value='';setTimeout(()=>{try{$('lgCode').focus()}catch(x){}},250)}
+    else $('lgMsg').textContent=ERR_LG[d.erreur]||'Envoi impossible pour le moment. Réessaie dans un instant.'}
+  catch(x){$('lgMsg').textContent='Pas de connexion. Réessaie dans un instant.'}finally{b.disabled=false}};
+R.lgValider=async()=>{const c=$('lgCode').value.replace(/\D/g,'');if(c.length!==6){$('lgMsg').textContent='Le code a 6 chiffres.';return}
+  if($('lgValider').disabled)return;$('lgValider').disabled=true;$('lgMsg').textContent='Vérification…';
+  try{lgResultat(await api('connexion-verifier',{email:lgEmail,jeton:c,appareil:APP}))}
+  catch(x){$('lgMsg').textContent='Pas de connexion. Réessaie dans un instant.'}finally{$('lgValider').disabled=false}};
+function lgResultat(d){
+  if(d&&d.ok){$('loginSheet').classList.remove('open');entrer(d);try{lbMsg('Connecté avec '+(d.email||'ton e-mail')+'. Bonne écoute !')}catch(x){}return}
+  const e=d&&d.erreur;
+  if(e==='aucun-achat'){lgEtape(1);if(d.email&&!/privaterelay\.appleid/.test(d.email))$('lgMail').value=d.email;
+    $('lgMsg').textContent='Aucun achat n\'est lié à '+(d.email||'cette adresse')+'. Tu as peut-être acheté avec une autre adresse : essaie-la, ou entre le code reçu par e-mail.';return}
+  if(e==='trop-essais'||e==='code-expire'){$('lgCode').value='';$('lgMsg').textContent=ERR_LG[e];return}
+  $('lgMsg').textContent=ERR[e]||ERR_LG[e]||'Connexion impossible pour le moment. Réessaie dans un instant.'}
+function lgOAuth(p){const url=SUPA+'/auth/v1/authorize?provider='+p+'&redirect_to='+encodeURIComponent(SITE_AUDIO);
+  $('lgMsg').textContent='Ouverture de '+(p==='apple'?'Apple':'Google')+'…';
+  if(window.__CADRE){try{window.top.location.href=url;return}catch(x){}try{const w=window.open(url,'_blank');if(w){w.opener=null;return}}catch(y){}}
+  location.href=url}
+// Retour de Google ou Apple : le jeton arrive dans l'adresse (#access_token=…), il sert une seule fois.
+async function retourOAuth(){const h=new URLSearchParams(HASH0.replace(/^#/,''));
+  if(!h.get('access_token')&&!h.get('error')&&!h.get('error_description'))return false;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}
+  show('entree');
+  if(!h.get('access_token')){ouvrirConnexion(ERR_LG.session);return true}
+  ouvrirConnexion('Connexion…');
+  try{lgResultat(await api('connexion-jeton',{jeton:h.get('access_token'),appareil:APP}))}catch(x){$('lgMsg').textContent='Pas de connexion. Réessaie dans un instant.'}
+  return true}
+if(NATIF)$('lgSoc').hidden=true;
+$('lgApple').onclick=()=>lgOAuth('apple');
+$('lgGoogle').onclick=()=>lgOAuth('google');
+$('lgEnvoi').onclick=()=>R.lgEnvoi(false);
+$('lgMail').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();R.lgEnvoi(false)}};
+$('lgRenvoi').onclick=()=>R.lgEnvoi(true);
+$('lgChanger').onclick=()=>{lgEtape(1);$('lgMsg').textContent='';setTimeout(()=>{try{$('lgMail').focus()}catch(x){}},50)};
+$('lgCode').oninput=e=>{const v=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=v;if(v.length===6)R.lgValider()};
+$('lgValider').onclick=()=>R.lgValider();
+$('lgCodeCadeau').onclick=()=>{$('loginSheet').classList.remove('open');$('codeSheet').classList.add('open');$('codeMsg').textContent='';setTimeout(()=>{try{$('codeIn').focus()}catch(x){}},300)};
+$('lgAnnuler').onclick=()=>$('loginSheet').classList.remove('open');
+let compteArme=0;
+$('jCompte').onclick=()=>{if(!R.acces)return;if(Date.now()-compteArme<5000){compteArme=0;$('journeySheet').classList.remove('open');sortir();return}
+  compteArme=Date.now();$('jCompteTxt').textContent='Touche encore pour te déconnecter de cet appareil';setTimeout(()=>{if(Date.now()-compteArme>=4900)majCompte()},5000)};
 // Ouvre une adresse hors du cadre : la fenêtre principale si possible, sinon un nouvel onglet,
 // et en dernier recours un lien à toucher (un autre site peut refuser la navigation sans geste récent).
 function ouvrirHors(url,lien){if(!window.__CADRE){location.href=url;return}
@@ -1082,6 +1162,7 @@ fetch('jours.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j
 // arrivée : retour de Stripe, lien de l'e-mail, ou accès déjà enregistré sur cet appareil
 (async()=>{const q=new URLSearchParams(location.search);const nettoie=()=>{try{history.replaceState(null,'',location.pathname)}catch(x){}};
   try{
+    if(await retourOAuth())return;
     if(q.get('session')){nettoie();show('accueil');lbMsg('Validation de ton paiement…');
       const d=await api('session',{session_id:q.get('session'),appareil:APP});
       if(d.ok){entrer(d);lbMsg('Merci ! Ton code t\'a aussi été envoyé par e-mail.');return}
@@ -1114,7 +1195,7 @@ $('mqPanel').onclick=e=>{if(e.target===$('mqPanel')){$('mqPanel').hidden=true;re
   else if(k.startsWith('acheteur')){setCtx(w?'web':'app');bought=true;year();updEntree();setMode('jour');show('accueil')}
   else if(k==='mail'){setCtx('web');show('mail')}
   else show(k)};
-$('payCode').onclick=()=>{$('paySheet').classList.remove('open');$('codeSheet').classList.add('open');$('codeMsg').textContent=''};
+$('payCode').onclick=()=>ouvrirConnexion();
 $('back').onclick=()=>{aud.currentTime=Math.max(0,aud.currentTime-15)};
 $('fwd').onclick=()=>{aud.currentTime=Math.min(aud.duration||323,aud.currentTime+15)};
 $('seek').oninput=e=>{aud.currentTime=+e.target.value};
