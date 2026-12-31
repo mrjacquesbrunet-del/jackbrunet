@@ -41,8 +41,7 @@ export const LANCEMENT = true;
  * Ce qui est en ligne aujourd'hui, affiché sous le prix dans le bloc des offres.
  * Passer à `null` quand les 365 révélations sont toutes déposées.
  */
-export const DISPONIBILITE: string | null =
-  "Accès immédiat : tu commences dès aujourd'hui. Les 100 premières révélations sont déjà en ligne, les suivantes arrivent chaque semaine.";
+export const DISPONIBILITE: string | null = null;
 
 /**
  * Fin de l'offre de lancement : le 7 janvier 2027 à 23 h 59 min 59 s, heure de
