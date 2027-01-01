@@ -49,8 +49,8 @@
       <form class="lead-form wizard" data-lead="devis-ville" novalidate>
         <div class="wiz-top">
           <button class="wiz-back" type="button" hidden>Retour</button>
-          <p class="step-count" aria-live="polite">Étape 1 sur 3</p>
-          <div class="wiz-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="step-count" aria-live="polite">Étape 1 sur 5</p>
+          <div class="wiz-bar" aria-hidden="true"><i></i></div>
         </div>
         <fieldset class="step">
           <legend>Quels travaux prévoyez-vous&nbsp;?</legend>
@@ -64,37 +64,52 @@
             <label class="pick"><input type="radio" name="projet" value="Cuisine ou salle de bain"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.500 6 10.500a6 6 0 0 1-12 0C6 9.500 12 3 12 3z"/></svg>Cuisine, salle de bain</span></label>
             <label class="pick"><input type="radio" name="projet" value="Rénovation complète"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM12 12v5M9.500 14.500h5"/></svg>Plusieurs travaux</span></label>
           </div>
-          <p class="assure">Trois questions, moins d’une minute. Gratuit et sans engagement.</p>
+          <p class="assure">Cinq questions à toucher, moins d’une minute. Gratuit et sans engagement.</p>
         </fieldset>
         <fieldset class="step" hidden>
-          <legend>Dans quelle commune&nbsp;?</legend>
-          <div class="f">
-            <label for="h-commune">Commune des travaux</label>
-            <input id="h-commune" name="commune" type="text" value="Narbonne" autocomplete="address-level2" required data-rule="commune" data-error="h-commune-e">
-            <p class="error" id="h-commune-e" hidden>Indiquez la commune des travaux.</p>
+          <legend>Dans quel département&nbsp;?</legend>
+          <div class="picks picks-big">
+            <label class="pick pick-dept"><input type="radio" name="departement" value="Pyrénées-Orientales"><span><b>66</b>Pyrénées-Orientales</span></label>
+            <label class="pick pick-dept"><input type="radio" name="departement" value="Aude" checked><span><b>11</b>Aude</span></label>
           </div>
-          <button class="btn-submit step-next" type="button">Continuer</button>
-          <p class="assure">Nous intervenons dans les Pyrénées-Orientales et dans l’Aude.</p>
+          <p class="assure">Nous nous déplaçons dans tout le département pour la visite.</p>
         </fieldset>
         <fieldset class="step" hidden>
-          <legend>À quel numéro vous rappeler&nbsp;?</legend>
+          <legend>Pour quel type de bien&nbsp;?</legend>
+          <div class="picks">
+            <label class="pick pick-txt"><input type="radio" name="bien" value="Maison"><span>Maison</span></label>
+            <label class="pick pick-txt"><input type="radio" name="bien" value="Appartement"><span>Appartement</span></label>
+            <label class="pick pick-txt"><input type="radio" name="bien" value="Immeuble ou copropriété"><span>Immeuble, copropriété</span></label>
+            <label class="pick pick-txt"><input type="radio" name="bien" value="Local professionnel"><span>Local professionnel</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="step" hidden>
+          <legend>Quand souhaitez-vous commencer&nbsp;?</legend>
+          <div class="picks">
+            <label class="pick pick-txt"><input type="radio" name="delai" value="Dès que possible"><span>Dès que possible</span></label>
+            <label class="pick pick-txt"><input type="radio" name="delai" value="Dans les 3 mois"><span>Dans les 3 mois</span></label>
+            <label class="pick pick-txt"><input type="radio" name="delai" value="Dans 3 à 6 mois"><span>Dans 3 à 6 mois</span></label>
+            <label class="pick pick-txt"><input type="radio" name="delai" value="Je me renseigne"><span>Je me renseigne</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="step" hidden>
+          <legend>Où vous rappeler&nbsp;?</legend>
+          <div class="f">
+            <label for="h-nom">Nom et prénom</label>
+            <input id="h-nom" name="nom" type="text" autocomplete="name" required data-rule="nom" data-error="h-nom-e">
+            <p class="error" id="h-nom-e" hidden>Indiquez votre nom et votre prénom.</p>
+          </div>
           <div class="f2">
-            <div class="f">
-              <label for="h-nom">Nom et prénom</label>
-              <input id="h-nom" name="nom" type="text" autocomplete="name" required data-rule="nom" data-error="h-nom-e">
-              <p class="error" id="h-nom-e" hidden>Indiquez votre nom et votre prénom.</p>
-            </div>
             <div class="f">
               <label for="h-tel">Téléphone</label>
               <input id="h-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required data-rule="tel" data-error="h-tel-e">
               <p class="error" id="h-tel-e" hidden>Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.</p>
             </div>
-          </div>
-          <div class="chips" role="group" aria-label="Quand vous rappeler">
-              <label class="chip"><input type="radio" name="rappel" value="Dès que possible" checked><span>Dès que possible</span></label>
-              <label class="chip"><input type="radio" name="rappel" value="Le matin"><span>Le matin</span></label>
-              <label class="chip"><input type="radio" name="rappel" value="L’après-midi"><span>L’après-midi</span></label>
-              <label class="chip"><input type="radio" name="rappel" value="En fin de journée"><span>En fin de journée</span></label>
+            <div class="f">
+              <label for="h-commune">Commune des travaux</label>
+              <input id="h-commune" name="commune" type="text" value="Narbonne" autocomplete="address-level2" required data-rule="commune" data-error="h-commune-e">
+              <p class="error" id="h-commune-e" hidden>Indiquez la commune des travaux.</p>
+            </div>
           </div>
           <button class="btn-submit" type="submit">Demander mon devis gratuit</button>
           <p class="assure">Nous vous rappelons du lundi au samedi, entre 7&nbsp;h et 19&nbsp;h, pour fixer la visite.</p>
@@ -103,13 +118,15 @@
         <p class="call-alt">ou appelez le <a href="tel:+33604094326">06 04 09 43 26</a></p>
       </form>
       <div class="recap" tabindex="-1" hidden>
+        <svg class="done-mark" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" pathLength="1"/><path d="M15 27l8 8 15-17" pathLength="1"/></svg>
         <h2>Merci, votre demande est bien reçue</h2>
         <p>Nous vous rappelons au <strong data-recap="tel"></strong> pour fixer la visite, du lundi au samedi entre 7&nbsp;h et 19&nbsp;h.</p>
         <dl>
           <div><dt>Travaux</dt><dd data-recap="projet"></dd></div>
           <div><dt>Nom</dt><dd data-recap="nom"></dd></div>
           <div><dt>Commune</dt><dd data-recap="commune"></dd></div>
-          <div><dt>Rappel</dt><dd data-recap="rappel"></dd></div>
+          <div><dt>Bien</dt><dd data-recap="bien"></dd></div>
+          <div><dt>Démarrage</dt><dd data-recap="delai"></dd></div>
         </dl>
         <p class="recap-call">Plus pressé&nbsp;? <a class="btn btn-dark" href="tel:+33604094326"><span>06 04 09 43 26</span><i aria-hidden="true"></i></a></p>
         <button class="btn-text" type="button" data-edit>Modifier ma demande</button>

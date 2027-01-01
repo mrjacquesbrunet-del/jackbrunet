@@ -49,6 +49,7 @@ for adresse, ville, (dept, dans_dept, du_dept), voisines in VILLES:
     t = re.sub(r'<script>\n\(\(\) => \{.*?</script>\n', '', t, flags=re.S)
     t = remplace(t, 'data-lead="devis-pub"', 'data-lead="devis-ville"')
     t = remplace(t, 'name="commune" type="text"', f'name="commune" type="text" value="{ville}"')
+    t = remplace(t, f'name="departement" value="{dept}"', f'name="departement" value="{dept}" checked')
     t = remplace(t, '<details name="faq" open><summary>Le devis est-il vraiment gratuit',
                  f'<details name="faq" open><summary>Intervenez-vous à {ville}&nbsp;?</summary><p>Oui. Notre entreprise est basée à Perpignan et nous nous déplaçons à {ville} et dans le reste {du_dept} pour la visite, le devis et le chantier. La visite est gratuite, comme le devis.</p></details>\n      <details name="faq"><summary>Le devis est-il vraiment gratuit')
     autres = ''.join(f'<li><a href="renovation-{a}.html">{v}</a></li>' for a, v, _, _ in VILLES if a != adresse)

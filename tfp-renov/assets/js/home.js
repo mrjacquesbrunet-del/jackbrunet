@@ -39,6 +39,7 @@
       const on = t === tab;
       t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
       $('#' + t.getAttribute('aria-controls')).hidden = !on;
+      if (on) t.dispatchEvent(new CustomEvent('tab:on', { bubbles: true }));
     });
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => pick(t));
@@ -54,6 +55,31 @@
   };
   tabset($$('.ba-tabs [role="tab"]'));
   tabset($$('.trades-list [role="tab"]'), true);
+
+  /* Maison des métiers : la partie de la maison qui correspond au métier choisi se colore, et inversement. */
+  const house = $('.house');
+  const trades = $$('.trades-list [role="tab"]');
+  const zones = $$('.house [data-m]');
+  const light = (n) => zones.forEach((z) => z.classList.toggle('on', +z.dataset.m === n));
+  const current = () => trades.findIndex((t) => t.getAttribute('aria-selected') === 'true') + 1;
+  if (house) {
+    let tour = 0;
+    $('.trades').addEventListener('tab:on', (e) => { clearInterval(tour); light(trades.indexOf(e.target) + 1); });
+    zones.forEach((z) => z.addEventListener('click', () => trades[+z.dataset.m - 1].click()));
+    light(1);
+    if (!calm && 'IntersectionObserver' in window) {
+      /* À l'arrivée à l'écran : le trait se dessine, puis la maison s'allume du toit au sol, une fois. */
+      house.classList.add('to-draw');
+      new IntersectionObserver(([en], o) => {
+        if (!en.isIntersecting) return;
+        o.disconnect();
+        house.classList.remove('to-draw');
+        const order = [1, 2, 4, 6, 7, 5, 3];
+        let k = 0;
+        setTimeout(() => { tour = setInterval(() => { if (k < order.length) light(order[k++]); else { clearInterval(tour); light(current()); } }, 320); }, 1300);
+      }, { threshold: .5 }).observe(house);
+    }
+  }
 
   /* Progression de lecture, barre de navigation, léger décalage des grandes photos */
   const bar = $('.progress');

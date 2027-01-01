@@ -137,32 +137,41 @@
       if (e.target.matches('[data-rule][aria-invalid="true"]')) check(e.target);
     });
 
-    /* Formulaire en trois questions : une seule à l'écran à la fois. */
+    /* Devis en quelques questions : une seule à l'écran, les réponses à toucher font avancer toutes seules. */
     const steps = $$('.step', form);
+    const answered = (st) => !$('input[type="radio"]', st) || !!$('input[type="radio"]:checked', st);
+    const choice = (st) => !!$('input[type="radio"]', st);
     let cur = 0;
     const show = (i, focus) => {
       cur = i;
       steps.forEach((st, k) => { st.hidden = k !== i; });
       form.dataset.step = i + 1;
+      form.style.setProperty('--p', (i + 1) / steps.length);
       const count = $('.step-count', form);
       if (count) count.textContent = 'Étape ' + (i + 1) + ' sur ' + steps.length;
       const back = $('.wiz-back', form);
       if (back) back.hidden = i === 0;
       if (focus) { const f = $('input:not([type="radio"])', steps[i]); if (f) f.focus({ preventScroll: true }); }
     };
+    /* On avance en sautant les questions dont la réponse est déjà connue (page ville, annonce, bouton d'un métier). */
+    const forward = (focus) => {
+      let i = cur;
+      if (!answered(steps[i])) return false;
+      do { i++; } while (i < steps.length - 1 && choice(steps[i]) && answered(steps[i]));
+      track('form_step', { etape: i + 1, lead_type: form.dataset.lead });
+      show(i, focus);
+      return true;
+    };
     if (steps.length) {
       form.goto = show;
-      form.dataset.step = 1;
-      form.addEventListener('change', (e) => {
-        if (e.target.name !== 'projet' || cur !== 0) return;
-        track('form_step', { etape: 2, projet: e.target.value, lead_type: form.dataset.lead });
-        show(1, e.isTrusted);
+      form.forward = forward;
+      show(0);
+      if (answered(steps[0])) forward();
+      /* Un toucher sur une réponse (et non une flèche du clavier) passe à la question suivante. */
+      form.addEventListener('click', (e) => {
+        if (e.target.matches('input') || !e.target.closest('.step .pick')) return;
+        setTimeout(() => { if (choice(steps[cur])) forward(true); }, 220);
       });
-      $$('.step-next', form).forEach((b) => b.addEventListener('click', () => {
-        if (!validate(steps[cur], form)) return;
-        track('form_step', { etape: cur + 2, lead_type: form.dataset.lead });
-        show(cur + 1, true);
-      }));
       $('.wiz-back', form).addEventListener('click', () => show(cur - 1));
     }
 
@@ -171,7 +180,7 @@
       failure.hidden = true;
       if (steps.length && cur < steps.length - 1) {
         /* Touche Entrée dans une question intermédiaire : on passe à la suivante. */
-        if (cur > 0 && validate(steps[cur], form)) show(cur + 1, true);
+        forward(true);
         return;
       }
       if (!validate(form)) return;
@@ -196,7 +205,7 @@
         recap.hidden = false;
         recap.focus();
         /* Suivi publicitaire : un seul événement par demande réellement envoyée, même si elle est modifiée ensuite. */
-        if (!demo && !sent) track('lead_sent', { lead_type: form.dataset.lead, lead_id: id, projet: data.projet || '', commune: data.commune || '', page: location.pathname });
+        if (!demo && !sent) track('lead_sent', { lead_type: form.dataset.lead, lead_id: id, projet: data.projet || '', departement: data.departement || '', commune: data.commune || '', page: location.pathname });
         sent = true;
         document.documentElement.classList.add('lead-done');
         document.dispatchEvent(new CustomEvent('lead:sent', { detail: { type: form.dataset.lead, demo } }));
@@ -223,7 +232,7 @@
       const pick = $$('input[name="projet"]', form).find((r) => r.value === a.dataset.projet);
       if (pick) pick.checked = true;
       if (!recap.hidden) reopen();
-      if (steps.length && pick && cur === 0) show(1);
+      if (steps.length && pick && cur === 0) forward();
     }));
   });
 })();

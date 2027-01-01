@@ -389,9 +389,50 @@ h3{font-weight:600;font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
 .step-count{font-size:.78rem;font-weight:600;color:var(--muted);text-align:right;grid-column:2}
 .wiz-back{grid-column:1;grid-row:1;display:flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--blue);min-height:1.75rem}
 .wiz-back::before{content:"";width:.5rem;height:.5rem;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
-.wiz-bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}
-.wiz-bar i{height:4px;border-radius:4px;background:var(--line);transition:background .4s}
-.wizard[data-step="1"] .wiz-bar i:nth-child(-n+1),.wizard[data-step="2"] .wiz-bar i:nth-child(-n+2),.wizard[data-step="3"] .wiz-bar i{background:var(--accent)}
+.wiz-bar{grid-column:1/-1;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.wiz-bar i{display:block;height:100%;width:calc(var(--p,.2)*100%);border-radius:5px;background:var(--accent);transition:width .5s var(--out)}
+.pick-txt span{justify-content:center;text-align:center;min-height:3.6rem}
+.picks-big .pick span{flex-direction:column;justify-content:center;gap:.15rem;min-height:6.2rem;text-align:center;font-size:.9rem}
+.pick-dept b{font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1;color:var(--blue);transition:color .25s}
+.pick-dept input:checked + span b{color:#fff}
+.pick:active span{transform:scale(.97)}
+
+/* Coche qui se dessine à l'envoi */
+.done-mark{display:block;width:3.4rem;height:3.4rem;margin:0 auto .8rem;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.done-mark circle,.done-mark path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s var(--out) forwards}
+.done-mark path{animation-delay:.45s;animation-duration:.4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* Engagements */
+.pledges{padding:var(--pad) 0 0}
+.pledges-box{position:relative;overflow:hidden;padding:clamp(1.6rem,4.5vw,4rem);border-radius:var(--r-xl);background:var(--navy);color:#fff}
+.pledges-box::before{content:"";position:absolute;inset:auto -10% -55% auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(0,75,168,.55),transparent);pointer-events:none}
+.pledges .tag{border-color:rgba(255,255,255,.25)}
+.pledges h2 em{color:#9dc1ff}
+.pledges .head > p{color:rgba(255,255,255,.72)}
+.pledges-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);border-radius:var(--r-l);overflow:hidden;list-style:none;padding:0;margin:0}
+.pledges-grid li{padding:clamp(1.2rem,2.4vw,2rem);background:var(--navy);transition:background .4s}
+.pledges-grid li:hover{background:#121d48}
+.pledges-grid svg{width:2.6rem;height:2.6rem;padding:.55rem;border-radius:50%;background:var(--accent);fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--out)}
+.pledges-grid li:hover svg{transform:scale(1.1) rotate(-6deg)}
+.pledges-grid path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s var(--out) calc(var(--d,0ms) + .25s)}
+.js.anim .pledges-grid li:not(.is-in) path{stroke-dashoffset:1}
+.pledges-grid h3{margin-top:1rem;font-size:1.08rem;line-height:1.25}
+.pledges-grid p{margin-top:.4rem;font-size:.9rem;color:rgba(255,255,255,.72)}
+
+/* Maison des métiers */
+.trades-side{display:grid;gap:2rem;min-width:0}
+.house{max-width:25rem}
+.house svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.house g{cursor:pointer}
+.house path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.3s var(--out),fill .35s,stroke .35s}
+.house .z{fill:#fff}
+.house g:hover .z{fill:#dfe8f6}
+.house g.on .z{fill:var(--blue)}
+.house g.on path{stroke:#fff}
+.house g.on .z{stroke:var(--navy)}
+.house.to-draw path{stroke-dashoffset:1}
+.house.to-draw .z{fill:transparent}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .pick,.chip{position:relative;display:block;cursor:pointer}
 .pick input,.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -489,6 +530,13 @@ h3{font-weight:600;font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
   .lead-done .dock,.form-vu .dock{grid-template-columns:1fr;left:auto;padding-inline:.9rem}
   .lead-done .dock-main,.form-vu .dock-main{display:none !important}
   .trades{grid-template-columns:minmax(0,1fr)}
+  .pledges-grid{grid-template-columns:1fr}
+  .pledges-grid li{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;padding:1rem}
+  .pledges-grid svg{grid-row:1/3}
+  .pledges-grid h3{margin-top:0;font-size:1rem}
+  .pledges-grid p{font-size:.84rem}
+  .trades-side{gap:1rem}
+  .trades-side .house{order:-1;max-width:15rem;margin-inline:auto}
   .trade-body .btn{white-space:normal;line-height:1.25;padding-block:.5rem}
   .hero h1{font-size:clamp(2.1rem,9vw,2.8rem)}
   .hero h1 br{display:none}
@@ -517,6 +565,9 @@ h3{font-weight:600;font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
   .lp-nav .btn{padding-left:1rem;gap:.5rem}
 }
 @media (prefers-reduced-motion:reduce){
+  .pledges-grid path{transition:none}
+  .done-mark circle,.done-mark path{animation:none;stroke-dashoffset:0}
+  .house path{transition:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
