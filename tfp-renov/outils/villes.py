@@ -40,7 +40,7 @@ for adresse, ville, (dept, dans_dept, du_dept), voisines in VILLES:
     url = f'https://tfprenov.fr/renovation-{adresse}.html'
     titre = f'Rénovation à {ville} : toiture, façade, intérieur | TFP Rénov'
     desc = f'Entreprise de rénovation à {ville} : toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain. Étude et devis gratuits.'
-    fiche = json.dumps({'@context': 'https://schema.org', '@type': 'GeneralContractor', '@id': 'https://tfprenov.fr/#entreprise', 'name': 'TFP Rénov', 'url': url,
+    fiche = json.dumps({'@context': 'https://schema.org', '@type': 'GeneralContractor', '@id': 'https://tfprenov.fr/#entreprise', 'name': 'TFP Rénov', 'url': 'https://tfprenov.fr/',
                         'telephone': '+33604094326', 'image': 'https://tfprenov.fr/assets/img/accueil-renovation.jpg',
                         'address': {'@type': 'PostalAddress', 'streetAddress': '126 rue Pierre Pascal Fauvelle', 'postalCode': '66000', 'addressLocality': 'Perpignan', 'addressCountry': 'FR'},
                         'areaServed': {'@type': 'City', 'name': ville}}, ensure_ascii=False, separators=(',', ':'))
@@ -69,6 +69,8 @@ for adresse, ville, (dept, dans_dept, du_dept), voisines in VILLES:
       <p>Nous nous déplaçons aussi dans les communes voisines.</p>
     </div>
     <ul class="places">{''.join(f'<li>{c}</li>' for c in voisines)}</ul>
+    <p class="note">Nos métiers</p>
+    <ul class="places places-links"><li><a href="couvreur-perpignan.html">Couvreur à Perpignan</a></li><li><a href="facadier-perpignan.html">Façadier à Perpignan</a></li><li><a href="macon-perpignan.html">Maçon à Perpignan</a></li><li><a href="plaquiste-isolation-perpignan.html">Plaquiste et isolation à Perpignan</a></li><li><a href="carreleur-perpignan.html">Carreleur à Perpignan</a></li><li><a href="peintre-perpignan.html">Peintre à Perpignan</a></li><li><a href="renovation-interieure-perpignan.html">Rénovation intérieure à Perpignan</a></li></ul>
     <p class="note">Nos autres secteurs dans les Pyrénées-Orientales et l’Aude</p>
     <ul class="places places-links">{autres}</ul>
   </div>

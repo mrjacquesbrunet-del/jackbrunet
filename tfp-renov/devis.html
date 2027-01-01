@@ -281,8 +281,10 @@
   const villes = { perpignan: 'Perpignan', 'canet-en-roussillon': 'Canet-en-Roussillon', 'saint-esteve': 'Saint-Estève', 'argeles-sur-mer': 'Argelès-sur-Mer',
     'saint-cyprien': 'Saint-Cyprien', rivesaltes: 'Rivesaltes', narbonne: 'Narbonne', carcassonne: 'Carcassonne', castelnaudary: 'Castelnaudary',
     'lezignan-corbieres': 'Lézignan-Corbières', limoux: 'Limoux' };
-  const m = metiers[q.get('metier')];
-  const ville = villes[q.get('ville')];
+  /* Seules les valeurs prévues sont lues, sans tenir compte des majuscules. */
+  const lu = (o, k) => (k && Object.hasOwn(o, k.toLowerCase()) ? o[k.toLowerCase()] : null);
+  const m = lu(metiers, q.get('metier'));
+  const ville = lu(villes, q.get('ville'));
   const lieu = ville ? ' à ' + ville : '';
   if (m) {
     const r = document.querySelector('input[name="projet"][value="' + m[0] + '"]');
@@ -294,7 +296,7 @@
   }
   if (ville) {
     /* La ville de l'annonce donne aussi le département : deux questions de moins à poser. */
-    const aude = ['narbonne', 'carcassonne', 'castelnaudary', 'lezignan-corbieres', 'limoux'].includes(q.get('ville'));
+    const aude = ['narbonne', 'carcassonne', 'castelnaudary', 'lezignan-corbieres', 'limoux'].includes(q.get('ville').toLowerCase());
     $('input[name="departement"][value="' + (aude ? 'Aude' : 'Pyrénées-Orientales') + '"]').checked = true;
     $('#h-commune').value = ville;
   }

@@ -18,13 +18,13 @@
 
   /* Rubrique en cours dans la navigation */
   const navLinks = $$('.nav-pill a');
-  const targets = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+  const spied = navLinks.map((a) => (a.getAttribute('href') === '#top' ? $('.hero') : $(a.getAttribute('href'))));
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (!en.isIntersecting) return;
-      navLinks.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)));
+      navLinks.forEach((a, i) => a.setAttribute('aria-current', String(spied[i] === en.target)));
     }), { rootMargin: '-45% 0px -50% 0px' });
-    targets.forEach((t) => spy.observe(t));
+    spied.filter(Boolean).forEach((t) => spy.observe(t));
   }
 
   /* Filtres des réalisations */
@@ -137,6 +137,8 @@
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (!en.isIntersecting) return;
     en.target.classList.add('is-in');
+    /* L'entrée jouée, l'élément retrouve ses effets de survol. */
+    if (!en.target.matches('.works-grid')) setTimeout(() => en.target.removeAttribute('data-in'), 1700);
     $$('[data-count]', en.target).forEach(count);
     io.unobserve(en.target);
   }), { rootMargin: '0px 0px -8% 0px' });

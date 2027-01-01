@@ -36,8 +36,8 @@
   /* ---------- Barre mobile : masquée seulement pendant la saisie, pour ne pas couvrir les champs ---------- */
   const dock = $('.dock');
   if (dock && 'IntersectionObserver' in window && $('#devis')) {
-    /* Formulaire à l'écran : la barre se réduit au seul numéro. */
-    new IntersectionObserver(([en]) => document.documentElement.classList.toggle('form-vu', en.isIntersecting)).observe($('#devis'));
+    /* Devis dans le bas de l'écran : le rond d'appel mobile s'efface pour ne pas recouvrir une réponse. */
+    new IntersectionObserver(([en]) => document.documentElement.classList.toggle('form-vu', en.isIntersecting), { rootMargin: '-60% 0px 0px 0px' }).observe($('#devis'));
   }
   if (dock) $$('.lead-card').forEach((c) => {
     c.addEventListener('focusin', (e) => { if (e.target.matches('input:not([type="radio"]), select, textarea')) dock.classList.add('is-off'); });
@@ -65,10 +65,11 @@
 
   /* ---------- Formulaires de captation ---------- */
   const phone = (v) => {
-    let d = v.replace(/\D/g, '');
-    if (d.startsWith('0033')) d = '0' + d.slice(4);
-    else if (d.startsWith('33') && d.length === 11) d = '0' + d.slice(2);
-    else if (d.length === 9 && d[0] !== '0') d = '0' + d;
+    /* « +33 (0)6… », « 0033 6… », « 33 6… » et « 6 04… » donnent tous 06… */
+    let d = v.replace(/\(0\)/g, '').replace(/\D/g, '');
+    if (d.startsWith('0033')) d = d.slice(4);
+    else if (d.startsWith('33') && d.length > 10) d = d.slice(2);
+    if (d.length === 9 && d[0] !== '0') d = '0' + d;
     return d;
   };
   const rules = {
@@ -125,9 +126,11 @@
     let sent = false;
     let started = false;
 
-    /* Champ piège : invisible pour une personne, rempli par les robots. */
+    /* Champ piège : invisible pour une personne, rempli par les robots. Une demande qui le remplit part quand même, marquée « suspect ». */
     const trap = document.createElement('input');
-    trap.type = 'text'; trap.name = 'site_web'; trap.tabIndex = -1; trap.autocomplete = 'off';
+    trap.type = 'text'; trap.name = 'confirmation_x'; trap.tabIndex = -1; trap.autocomplete = 'off';
+    ['data-1p-ignore', 'data-lpignore', 'data-bwignore'].forEach((a) => trap.setAttribute(a, 'true'));
+    trap.setAttribute('data-form-type', 'other');
     trap.setAttribute('aria-hidden', 'true');
     trap.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
     form.append(trap);
@@ -142,6 +145,8 @@
     const answered = (st) => !$('input[type="radio"]', st) || !!$('input[type="radio"]:checked', st);
     const choice = (st) => !!$('input[type="radio"]', st);
     let cur = 0;
+    let clavier = false;
+    let attente = 0;
     const show = (i, focus) => {
       cur = i;
       steps.forEach((st, k) => { st.hidden = k !== i; });
@@ -151,7 +156,7 @@
       if (count) count.textContent = 'Étape ' + (i + 1) + ' sur ' + steps.length;
       const back = $('.wiz-back', form);
       if (back) back.hidden = i === 0;
-      if (focus) { const f = $('input:not([type="radio"])', steps[i]); if (f) f.focus({ preventScroll: true }); }
+      if (focus) { const f = $('input:not([type="radio"])', steps[i]) || (clavier && $('input:checked, input', steps[i])); if (f) f.focus({ preventScroll: true }); }
     };
     /* On avance en sautant les questions dont la réponse est déjà connue (page ville, annonce, bouton d'un métier). */
     const forward = (focus) => {
@@ -168,15 +173,19 @@
       show(0);
       if (answered(steps[0])) forward();
       /* Un toucher sur une réponse (et non une flèche du clavier) passe à la question suivante. */
+      form.addEventListener('keydown', (e) => { clavier = e.key !== 'Enter'; });
+      form.addEventListener('pointerdown', () => { clavier = false; });
       form.addEventListener('click', (e) => {
-        if (e.target.matches('input') || !e.target.closest('.step .pick')) return;
-        setTimeout(() => { if (choice(steps[cur])) forward(true); }, 220);
+        if (clavier || !e.target.closest('.step .pick')) return;
+        clearTimeout(attente); /* le clic sur l'étiquette en déclenche un second sur le bouton radio */
+        attente = setTimeout(() => { if (choice(steps[cur])) forward(true); }, 220);
       });
-      $('.wiz-back', form).addEventListener('click', () => show(cur - 1));
+      $('.wiz-back', form).addEventListener('click', () => show(cur - 1, true));
     }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (button.disabled) return;
       failure.hidden = true;
       if (steps.length && cur < steps.length - 1) {
         /* Touche Entrée dans une question intermédiaire : on passe à la suivante. */
@@ -186,15 +195,15 @@
       if (!validate(form)) return;
 
       const data = Object.fromEntries(new FormData(form).entries());
-      const robot = !!data.site_web;
-      delete data.site_web;
+      const suspect = !!data.confirmation_x;
+      delete data.confirmation_x;
       if (data.tel) data.tel = phone(data.tel).replace(/(\d{2})(?=\d)/g, '$1 ');
-      const payload = { id, modification: sent, type: form.dataset.lead, page: location.pathname, date: new Date().toISOString(), ...campaign, ...data };
+      const payload = { id, suspect, modification: sent, type: form.dataset.lead, page: location.pathname, date: new Date().toISOString(), ...campaign, ...data };
 
       button.disabled = true;
       button.textContent = 'Envoi en cours…';
       try {
-        const { demo } = robot ? { demo: true } : await send(payload);
+        const { demo } = await send(payload);
         $$('[data-recap]', recap).forEach((el) => {
           const v = (data[el.dataset.recap] || '').trim();
           el.textContent = v || 'Non précisé';

@@ -403,6 +403,19 @@ h3{font-weight:600;font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
 .done-mark path{animation-delay:.45s;animation-duration:.4s}
 @keyframes draw{to{stroke-dashoffset:0}}
 
+/* Pages métier */
+.doc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.doc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-xl)}
+.doc p{margin-top:1rem;color:var(--muted);max-width:38rem}
+.doc .btn{margin-top:1.6rem}
+.presta{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:clamp(2rem,4vw,3.25rem);list-style:none;padding:0}
+.presta li{padding:1.4rem;border-radius:var(--r-l);background:var(--soft);transition:background .3s,transform .4s var(--out)}
+.presta li:hover{background:#e6ecf6;transform:translateY(-4px)}
+.presta h3{font-size:1.05rem}
+.presta p{margin-top:.4rem;font-size:.9rem;color:var(--muted)}
+.trade-more{display:inline-flex;align-items:center;margin-left:1rem;color:var(--blue)}
+.wizard .f2{grid-template-columns:1fr}
+
 /* Engagements */
 .pledges{padding:var(--pad) 0 0}
 .pledges-box{position:relative;overflow:hidden;padding:clamp(1.6rem,4.5vw,4rem);border-radius:var(--r-xl);background:var(--navy);color:#fff}
@@ -530,6 +543,9 @@ h3{font-weight:600;font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
   .lead-done .dock,.form-vu .dock{grid-template-columns:1fr;left:auto;padding-inline:.9rem}
   .lead-done .dock-main,.form-vu .dock-main{display:none !important}
   .trades{grid-template-columns:minmax(0,1fr)}
+  .doc,.presta{grid-template-columns:1fr}
+  .trade-more{margin:.4rem 0 0}
+  .form-vu .callbar{transform:translateY(220%)}
   .pledges-grid{grid-template-columns:1fr}
   .pledges-grid li{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;padding:1rem}
   .pledges-grid svg{grid-row:1/3}
@@ -570,4 +586,14 @@ h3{font-weight:600;font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
   .house path{transition:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
+}
+
+/* Impression : tout le contenu est visible, sans les éléments fixes */
+@media print{
+  .js.anim [data-in],.js.anim .work{opacity:1 !important;transform:none !important}
+  .js.anim h2 .w > span{transform:none !important}
+  .js.anim [data-clip]{clip-path:none !important}
+  .js.anim .pledges-grid li path,.house.to-draw path{stroke-dashoffset:0 !important}
+  .nav{position:static}
+  .callbar,.dock,.progress,.nav-toggle{display:none !important}
 }
