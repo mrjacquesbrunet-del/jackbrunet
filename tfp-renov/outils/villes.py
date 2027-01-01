@@ -36,18 +36,21 @@ for adresse, ville, (dept, dans_dept, du_dept), voisines in VILLES:
     t = modele
     t = re.sub(r'<!--\n  PAGE D.*?-->\n', '', t, flags=re.S)
     t = remplace(t, '<meta name="robots" content="noindex">\n', '')
-    t = remplace(t, '<title>Devis de rénovation gratuit | TFP Rénov</title>', f'<title>Rénovation à {ville} ({dept}) : devis gratuit | TFP Rénov</title>')
+    t = remplace(t, '<title>Devis de rénovation gratuit | TFP Rénov</title>', f'<title>Entreprise de rénovation à {ville} ({dept}) : devis gratuit | TFP Rénov</title>')
     t = re.sub(r'<meta name="description" content="[^"]*">',
                f'<meta name="description" content="Entreprise de rénovation à {ville} : toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain. Étude et devis gratuits.">', t)
     t = remplace(t, '<span class="logo"><img src="assets/img/logo-tfp-renov.png" alt="TFP Rénov, rénovation intérieure et extérieure" width="512" height="198"></span>',
                  '<a class="logo" href="index.html"><img src="assets/img/logo-tfp-renov.png" alt="TFP Rénov, retour à l’accueil" width="512" height="198"></a>')
-    t = remplace(t, 'Vos travaux de rénovation, chiffrés gratuitement.', f'Rénovation à {ville}, du toit au sol.')
+    t = remplace(t, 'Vos travaux de rénovation : étude et devis gratuits.', f'Votre rénovation à {ville}, du toit au sol.')
     t = remplace(t, 'une seule entreprise pour tout votre chantier.', f'TFP Rénov intervient à {ville} et dans {dans_dept}.')
     t = remplace(t, '<li>Pyrénées-Orientales et Aude</li>', f'<li>Intervention à {ville} et dans les communes voisines</li>')
+    t = remplace(t, '<img src="assets/img/accueil-renovation.jpg" alt=""', f'<img src="assets/img/accueil-renovation.jpg" alt="Maison en rénovation : façade et toiture"')
+    t = remplace(t, 'Vos coordonnées servent uniquement à traiter votre demande de devis.</p>', 'Vos coordonnées servent uniquement à traiter votre demande de devis. <a href="index.html">Voir tout le site</a></p>')
+    t = re.sub(r'<script>\n\(\(\) => \{.*?</script>\n', '', t, flags=re.S)
     t = remplace(t, 'data-lead="devis-pub"', 'data-lead="devis-ville"')
     t = remplace(t, 'name="commune" type="text"', f'name="commune" type="text" value="{ville}"')
     t = remplace(t, '<details name="faq" open><summary>Le devis est-il vraiment gratuit',
-                 f'<details name="faq" open><summary>Intervenez-vous à {ville}&nbsp;?</summary><p>Oui. Nous intervenons à {ville} et dans le reste {du_dept}. L’entreprise est basée à Perpignan.</p></details>\n      <details name="faq"><summary>Le devis est-il vraiment gratuit')
+                 f'<details name="faq" open><summary>Intervenez-vous à {ville}&nbsp;?</summary><p>Oui. Notre entreprise est basée à Perpignan et nous nous déplaçons à {ville} et dans le reste {du_dept} pour la visite, le devis et le chantier. La visite est gratuite, comme le devis.</p></details>\n      <details name="faq"><summary>Le devis est-il vraiment gratuit')
     autres = ''.join(f'<li><a href="renovation-{a}.html">{v}</a></li>' for a, v, _, _ in VILLES if a != adresse)
     bloc = f'''<section class="lp-section">
   <div class="wrap">

@@ -55,16 +55,6 @@
   tabset($$('.ba-tabs [role="tab"]'));
   tabset($$('.trades-list [role="tab"]'), true);
 
-  /* Barre d'action mobile : masquée tant que le formulaire est à l'écran */
-  const dock = $('.dock');
-  if ('IntersectionObserver' in window) {
-    dock.classList.add('is-off');
-    new IntersectionObserver(([en]) => dock.classList.toggle('is-off', en.isIntersecting)).observe($('#devis'));
-  }
-
-  /* Bouton « Demander un devis » d'un service : présélectionne le projet */
-  $$('[data-projet]').forEach((a) => a.addEventListener('click', () => { $('#h-projet').value = a.dataset.projet; }));
-
   /* Progression de lecture, barre de navigation, léger décalage des grandes photos */
   const bar = $('.progress');
   const nav = $('.nav');

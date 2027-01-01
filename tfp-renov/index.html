@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TFP Rénov, rénovation intérieure et extérieure</title>
+<title>Entreprise de rénovation à Perpignan, Pyrénées-Orientales et Aude | TFP Rénov</title>
 <meta name="claude:search" content="Maquette du site TFP Rénov : accueil clair avec devis, services, réalisations, avis">
-<meta name="description" content="TFP Rénov : toiture, façade, maçonnerie, plâtrerie, sols, peinture et aménagement intérieur. Une seule entreprise pour toute votre rénovation en Pyrénées-Orientales et dans l’Aude. Étude et devis gratuits.">
+<meta name="description" content="TFP Rénov, entreprise de rénovation à Perpignan : toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain. Un seul interlocuteur, garantie décennale, étude et devis gratuits dans les Pyrénées-Orientales et l’Aude.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/logo-cube.png">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/home.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"GeneralContractor","name":"TFP Rénov","telephone":"+33604094326","address":{"@type":"PostalAddress","streetAddress":"126 rue Pierre Pascal Fauvelle","postalCode":"66000","addressLocality":"Perpignan","addressCountry":"FR"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"19:00"},"areaServed":[{"@type":"AdministrativeArea","name":"Pyrénées-Orientales"},{"@type":"AdministrativeArea","name":"Aude"}],"sameAs":["https://www.facebook.com/profile.php?id=100094514683445","https://www.instagram.com/tfprenov66/"]}
+</script>
 </head>
 <body>
 <!-- MAQUETTE : photos générées et fiches de réalisations d'illustration, à remplacer par les vraies. -->
@@ -41,8 +44,8 @@
   <div class="hero-card">
     <img class="hero-img" data-parallax="60" src="assets/img/accueil-renovation.jpg" alt="Maison en rénovation : échafaudage, façade enduite et toiture neuve" width="1920" height="1080" fetchpriority="high">
     <div class="hero-text">
-      <h1>Du toit au sol,<br>une seule entreprise.</h1>
-      <p class="hero-sub">Toiture, façade, maçonnerie, plâtrerie, sols, peinture et aménagement intérieur.</p>
+      <h1>Votre rénovation, du toit au sol, <br>par une seule entreprise.</h1>
+      <p class="hero-sub">Toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain. Pyrénées-Orientales et Aude.</p>
       <div class="hero-row">
         <a class="btn btn-light" href="tel:+33604094326"><span>06 04 09 43 26</span><i aria-hidden="true"></i></a>
         <p class="hero-proof">
@@ -54,63 +57,64 @@
 
     <div class="lead-card quote" id="devis">
       <h2>Votre devis gratuit</h2>
+      <p class="lp-form-sub">Nous vous rappelons pour fixer la visite.</p>
       <form class="lead-form" data-lead="devis" novalidate>
+        <div class="f">
+          <label for="h-projet">Vos travaux</label>
+          <select id="h-projet" name="projet">
+            <option value="">Choisissez vos travaux</option>
+            <option>Rénovation complète</option>
+            <option>Toiture et charpente</option>
+            <option>Façade</option>
+            <option>Maçonnerie</option>
+            <option>Plâtrerie et isolation</option>
+            <option>Sols et carrelage</option>
+            <option>Peinture</option>
+            <option>Cuisine ou salle de bain</option>
+            <option>Autre projet</option>
+          </select>
+        </div>
         <div class="f">
           <label for="h-nom">Nom et prénom</label>
           <input id="h-nom" name="nom" type="text" autocomplete="name" required data-rule="nom" data-error="h-nom-e">
-          <p class="error" id="h-nom-e" hidden>Indiquez votre nom.</p>
+          <p class="error" id="h-nom-e" hidden>Indiquez votre nom et votre prénom.</p>
         </div>
         <div class="f2">
           <div class="f">
             <label for="h-tel">Téléphone</label>
             <input id="h-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required data-rule="tel" data-error="h-tel-e">
-            <p class="error" id="h-tel-e" hidden>Numéro à 10 chiffres.</p>
+            <p class="error" id="h-tel-e" hidden>Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.</p>
           </div>
           <div class="f">
-            <label for="h-email">E-mail <small>(facultatif)</small></label>
-            <input id="h-email" name="email" type="email" autocomplete="email" data-rule="email" data-error="h-email-e">
-            <p class="error" id="h-email-e" hidden>Adresse incomplète.</p>
-          </div>
-        </div>
-        <div class="f2">
-          <div class="f">
-            <label for="h-projet">Projet</label>
-            <select id="h-projet" name="projet">
-              <option>Rénovation complète</option>
-              <option>Toiture et charpente</option>
-              <option>Façade</option>
-              <option>Maçonnerie</option>
-              <option>Plâtrerie et isolation</option>
-              <option>Sols et carrelage</option>
-              <option>Peinture</option>
-              <option>Cuisine ou salle de bain</option>
-              <option>Autre projet</option>
-            </select>
-          </div>
-          <div class="f">
-            <label for="h-commune">Commune</label>
+            <label for="h-commune">Commune des travaux</label>
             <input id="h-commune" name="commune" type="text" autocomplete="address-level2" required data-rule="commune" data-error="h-commune-e">
-            <p class="error" id="h-commune-e" hidden>Indiquez la commune.</p>
+            <p class="error" id="h-commune-e" hidden>Indiquez la commune des travaux.</p>
           </div>
         </div>
         <div class="f">
-          <label for="h-msg">Votre projet en quelques mots <small>(facultatif)</small></label>
-          <textarea id="h-msg" name="message" rows="2"></textarea>
+          <label for="h-rappel">Quand vous rappeler <small>(facultatif)</small></label>
+          <select id="h-rappel" name="rappel">
+            <option>Dès que possible</option>
+            <option>Le matin</option>
+            <option>L’après-midi</option>
+            <option>En fin de journée</option>
+          </select>
         </div>
-        <button class="btn-submit" type="submit">Demander mon devis</button>
-        <p class="assure">Gratuit et sans engagement. Vos coordonnées servent uniquement à vous rappeler.</p>
-        <p class="error form-failure" role="alert" hidden>La demande n’est pas partie. Réessayez ou appelez le 06 04 09 43 26.</p>
+        <button class="btn-submit" type="submit">Demander mon devis gratuit</button>
+        <p class="call-alt">ou appelez le <a href="tel:+33604094326">06 04 09 43 26</a></p>
+        <p class="assure">Gratuit et sans engagement. Nous vous rappelons du lundi au samedi, entre 7&nbsp;h et 19&nbsp;h.</p>
+        <p class="error form-failure" role="alert" hidden>Votre demande n’a pas pu être envoyée. Réessayez, ou appelez-nous au <a href="tel:+33604094326">06 04 09 43 26</a>.</p>
       </form>
       <div class="recap" tabindex="-1" hidden>
-        <h2>Demande enregistrée</h2>
-        <p>Nous vous rappelons au <strong data-recap="tel"></strong> pour convenir d’une visite.</p>
+        <h2>Merci, votre demande est bien reçue</h2>
+        <p>Nous vous rappelons au <strong data-recap="tel"></strong> pour fixer la visite, du lundi au samedi entre 7&nbsp;h et 19&nbsp;h.</p>
         <dl>
-          <div><dt>Projet</dt><dd data-recap="projet"></dd></div>
+          <div><dt>Travaux</dt><dd data-recap="projet"></dd></div>
           <div><dt>Nom</dt><dd data-recap="nom"></dd></div>
           <div><dt>Commune</dt><dd data-recap="commune"></dd></div>
-          <div><dt>E-mail</dt><dd data-recap="email"></dd></div>
-          <div><dt>Précisions</dt><dd data-recap="message"></dd></div>
+          <div><dt>Rappel</dt><dd data-recap="rappel"></dd></div>
         </dl>
+        <p class="recap-call">Plus pressé&nbsp;? <a class="btn btn-dark" href="tel:+33604094326"><span>06 04 09 43 26</span><i aria-hidden="true"></i></a></p>
         <button class="btn-text" type="button" data-edit>Modifier ma demande</button>
         <p class="demo-note" hidden>Maquette&nbsp;: l’envoi n’est pas encore branché, cette demande n’a été transmise à personne.</p>
       </div>
@@ -121,7 +125,7 @@
 <section class="proofs" aria-label="Nos engagements">
   <ul class="wrap">
     <li data-in><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6zM9 12l2 2 4-4"/></svg></span><div><strong>Garantie décennale</strong><span>Travaux couverts dix ans</span></div></li>
-    <li data-in><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span><div><strong>Devis gratuit</strong><span>Étude sans engagement</span></div></li>
+    <li data-in><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span><div><strong>Étude et devis gratuits</strong><span>Sans engagement</span></div></li>
     <li data-in><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM5 20a7 7 0 0 1 14 0"/></svg></span><div><strong>Un seul interlocuteur</strong><span>Du devis à la réception</span></div></li>
     <li data-in><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span><div><strong>Lundi au samedi</strong><span>De 7&nbsp;h à 19&nbsp;h</span></div></li>
   </ul>
@@ -133,7 +137,7 @@
     <div class="about-grid">
       <div data-in>
         <p class="tag">L’entreprise</p>
-        <h2>Toute la rénovation, <em>un seul interlocuteur</em></h2>
+        <h2>Un chantier, une entreprise, <em>un interlocuteur</em></h2>
       </div>
       <div data-in>
         <p class="about-text">De la toiture à la rénovation intérieure, en passant par la façade, la maçonnerie et le carrelage, TFP Rénov réunit tous vos travaux dans une même entreprise. Chaque projet commence par une étude de vos besoins et un devis clair, poste par poste.</p>
@@ -146,9 +150,9 @@
 
     <dl class="stats" data-in>
       <div><dd><span data-count="28">28</span></dd><dt>Avis clients sur Google</dt></div>
-      <div><dd><span data-count="10">10</span> ans</dd><dt>De garantie décennale</dt></div>
+      <div><dd><span data-count="10">10</span> ans</dd><dt>Travaux garantis (décennale)</dt></div>
       <div><dd><span data-count="6">6</span>j/7</dd><dt>Joignables de 7&nbsp;h à 19&nbsp;h</dt></div>
-      <div><dd><span data-count="100">100</span>&nbsp;%</dd><dt>Devis gratuits</dt></div>
+      <div><dd>0&nbsp;€</dd><dt>L’étude et le devis</dt></div>
     </dl>
 
     <div class="duo">
@@ -162,11 +166,11 @@
 <section class="services" id="services">
   <div class="wrap">
     <div class="head" data-in>
-      <div><p class="tag">Nos métiers</p><h2>Sept métiers, <em>une seule équipe</em></h2></div>
-      <p>Un chantier ne s’arrête pas à un seul métier. Choisissez le vôtre pour voir ce que nous réalisons.</p>
+      <div><p class="tag">Nos métiers</p><h2>Sept métiers, <em>une seule entreprise</em></h2></div>
+      <p>Un chantier fait rarement appel à un seul métier. Choisissez le vôtre pour voir ce que nous prenons en charge.</p>
     </div>
     <div class="trades" data-in>
-      <div class="trades-list" role="tablist" aria-label="Nos métiers" aria-orientation="vertical">
+      <div class="trades-list" role="tablist" aria-label="Nos métiers">
         <button type="button" role="tab" id="m-tab-1" aria-controls="m-1" aria-selected="true">Toiture et charpente</button>
         <button type="button" role="tab" id="m-tab-2" aria-controls="m-2" aria-selected="false" tabindex="-1">Façade</button>
         <button type="button" role="tab" id="m-tab-3" aria-controls="m-3" aria-selected="false" tabindex="-1">Maçonnerie</button>
@@ -180,69 +184,69 @@
           <div class="trade-img"><img src="assets/img/r-couverture.jpg" alt="Toiture en tuiles neuves" loading="lazy"></div>
           <div class="trade-body">
             <h3>Toiture et charpente</h3>
-            <p>Réparation, rénovation ou pose complète : nous intervenons pour garantir l’étanchéité et la durabilité de votre toit.</p>
+            <p>Une fuite, des tuiles à remplacer ou une couverture à refaire : nous réparons, rénovons ou posons à neuf, charpente et zinguerie comprises.</p>
             <ul class="ticks"><li>Réfection de couverture</li><li>Charpente</li><li>Zinguerie et étanchéité</li><li>Fenêtres de toit</li><li>Démoussage et traitement</li><li>Hydrofuge coloré</li></ul>
-            <a class="btn btn-dark" href="#devis" data-projet="Toiture et charpente"><span>Demander un devis</span><i aria-hidden="true"></i></a>
+            <a class="btn btn-dark" href="#devis" data-projet="Toiture et charpente"><span>Devis gratuit pour ma toiture</span><i aria-hidden="true"></i></a>
           </div>
         </article>
         <article role="tabpanel" id="m-2" aria-labelledby="m-tab-2" hidden>
           <div class="trade-img"><img src="assets/img/r-facade.jpg" alt="Façade de maison de ville avant et après ravalement" loading="lazy"></div>
           <div class="trade-body">
             <h3>Façade</h3>
-            <p>Un ravalement complet qui améliore l’esthétique de la façade, mais aussi sa durabilité et son isolation.</p>
+            <p>Nous nettoyons, réparons, traitons puis reprenons la finition : un ravalement complet, mené par la même entreprise.</p>
             <ul class="ticks"><li>Nettoyage</li><li>Réparation</li><li>Traitement</li><li>Finition</li></ul>
-            <a class="btn btn-dark" href="#devis" data-projet="Façade"><span>Demander un devis</span><i aria-hidden="true"></i></a>
+            <a class="btn btn-dark" href="#devis" data-projet="Façade"><span>Devis gratuit pour ma façade</span><i aria-hidden="true"></i></a>
           </div>
         </article>
         <article role="tabpanel" id="m-3" aria-labelledby="m-tab-3" hidden>
           <div class="trade-img"><img src="assets/img/r-maconnerie.jpg" alt="Mur en blocs en cours de montage" loading="lazy"></div>
           <div class="trade-body">
             <h3>Maçonnerie</h3>
-            <p>Des compétences qui s’adaptent à tous les chantiers, du plus simple au plus complexe.</p>
+            <p>Monter un mur, couler une dalle, créer un escalier ou une ouverture : le gros œuvre de votre rénovation.</p>
             <ul class="ticks"><li>Murs</li><li>Dalles</li><li>Escaliers</li><li>Ouvertures</li></ul>
-            <a class="btn btn-dark" href="#devis" data-projet="Maçonnerie"><span>Demander un devis</span><i aria-hidden="true"></i></a>
+            <a class="btn btn-dark" href="#devis" data-projet="Maçonnerie"><span>Devis gratuit pour ma maçonnerie</span><i aria-hidden="true"></i></a>
           </div>
         </article>
         <article role="tabpanel" id="m-4" aria-labelledby="m-tab-4" hidden>
           <div class="trade-img"><img src="assets/img/r-platrerie.jpg" alt="Grande pièce aux cloisons et plafonds en plaques de plâtre" loading="lazy"></div>
           <div class="trade-body">
             <h3>Plâtrerie et isolation</h3>
-            <p>Nous structurons et optimisons vos espaces, avec un rendu propre et fonctionnel.</p>
+            <p>Cloisons, doublages et faux plafonds, avec l’isolation thermique et acoustique posée dans le même temps.</p>
             <ul class="ticks"><li>Cloisons</li><li>Faux plafonds</li><li>Doublages</li><li>Isolation thermique et acoustique</li></ul>
-            <a class="btn btn-dark" href="#devis" data-projet="Plâtrerie et isolation"><span>Demander un devis</span><i aria-hidden="true"></i></a>
+            <a class="btn btn-dark" href="#devis" data-projet="Plâtrerie et isolation"><span>Devis gratuit pour mes cloisons et mon isolation</span><i aria-hidden="true"></i></a>
           </div>
         </article>
         <article role="tabpanel" id="m-5" aria-labelledby="m-tab-5" hidden>
           <div class="trade-img"><img src="assets/img/r-sols.jpg" alt="Pose de carrelage grand format" loading="lazy"></div>
           <div class="trade-body">
             <h3>Sols et carrelage</h3>
-            <p>Des revêtements de sol posés avec précision, pour un rendu esthétique et résistant.</p>
+            <p>De la chape au dernier carreau : nous préparons le support et posons votre carrelage ou votre dallage.</p>
             <ul class="ticks"><li>Pose de carrelage</li><li>Chape</li><li>Dallage</li></ul>
-            <a class="btn btn-dark" href="#devis" data-projet="Sols et carrelage"><span>Demander un devis</span><i aria-hidden="true"></i></a>
+            <a class="btn btn-dark" href="#devis" data-projet="Sols et carrelage"><span>Devis gratuit pour mes sols</span><i aria-hidden="true"></i></a>
           </div>
         </article>
         <article role="tabpanel" id="m-6" aria-labelledby="m-tab-6" hidden>
           <div class="trade-img"><img src="assets/img/r-peinture.jpg" alt="Couloir repeint en blanc" loading="lazy"></div>
           <div class="trade-body">
             <h3>Peinture</h3>
-            <p>Une finition soignée, pour rafraîchir un intérieur ou mettre en valeur une façade.</p>
+            <p>Peinture intérieure et extérieure, pour finir un chantier ou rafraîchir une pièce ou une façade.</p>
             <ul class="ticks"><li>Peinture intérieure</li><li>Peinture extérieure</li></ul>
-            <a class="btn btn-dark" href="#devis" data-projet="Peinture"><span>Demander un devis</span><i aria-hidden="true"></i></a>
+            <a class="btn btn-dark" href="#devis" data-projet="Peinture"><span>Devis gratuit pour ma peinture</span><i aria-hidden="true"></i></a>
           </div>
         </article>
         <article role="tabpanel" id="m-7" aria-labelledby="m-tab-7" hidden>
           <div class="trade-img"><img src="assets/img/r-sdb.jpg" alt="Salle de bain rénovée avec double vasque" loading="lazy"></div>
           <div class="trade-body">
             <h3>Cuisine et salle de bain</h3>
-            <p>Un espace fonctionnel, esthétique et confortable, pris en charge de bout en bout.</p>
+            <p>Plomberie, électricité, revêtements, sanitaires et meubles sur mesure : vous n’avez pas à coordonner plusieurs artisans.</p>
             <ul class="ticks"><li>Meubles sur mesure</li><li>Rénovation complète</li><li>Sanitaires</li><li>Revêtements muraux et de sol</li><li>Plomberie</li><li>Électricité</li></ul>
-            <a class="btn btn-dark" href="#devis" data-projet="Cuisine ou salle de bain"><span>Demander un devis</span><i aria-hidden="true"></i></a>
+            <a class="btn btn-dark" href="#devis" data-projet="Cuisine ou salle de bain"><span>Devis gratuit pour ma cuisine ou ma salle de bain</span><i aria-hidden="true"></i></a>
           </div>
         </article>
       </div>
     </div>
     <div class="brands" data-in>
-      <p>Nous travaillons avec des matériaux de marques professionnelles</p>
+      <p>Les matériaux que nous posons</p>
       <ul><li>Toupret</li><li>Semin</li><li>Nuances Unikalo</li><li>Larivière</li><li>Tollens</li><li>Dalep</li></ul>
     </div>
   </div>
@@ -252,7 +256,7 @@
 <section class="works" id="realisations">
   <div class="wrap">
     <div class="head" data-in>
-      <div><p class="tag">Réalisations</p><h2>Nos <em>derniers chantiers</em></h2></div>
+      <div><p class="tag">Réalisations</p><h2>Nos chantiers, <em>en photos</em></h2></div>
       <div class="filters" role="group" aria-label="Filtrer les réalisations">
         <button type="button" aria-pressed="true" data-filter="tout">Tout</button>
         <button type="button" aria-pressed="false" data-filter="toiture">Toiture</button>
@@ -272,7 +276,6 @@
       <article class="work" data-cat="interieur"><img src="assets/img/r-sols.jpg" alt="Pose de carrelage grand format" loading="lazy"><div><span>Intérieur</span><h3>Carrelage grand format</h3></div></article>
       <article class="work" data-cat="maconnerie"><img src="assets/img/r-construction.jpg" alt="Maison neuve en cours de construction" loading="lazy"><div><span>Maçonnerie</span><h3>Gros œuvre d’une maison neuve</h3></div></article>
     </div>
-    <p class="note">Photos reprises du site actuel de TFP Rénov.</p>
   </div>
 </section>
 
@@ -280,7 +283,7 @@
   <div class="wrap">
     <div class="band-card" data-in>
       <p class="band-title">Un projet de rénovation&nbsp;?</p>
-      <p>Nous venons voir, nous chiffrons, vous décidez. C’est gratuit et sans engagement.</p>
+      <p>Nous venons voir, nous chiffrons, vous décidez. L’étude et le devis sont gratuits.</p>
       <div class="row">
         <a class="btn btn-accent" href="#devis"><span>Demander mon devis gratuit</span><i aria-hidden="true"></i></a>
         <a class="btn btn-light" href="tel:+33604094326"><span>06 04 09 43 26</span><i aria-hidden="true"></i></a>
@@ -327,14 +330,14 @@
   <div class="wrap">
     <div class="method-card">
       <div class="head" data-in>
-        <div><p class="tag">Méthode</p><h2>Quatre étapes, <em>aucune surprise</em></h2></div>
-        <p>Vous savez à chaque instant où en est votre chantier et ce qu’il coûte.</p>
+        <div><p class="tag">Méthode</p><h2>Quatre étapes, <em>un devis écrit avant tout</em></h2></div>
+        <p>Vous savez ce qui est prévu et ce que cela coûte avant le début des travaux.</p>
       </div>
       <ol class="steps">
         <li data-in><h3>Visite et diagnostic</h3><p>Nous venons sur place et étudions votre projet. Vous savez ce qui est prioritaire.</p></li>
         <li data-in><h3>Devis détaillé</h3><p>Les travaux prévus et leur coût, poste par poste. Gratuit et sans engagement.</p></li>
-        <li data-in><h3>Chantier</h3><p>Une équipe qualifiée, un chantier propre, un interlocuteur unique.</p></li>
-        <li data-in><h3>Réception</h3><p>Nous faisons le tour de l’ouvrage avec vous. Garantie décennale.</p></li>
+        <li data-in><h3>Chantier</h3><p>Vous avez un seul interlocuteur, joignable du lundi au samedi de 7&nbsp;h à 19&nbsp;h.</p></li>
+        <li data-in><h3>Réception</h3><p>Nous faisons le tour des travaux avec vous, point par point. Ils sont couverts par la garantie décennale.</p></li>
       </ol>
     </div>
   </div>
@@ -344,7 +347,7 @@
 <section class="reviews" id="avis">
   <div class="wrap">
     <div class="head" data-in>
-      <div><p class="tag">Avis clients</p><h2>Ils nous <em>font confiance</em></h2></div>
+      <div><p class="tag">Avis clients</p><h2>Ce qu’en disent <em>nos clients</em></h2></div>
       <p>Extraits des 28 avis publiés sur notre fiche Google.</p>
     </div>
     <div class="revs">
@@ -366,10 +369,11 @@
       <div class="faq-list">
         <details name="faq" open><summary>Combien coûte un devis&nbsp;?</summary><p>Rien. L’étude et le devis sont gratuits, et la visite ne vous engage pas.</p></details>
         <details name="faq"><summary>Qui vient voir mon projet&nbsp;?</summary><p>Un artisan de l’entreprise se déplace chez vous. Vous gardez le même interlocuteur du devis à la réception.</p></details>
-        <details name="faq"><summary>Comment savoir ce que je vais payer&nbsp;?</summary><p>Le devis détaille les travaux prévus et leur coût, poste par poste.</p></details>
-        <details name="faq"><summary>Et si un défaut apparaît après les travaux&nbsp;?</summary><p>Les travaux sont couverts par la garantie décennale.</p></details>
+        <details name="faq"><summary>Comment savoir ce que je vais payer&nbsp;?</summary><p>Avant de commencer, vous recevez un devis écrit qui détaille chaque poste de travaux et son coût. Vous ne payez rien tant que vous ne l’avez pas accepté.</p></details>
+        <details name="faq"><summary>Qui joindre pendant le chantier&nbsp;?</summary><p>Votre interlocuteur, le même du devis à la réception. Il répond du lundi au samedi, de 7&nbsp;h à 19&nbsp;h.</p></details>
+        <details name="faq"><summary>Et si un défaut apparaît après les travaux&nbsp;?</summary><p>Vous nous appelez et vous retrouvez le même interlocuteur. Les travaux sont couverts par la garantie décennale.</p></details>
         <details name="faq"><summary>Faut-il plusieurs entreprises pour une rénovation complète&nbsp;?</summary><p>Non. Toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain&nbsp;: la même entreprise s’occupe de tout.</p></details>
-        <details name="faq"><summary>Intervenez-vous près de chez moi&nbsp;?</summary><p>Nous sommes basés à Perpignan et nous nous déplaçons dans les Pyrénées-Orientales et dans l’Aude. Indiquez votre commune dans la demande, nous vous confirmons notre venue.</p></details>
+        <details name="faq"><summary>Intervenez-vous près de chez moi&nbsp;?</summary><p>Nous sommes basés à Perpignan et nous nous déplaçons dans les Pyrénées-Orientales et dans l’Aude. Indiquez la commune des travaux dans votre demande&nbsp;: nous vous confirmons au téléphone que nous nous déplaçons.</p></details>
       </div>
     </div>
     <div class="zone" data-in>
@@ -394,7 +398,7 @@
         <h2>Parlons de <em>votre projet</em></h2>
         <p>Du lundi au samedi, de 7&nbsp;h à 19&nbsp;h. L’étude et le devis sont gratuits.</p>
         <div class="row">
-          <a class="btn btn-accent" href="#devis"><span>Demander un devis</span><i aria-hidden="true"></i></a>
+          <a class="btn btn-accent" href="#devis"><span>Demander mon devis gratuit</span><i aria-hidden="true"></i></a>
           <a class="btn btn-light" href="tel:+33604094326"><span>06 04 09 43 26</span><i aria-hidden="true"></i></a>
         </div>
       </div>
@@ -416,7 +420,7 @@
       <p>Rénovation intérieure et extérieure&nbsp;: toiture, façade, maçonnerie, plâtrerie, sols, peinture et aménagement. Pyrénées-Orientales et Aude.</p>
     </div>
     <ul><li><a href="#services">Métiers</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#methode">Méthode</a></li><li><a href="#avis">Avis</a></li></ul>
-    <ul><li><a href="devis.html">Page devis pour les publicités</a></li><li><a href="guide.html">Guide toiture gratuit</a></li><li><a href="version-video.html">Version vidéo</a></li></ul>
+    <ul><li><a href="#devis">Demander un devis</a></li><li><a href="#entreprise">L’entreprise</a></li><li><a href="#contact">Contact</a></li></ul>
     <ul><li><a href="https://www.facebook.com/profile.php?id=100094514683445" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/tfprenov66/" rel="noopener">Instagram</a></li></ul>
   </div>
   <p class="wrap legal">© 2026 TFP Rénov. Tous droits réservés.</p>
@@ -428,7 +432,7 @@
 </a>
 
 <nav class="dock" aria-label="Contact rapide">
-  <a href="tel:+33604094326" data-call>06 04 09 43 26</a>
+  <a href="tel:+33604094326" data-open-dot>06 04 09 43 26</a>
   <a href="#devis" class="dock-main">Devis gratuit</a>
 </nav>
 
