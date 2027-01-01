@@ -40,7 +40,7 @@
     new IntersectionObserver(([en]) => document.documentElement.classList.toggle('form-vu', en.isIntersecting)).observe($('#devis'));
   }
   if (dock) $$('.lead-card').forEach((c) => {
-    c.addEventListener('focusin', (e) => { if (e.target.matches('input, select, textarea')) dock.classList.add('is-off'); });
+    c.addEventListener('focusin', (e) => { if (e.target.matches('input:not([type="radio"]), select, textarea')) dock.classList.add('is-off'); });
     c.addEventListener('focusout', () => dock.classList.remove('is-off'));
   });
 
@@ -87,9 +87,14 @@
     if (ok) el.removeAttribute('aria-describedby'); else el.setAttribute('aria-describedby', err.id);
     return ok;
   };
-  const validate = (form) => {
-    const wrong = $$('[data-rule]', form).filter((el) => !check(el));
-    if (wrong[0]) { wrong[0].focus(); track('form_error', { champ: wrong.map((el) => el.name).join(','), lead_type: form.dataset.lead }); }
+  const validate = (scope, form = scope) => {
+    const wrong = $$('[data-rule]', scope).filter((el) => !check(el));
+    if (wrong[0]) {
+      const step = wrong[0].closest('.step');
+      if (step && step.hidden && form.goto) form.goto($$('.step', form).indexOf(step));
+      wrong[0].focus();
+      track('form_error', { champ: wrong.map((el) => el.name).join(','), lead_type: form.dataset.lead });
+    }
     return !wrong[0];
   };
 
@@ -132,9 +137,43 @@
       if (e.target.matches('[data-rule][aria-invalid="true"]')) check(e.target);
     });
 
+    /* Formulaire en trois questions : une seule à l'écran à la fois. */
+    const steps = $$('.step', form);
+    let cur = 0;
+    const show = (i, focus) => {
+      cur = i;
+      steps.forEach((st, k) => { st.hidden = k !== i; });
+      form.dataset.step = i + 1;
+      const count = $('.step-count', form);
+      if (count) count.textContent = 'Étape ' + (i + 1) + ' sur ' + steps.length;
+      const back = $('.wiz-back', form);
+      if (back) back.hidden = i === 0;
+      if (focus) { const f = $('input:not([type="radio"])', steps[i]); if (f) f.focus({ preventScroll: true }); }
+    };
+    if (steps.length) {
+      form.goto = show;
+      form.dataset.step = 1;
+      form.addEventListener('change', (e) => {
+        if (e.target.name !== 'projet' || cur !== 0) return;
+        track('form_step', { etape: 2, projet: e.target.value, lead_type: form.dataset.lead });
+        show(1, e.isTrusted);
+      });
+      $$('.step-next', form).forEach((b) => b.addEventListener('click', () => {
+        if (!validate(steps[cur], form)) return;
+        track('form_step', { etape: cur + 2, lead_type: form.dataset.lead });
+        show(cur + 1, true);
+      }));
+      $('.wiz-back', form).addEventListener('click', () => show(cur - 1));
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       failure.hidden = true;
+      if (steps.length && cur < steps.length - 1) {
+        /* Touche Entrée dans une question intermédiaire : on passe à la suivante. */
+        if (cur > 0 && validate(steps[cur], form)) show(cur + 1, true);
+        return;
+      }
       if (!validate(form)) return;
 
       const data = Object.fromEntries(new FormData(form).entries());
@@ -177,13 +216,14 @@
       intro.forEach((el) => { el.hidden = false; });
       document.documentElement.classList.remove('lead-done');
     };
-    if (edit) edit.addEventListener('click', () => { reopen(); $('input, select, textarea', form).focus(); });
+    if (edit) edit.addEventListener('click', () => { reopen(); const f = $('.step:not([hidden]) input:not([type="radio"]), input:not([type="radio"])', form); if (f) f.focus(); });
 
     /* Un bouton « devis » d'un métier présélectionne les travaux, et rouvre le formulaire s'il a déjà été envoyé. */
-    const select = $('select[name="projet"]', form);
     $$('[data-projet]').forEach((a) => a.addEventListener('click', () => {
-      if (select) select.value = a.dataset.projet;
+      const pick = $$('input[name="projet"]', form).find((r) => r.value === a.dataset.projet);
+      if (pick) pick.checked = true;
       if (!recap.hidden) reopen();
+      if (steps.length && pick && cur === 0) show(1);
     }));
   });
 })();

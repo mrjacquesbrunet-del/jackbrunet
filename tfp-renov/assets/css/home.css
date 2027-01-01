@@ -382,6 +382,32 @@ h3{font-weight:600;font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
 .recap-call{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;margin-bottom:.5rem;font-weight:600}
 .recap .btn-text{display:block;margin-inline:auto}
 
+/* Devis en trois questions */
+.wizard fieldset{border:0;margin:0;padding:0;min-width:0;animation:panel .5s var(--out)}
+.wizard legend{padding:0;margin-bottom:.9rem;font-family:var(--serif);font-size:1.55rem;line-height:1.1;letter-spacing:-.005em}
+.wiz-top{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.5rem .75rem;margin-bottom:1rem}
+.step-count{font-size:.78rem;font-weight:600;color:var(--muted);text-align:right;grid-column:2}
+.wiz-back{grid-column:1;grid-row:1;display:flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--blue);min-height:1.75rem}
+.wiz-back::before{content:"";width:.5rem;height:.5rem;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+.wiz-bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}
+.wiz-bar i{height:4px;border-radius:4px;background:var(--line);transition:background .4s}
+.wizard[data-step="1"] .wiz-bar i:nth-child(-n+1),.wizard[data-step="2"] .wiz-bar i:nth-child(-n+2),.wizard[data-step="3"] .wiz-bar i{background:var(--accent)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.pick,.chip{position:relative;display:block;cursor:pointer}
+.pick input,.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:flex;align-items:center;gap:.55rem;min-height:3.4rem;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:14px;font-size:.84rem;font-weight:600;line-height:1.2;transition:border-color .2s,background .25s,color .25s,transform .3s var(--out)}
+.pick svg{flex:none;width:1.5rem;height:1.5rem;color:var(--blue);transition:color .25s}
+.pick:hover span{border-color:var(--blue);transform:translateY(-2px)}
+.pick input:checked + span{background:var(--blue);border-color:var(--blue);color:#fff}
+.pick input:checked + span svg{color:#fff}
+.pick input:focus-visible + span,.chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .4rem}
+.chip span{display:block;padding:.45rem .85rem;border:1.5px solid var(--line);border-radius:99px;font-size:.8rem;font-weight:500;transition:background .2s,border-color .2s,color .2s}
+.chip input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff}
+.wizard .assure{margin-top:.8rem}
+.wizard .call-alt{margin-top:.6rem;font-size:.84rem}
+.quote h2{margin-bottom:.75rem}
+
 /* Les boutons d'appel portent un combiné, pas une flèche */
 .btn[href^="tel:"] i,.btn[href^="tel:"]:hover i,.btn[href^="tel:"]:focus-visible i{transform:none;background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.500 1.500v3a2 2 0 0 1-2 2A16 16 0 0 1 4.500 5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E")}
 .btn[href^="tel:"]:hover i{animation:buzz .5s}
@@ -467,7 +493,7 @@ h3{font-weight:600;font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
   .hero h1{font-size:clamp(2.1rem,9vw,2.8rem)}
   .hero h1 br{display:none}
   /* Mobile : un simple rond rouge en bas à droite, qui appelle directement */
-  .callbar{right:1rem;bottom:1rem;padding:0;background:none;box-shadow:none;transition:transform .4s var(--out)}
+  .callbar{right:1.6rem;bottom:calc(2rem + env(safe-area-inset-bottom,0px));padding:0;background:none;box-shadow:none;transition:transform .4s var(--out)}
   .callbar:hover{background:none;transform:none}
   .callbar-ico{width:3.6rem;height:3.6rem;box-shadow:0 10px 26px rgba(227,0,0,.4),0 0 0 4px rgba(255,255,255,.9)}
   .callbar-ico svg{width:1.55rem;height:1.55rem}

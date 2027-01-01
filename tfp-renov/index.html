@@ -57,53 +57,61 @@
 
     <div class="lead-card quote" id="devis">
       <h2>Votre devis gratuit</h2>
-      <p class="lp-form-sub">Nous vous rappelons pour fixer la visite.</p>
-      <form class="lead-form" data-lead="devis" novalidate>
-        <div class="f">
-          <label for="h-projet">Vos travaux</label>
-          <select id="h-projet" name="projet">
-            <option value="">Choisissez vos travaux</option>
-            <option>Rénovation complète</option>
-            <option>Toiture et charpente</option>
-            <option>Façade</option>
-            <option>Maçonnerie</option>
-            <option>Plâtrerie et isolation</option>
-            <option>Sols et carrelage</option>
-            <option>Peinture</option>
-            <option>Cuisine ou salle de bain</option>
-            <option>Autre projet</option>
-          </select>
+      <form class="lead-form wizard" data-lead="devis" novalidate>
+        <div class="wiz-top">
+          <button class="wiz-back" type="button" hidden>Retour</button>
+          <p class="step-count" aria-live="polite">Étape 1 sur 3</p>
+          <div class="wiz-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
-        <div class="f">
-          <label for="h-nom">Nom et prénom</label>
-          <input id="h-nom" name="nom" type="text" autocomplete="name" required data-rule="nom" data-error="h-nom-e">
-          <p class="error" id="h-nom-e" hidden>Indiquez votre nom et votre prénom.</p>
-        </div>
-        <div class="f2">
-          <div class="f">
-            <label for="h-tel">Téléphone</label>
-            <input id="h-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required data-rule="tel" data-error="h-tel-e">
-            <p class="error" id="h-tel-e" hidden>Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.</p>
+        <fieldset class="step">
+          <legend>Quels travaux prévoyez-vous&nbsp;?</legend>
+          <div class="picks">
+            <label class="pick"><input type="radio" name="projet" value="Toiture et charpente"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-7 9 7M6 10v9h12v-9"/></svg>Toiture, charpente</span></label>
+            <label class="pick"><input type="radio" name="projet" value="Façade"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h14v15M9 9h2M13 9h2M9 13h2M13 13h2M10 20v-3h4v3"/></svg>Façade</span></label>
+            <label class="pick"><input type="radio" name="projet" value="Maçonnerie"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 12h18M9 6v6M15 12v6"/></svg>Maçonnerie</span></label>
+            <label class="pick"><input type="radio" name="projet" value="Plâtrerie et isolation"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Plâtrerie, isolation</span></label>
+            <label class="pick"><input type="radio" name="projet" value="Sols et carrelage"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></svg>Sols, carrelage</span></label>
+            <label class="pick"><input type="radio" name="projet" value="Peinture"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12v5H5zM17 6h3v6h-8v3M11 15h2v6h-2z"/></svg>Peinture</span></label>
+            <label class="pick"><input type="radio" name="projet" value="Cuisine ou salle de bain"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.500 6 10.500a6 6 0 0 1-12 0C6 9.500 12 3 12 3z"/></svg>Cuisine, salle de bain</span></label>
+            <label class="pick"><input type="radio" name="projet" value="Rénovation complète"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM12 12v5M9.500 14.500h5"/></svg>Plusieurs travaux</span></label>
           </div>
+          <p class="assure">Trois questions, moins d’une minute. Gratuit et sans engagement.</p>
+        </fieldset>
+        <fieldset class="step" hidden>
+          <legend>Dans quelle commune&nbsp;?</legend>
           <div class="f">
             <label for="h-commune">Commune des travaux</label>
             <input id="h-commune" name="commune" type="text" autocomplete="address-level2" required data-rule="commune" data-error="h-commune-e">
             <p class="error" id="h-commune-e" hidden>Indiquez la commune des travaux.</p>
           </div>
-        </div>
-        <div class="f">
-          <label for="h-rappel">Quand vous rappeler <small>(facultatif)</small></label>
-          <select id="h-rappel" name="rappel">
-            <option>Dès que possible</option>
-            <option>Le matin</option>
-            <option>L’après-midi</option>
-            <option>En fin de journée</option>
-          </select>
-        </div>
-        <button class="btn-submit" type="submit">Demander mon devis gratuit</button>
+          <button class="btn-submit step-next" type="button">Continuer</button>
+          <p class="assure">Nous intervenons dans les Pyrénées-Orientales et dans l’Aude.</p>
+        </fieldset>
+        <fieldset class="step" hidden>
+          <legend>À quel numéro vous rappeler&nbsp;?</legend>
+          <div class="f2">
+            <div class="f">
+              <label for="h-nom">Nom et prénom</label>
+              <input id="h-nom" name="nom" type="text" autocomplete="name" required data-rule="nom" data-error="h-nom-e">
+              <p class="error" id="h-nom-e" hidden>Indiquez votre nom et votre prénom.</p>
+            </div>
+            <div class="f">
+              <label for="h-tel">Téléphone</label>
+              <input id="h-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required data-rule="tel" data-error="h-tel-e">
+              <p class="error" id="h-tel-e" hidden>Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.</p>
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="Quand vous rappeler">
+              <label class="chip"><input type="radio" name="rappel" value="Dès que possible" checked><span>Dès que possible</span></label>
+              <label class="chip"><input type="radio" name="rappel" value="Le matin"><span>Le matin</span></label>
+              <label class="chip"><input type="radio" name="rappel" value="L’après-midi"><span>L’après-midi</span></label>
+              <label class="chip"><input type="radio" name="rappel" value="En fin de journée"><span>En fin de journée</span></label>
+          </div>
+          <button class="btn-submit" type="submit">Demander mon devis gratuit</button>
+          <p class="assure">Nous vous rappelons du lundi au samedi, entre 7&nbsp;h et 19&nbsp;h, pour fixer la visite.</p>
+          <p class="error form-failure" role="alert" hidden>Votre demande n’a pas pu être envoyée. Réessayez, ou appelez-nous au <a href="tel:+33604094326">06 04 09 43 26</a>.</p>
+        </fieldset>
         <p class="call-alt">ou appelez le <a href="tel:+33604094326">06 04 09 43 26</a></p>
-        <p class="assure">Gratuit et sans engagement. Nous vous rappelons du lundi au samedi, entre 7&nbsp;h et 19&nbsp;h.</p>
-        <p class="error form-failure" role="alert" hidden>Votre demande n’a pas pu être envoyée. Réessayez, ou appelez-nous au <a href="tel:+33604094326">06 04 09 43 26</a>.</p>
       </form>
       <div class="recap" tabindex="-1" hidden>
         <h2>Merci, votre demande est bien reçue</h2>
