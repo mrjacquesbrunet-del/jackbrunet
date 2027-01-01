@@ -10,6 +10,14 @@
      ------------------------------------------------------------------ */
   const LEAD_ENDPOINT = '';
 
+  /* ---------- Contact : « ouvert » du lundi au samedi, de 7 h à 19 h (heure de Paris) ---------- */
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(new Date());
+    const day = parts.find((x) => x.type === 'weekday').value;
+    const hour = +parts.find((x) => x.type === 'hour').value;
+    if (day !== 'Sun' && hour >= 7 && hour < 19) $$('[data-open]').forEach((el) => { el.textContent = 'Ouvert jusqu’à 19 h'; el.classList.add('is-open'); });
+  } catch (e) { /* le libellé par défaut reste affiché */ }
+
   /* ---------- Avant / après ---------- */
   $$('.ba').forEach((ba) => {
     const range = $('input[type="range"]', ba);
