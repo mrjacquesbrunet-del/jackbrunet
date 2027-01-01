@@ -33,22 +33,27 @@
     $$('.work').forEach((w) => { w.hidden = b.dataset.filter !== 'tout' && w.dataset.cat !== b.dataset.filter; });
   }));
 
-  /* Onglets avant / après */
-  const tabs = $$('.ba-tabs [role="tab"]');
-  const pick = (tab) => tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
-    $('#' + t.getAttribute('aria-controls')).hidden = !on;
-  });
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => pick(t));
-    t.addEventListener('keydown', (e) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!step) return;
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      pick(next); next.focus();
+  /* Onglets : avant / après et métiers */
+  const tabset = (tabs, hover) => {
+    const pick = (tab) => tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).hidden = !on;
     });
-  });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(t));
+      if (hover) t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && t.getAttribute('aria-selected') !== 'true') pick(t); });
+      t.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        pick(next); next.focus();
+      });
+    });
+  };
+  tabset($$('.ba-tabs [role="tab"]'));
+  tabset($$('.trades-list [role="tab"]'), true);
 
   /* Barre d'action mobile : masquée tant que le formulaire est à l'écran */
   const dock = $('.dock');

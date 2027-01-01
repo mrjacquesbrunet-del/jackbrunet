@@ -3,232 +3,267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Devis toiture gratuit à Perpignan, TFP Rénov</title>
-<meta name="description" content="Demandez à être rappelé par TFP Rénov pour votre toiture ou votre charpente à Perpignan et dans les Pyrénées-Orientales. Étude et devis gratuits.">
+<title>Devis de rénovation gratuit | TFP Rénov</title>
+<meta name="description" content="Toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain : demandez votre devis gratuit, un artisan vous rappelle.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0d151f">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
-<!-- Emplacement des balises publicitaires (Google Ads, Meta) : à ajouter ici avant le lancement des campagnes. -->
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/logo-cube.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/home.css">
+<!--
+  PAGE D'ATTERRISSAGE POUR LES PUBLICITÉS (Google Ads, Meta).
+  1. Coller ici la balise Google (gtag.js ou Google Tag Manager) du compte publicitaire.
+  2. La conversion « demande de devis » se déclenche sur l'événement lead_sent (dataLayer),
+     la conversion « appel » sur call_click. Voir le script en bas de page.
+  3. Adapter le titre à l'annonce avec ?metier=toiture, facade, maconnerie, platrerie, sols, peinture ou interieur.
+-->
 </head>
-<body class="is-dark">
-<!-- ÉBAUCHE : page d'atterrissage pour les campagnes publicitaires. Visuels générés, à remplacer par de vraies photos. -->
+<body>
 
-<a class="skip" href="#demande">Aller au formulaire</a>
+<a class="skip" href="#devis">Aller au formulaire</a>
 
-<header class="top top-landing">
-  <a class="brand" href="index.html" aria-label="TFP Rénov, accueil">
-    <svg class="brand-mark" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 28 22 4l20 24M22 4v24M12 28l10-9 10 9"/></svg>
-    <span class="brand-name">TFP Rénov</span>
-  </a>
-  <a class="top-phone" href="tel:+33604094326" aria-label="Appeler le 06 04 09 43 26">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-    <span>06 04 09 43 26</span>
-  </a>
+<header class="lp-nav">
+  <span class="logo"><img src="assets/img/logo-tfp-renov.png" alt="TFP Rénov, rénovation intérieure et extérieure" width="512" height="198"></span>
+  <div>
+    <span class="lp-hours">Lundi au samedi, 7&nbsp;h à 19&nbsp;h</span>
+    <a class="btn btn-dark" href="tel:+33604094326" data-call><span>06 04 09 43 26</span><i aria-hidden="true"></i></a>
+  </div>
 </header>
 
 <main>
 
 <section class="lp-hero">
-  <div class="lp-hero-media"><img src="assets/img/hero.jpg" alt="" width="2000" height="1119" fetchpriority="high"></div>
-  <div class="wrap lp-hero-grid">
+  <div class="lp-card">
+    <img src="assets/img/accueil-renovation.jpg" alt="" width="1920" height="1080" fetchpriority="high">
     <div>
-      <h1 class="lp-title">Votre toiture, chiffrée sans surprise.</h1>
-      <p class="lp-lead">Laissez-nous vos coordonnées&nbsp;: un artisan de TFP Rénov vous rappelle, vient voir votre toit et vous remet un devis détaillé.</p>
+      <h1 id="lp-title">Vos travaux de rénovation, chiffrés gratuitement.</h1>
+      <p class="lp-lead" id="lp-lead">Toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain&nbsp;: une seule entreprise pour tout votre chantier.</p>
       <ul class="lp-points">
-        <li>Étude et devis gratuits</li>
-        <li>Un seul interlocuteur du premier appel à la réception</li>
-        <li>Travaux couverts par la garantie décennale</li>
+        <li>Un artisan se déplace et étudie votre projet</li>
+        <li>Un devis détaillé, poste par poste, sans engagement</li>
+        <li>Des travaux couverts par la garantie décennale</li>
       </ul>
-      <p class="lp-call">Vous préférez appeler&nbsp;? Du lundi au samedi, de 7&nbsp;h à 19&nbsp;h
-        <a href="tel:+33604094326">06 04 09 43 26</a>
+      <p class="hero-proof">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.200 9.400l6.100-.800z"/></svg>
+        <span><strong>28 avis</strong> clients sur Google</span>
       </p>
     </div>
 
-    <div class="lead-card" id="demande">
-      <h2>Être rappelé pour un devis</h2>
-      <p>Deux minutes suffisent. Les champs sont obligatoires sauf mention contraire.</p>
-
-      <form class="lead-form" data-lead="devis" novalidate>
-        <div class="field">
-          <label for="d-projet">Votre projet</label>
-          <select id="d-projet" name="projet">
-            <option>Réfection de toiture</option>
-            <option>Charpente</option>
-            <option>Fuite ou réparation</option>
-            <option>Zinguerie et gouttières</option>
-            <option>Fenêtre de toit</option>
-            <option>Démoussage et traitement</option>
-            <option>Autres travaux de rénovation</option>
+    <div class="lead-card quote" id="devis">
+      <h2>Recevez votre devis gratuit</h2>
+      <p class="lp-form-sub">Quatre informations, un artisan vous rappelle.</p>
+      <form class="lead-form" data-lead="devis-pub" novalidate>
+        <div class="f">
+          <label for="h-projet">Vos travaux</label>
+          <select id="h-projet" name="projet">
+            <option>Rénovation complète</option>
+            <option>Toiture et charpente</option>
+            <option>Façade</option>
+            <option>Maçonnerie</option>
+            <option>Plâtrerie et isolation</option>
+            <option>Sols et carrelage</option>
+            <option>Peinture</option>
+            <option>Cuisine ou salle de bain</option>
+            <option>Autre projet</option>
           </select>
         </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="d-nom">Nom et prénom</label>
-            <input id="d-nom" name="nom" type="text" autocomplete="name" required data-rule="nom" data-error="d-nom-e">
-            <p class="error" id="d-nom-e" hidden>Indiquez votre nom pour que nous sachions qui rappeler.</p>
+        <div class="f">
+          <label for="h-nom">Nom et prénom</label>
+          <input id="h-nom" name="nom" type="text" autocomplete="name" required data-rule="nom" data-error="h-nom-e">
+          <p class="error" id="h-nom-e" hidden>Indiquez votre nom.</p>
+        </div>
+        <div class="f2">
+          <div class="f">
+            <label for="h-tel">Téléphone</label>
+            <input id="h-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required data-rule="tel" data-error="h-tel-e">
+            <p class="error" id="h-tel-e" hidden>Numéro à 10 chiffres.</p>
           </div>
-          <div class="field">
-            <label for="d-tel">Téléphone</label>
-            <input id="d-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required data-rule="tel" data-error="d-tel-e">
-            <p class="error" id="d-tel-e" hidden>Indiquez un numéro à 10 chiffres.</p>
+          <div class="f">
+            <label for="h-commune">Commune</label>
+            <input id="h-commune" name="commune" type="text" autocomplete="address-level2" required data-rule="commune" data-error="h-commune-e">
+            <p class="error" id="h-commune-e" hidden>Indiquez la commune.</p>
           </div>
         </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="d-commune">Commune du chantier</label>
-            <input id="d-commune" name="commune" type="text" autocomplete="address-level2" required data-rule="commune" data-error="d-commune-e">
-            <p class="error" id="d-commune-e" hidden>Indiquez la commune pour organiser la visite.</p>
-          </div>
-          <div class="field">
-            <label for="d-email">E-mail <span class="hint">(facultatif)</span></label>
-            <input id="d-email" name="email" type="email" autocomplete="email" data-rule="email" data-error="d-email-e">
-            <p class="error" id="d-email-e" hidden>Cette adresse semble incomplète. Exemple&nbsp;: nom@exemple.fr</p>
-          </div>
+        <div class="f">
+          <label for="h-rappel">Quand vous rappeler <small>(facultatif)</small></label>
+          <select id="h-rappel" name="rappel">
+            <option>Dès que possible</option>
+            <option>Le matin</option>
+            <option>L’après-midi</option>
+            <option>En fin de journée</option>
+          </select>
         </div>
-        <fieldset class="choices">
-          <legend>Quand vous rappeler&nbsp;?</legend>
-          <label><input type="radio" name="creneau" value="Le matin" checked>Le matin</label>
-          <label><input type="radio" name="creneau" value="Entre midi et deux">Entre midi et deux</label>
-          <label><input type="radio" name="creneau" value="En fin de journée">En fin de journée</label>
-        </fieldset>
-        <div class="field">
-          <label for="d-msg">Votre projet en quelques mots <span class="hint">(facultatif)</span></label>
-          <textarea id="d-msg" name="message" rows="3" placeholder="Type de toiture, surface approximative, problème constaté…"></textarea>
-        </div>
-        <button class="btn btn-solid" type="submit">Être rappelé</button>
-        <p class="error form-failure" role="alert" hidden>La demande n’est pas partie. Vérifiez votre connexion et réessayez, ou appelez le 06 04 09 43 26.</p>
-        <p class="lead-note">Vos coordonnées servent uniquement à traiter votre demande.</p>
+        <button class="btn-submit" type="submit">Être rappelé gratuitement</button>
+        <p class="assure">Gratuit et sans engagement. Vos coordonnées servent uniquement à vous rappeler.</p>
+        <p class="error form-failure" role="alert" hidden>La demande n’est pas partie. Réessayez ou appelez le 06 04 09 43 26.</p>
       </form>
-
       <div class="recap" tabindex="-1" hidden>
         <h2>Demande enregistrée</h2>
-        <p>Nous vous rappelons au <strong data-recap="tel"></strong>, <span data-recap="creneau" style="text-transform:lowercase"></span>, pour convenir d’une visite.</p>
-        <dl class="recap-list">
-          <div><dt>Projet</dt><dd data-recap="projet"></dd></div>
+        <p>Nous vous rappelons au <strong data-recap="tel"></strong> pour convenir d’une visite.</p>
+        <dl>
+          <div><dt>Travaux</dt><dd data-recap="projet"></dd></div>
           <div><dt>Nom</dt><dd data-recap="nom"></dd></div>
-          <div><dt>Téléphone</dt><dd data-recap="tel"></dd></div>
           <div><dt>Commune</dt><dd data-recap="commune"></dd></div>
-          <div><dt>E-mail</dt><dd data-recap="email"></dd></div>
-          <div><dt>Rappel souhaité</dt><dd data-recap="creneau"></dd></div>
-          <div><dt>Précisions</dt><dd data-recap="message"></dd></div>
+          <div><dt>Rappel</dt><dd data-recap="rappel"></dd></div>
         </dl>
-        <div class="recap-actions">
-          <button class="btn btn-ghost" type="button" data-edit>Modifier ma demande</button>
-          <a class="btn btn-solid" href="tel:+33604094326">Appeler le 06 04 09 43 26</a>
-        </div>
-        <p class="demo-note" hidden>Ébauche&nbsp;: l’envoi n’est pas encore branché, cette demande n’a été transmise à personne.</p>
+        <button class="btn-text" type="button" data-edit>Modifier ma demande</button>
+        <p class="demo-note" hidden>Maquette&nbsp;: l’envoi n’est pas encore branché, cette demande n’a été transmise à personne.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="lp-facts">
-  <ul class="wrap" aria-label="En bref">
-    <li><strong>28 avis</strong> clients publiés sur Google</li>
-    <li><strong>Garantie décennale</strong> sur les travaux</li>
-    <li><strong>Perpignan</strong> et toutes les Pyrénées-Orientales</li>
-    <li><strong>Lundi au samedi</strong> de 7&nbsp;h à 19&nbsp;h</li>
+<section class="proofs" aria-label="Nos engagements">
+  <ul class="wrap">
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6zM9 12l2 2 4-4"/></svg></span><div><strong>Garantie décennale</strong><span>Travaux couverts dix ans</span></div></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span><div><strong>Devis gratuit</strong><span>Étude sans engagement</span></div></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM5 20a7 7 0 0 1 14 0"/></svg></span><div><strong>Un seul interlocuteur</strong><span>Du devis à la réception</span></div></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span><div><strong>Lundi au samedi</strong><span>De 7&nbsp;h à 19&nbsp;h</span></div></li>
   </ul>
 </section>
 
 <section class="lp-section">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Ce que vous voulez savoir avant de signer</h2>
+    <div class="head">
+      <h2>Un seul appel pour <em>tous vos travaux</em></h2>
+      <p>Choisissez vos travaux, le formulaire se remplit tout seul.</p>
     </div>
-    <dl class="answers">
-      <div>
-        <dt>Combien ça va coûter&nbsp;?</dt>
-        <dd>Vous recevez un devis détaillé, avec les travaux prévus et leur coût, poste par poste. Vous décidez en connaissant le prix.</dd>
-      </div>
-      <div>
-        <dt>Qui vient chez moi&nbsp;?</dt>
-        <dd>Un artisan de l’entreprise monte voir la toiture. C’est lui qui chiffre et qui suit votre chantier.</dd>
-      </div>
-      <div>
-        <dt>Et si un défaut apparaît plus tard&nbsp;?</dt>
-        <dd>Les travaux sont couverts par la garantie décennale.</dd>
-      </div>
-      <div>
-        <dt>Est-ce que la visite m’engage&nbsp;?</dt>
-        <dd>Non. L’étude et le devis sont gratuits, vous restez libre de donner suite ou non.</dd>
-      </div>
-    </dl>
-  </div>
-</section>
-
-<section class="lp-section is-raised">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Avant, après</h2>
-      <p>Faites glisser le curseur pour comparer.</p>
+    <div class="tiles">
+      <a href="#devis" data-projet="Toiture et charpente"><img src="assets/img/r-couverture.jpg" alt="" loading="lazy"><span>Toiture et charpente</span></a>
+      <a href="#devis" data-projet="Façade"><img src="assets/img/r-facade-grise.jpg" alt="" loading="lazy"><span>Façade</span></a>
+      <a href="#devis" data-projet="Maçonnerie"><img src="assets/img/r-maconnerie.jpg" alt="" loading="lazy"><span>Maçonnerie</span></a>
+      <a href="#devis" data-projet="Plâtrerie et isolation"><img src="assets/img/r-platrerie.jpg" alt="" loading="lazy"><span>Plâtrerie et isolation</span></a>
+      <a href="#devis" data-projet="Sols et carrelage"><img src="assets/img/r-sols.jpg" alt="" loading="lazy"><span>Sols et carrelage</span></a>
+      <a href="#devis" data-projet="Peinture"><img src="assets/img/r-peinture.jpg" alt="" loading="lazy"><span>Peinture</span></a>
+      <a href="#devis" data-projet="Cuisine ou salle de bain"><img src="assets/img/r-sdb.jpg" alt="" loading="lazy"><span>Cuisine et salle de bain</span></a>
+      <a href="#devis" data-projet="Rénovation complète" class="tile-all">Rénovation complète, plusieurs métiers à la fois</a>
     </div>
-    <figure class="ba lp-compare">
-      <div class="ba-stage">
-        <img src="assets/img/ba-toit-apres.jpg" alt="Après : toiture refaite en tuiles canal neuves, gouttière en zinc" loading="lazy" width="1024" height="688">
-        <div class="ba-before"><img src="assets/img/ba-toit-avant.jpg" alt="Avant : tuiles couvertes de mousse, gouttière cassée" loading="lazy" width="1024" height="688"></div>
-        <span class="ba-tag ba-tag-before">Avant</span><span class="ba-tag ba-tag-after">Après</span>
-        <div class="ba-handle" aria-hidden="true"></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Part de la photo « avant » affichée, réfection de toiture">
-      </div>
-      <figcaption>Réfection complète de couverture et zinguerie <small>Visuel d’illustration</small></figcaption>
-    </figure>
   </div>
 </section>
 
 <section class="lp-section">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Ce qu’en disent nos clients</h2>
-      <p>Extraits des 28 avis publiés sur notre fiche Google.</p>
+    <div class="head">
+      <h2>Nos chantiers, <em>avant et après</em></h2>
+      <p>Photos de chantiers réalisés par TFP Rénov.</p>
     </div>
-    <div class="quotes">
-      <blockquote class="quote">
-        <p>Très satisfaite des travaux extérieurs et intérieurs, super équipe, à l’écoute, très réactive, travaux réalisés avec soin, respect des délais.</p>
-        <footer>Marie Rousseau, avis Google</footer>
-      </blockquote>
-      <blockquote class="quote">
-        <p>Entreprise sérieuse, très réactive, intervention rapide et de qualité.</p>
-        <footer>Virginie Fauconnier, avis Google</footer>
-      </blockquote>
-      <blockquote class="quote">
-        <p>Entreprise sérieuse, travail soigné, je recommande.</p>
-        <footer>Patrick Michel, avis Google</footer>
-      </blockquote>
+    <div class="pairs">
+      <figure><img src="assets/img/r-facade.jpg" alt="Façade de maison de ville, avant et après ravalement" loading="lazy"><figcaption>Ravalement de façade</figcaption></figure>
+      <figure><img src="assets/img/r-toiture-aa.jpg" alt="Toiture, avant et après réfection" loading="lazy"><figcaption>Réfection de toiture</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="lp-final">
+<section class="lp-section reviews" style="padding-bottom:0">
   <div class="wrap">
-    <h2>Une fuite n’attend pas la bonne saison.</h2>
-    <p>Dites-nous où vous joindre, nous organisons la visite.</p>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="#demande">Être rappelé</a>
-      <a class="btn btn-line" href="tel:+33604094326">06 04 09 43 26</a>
+    <div class="head">
+      <h2>Ce qu’en disent <em>nos clients</em></h2>
+      <p>Extraits des 28 avis publiés sur notre fiche Google.</p>
+    </div>
+    <div class="revs">
+      <blockquote><p>Artisan très professionnel. Travail très soigné et de grande qualité. Le chantier a été réalisé proprement et dans les délais annoncés.</p><footer><i aria-hidden="true">A</i>Avis Google</footer></blockquote>
+      <blockquote><p>Très satisfaite des travaux extérieurs et intérieurs, super équipe, à l’écoute, très réactive, travaux réalisés avec soin, respect des délais.</p><footer><i aria-hidden="true">M</i>Marie Rousseau</footer></blockquote>
+      <blockquote><p>Entreprise sérieuse, très réactive, intervention rapide et de qualité.</p><footer><i aria-hidden="true">V</i>Virginie Fauconnier</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section method">
+  <div class="wrap">
+    <div class="method-card">
+      <div class="head">
+        <h2>Ce qui se passe <em>après votre demande</em></h2>
+        <p>Vous ne payez rien tant que vous n’avez pas accepté le devis.</p>
+      </div>
+      <ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))">
+        <li><h3>Nous vous rappelons</h3><p>Un artisan prend quelques minutes pour comprendre votre projet.</p></li>
+        <li><h3>Nous venons sur place</h3><p>Visite et étude gratuites, sans engagement.</p></li>
+        <li><h3>Vous recevez le devis</h3><p>Les travaux prévus et leur coût, poste par poste. Vous décidez.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section faq" style="padding-bottom:0">
+  <div class="wrap">
+    <h2>Avant de <em>vous décider</em></h2>
+    <div class="faq-list" style="max-width:48rem">
+      <details name="faq" open><summary>Le devis est-il vraiment gratuit&nbsp;?</summary><p>Oui. L’étude et le devis sont gratuits, et la visite ne vous engage pas.</p></details>
+      <details name="faq"><summary>Faut-il plusieurs entreprises pour une rénovation complète&nbsp;?</summary><p>Non. La même entreprise s’occupe de la toiture, de la façade, de la maçonnerie et de l’intérieur, avec un seul interlocuteur.</p></details>
+      <details name="faq"><summary>Et si un défaut apparaît après les travaux&nbsp;?</summary><p>Les travaux sont couverts par la garantie décennale.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div>
+        <h2>Parlons de <em>votre projet</em></h2>
+        <p>Du lundi au samedi, de 7&nbsp;h à 19&nbsp;h. L’étude et le devis sont gratuits.</p>
+        <div class="row">
+          <a class="btn btn-accent" href="#devis"><span>Être rappelé gratuitement</span><i aria-hidden="true"></i></a>
+          <a class="btn btn-light" href="tel:+33604094326" data-call><span>06 04 09 43 26</span><i aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Téléphone</dt><dd><a href="tel:+33604094326" data-call>06 04 09 43 26</a><br><a href="tel:+33983322122" data-call>09 83 32 21 22</a></dd></div>
+        <div><dt>Adresse</dt><dd>126 rue Pierre Pascal Fauvelle<br>66000 Perpignan</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div>
-      <p class="foot-brand">TFP Rénov</p>
-      <p>126 rue Pierre Pascal Fauvelle, 66000 Perpignan</p>
-    </div>
-    <ul class="foot-links">
-      <li><a href="index.html">Voir le site</a></li>
-      <li><a href="guide.html">Guide toiture gratuit</a></li>
-    </ul>
-    <p class="foot-legal">© 2026 TFP Rénov. Tous droits réservés.</p>
-  </div>
+<footer class="lp-foot wrap">
+  <p>© 2026 TFP Rénov. Vos coordonnées servent uniquement à traiter votre demande de devis. <a href="index.html">Voir le site complet</a></p>
 </footer>
 
-<a class="call-bar" href="tel:+33604094326">Appeler le 06 04 09 43 26</a>
+<nav class="dock" aria-label="Contact rapide">
+  <a href="tel:+33604094326" data-call>Appeler</a>
+  <a href="#devis" class="dock-main">Devis gratuit</a>
+</nav>
 
 <script src="assets/js/shared.js" defer></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const projet = $('#h-projet');
+
+  /* Le titre reprend le métier de l'annonce : devis.html?metier=facade */
+  const metiers = {
+    toiture: ['Toiture et charpente', 'Votre toiture réparée ou refaite, devis gratuit.', 'Réfection, charpente, zinguerie, étanchéité, fenêtres de toit et démoussage.'],
+    facade: ['Façade', 'Votre façade remise à neuf, devis gratuit.', 'Nettoyage, réparation, traitement et finition.'],
+    maconnerie: ['Maçonnerie', 'Vos travaux de maçonnerie, chiffrés gratuitement.', 'Murs, dalles, escaliers et ouvertures.'],
+    platrerie: ['Plâtrerie et isolation', 'Cloisons, plafonds, isolation : devis gratuit.', 'Cloisons, faux plafonds, doublages, isolation thermique et acoustique.'],
+    sols: ['Sols et carrelage', 'Vos sols et votre carrelage, devis gratuit.', 'Pose de carrelage, chape et dallage.'],
+    peinture: ['Peinture', 'Vos travaux de peinture, chiffrés gratuitement.', 'Peinture intérieure et extérieure, finitions soignées.'],
+    interieur: ['Cuisine ou salle de bain', 'Votre cuisine ou votre salle de bain rénovée, devis gratuit.', 'Meubles sur mesure, sanitaires, revêtements, plomberie et électricité.'],
+  };
+  const m = metiers[new URLSearchParams(location.search).get('metier')];
+  if (m) {
+    projet.value = m[0];
+    $('#lp-title').textContent = m[1];
+    $('#lp-lead').textContent = m[2] + ' Et la même entreprise pour le reste de vos travaux.';
+  }
+
+  document.querySelectorAll('[data-projet]').forEach((a) => a.addEventListener('click', () => { projet.value = a.dataset.projet; }));
+
+  /* Suivi des appels pour les publicités */
+  document.querySelectorAll('[data-call]').forEach((a) => a.addEventListener('click', () => {
+    (window.dataLayer = window.dataLayer || []).push({ event: 'call_click' });
+  }));
+
+  /* Barre mobile masquée tant que le formulaire est à l'écran */
+  const dock = $('.dock');
+  if ('IntersectionObserver' in window) {
+    dock.classList.add('is-off');
+    new IntersectionObserver(([en]) => dock.classList.toggle('is-off', en.isIntersecting)).observe($('#devis'));
+  }
+})();
+</script>
 </body>
 </html>

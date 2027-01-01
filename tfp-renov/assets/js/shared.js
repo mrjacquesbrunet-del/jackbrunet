@@ -90,6 +90,9 @@
         intro.forEach((el) => { el.hidden = true; });
         recap.hidden = false;
         recap.focus();
+        /* Suivi publicitaire : un événement par demande réellement envoyée. */
+        if (!demo) (window.dataLayer = window.dataLayer || []).push({ event: 'lead_sent', lead_type: form.dataset.lead });
+        document.dispatchEvent(new CustomEvent('lead:sent', { detail: { type: form.dataset.lead, demo } }));
       } catch (err) {
         failure.hidden = false;
       } finally {
