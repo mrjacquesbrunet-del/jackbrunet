@@ -3,7 +3,7 @@
 Lancer depuis le dossier tfp-renov :  python3 outils/villes.py
 Ajouter une ville : une ligne dans VILLES, puis relancer.
 """
-import pathlib, re
+import json, pathlib, re
 
 racine = pathlib.Path(__file__).resolve().parent.parent
 PO = ('Pyrénées-Orientales', 'les Pyrénées-Orientales', 'des Pyrénées-Orientales')
@@ -36,15 +36,24 @@ for adresse, ville, (dept, dans_dept, du_dept), voisines in VILLES:
     t = modele
     t = re.sub(r'<!--\n  PAGE D.*?-->\n', '', t, flags=re.S)
     t = remplace(t, '<meta name="robots" content="noindex">\n', '')
-    t = remplace(t, '<title>Devis de rénovation gratuit | TFP Rénov</title>', f'<title>Entreprise de rénovation à {ville} ({dept}) : devis gratuit | TFP Rénov</title>')
-    t = re.sub(r'<meta name="description" content="[^"]*">',
-               f'<meta name="description" content="Entreprise de rénovation à {ville} : toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain. Étude et devis gratuits.">', t)
+    t = remplace(t, '<title>Devis de rénovation gratuit | TFP Rénov</title>', f'<title>Rénovation à {ville} : toiture, façade, intérieur | TFP Rénov</title>')
+    url = f'https://tfprenov.fr/renovation-{adresse}.html'
+    titre = f'Rénovation à {ville} : toiture, façade, intérieur | TFP Rénov'
+    desc = f'Entreprise de rénovation à {ville} : toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain. Étude et devis gratuits.'
+    fiche = json.dumps({'@context': 'https://schema.org', '@type': 'GeneralContractor', '@id': 'https://tfprenov.fr/#entreprise', 'name': 'TFP Rénov', 'url': url,
+                        'telephone': '+33604094326', 'image': 'https://tfprenov.fr/assets/img/accueil-renovation.jpg',
+                        'address': {'@type': 'PostalAddress', 'streetAddress': '126 rue Pierre Pascal Fauvelle', 'postalCode': '66000', 'addressLocality': 'Perpignan', 'addressCountry': 'FR'},
+                        'areaServed': {'@type': 'City', 'name': ville}}, ensure_ascii=False, separators=(',', ':'))
+    t = re.sub(r'<meta name="description" content="[^"]*">\n',
+               f'<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="fr_FR">\n'
+               f'<meta property="og:site_name" content="TFP Rénov">\n<meta property="og:title" content="{titre}">\n<meta property="og:description" content="{desc}">\n'
+               f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="https://tfprenov.fr/assets/img/accueil-renovation.jpg">\n'
+               f'<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">{fiche}</script>\n', t)
     t = remplace(t, '<span class="logo"><img src="assets/img/logo-tfp-renov.png" alt="TFP Rénov, rénovation intérieure et extérieure" width="512" height="198"></span>',
                  '<a class="logo" href="index.html"><img src="assets/img/logo-tfp-renov.png" alt="TFP Rénov, retour à l’accueil" width="512" height="198"></a>')
     t = remplace(t, 'Vos travaux de rénovation : étude et devis gratuits.', f'Votre rénovation à {ville}, du toit au sol.')
     t = remplace(t, 'une seule entreprise pour tout votre chantier.', f'TFP Rénov intervient à {ville} et dans {dans_dept}.')
     t = remplace(t, '<li>Pyrénées-Orientales et Aude</li>', f'<li>Intervention à {ville} et dans les communes voisines</li>')
-    t = remplace(t, '<img src="assets/img/accueil-renovation.jpg" alt=""', f'<img src="assets/img/accueil-renovation.jpg" alt="Maison en rénovation : façade et toiture"')
     t = remplace(t, 'Vos coordonnées servent uniquement à traiter votre demande de devis.</p>', 'Vos coordonnées servent uniquement à traiter votre demande de devis. <a href="index.html">Voir tout le site</a></p>')
     t = re.sub(r'<script>\n\(\(\) => \{.*?</script>\n', '', t, flags=re.S)
     t = remplace(t, 'data-lead="devis-pub"', 'data-lead="devis-ville"')
