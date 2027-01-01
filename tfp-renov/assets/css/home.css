@@ -193,12 +193,17 @@ h3{font-weight:600;font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
 .faq details:not([open]) summary::after{background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));background-size:.75rem 2px,2px .75rem;background-position:center;background-repeat:no-repeat}
 .faq details[open] summary::after{background-color:var(--accent);background-image:linear-gradient(#fff,#fff)}
 .faq details p{padding:0 2.5rem 1.15rem 0;color:var(--muted);font-size:.95rem}
-.zone{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:30rem;display:flex;align-items:flex-end;color:#fff;isolation:isolate}
+.zone{background:var(--navy);position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:30rem;display:flex;align-items:flex-end;color:#fff;isolation:isolate}
 .zone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.zone::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,20,51,0) 25%,rgba(12,20,51,.88))}
+.zone::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,20,51,.15),rgba(12,20,51,.9) 45%)}
 .zone > div{padding:1.75rem}
 .zone h3{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.1}
 .zone ul{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.zone-dept{margin-top:1.1rem !important;font-size:.8rem !important;font-weight:600;color:#fff !important}
+.zone ul{margin-top:.5rem}
+.zone li a{text-decoration:none}
+.zone li{transition:background .3s}
+.zone li:hover{background:var(--accent)}
 .zone li{padding:.3rem .8rem;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.82rem}
 
 /* Contact */
@@ -356,6 +361,14 @@ h3{font-weight:600;font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
 .pairs img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .pairs figcaption{padding:.9rem 1.1rem;font-weight:600;font-size:.95rem}
 .lp-foot{padding:1.5rem 0 2rem;font-size:.82rem;color:var(--muted);text-align:center}
+
+/* Pages par ville */
+.places{display:flex;flex-wrap:wrap;gap:.5rem}
+.places li{padding:.5rem 1.1rem;border-radius:99px;background:var(--soft);font-size:.9rem;font-weight:500}
+.places-links{margin-top:.75rem}
+.places-links li{padding:0;background:none;border:1px solid var(--line);transition:background .3s,border-color .3s,color .3s}
+.places-links a{display:block;padding:.5rem 1.1rem;text-decoration:none}
+.places-links li:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 
 /* Contact toujours visible */
 .callbar{position:fixed;right:1.25rem;bottom:1.25rem;z-index:45;display:flex;align-items:center;gap:.8rem;padding:.45rem 1.4rem .45rem .45rem;border-radius:99px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:0 14px 36px rgba(10,14,30,.32);transition:transform .35s var(--out),background .3s}

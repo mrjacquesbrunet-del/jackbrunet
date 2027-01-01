@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rénovation à Saint-Estève (Pyrénées-Orientales) : devis gratuit | TFP Rénov</title>
+<meta name="description" content="Entreprise de rénovation à Saint-Estève : toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain. Étude et devis gratuits.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/logo-cube.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+
+<a class="skip" href="#devis">Aller au formulaire</a>
+
+<header class="lp-nav">
+  <a class="logo" href="index.html"><img src="assets/img/logo-tfp-renov.png" alt="TFP Rénov, retour à l’accueil" width="512" height="198"></a>
+  <div>
+    <span class="lp-hours">Lundi au samedi, 7&nbsp;h à 19&nbsp;h</span>
+    <a class="btn btn-dark" href="tel:+33604094326" data-call><span>06 04 09 43 26</span><i aria-hidden="true"></i></a>
+  </div>
+</header>
+
+<main>
+
+<section class="lp-hero">
+  <div class="lp-card">
+    <img src="assets/img/accueil-renovation.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+    <div>
+      <h1 id="lp-title">Rénovation à Saint-Estève, du toit au sol.</h1>
+      <p class="lp-lead" id="lp-lead">Toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain&nbsp;: TFP Rénov intervient à Saint-Estève et dans les Pyrénées-Orientales.</p>
+      <ul class="lp-points">
+        <li>Un artisan se déplace et étudie votre projet</li>
+        <li>Un devis détaillé, poste par poste, sans engagement</li>
+        <li>Des travaux couverts par la garantie décennale</li>
+        <li>Intervention à Saint-Estève et dans les communes voisines</li>
+      </ul>
+      <p class="hero-proof">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.200 9.400l6.100-.800z"/></svg>
+        <span><strong>28 avis</strong> clients sur Google</span>
+      </p>
+    </div>
+
+    <div class="lead-card quote" id="devis">
+      <h2>Recevez votre devis gratuit</h2>
+      <p class="lp-form-sub">Quatre informations, un artisan vous rappelle.</p>
+      <form class="lead-form" data-lead="devis-ville" novalidate>
+        <div class="f">
+          <label for="h-projet">Vos travaux</label>
+          <select id="h-projet" name="projet">
+            <option>Rénovation complète</option>
+            <option>Toiture et charpente</option>
+            <option>Façade</option>
+            <option>Maçonnerie</option>
+            <option>Plâtrerie et isolation</option>
+            <option>Sols et carrelage</option>
+            <option>Peinture</option>
+            <option>Cuisine ou salle de bain</option>
+            <option>Autre projet</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="h-nom">Nom et prénom</label>
+          <input id="h-nom" name="nom" type="text" autocomplete="name" required data-rule="nom" data-error="h-nom-e">
+          <p class="error" id="h-nom-e" hidden>Indiquez votre nom.</p>
+        </div>
+        <div class="f2">
+          <div class="f">
+            <label for="h-tel">Téléphone</label>
+            <input id="h-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required data-rule="tel" data-error="h-tel-e">
+            <p class="error" id="h-tel-e" hidden>Numéro à 10 chiffres.</p>
+          </div>
+          <div class="f">
+            <label for="h-commune">Commune</label>
+            <input id="h-commune" name="commune" type="text" value="Saint-Estève" autocomplete="address-level2" required data-rule="commune" data-error="h-commune-e">
+            <p class="error" id="h-commune-e" hidden>Indiquez la commune.</p>
+          </div>
+        </div>
+        <div class="f">
+          <label for="h-rappel">Quand vous rappeler <small>(facultatif)</small></label>
+          <select id="h-rappel" name="rappel">
+            <option>Dès que possible</option>
+            <option>Le matin</option>
+            <option>L’après-midi</option>
+            <option>En fin de journée</option>
+          </select>
+        </div>
+        <button class="btn-submit" type="submit">Être rappelé gratuitement</button>
+        <p class="assure">Gratuit et sans engagement. Vos coordonnées servent uniquement à vous rappeler.</p>
+        <p class="error form-failure" role="alert" hidden>La demande n’est pas partie. Réessayez ou appelez le 06 04 09 43 26.</p>
+      </form>
+      <div class="recap" tabindex="-1" hidden>
+        <h2>Demande enregistrée</h2>
+        <p>Nous vous rappelons au <strong data-recap="tel"></strong> pour convenir d’une visite.</p>
+        <dl>
+          <div><dt>Travaux</dt><dd data-recap="projet"></dd></div>
+          <div><dt>Nom</dt><dd data-recap="nom"></dd></div>
+          <div><dt>Commune</dt><dd data-recap="commune"></dd></div>
+          <div><dt>Rappel</dt><dd data-recap="rappel"></dd></div>
+        </dl>
+        <button class="btn-text" type="button" data-edit>Modifier ma demande</button>
+        <p class="demo-note" hidden>Maquette&nbsp;: l’envoi n’est pas encore branché, cette demande n’a été transmise à personne.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proofs" aria-label="Nos engagements">
+  <ul class="wrap">
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6zM9 12l2 2 4-4"/></svg></span><div><strong>Garantie décennale</strong><span>Travaux couverts dix ans</span></div></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span><div><strong>Devis gratuit</strong><span>Étude sans engagement</span></div></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM5 20a7 7 0 0 1 14 0"/></svg></span><div><strong>Un seul interlocuteur</strong><span>Du devis à la réception</span></div></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span><div><strong>Lundi au samedi</strong><span>De 7&nbsp;h à 19&nbsp;h</span></div></li>
+  </ul>
+</section>
+
+<section class="lp-section">
+  <div class="wrap">
+    <div class="head">
+      <h2>Un seul appel pour <em>tous vos travaux</em></h2>
+      <p>Choisissez vos travaux, le formulaire se remplit tout seul.</p>
+    </div>
+    <div class="tiles">
+      <a href="#devis" data-projet="Toiture et charpente"><img src="assets/img/r-couverture.jpg" alt="" loading="lazy"><span>Toiture et charpente</span></a>
+      <a href="#devis" data-projet="Façade"><img src="assets/img/r-facade-grise.jpg" alt="" loading="lazy"><span>Façade</span></a>
+      <a href="#devis" data-projet="Maçonnerie"><img src="assets/img/r-maconnerie.jpg" alt="" loading="lazy"><span>Maçonnerie</span></a>
+      <a href="#devis" data-projet="Plâtrerie et isolation"><img src="assets/img/r-platrerie.jpg" alt="" loading="lazy"><span>Plâtrerie et isolation</span></a>
+      <a href="#devis" data-projet="Sols et carrelage"><img src="assets/img/r-sols.jpg" alt="" loading="lazy"><span>Sols et carrelage</span></a>
+      <a href="#devis" data-projet="Peinture"><img src="assets/img/r-peinture.jpg" alt="" loading="lazy"><span>Peinture</span></a>
+      <a href="#devis" data-projet="Cuisine ou salle de bain"><img src="assets/img/r-sdb.jpg" alt="" loading="lazy"><span>Cuisine et salle de bain</span></a>
+      <a href="#devis" data-projet="Rénovation complète" class="tile-all">Rénovation complète, plusieurs métiers à la fois</a>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section">
+  <div class="wrap">
+    <div class="head">
+      <h2>Nos chantiers, <em>avant et après</em></h2>
+      <p>Photos de chantiers réalisés par TFP Rénov.</p>
+    </div>
+    <div class="pairs">
+      <figure><img src="assets/img/r-facade.jpg" alt="Façade de maison de ville, avant et après ravalement" loading="lazy"><figcaption>Ravalement de façade</figcaption></figure>
+      <figure><img src="assets/img/r-toiture-aa.jpg" alt="Toiture, avant et après réfection" loading="lazy"><figcaption>Réfection de toiture</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section reviews" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ce qu’en disent <em>nos clients</em></h2>
+      <p>Extraits des 28 avis publiés sur notre fiche Google.</p>
+    </div>
+    <div class="revs">
+      <blockquote><p>Artisan très professionnel. Travail très soigné et de grande qualité. Le chantier a été réalisé proprement et dans les délais annoncés.</p><footer><i aria-hidden="true">A</i>Avis Google</footer></blockquote>
+      <blockquote><p>Très satisfaite des travaux extérieurs et intérieurs, super équipe, à l’écoute, très réactive, travaux réalisés avec soin, respect des délais.</p><footer><i aria-hidden="true">M</i>Marie Rousseau</footer></blockquote>
+      <blockquote><p>Entreprise sérieuse, très réactive, intervention rapide et de qualité.</p><footer><i aria-hidden="true">V</i>Virginie Fauconnier</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section method">
+  <div class="wrap">
+    <div class="method-card">
+      <div class="head">
+        <h2>Ce qui se passe <em>après votre demande</em></h2>
+        <p>Vous ne payez rien tant que vous n’avez pas accepté le devis.</p>
+      </div>
+      <ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))">
+        <li><h3>Nous vous rappelons</h3><p>Un artisan prend quelques minutes pour comprendre votre projet.</p></li>
+        <li><h3>Nous venons sur place</h3><p>Visite et étude gratuites, sans engagement.</p></li>
+        <li><h3>Vous recevez le devis</h3><p>Les travaux prévus et leur coût, poste par poste. Vous décidez.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section faq" style="padding-bottom:0">
+  <div class="wrap">
+    <h2>Avant de <em>vous décider</em></h2>
+    <div class="faq-list" style="max-width:48rem">
+      <details name="faq" open><summary>Intervenez-vous à Saint-Estève&nbsp;?</summary><p>Oui. Nous intervenons à Saint-Estève et dans le reste des Pyrénées-Orientales. L’entreprise est basée à Perpignan.</p></details>
+      <details name="faq"><summary>Le devis est-il vraiment gratuit&nbsp;?</summary><p>Oui. L’étude et le devis sont gratuits, et la visite ne vous engage pas.</p></details>
+      <details name="faq"><summary>Faut-il plusieurs entreprises pour une rénovation complète&nbsp;?</summary><p>Non. La même entreprise s’occupe de la toiture, de la façade, de la maçonnerie et de l’intérieur, avec un seul interlocuteur.</p></details>
+      <details name="faq"><summary>Et si un défaut apparaît après les travaux&nbsp;?</summary><p>Les travaux sont couverts par la garantie décennale.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section">
+  <div class="wrap">
+    <div class="head">
+      <h2>Autour de <em>Saint-Estève</em></h2>
+      <p>Nous nous déplaçons aussi dans les communes voisines.</p>
+    </div>
+    <ul class="places"><li>Baho</li><li>Baixas</li><li>Peyrestortes</li><li>Le Soler</li><li>Perpignan</li></ul>
+    <p class="note">Nos autres secteurs dans les Pyrénées-Orientales et l’Aude</p>
+    <ul class="places places-links"><li><a href="renovation-perpignan.html">Perpignan</a></li><li><a href="renovation-canet-en-roussillon.html">Canet-en-Roussillon</a></li><li><a href="renovation-argeles-sur-mer.html">Argelès-sur-Mer</a></li><li><a href="renovation-saint-cyprien.html">Saint-Cyprien</a></li><li><a href="renovation-rivesaltes.html">Rivesaltes</a></li><li><a href="renovation-narbonne.html">Narbonne</a></li><li><a href="renovation-carcassonne.html">Carcassonne</a></li><li><a href="renovation-castelnaudary.html">Castelnaudary</a></li><li><a href="renovation-lezignan-corbieres.html">Lézignan-Corbières</a></li><li><a href="renovation-limoux.html">Limoux</a></li></ul>
+  </div>
+</section>
+
+<section class="lp-section contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div>
+        <h2>Parlons de <em>votre projet</em></h2>
+        <p>Du lundi au samedi, de 7&nbsp;h à 19&nbsp;h. L’étude et le devis sont gratuits.</p>
+        <div class="row">
+          <a class="btn btn-accent" href="#devis"><span>Être rappelé gratuitement</span><i aria-hidden="true"></i></a>
+          <a class="btn btn-light" href="tel:+33604094326" data-call><span>06 04 09 43 26</span><i aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Téléphone</dt><dd><a href="tel:+33604094326" data-call>06 04 09 43 26</a><br><a href="tel:+33983322122" data-call>09 83 32 21 22</a></dd></div>
+        <div><dt>Adresse</dt><dd>126 rue Pierre Pascal Fauvelle<br>66000 Perpignan</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="lp-foot wrap">
+  <p>© 2026 TFP Rénov. Vos coordonnées servent uniquement à traiter votre demande de devis. <a href="index.html">Voir le site complet</a></p>
+</footer>
+
+<a class="callbar" href="tel:+33604094326" data-call>
+  <span class="callbar-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3h3l1.500 4.500-2 1.500a12 12 0 0 0 6 6l1.500-2 4.500 1.500v3a2 2 0 0 1-2 2A16 16 0 0 1 4.500 5a2 2 0 0 1 2-2z"/></svg></span>
+  <span><small data-open>Nous contacter</small><strong>06 04 09 43 26</strong></span>
+</a>
+
+<nav class="dock" aria-label="Contact rapide">
+  <a href="tel:+33604094326" data-call>06 04 09 43 26</a>
+  <a href="#devis" class="dock-main">Devis gratuit</a>
+</nav>
+
+<script src="assets/js/shared.js" defer></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const projet = $('#h-projet');
+
+  /* Le titre reprend le métier de l'annonce : devis.html?metier=facade */
+  const metiers = {
+    toiture: ['Toiture et charpente', 'Votre toiture réparée ou refaite, devis gratuit.', 'Réfection, charpente, zinguerie, étanchéité, fenêtres de toit et démoussage.'],
+    facade: ['Façade', 'Votre façade remise à neuf, devis gratuit.', 'Nettoyage, réparation, traitement et finition.'],
+    maconnerie: ['Maçonnerie', 'Vos travaux de maçonnerie, chiffrés gratuitement.', 'Murs, dalles, escaliers et ouvertures.'],
+    platrerie: ['Plâtrerie et isolation', 'Cloisons, plafonds, isolation : devis gratuit.', 'Cloisons, faux plafonds, doublages, isolation thermique et acoustique.'],
+    sols: ['Sols et carrelage', 'Vos sols et votre carrelage, devis gratuit.', 'Pose de carrelage, chape et dallage.'],
+    peinture: ['Peinture', 'Vos travaux de peinture, chiffrés gratuitement.', 'Peinture intérieure et extérieure, finitions soignées.'],
+    interieur: ['Cuisine ou salle de bain', 'Votre cuisine ou votre salle de bain rénovée, devis gratuit.', 'Meubles sur mesure, sanitaires, revêtements, plomberie et électricité.'],
+  };
+  const m = metiers[new URLSearchParams(location.search).get('metier')];
+  if (m) {
+    projet.value = m[0];
+    $('#lp-title').textContent = m[1];
+    $('#lp-lead').textContent = m[2] + ' Et la même entreprise pour le reste de vos travaux.';
+  }
+
+  document.querySelectorAll('[data-projet]').forEach((a) => a.addEventListener('click', () => { projet.value = a.dataset.projet; }));
+
+  /* Suivi des appels pour les publicités */
+  document.querySelectorAll('[data-call]').forEach((a) => a.addEventListener('click', () => {
+    (window.dataLayer = window.dataLayer || []).push({ event: 'call_click' });
+  }));
+
+  /* Barre mobile masquée tant que le formulaire est à l'écran */
+  const dock = $('.dock');
+  if ('IntersectionObserver' in window) {
+    dock.classList.add('is-off');
+    new IntersectionObserver(([en]) => dock.classList.toggle('is-off', en.isIntersecting)).observe($('#devis'));
+  }
+})();
+</script>
+</body>
+</html>
