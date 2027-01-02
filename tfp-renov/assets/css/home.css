@@ -735,18 +735,12 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
 .lp-call p a{color:#fff;font-weight:600;text-decoration:underline}
 .lp-trust{margin-top:.7rem;font-size:.88rem;line-height:1.45;color:#dbe6f7;max-width:34rem}
 a.lp-urgent{text-decoration:none}
-.lp-bar{display:none}
 @media (max-width:860px){
   .lp-call{order:2;margin:0}
   .lp-call-main{display:flex;width:100%;justify-content:space-between}
   .lp-trust{order:3;margin:0}
   .lp-card .hero-proof{order:3}
-  .is-ad .lp-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:2fr 1fr;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -8px 24px rgba(0,52,128,.18)}
-  .lp-bar a{display:grid;place-items:center;min-height:3.1rem;border-radius:99px;font-weight:700;font-size:.95rem;text-decoration:none;text-align:center}
-  .lp-bar-call{background:var(--accent);color:#fff}
-  .lp-bar-form{background:var(--soft);color:var(--ink)}
-  .is-ad .callbar,.is-ad .dock{display:none}
-  .is-ad body{padding-bottom:4.6rem}
   .is-ad .reviews .revs{display:block;overflow:visible;margin:0;padding:0}
   .is-ad .reviews .revs blockquote{margin-bottom:.7rem}
 }
+
