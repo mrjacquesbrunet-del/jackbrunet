@@ -652,3 +652,5 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
 }
 .house g.on .z{fill:var(--accent)}
 .house g[data-m="4"].on .z,.house g[data-m="5"].on .z,.house g[data-m="6"].on .z,.house g[data-m="7"].on .z{fill:var(--blue)}
+.trade-shots:has(li:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.trade-shots:has(li:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}}
