@@ -295,7 +295,9 @@
       puces: ['Nous montons voir votre toiture, gratuitement', 'Réparation ou réfection\u00a0: le devis le précise'],
       glisser: [['ba-couverture', 'Couverture refaite en tuiles neuves'], ['ba-tuiles', 'Toiture refaite, tuiles neuves']] },
     facade: { titre: 'Ce que nous faisons <em>sur votre façade</em>', tuiles: [['r-enduit.jpg', 'Ravalement de façade'], ['r-nettoyage-facade.jpg', 'Nettoyage et traitement'], ['accueil-facade.jpg', 'Enduit, toutes finitions']],
-      paires: [['r-facade.jpg', 'Ravalement d’une maison de ville'], ['r-enduit.jpg', 'Façade sous échafaudage, puis terminée']] },
+      glisser: [['ba-facade', 'Façade refaite, enduit gris']] },
+    peinture: { titre: 'Ce que nous faisons <em>en peinture</em>', tuiles: [['r-peinture.jpg', 'Peinture intérieure'], ['r-facade.jpg', 'Peinture extérieure'], ['r-ferronnerie.jpg', 'Ferronnerie'], ['r-boiserie.jpg', 'Boiserie']],
+      glisser: [['ba-peinture', 'Peinture intérieure, murs et plafonds'], ['ba-ferronnerie', 'Ferronnerie repeinte']] },
   };
   detail.fuite = Object.assign({}, detail.toiture, { h1: 'Fuite de toiture{lieu}\u00a0: nous venons constater.', onglet: 'Fuite de toiture{lieu} | TFP Rénov' });
   metiers.fuite = metiers.toiture;

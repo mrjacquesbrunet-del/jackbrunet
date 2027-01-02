@@ -773,3 +773,10 @@ a.lp-urgent{text-decoration:none}
 @media (max-width:860px){.lp-ba{grid-template-columns:1fr}.lp-ba .ba-stage{aspect-ratio:4/3.4}}
 .lp-urgent{text-align:center;line-height:1.35}
 @media (max-width:860px){.lp-urgent{display:block}}
+
+/* Avant/après aux photos presque carrées : cadre moins large */
+.ba-sq .ba-stage{aspect-ratio:var(--ar,4/3);max-width:50rem;margin-inline:auto}
+.ba-sq .ba-stage > img,.ba-sq .ba-before img{object-position:50% var(--pos-y,50%)}
+.ba-sq figcaption{max-width:50rem;margin-inline:auto}
+.lp-ba:has(.ba:only-child){grid-template-columns:minmax(0,34rem)}
+@media (max-width:860px){.ba-tabs{flex-wrap:wrap}}

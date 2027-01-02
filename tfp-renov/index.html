@@ -426,6 +426,9 @@
       <div><p class="tag">Avant, après</p><h2>La différence, <em>en images</em></h2></div>
       <div class="filters ba-tabs" role="tablist" aria-label="Chantier à comparer">
         <button role="tab" id="ba-tab-1" aria-controls="ba-1" aria-selected="true">Couverture</button>
+        <button role="tab" id="ba-tab-3" aria-controls="ba-3" aria-selected="false" tabindex="-1">Façade</button>
+        <button role="tab" id="ba-tab-4" aria-controls="ba-4" aria-selected="false" tabindex="-1">Peinture</button>
+        <button role="tab" id="ba-tab-5" aria-controls="ba-5" aria-selected="false" tabindex="-1">Ferronnerie</button>
         <button role="tab" id="ba-tab-2" aria-controls="ba-2" aria-selected="false" tabindex="-1">Cour et murs</button>
       </div>
     </div>
@@ -438,6 +441,36 @@
         <input type="range" min="0" max="100" value="50" aria-label="Part de la photo « avant » affichée, couverture">
       </div>
       <figcaption>Couverture refaite en tuiles neuves. Photos du chantier.</figcaption>
+    </figure>
+    <figure class="ba ba-sq" id="ba-3" role="tabpanel" aria-labelledby="ba-tab-3" hidden>
+      <div class="ba-stage">
+        <img src="assets/img/ba-facade-apres.jpg" alt="Après : façade refaite en gris" width="1200" height="1200" loading="lazy">
+        <div class="ba-before"><img src="assets/img/ba-facade-avant.jpg" alt="Avant : façade beige tachée" width="1200" height="1200" loading="lazy"></div>
+        <span class="ba-tag ba-tag-before">Avant</span><span class="ba-tag ba-tag-after">Après</span>
+        <div class="ba-handle" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Part de la photo « avant » affichée, façade">
+      </div>
+      <figcaption>Façade refaite : enduit gris, encadrements blancs. Photos du chantier.</figcaption>
+    </figure>
+    <figure class="ba ba-sq" id="ba-4" role="tabpanel" aria-labelledby="ba-tab-4" hidden style="--ar:1.16">
+      <div class="ba-stage">
+        <img src="assets/img/ba-peinture-apres.jpg" alt="Après : murs et plafonds peints en blanc" width="1352" height="1163" loading="lazy">
+        <div class="ba-before"><img src="assets/img/ba-peinture-avant.jpg" alt="Avant : plaques de plâtre et joints apparents" width="1352" height="1163" loading="lazy"></div>
+        <span class="ba-tag ba-tag-before">Avant</span><span class="ba-tag ba-tag-after">Après</span>
+        <div class="ba-handle" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Part de la photo « avant » affichée, peinture">
+      </div>
+      <figcaption>Peinture intérieure : murs et plafonds. Photos du chantier.</figcaption>
+    </figure>
+    <figure class="ba ba-sq" id="ba-5" role="tabpanel" aria-labelledby="ba-tab-5" hidden style="--pos-y:30%">
+      <div class="ba-stage">
+        <img src="assets/img/ba-ferronnerie-apres.jpg" alt="Après : verrière métallique repeinte" width="1000" height="1000" loading="lazy">
+        <div class="ba-before"><img src="assets/img/ba-ferronnerie-avant.jpg" alt="Avant : verrière métallique rouillée" width="1000" height="1000" loading="lazy"></div>
+        <span class="ba-tag ba-tag-before">Avant</span><span class="ba-tag ba-tag-after">Après</span>
+        <div class="ba-handle" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Part de la photo « avant » affichée, ferronnerie">
+      </div>
+      <figcaption>Ferronnerie : structure métallique décapée et repeinte. Photos du chantier.</figcaption>
     </figure>
     <figure class="ba" id="ba-2" role="tabpanel" aria-labelledby="ba-tab-2" hidden>
       <div class="ba-stage">
