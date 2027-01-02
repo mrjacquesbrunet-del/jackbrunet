@@ -746,7 +746,7 @@ a.lp-urgent{text-decoration:none}
 
 
 /* Page publicités : boutons d'appel plus grands sur mobile, avant/après entiers */
-.is-ad .pairs img{aspect-ratio:auto;height:auto}
+.is-ad .pairs:not(.lp-ba) img{aspect-ratio:auto;height:auto}
 @media (max-width:860px){
   .lp-card .tels{display:flex;gap:.5rem;width:100%}
   .lp-card .tels{flex-wrap:nowrap}
@@ -763,3 +763,11 @@ a.lp-urgent{text-decoration:none}
   .tels .btn-tel i,.tels .btn-tel::before{width:1.7rem;height:1.7rem}
   .tels .btn-tel::before{margin-top:-.85rem}
 }
+
+/* Page publicités : horaires retirés, avant/après à glisser */
+.is-ad .h-ad,.is-ad .lp-hours{display:none}
+.lp-ba{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.lp-ba .ba{margin:0}
+.lp-ba .ba-stage{aspect-ratio:1/1;border-radius:var(--r-l)}
+.lp-ba figcaption{margin-top:.6rem;font-size:.9rem;color:var(--muted)}
+@media (max-width:860px){.lp-ba{grid-template-columns:1fr}.lp-ba .ba-stage{aspect-ratio:4/3.4}}

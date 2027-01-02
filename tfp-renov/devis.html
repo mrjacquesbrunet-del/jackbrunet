@@ -43,7 +43,7 @@
       <p class="lp-lead" id="lp-lead">Toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain&nbsp;: une seule entreprise pour tout votre chantier.</p>
       <a class="lp-urgent" id="lp-urgent" href="tel:+33983322122" hidden></a>
       <span class="tels"><a class="btn btn-light btn-tel" href="tel:+33983322122" data-call="heros"><span>09 83 32 21 22</span><i aria-hidden="true"></i></a><a class="btn btn-light btn-tel" href="tel:+33604094326" data-call="heros"><span>06 04 09 43 26</span><i aria-hidden="true"></i></a></span>
-      <ul class="lp-points">
+      <ul class="lp-points" id="lp-points">
         <li>Un artisan de TFP Rénov vient voir votre projet sur place</li>
         <li>Un devis détaillé, poste par poste, sans engagement</li>
         <li>Des travaux couverts par la garantie décennale</li>
@@ -53,7 +53,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.200 9.400l6.100-.800z"/></svg>
         <span class="rate"><b>5/5</b><i aria-hidden="true">★★★★★</i></span><span>sur <strong>28 avis</strong> Google</span>
       </p>
-      <p class="lp-trust">Plus de 10 ans d’expérience, plus de 100 chantiers, garantie décennale. Du lundi au samedi, de 7&nbsp;h à 19&nbsp;h.</p>
+      <p class="lp-trust">Plus de 10 ans d’expérience, plus de 100 chantiers, garantie décennale.<span class="h-ad"> Du lundi au samedi, de 7&nbsp;h à 19&nbsp;h.</span></p>
     </div>
 
     <div class="lead-card quote" id="devis">
@@ -124,7 +124,7 @@
             </div>
           </div>
           <button class="btn-submit" type="submit">Demander mon devis gratuit</button>
-          <p class="assure">Nous vous rappelons du lundi au samedi, entre 7&nbsp;h et 19&nbsp;h, pour fixer la visite.</p>
+          <p class="assure">Nous vous rappelons<span class="h-ad"> du lundi au samedi, entre 7&nbsp;h et 19&nbsp;h,</span> pour fixer la visite.</p>
           <p class="error form-failure" role="alert" hidden>Votre demande n’a pas pu être envoyée. Réessayez, ou appelez-nous au <a href="tel:+33983322122">09 83 32 21 22</a>.</p>
         </fieldset>
         <p class="call-alt">ou appelez le <a href="tel:+33983322122">09 83 32 21 22</a> ou le <a href="tel:+33604094326">06 04 09 43 26</a></p>
@@ -132,7 +132,7 @@
       <div class="recap" tabindex="-1" hidden>
         <svg class="done-mark" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" pathLength="1"/><path d="M15 27l8 8 15-17" pathLength="1"/></svg>
         <h2>Merci, votre demande est bien reçue</h2>
-        <p>Nous vous rappelons au <strong data-recap="tel"></strong> pour fixer la visite, du lundi au samedi entre 7&nbsp;h et 19&nbsp;h.</p>
+        <p>Nous vous rappelons au <strong data-recap="tel"></strong> pour fixer la visite<span class="h-ad">, du lundi au samedi entre 7&nbsp;h et 19&nbsp;h</span>.</p>
         <dl>
           <div><dt>Travaux</dt><dd data-recap="projet"></dd></div>
           <div><dt>Nom</dt><dd data-recap="nom"></dd></div>
@@ -152,8 +152,8 @@
   <ul class="wrap">
     <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6zM9 12l2 2 4-4"/></svg></span><div><strong>Garantie décennale</strong><span>Travaux couverts dix ans</span></div></li>
     <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span><div><strong>Étude et devis gratuits</strong><span>Sans engagement</span></div></li>
-    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM5 20a7 7 0 0 1 14 0"/></svg></span><div><strong>Un seul interlocuteur</strong><span>Du devis à la réception</span></div></li>
-    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span><div><strong>Lundi au samedi</strong><span>De 7&nbsp;h à 19&nbsp;h</span></div></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM5 20a7 7 0 0 1 14 0"/></svg></span><div id="lp-p3"><strong>Un seul interlocuteur</strong><span>Du devis à la réception</span></div></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span><div id="lp-p4"><strong>Lundi au samedi</strong><span>De 7&nbsp;h à 19&nbsp;h</span></div></li>
   </ul>
 </section>
 
@@ -236,7 +236,7 @@
     <div class="contact-card">
       <div>
         <h2 id="lp-end">Parlons de <em>votre projet</em></h2>
-        <p>Du lundi au samedi, de 7&nbsp;h à 19&nbsp;h. L’étude et le devis sont gratuits.</p>
+        <p><span class="h-ad">Du lundi au samedi, de 7&nbsp;h à 19&nbsp;h. </span>L’étude et le devis sont gratuits.</p>
         <div class="row">
           <a class="btn btn-accent" href="#devis"><span>Demander mon devis gratuit</span><i aria-hidden="true"></i></a>
           <span class="tels"><a class="btn btn-light btn-tel" href="tel:+33983322122"><span>09 83 32 21 22</span><i aria-hidden="true"></i></a><a class="btn btn-light btn-tel" href="tel:+33604094326"><span>06 04 09 43 26</span><i aria-hidden="true"></i></a></span>
@@ -286,13 +286,14 @@
   const detail = {
     toiture: { h1: 'Couvreur{lieu}\u00a0: toiture à réparer ou à refaire.', onglet: 'Couvreur{lieu}, devis gratuit | TFP Rénov', rappel: 'Être rappelé pour ma toiture',
       texte: 'Couverture, charpente, zinguerie, démoussage. Visite et devis gratuits.', fin: 'Un problème de toiture\u00a0? <em>Appelez-nous</em>',
-      faq: [['Vous déplacez-vous pour une fuite\u00a0?', 'Oui. Appelez-nous au 09 83 32 21 22, du lundi au samedi de 7\u00a0h à 19\u00a0h\u00a0: nous venons constater.'],
+      faq: [['Vous déplacez-vous pour une fuite\u00a0?', 'Oui. Appelez-nous au 09 83 32 21 22\u00a0: nous venons constater.'],
         ['La visite et le devis sont-ils gratuits\u00a0?', 'Oui. La visite et le devis sont gratuits, et ne vous engagent pas.'],
         ['Faut-il refaire toute la toiture ou réparer\u00a0?', 'Nous vous le disons après la visite. Selon l’état de la couverture, une réparation peut suffire\u00a0: le devis le précise.'],
         ['Les travaux sont-ils garantis\u00a0?', 'Oui, ils sont couverts par la garantie décennale.'],
         ['Qui réalise les travaux\u00a0?', 'Nos équipes. Tout est réalisé par l’entreprise, avec un spécialiste pour chaque corps de métier.']],
       titre: 'Ce que nous faisons <em>sur votre toiture</em>', tuiles: [['r-couverture.jpg', 'Réfection de couverture'], ['r-charpente.jpg', 'Charpente'], ['r-etancheite.jpg', 'Zinguerie et étanchéité'], ['r-velux.jpg', 'Fenêtre de toit'], ['r-mousse.jpg', 'Démoussage et traitement'], ['r-hydrofuge.jpg', 'Hydrofuge']],
-      paires: [['aa-couverture.jpg', 'Couverture refaite : avant en haut, après en bas'], ['r-toiture-aa.jpg', 'Réfection de toiture, avant et après']] },
+      puces: ['Nous montons voir votre toiture, gratuitement', 'Réparation ou réfection\u00a0: le devis le précise'],
+      glisser: [['ba-couverture', 'Couverture refaite en tuiles neuves'], ['ba-tuiles', 'Toiture refaite, tuiles neuves']] },
     facade: { titre: 'Ce que nous faisons <em>sur votre façade</em>', tuiles: [['r-enduit.jpg', 'Ravalement de façade'], ['r-nettoyage-facade.jpg', 'Nettoyage et traitement'], ['accueil-facade.jpg', 'Enduit, toutes finitions']],
       paires: [['r-facade.jpg', 'Ravalement d’une maison de ville'], ['r-enduit.jpg', 'Façade sous échafaudage, puis terminée']] },
   };
@@ -317,11 +318,19 @@
       $('#lp-tiles-h').innerHTML = d.titre;
       $('#lp-tiles-p').textContent = 'Touchez une prestation pour demander votre devis.';
       $('#lp-tiles').innerHTML = d.tuiles.map((x) => '<a href="#devis">' + img(x[0], x[1]) + '<span>' + x[1] + '</span></a>').join('');
-      $('#lp-pairs').innerHTML = d.paires.map((x) => '<figure>' + img(x[0], x[1]) + '<figcaption>' + x[1] + '</figcaption></figure>').join('');
+      if (d.glisser) {
+        /* Avant/après à faire glisser, comme sur l'accueil */
+        $('#lp-pairs').classList.add('lp-ba');
+        $('#lp-pairs').innerHTML = d.glisser.map((x) => '<figure class="ba"><div class="ba-stage">' + img(x[0] + '-apres.jpg', 'Après : ' + x[1]) + '<div class="ba-before">' + img(x[0] + '-avant.jpg', 'Avant') + '</div><span class="ba-tag ba-tag-before">Avant</span><span class="ba-tag ba-tag-after">Après</span><div class="ba-handle" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="Part de la photo « avant » affichée"></div><figcaption>' + x[1] + '. Faites glisser la barre.</figcaption></figure>').join('');
+      } else $('#lp-pairs').innerHTML = d.paires.map((x) => '<figure>' + img(x[0], x[1]) + '<figcaption>' + x[1] + '</figcaption></figure>').join('');
+      if (d.puces) d.puces.forEach((x, n) => { $('#lp-points').children[n].textContent = x; });
     }
     if (m[4]) { const u = $('#lp-urgent'); u.textContent = m[4]; u.hidden = false; }
     $('#lp-lead').textContent = d && d.texte ? d.texte : m[2] + ' Et si votre chantier demande d’autres travaux, la même entreprise s’en charge.';
     document.documentElement.classList.add('is-ad');
+    document.querySelector('.wizard').dataset.court = '1';
+    $('#lp-p3').innerHTML = '<strong>Tout réalisé par l’entreprise</strong><span>Nos propres équipes</span>';
+    $('#lp-p4').innerHTML = '<strong>Plus de 100 chantiers</strong><span>Plus de 10 ans d’expérience</span>';
     if (ville) $('#lp-zone').textContent = ville + ' et sa périphérie';
     if (d && d.h1) { $('#lp-title').textContent = d.h1.replace('{lieu}', lieu); document.title = d.onglet.replace('{lieu}', lieu); }
     if (d && d.rappel) $('#lp-form-h').textContent = d.rappel;

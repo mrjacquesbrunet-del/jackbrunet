@@ -147,15 +147,16 @@
     let cur = 0;
     let clavier = false;
     let attente = 0;
+    let base = 0; /* page publicités : les questions déjà répondues par l'annonce ne sont pas comptées */
     const show = (i, focus) => {
       cur = i;
       steps.forEach((st, k) => { st.hidden = k !== i; });
       form.dataset.step = i + 1;
-      form.style.setProperty('--p', (i + 1) / steps.length);
+      form.style.setProperty('--p', (i + 1 - base) / (steps.length - base));
       const count = $('.step-count', form);
-      if (count) count.textContent = 'Étape ' + (i + 1) + ' sur ' + steps.length;
+      if (count) count.textContent = (base ? 'Question ' : 'Étape ') + (i + 1 - base) + ' sur ' + (steps.length - base);
       const back = $('.wiz-back', form);
-      if (back) back.hidden = i === 0;
+      if (back) back.hidden = i <= base;
       if (focus) { const f = $('input:not([type="radio"])', steps[i]) || (clavier && $('input:checked, input', steps[i])); if (f) f.focus({ preventScroll: true }); }
     };
     /* On avance en sautant les questions dont la réponse est déjà connue (page ville, annonce, bouton d'un métier). */
@@ -172,6 +173,7 @@
       form.forward = forward;
       show(0);
       if (answered(steps[0])) forward();
+      if (form.dataset.court && cur) { base = cur; show(cur); }
       /* Un toucher sur une réponse (et non une flèche du clavier) passe à la question suivante. */
       form.addEventListener('keydown', (e) => { clavier = e.key !== 'Enter'; });
       form.addEventListener('pointerdown', () => { clavier = false; });
