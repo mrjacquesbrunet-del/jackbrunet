@@ -271,16 +271,16 @@
 
   /* Le titre reprend le métier et la ville de l'annonce : devis.html?metier=facade&ville=narbonne */
   const metiers = {
-    toiture: ['Toiture et charpente', 'Toiture à réparer ou à refaire', 'Réfection, charpente, zinguerie, étanchéité, fenêtres de toit et démoussage.'],
-    facade: ['Façade', 'Façade à rénover', 'Nettoyage, réparation, traitement et finition.'],
+    toiture: ['Toiture et charpente', 'Toiture à réparer ou à refaire', 'Réfection de couverture, charpente, zinguerie, fenêtre de toit, démoussage et hydrofuge.'],
+    facade: ['Façade', 'Façade à rénover', 'Ravalement, nettoyage, traitement et enduit toutes finitions.'],
     maconnerie: ['Maçonnerie', 'Travaux de maçonnerie', 'Murs, dalles, escaliers et ouvertures.'],
-    platrerie: ['Plâtrerie et isolation', 'Cloisons, plafonds, isolation', 'Cloisons, faux plafonds, doublages, isolation thermique et acoustique.'],
-    sols: ['Sols et carrelage', 'Sols et carrelage', 'Pose de carrelage, chape et dallage.'],
-    peinture: ['Peinture', 'Travaux de peinture', 'Peinture intérieure et extérieure.'],
-    interieur: ['Cuisine ou salle de bain', 'Cuisine ou salle de bain à rénover', 'Meubles sur mesure, sanitaires, revêtements, plomberie et électricité.'],
+    platrerie: ['Plâtrerie et isolation', 'Cloisons, plafonds, isolation', 'Cloisons, faux plafonds, enduit et joints, doublage, isolation.'],
+    sols: ['Sols et carrelage', 'Sols et carrelage', 'Carrelage, revêtement de sol et chape.'],
+    peinture: ['Peinture', 'Travaux de peinture', 'Peinture intérieure et extérieure, boiserie, ferronnerie.'],
+    interieur: ['Cuisine ou salle de bain', 'Cuisine ou salle de bain à rénover', 'Pose de cuisine, rénovation complète, plomberie, électricité, sanitaires et revêtements.'],
   };
   const villes = { perpignan: 'Perpignan', 'canet-en-roussillon': 'Canet-en-Roussillon', 'saint-esteve': 'Saint-Estève', 'argeles-sur-mer': 'Argelès-sur-Mer',
-    'saint-cyprien': 'Saint-Cyprien', rivesaltes: 'Rivesaltes', narbonne: 'Narbonne', carcassonne: 'Carcassonne', castelnaudary: 'Castelnaudary',
+    'saint-cyprien': 'Saint-Cyprien', rivesaltes: 'Rivesaltes', thuir: 'Thuir', ceret: 'Céret', prades: 'Prades', narbonne: 'Narbonne', carcassonne: 'Carcassonne', castelnaudary: 'Castelnaudary',
     'lezignan-corbieres': 'Lézignan-Corbières', limoux: 'Limoux' };
   /* Seules les valeurs prévues sont lues, sans tenir compte des majuscules. */
   const lu = (o, k) => (k && Object.hasOwn(o, k.toLowerCase()) ? o[k.toLowerCase()] : null);
