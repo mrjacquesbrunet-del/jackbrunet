@@ -7,7 +7,7 @@ import json, pathlib, re
 
 racine = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://tfprenov.fr/'
-TEL = '06&nbsp;04&nbsp;09&nbsp;43&nbsp;26'
+TEL = '09&nbsp;83&nbsp;32&nbsp;21&nbsp;22'
 
 # adresse, nom court, valeur du formulaire, titre de page, titre principal, accroche, description, photo, texte de la photo,
 # paragraphes, prestations (titre, texte), questions (question, réponse), avant/après à garder
@@ -40,7 +40,7 @@ METIERS = [
     dict(
         adresse='facadier-perpignan', nom='Façade', projet='Façade', service='Ravalement de façade',
         titre='Façadier à Perpignan : ravalement de façade | TFP Rénov',
-        h1='Ravalement de façade à Perpignan.',
+        h1='Façadier à Perpignan : ravalement, enduit et peinture de façade.',
         accroche='Nettoyage, réparation, traitement et finition&nbsp;: nous remettons votre façade en état, à Perpignan et dans les Pyrénées-Orientales.',
         desc='Façadier à Perpignan : nettoyage, réparation, traitement et finition de façade. Visite et devis gratuits, garantie décennale, un seul interlocuteur.',
         photo='r-facade-grise.jpg', alt='Façade rénovée par TFP Rénov',
@@ -63,7 +63,7 @@ METIERS = [
     dict(
         adresse='macon-perpignan', nom='Maçonnerie', projet='Maçonnerie', service='Maçonnerie',
         titre='Maçon à Perpignan : murs, dalles, ouvertures | TFP Rénov',
-        h1='Maçonnerie à Perpignan&nbsp;: murs, dalles, escaliers, ouvertures.',
+        h1='Maçon à Perpignan&nbsp;: murs, dalles, escaliers, ouvertures.',
         accroche='Monter un mur, couler une dalle, créer un escalier ou une ouverture&nbsp;: nous réalisons vos travaux de maçonnerie dans les Pyrénées-Orientales.',
         desc='Maçon à Perpignan : murs, dalles, escaliers et ouvertures, en rénovation comme en construction. Visite et devis gratuits, garantie décennale.',
         photo='r-maconnerie.jpg', alt='Travaux de maçonnerie réalisés par TFP Rénov',
@@ -86,7 +86,7 @@ METIERS = [
     dict(
         adresse='plaquiste-isolation-perpignan', nom='Plâtrerie et isolation', projet='Plâtrerie et isolation', service='Plâtrerie et isolation',
         titre='Plaquiste et isolation à Perpignan | TFP Rénov',
-        h1='Plâtrerie et isolation à Perpignan.',
+        h1='Plaquiste à Perpignan : plâtrerie, cloisons et isolation.',
         accroche='Cloisons, faux plafonds, doublages, isolation thermique et acoustique&nbsp;: nous redessinons et isolons votre intérieur.',
         desc='Plaquiste à Perpignan : cloisons, faux plafonds, doublages, isolation thermique et acoustique. Visite et devis gratuits, garantie décennale.',
         photo='r-platrerie.jpg', alt='Cloisons et plafond en plaques de plâtre posés par TFP Rénov',
@@ -109,7 +109,7 @@ METIERS = [
     dict(
         adresse='carreleur-perpignan', nom='Sols et carrelage', projet='Sols et carrelage', service='Pose de carrelage et revêtements de sol',
         titre='Carreleur à Perpignan : sols et carrelage | TFP Rénov',
-        h1='Carrelage et sols à Perpignan.',
+        h1='Carreleur à Perpignan : carrelage et sols.',
         accroche='De la chape au dernier carreau&nbsp;: nous préparons le support et posons votre carrelage ou votre dallage.',
         desc='Carreleur à Perpignan : pose de carrelage, chape et dallage, en intérieur et en extérieur. Visite et devis gratuits, garantie décennale.',
         photo='r-sols.jpg', alt='Pose de carrelage au sol par TFP Rénov',
@@ -201,11 +201,18 @@ for m in METIERS:
     t = re.sub(r'<!--\n  PAGE D.*?-->\n', '', t, flags=re.S)
     t = remplace(t, '<meta name="robots" content="noindex">\n', '')
     t = remplace(t, '<title>Devis de rénovation gratuit | TFP Rénov</title>', f'<title>{m["titre"]}</title>')
-    fiche = json.dumps({'@context': 'https://schema.org', '@type': 'Service', 'serviceType': m['service'], 'url': url,
-                        'provider': {'@type': 'GeneralContractor', '@id': SITE + '#entreprise', 'name': 'TFP Rénov', 'telephone': '+33983322122',
-                                     'address': {'@type': 'PostalAddress', 'streetAddress': '126 rue Pierre Pascal Fauvelle', 'postalCode': '66000', 'addressLocality': 'Perpignan', 'addressCountry': 'FR'}},
-                        'areaServed': [{'@type': 'City', 'name': 'Perpignan'}, {'@type': 'AdministrativeArea', 'name': 'Pyrénées-Orientales'}, {'@type': 'AdministrativeArea', 'name': 'Aude'}]},
-                       ensure_ascii=False, separators=(',', ':'))
+    brut = lambda s: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s).replace('&nbsp;', ' ')).strip()
+    fiche = json.dumps({'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Service', 'name': m['nom'] + ' à Perpignan', 'serviceType': m['service'], 'description': m['desc'], 'url': url,
+         'provider': {'@id': SITE + '#entreprise'},
+         'areaServed': [{'@type': 'City', 'name': 'Perpignan'}, {'@type': 'AdministrativeArea', 'name': 'Pyrénées-Orientales'}, {'@type': 'AdministrativeArea', 'name': 'Aude'}]},
+        {'@type': 'GeneralContractor', '@id': SITE + '#entreprise', 'name': 'TFP Rénov', 'url': SITE, 'telephone': '+33983322122',
+         'address': {'@type': 'PostalAddress', 'streetAddress': '126 rue Pierre Pascal Fauvelle', 'postalCode': '66000', 'addressLocality': 'Perpignan', 'addressCountry': 'FR'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': SITE},
+            {'@type': 'ListItem', 'position': 2, 'name': m['nom'] + ' à Perpignan', 'item': url}]},
+        {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': brut(q), 'acceptedAnswer': {'@type': 'Answer', 'text': brut(r)}} for q, r in m['questions']]},
+    ]}, ensure_ascii=False, separators=(',', ':'))
     t = re.sub(r'<meta name="description" content="[^"]*">\n',
                f'<meta name="description" content="{m["desc"]}">\n<link rel="canonical" href="{url}">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="fr_FR">\n'
                f'<meta property="og:site_name" content="TFP Rénov">\n<meta property="og:title" content="{m["titre"]}">\n<meta property="og:description" content="{m["desc"]}">\n'
@@ -240,7 +247,7 @@ for m in METIERS:
         t = section(t, 'Nos chantiers, <em>avant et après</em>', '').replace('\n\n\n', '\n\n')
     faq = ''.join(f'<details name="faq"{" open" if i == 0 else ""}><summary>{q}</summary><p>{r}</p></details>\n      ' for i, (q, r) in enumerate(m['questions']))
     t = remplace(t, '<details name="faq" open><summary>Le devis est-il vraiment gratuit', faq + '<details name="faq"><summary>Le devis est-il vraiment gratuit')
-    autres = ''.join(f'<li><a href="{o["adresse"]}.html">{o["nom"]}</a></li>' for o in METIERS if o is not m)
+    autres = ''.join(f'<li><a href="{o["adresse"]}.html">{o["nom"]} à Perpignan</a></li>' for o in METIERS if o is not m)
     villes = ''.join(f'<li><a href="renovation-{a}.html">{v}</a></li>' for a, v in VILLES)
     bloc = f'''<section class="lp-section">
   <div class="wrap">
@@ -251,6 +258,7 @@ for m in METIERS:
     <ul class="places places-links">{autres}</ul>
     <p class="note">Nos secteurs dans les Pyrénées-Orientales et l’Aude</p>
     <ul class="places places-links">{villes}</ul>
+    <p class="fiche">TFP Rénov est une entreprise de rénovation tous corps d’état installée au 126 rue Pierre Pascal Fauvelle, 66000 Perpignan. Elle intervient dans les Pyrénées-Orientales et l’Aude, du lundi au samedi de 7&nbsp;h à 19&nbsp;h. L’étude et le devis sont gratuits, les travaux sont couverts par la garantie décennale et vous avez un seul interlocuteur. Téléphone&nbsp;: {TEL}.</p>
   </div>
 </section>
 
@@ -262,3 +270,10 @@ for m in METIERS:
 pages = [m['adresse'] + '.html' for m in METIERS] + [f'renovation-{a}.html' for a, _ in VILLES]
 (racine / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>' + SITE + '</loc></url>\n'
                                     + ''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in pages) + '</urlset>\n', encoding='utf8')
+liens = lambda liste: ''.join(f'- [{nom}]({SITE}{adr})\n' for nom, adr in liste)
+(racine / 'llms.txt').write_text(
+    '# TFP Rénov\n\n> Entreprise de rénovation tous corps d’état à Perpignan (66). Zone : Pyrénées-Orientales et Aude. '
+    '126 rue Pierre Pascal Fauvelle, 66000 Perpignan. Tél. 09 83 32 21 22. Du lundi au samedi, de 7 h à 19 h. '
+    'Étude et devis gratuits, travaux couverts par la garantie décennale, un seul interlocuteur.\n\n## Métiers\n'
+    + liens([(m['nom'] + ' à Perpignan', m['adresse'] + '.html') for m in METIERS])
+    + '\n## Secteurs\n' + liens([(v + ' et sa périphérie', f'renovation-{a}.html') for a, v in VILLES]), encoding='utf8')

@@ -626,3 +626,18 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
 }
 .quote h2::before,.lead-card h2::before{display:none}
 .hero-img{object-position:50% 62%}
+
+/* Devis : choix et progression en rouge */
+.pick svg{color:var(--accent)}
+.pick:hover span{border-color:var(--accent)}
+.pick input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(227,0,0,.28)}
+.pick input:checked + span svg,.pick input:checked + span b{color:#fff}
+.wiz-back,.step-count{color:var(--accent)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(227,0,0,.18)}
+.filters button[aria-pressed="true"],.filters button[aria-selected="true"]{background:var(--accent)}
+.trades-list button[aria-selected="true"]{color:var(--accent)}
+.house g.on .z{fill:var(--accent)}
+.faq details[open]{box-shadow:inset 4px 0 0 var(--accent)}
+@media (max-width:860px){.trades-list button[aria-selected="true"]{background:var(--accent);color:#fff}}
+.fiche{max-width:62ch;margin:0 0 1.5rem;color:var(--muted)}
+.places + .fiche{margin-top:1.75rem}
