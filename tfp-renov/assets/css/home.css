@@ -641,3 +641,12 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
 @media (max-width:860px){.trades-list button[aria-selected="true"]{background:var(--accent);color:#fff}}
 .fiche{max-width:62ch;margin:0 0 1.5rem;color:var(--muted)}
 .places + .fiche{margin-top:1.75rem}
+.trade-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:0 0 1.4rem}
+.trade-shots li{position:relative;border-radius:var(--r-m);overflow:hidden;aspect-ratio:1;background:var(--soft)}
+.trade-shots img{width:100%;height:100%;object-fit:cover}
+.trade-shots span{position:absolute;left:.35rem;right:.35rem;bottom:.35rem;padding:.3rem .5rem;border-radius:9px;background:#fff;font-size:.74rem;font-weight:600;line-height:1.2;text-align:center}
+@media (max-width:860px){
+  .trade-shots li{aspect-ratio:auto;background:none;overflow:visible}
+  .trade-shots img{height:auto;aspect-ratio:1;border-radius:var(--r-m)}
+  .trade-shots span{position:static;display:block;padding:.35rem 0 0;background:none}
+}
