@@ -9,12 +9,14 @@ def duo(tag,a,b): return f'<div class="s duo"><span class="tag top">{tag}</span>
 def ba(t,av,ap): return f'<div class="s duo ba"><span class="tag top">{t}</span><figure><img src="{A}{av}"><figcaption>Avant</figcaption></figure><figure><img src="{A}{ap}"><figcaption class="r">Après</figcaption></figure>'
 def step(n,t,x): return f'<div class="s step"><b>{n}</b><h2>{t}</h2><p>{x}</p>'
 def quote(x,n): return f'<div class="s quote"><i>★★★★★</i><blockquote>{x}</blockquote><cite>{n}, avis Google</cite>'
+def stat(n,x): return f'<div class="s stat"><b>{n}</b><p>{x}</p>'
+def liste(tag,t,items): return f'<div class="s liste"><span class="tag">{tag}</span><h2>{t}</h2><ul>'+''.join(f'<li>{i}</li>' for i in items)+'</ul>'
 def cta(t='Un projet de rénovation&nbsp;?'): return f'<div class="s cta"><h1>{t}</h1><p>Nous venons voir, nous chiffrons, vous décidez. L’étude et le devis sont gratuits.</p><span class="num">{TEL}09 83 32 21 22</span><span class="num">{TEL}06 04 09 43 26</span><p class="sm"><strong>5/5</strong> sur 28 avis Google<br>Pyrénées-Orientales et Aude<br>tfprenov.fr</p>'
 C={
 '1-avant-apres':[cover('Avant, après.','Trois chantiers, en photos.','ba-couverture-apres.jpg'),
   ba('Couverture refaite','ba-couverture-avant.jpg','ba-couverture-apres.jpg'),
   ba('Cour et murs','ba-cour-avant.jpg','ba-cour-apres.jpg'),
-  photo('Façade','Enduit de finition','À gauche, l’échafaudage. À droite, la façade terminée.','r-enduit.jpg'),cta()],
+  photo('Façade','Ravalement de façade','À gauche, l’échafaudage. À droite, la façade terminée.','r-enduit.jpg'),cta()],
 '2-sept-metiers':[cover('Sept métiers, une seule entreprise.','Du toit au sol, nous faisons tout nous-mêmes.','accueil-facade.jpg'),
   duo('Extérieur',('r-couverture.jpg','Toiture et charpente'),('r-facade-grise.jpg','Façade')),
   duo('Gros œuvre et cloisons',('r-maconnerie.jpg','Maçonnerie'),('duo-interieur.jpg','Plâtrerie et isolation')),
@@ -35,15 +37,33 @@ C={
   cta('Et si le prochain avis était le vôtre&nbsp;?')],
 '5-toiture':[cover('Votre toiture, de la charpente à la dernière tuile.','Six interventions, une seule équipe.','r-couverture.jpg'),
   duo('Refaire',('ba-couverture-apres.jpg','Réfection de couverture'),('r-charpente.jpg','Charpente')),
-  duo('Protéger',('r-etancheite.jpg','Zinguerie et étanchéité'),('r-velux.jpg','Pose de Velux')),
-  duo('Entretenir',('r-mousse.jpg','Démoussage et traitement'),('r-hydrofuge.jpg','Hydrofuge coloré')),
+  duo('Protéger',('r-etancheite.jpg','Zinguerie et étanchéité'),('r-velux.jpg','Fenêtre de toit')),
+  duo('Entretenir',('r-mousse.jpg','Démoussage et traitement'),('r-hydrofuge.jpg','Hydrofuge')),
   cta('Une toiture à refaire ou à entretenir&nbsp;?')],
 '6-facade':[cover('Une façade qui vieillit&nbsp;?','Nous la nettoyons, la réparons et la refaisons.','r-facade-grise.jpg'),
   photo('Étape 1','Nettoyage et traitement','La façade est nettoyée et traitée avant toute finition.','r-nettoyage-facade.jpg'),
-  photo('Étape 2','Crépi, toutes finitions','Réparation du support, puis crépi ou enduit de finition.','accueil-facade.jpg'),
+  photo('Étape 2','Enduit, toutes finitions','Réparation du support, puis enduit dans la finition que vous choisissez.','accueil-facade.jpg'),
   photo('Résultat','Avant, après','Ravalement complet d’une maison de ville.','r-facade.jpg'),
   cta('Votre façade mérite un devis gratuit.')],
 }
+C.update({
+'7-chiffres':[cover('TFP Rénov en cinq chiffres.','Ce qui compte avant de nous confier vos travaux.','accueil-facade.jpg'),
+  stat('+10 ans','d’expérience dans le bâtiment'),stat('7','métiers, un spécialiste pour chaque'),stat('+100','chantiers déjà réalisés'),
+  stat('5/5','sur 28 avis Google'),stat('10 ans','de garantie décennale sur nos travaux'),cta('Parlons de votre projet.')],
+'8-neuf-et-renovation':[cover('Neuf ou rénovation&nbsp;?','Nous faisons les deux.','r-charpente.jpg'),
+  duo('En neuf',('r-charpente.jpg','Charpente'),('r-maconnerie.jpg','Maçonnerie')),
+  duo('En rénovation',('ba-couverture-apres.jpg','Couverture refaite'),('r-sdb.jpg','Salle de bain rénovée')),
+  cta('Neuf ou rénovation, le devis est gratuit.')],
+'9-interieur':[cover('Refaire son intérieur avec une seule entreprise.','Cloisons, sols, peinture, cuisine, salle de bain.','duo-interieur.jpg'),
+  duo('Cloisons et sols',('duo-interieur.jpg','Plaques de plâtre et joints'),('r-sols.jpg','Carrelage')),
+  duo('Finitions',('r-peinture.jpg','Peinture intérieure'),('r-cuisine.jpg','Pose de cuisine')),
+  photo('Pièces d’eau','Salle de bain','Plomberie, électricité, sanitaires et revêtements, par la même équipe.','r-sdb.jpg'),
+  cta('Un intérieur à refaire&nbsp;?')],
+'10-zone':[cover('Nous intervenons dans les Pyrénées-Orientales et l’Aude.','Chaque ville, et sa périphérie.','village.jpg'),
+  liste('66','Pyrénées-Orientales',['Perpignan','Canet-en-Roussillon','Saint-Estève','Argelès-sur-Mer','Saint-Cyprien','Rivesaltes','Thuir','Céret','Prades']),
+  liste('11','Aude',['Narbonne','Carcassonne','Castelnaudary','Lézignan-Corbières','Limoux']),
+  cta('Votre commune n’est pas dans la liste&nbsp;? Appelez-nous.')],
+})
 out=[]
 for k,sl in C.items():
     for i,s in enumerate(sl,1):
@@ -81,5 +101,10 @@ blockquote{font-family:Titre;font-size:80px;line-height:1.12;margin:50px 0 60px}
 .num{display:flex;width:max-content;align-items:center;gap:22px;background:#fff;color:#0b3a86;font-size:50px;font-weight:700;padding:22px 44px 22px 26px;border-radius:99px;margin-bottom:22px}
 .num svg{width:76px;height:76px;padding:16px;background:#e30000;color:#fff;border-radius:50%}
 .sm{font-size:34px;margin-top:44px!important}
-.step footer,.cta footer,.cover footer{color:#fff}
+.step footer,.cta footer,.cover footer,.stat footer{color:#fff}
+.stat{background:#00449e;color:#fff;padding:0 80px;display:flex;flex-direction:column;justify-content:center}
+.stat b{font-family:Titre;font-weight:400;font-size:330px;line-height:1;border-bottom:14px solid #e30000;width:max-content;max-width:100%;padding-bottom:20px;margin-bottom:50px}
+.stat p{font-size:58px;line-height:1.25}
+.liste{padding:80px 80px}.liste h2{font-family:Titre;font-weight:400;font-size:92px;margin:24px 0 36px}
+.liste ul{list-style:none;padding:0}.liste li{font-size:42px;font-weight:600;padding:16px 0 16px 34px;border-left:10px solid #e30000;background:#fff;border-radius:18px;margin-bottom:16px}
 </style>'''+'\n'.join(out))
