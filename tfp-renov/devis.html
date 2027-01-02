@@ -159,10 +159,10 @@
 <section class="lp-section">
   <div class="wrap">
     <div class="head">
-      <h2>Un seul appel pour <em>tous vos travaux</em></h2>
-      <p>Touchez vos travaux&nbsp;: la demande de devis démarre avec.</p>
+      <h2 id="lp-tiles-h">Un seul appel pour <em>tous vos travaux</em></h2>
+      <p id="lp-tiles-p">Touchez vos travaux&nbsp;: la demande de devis démarre avec.</p>
     </div>
-    <div class="tiles">
+    <div class="tiles" id="lp-tiles">
       <a href="#devis" data-projet="Toiture et charpente"><img src="assets/img/r-couverture.jpg" alt="Toiture en tuiles refaite" loading="lazy" width="602" height="600"><span>Toiture et charpente</span></a>
       <a href="#devis" data-projet="Façade"><img src="assets/img/r-facade-grise.jpg" alt="Façade rénovée" loading="lazy" width="720" height="720"><span>Façade</span></a>
       <a href="#devis" data-projet="Maçonnerie"><img src="assets/img/r-maconnerie.jpg" alt="Travaux de maçonnerie" loading="lazy" width="1200" height="762"><span>Maçonnerie</span></a>
@@ -181,7 +181,7 @@
       <h2>Nos chantiers, <em>avant et après</em></h2>
       <p>Photos de chantiers réalisés par TFP Rénov.</p>
     </div>
-    <div class="pairs">
+    <div class="pairs" id="lp-pairs">
       <figure><img src="assets/img/r-facade.jpg" alt="Façade de maison de ville, avant et après ravalement" loading="lazy" width="1200" height="987"><figcaption>Ravalement de façade</figcaption></figure>
       <figure><img src="assets/img/r-toiture-aa.jpg" alt="Toiture, avant et après réfection" loading="lazy" width="719" height="670"><figcaption>Réfection de toiture</figcaption></figure>
     </div>
@@ -281,6 +281,13 @@
     peinture: ['Peinture', 'Travaux de peinture', 'Peinture intérieure et extérieure, boiserie, ferronnerie.', 'r-peinture.jpg', ''],
     interieur: ['Cuisine ou salle de bain', 'Cuisine ou salle de bain à rénover', 'Pose de cuisine, rénovation complète, plomberie, électricité, sanitaires et revêtements.', 'r-sdb.jpg', ''],
   };
+  /* Par métier : les prestations en photos et les avant/après du même métier */
+  const detail = {
+    toiture: { titre: 'Ce que nous faisons <em>sur votre toiture</em>', tuiles: [['r-couverture.jpg', 'Réfection de couverture'], ['r-charpente.jpg', 'Charpente'], ['r-etancheite.jpg', 'Zinguerie et étanchéité'], ['r-velux.jpg', 'Fenêtre de toit'], ['r-mousse.jpg', 'Démoussage et traitement'], ['r-hydrofuge.jpg', 'Hydrofuge']],
+      paires: [['aa-couverture.jpg', 'Couverture refaite : avant en haut, après en bas'], ['r-toiture-aa.jpg', 'Réfection de toiture, avant et après']] },
+    facade: { titre: 'Ce que nous faisons <em>sur votre façade</em>', tuiles: [['r-enduit.jpg', 'Ravalement de façade'], ['r-nettoyage-facade.jpg', 'Nettoyage et traitement'], ['accueil-facade.jpg', 'Enduit, toutes finitions']],
+      paires: [['r-facade.jpg', 'Ravalement d’une maison de ville'], ['r-enduit.jpg', 'Façade sous échafaudage, puis terminée']] },
+  };
   const villes = { perpignan: 'Perpignan', 'canet-en-roussillon': 'Canet-en-Roussillon', 'saint-esteve': 'Saint-Estève', 'argeles-sur-mer': 'Argelès-sur-Mer',
     'saint-cyprien': 'Saint-Cyprien', rivesaltes: 'Rivesaltes', thuir: 'Thuir', ceret: 'Céret', prades: 'Prades', narbonne: 'Narbonne', carcassonne: 'Carcassonne', castelnaudary: 'Castelnaudary',
     'lezignan-corbieres': 'Lézignan-Corbières', limoux: 'Limoux' };
@@ -294,6 +301,14 @@
     if (r) r.checked = true;
     $('#lp-title').textContent = m[1] + lieu + '\u00a0: devis gratuit.';
     if (m[3]) { const im = document.querySelector('.lp-card > img'); im.removeAttribute('srcset'); im.src = 'assets/img/' + m[3]; }
+    const d = detail[q.get('metier').toLowerCase()];
+    if (d) {
+      const img = (f, a) => '<img src="assets/img/' + f + '" alt="' + a + '" loading="lazy">';
+      $('#lp-tiles-h').innerHTML = d.titre;
+      $('#lp-tiles-p').textContent = 'Touchez une prestation : la demande de devis démarre avec.';
+      $('#lp-tiles').innerHTML = d.tuiles.map((x) => '<a href="#devis">' + img(x[0], x[1]) + '<span>' + x[1] + '</span></a>').join('');
+      $('#lp-pairs').innerHTML = d.paires.map((x) => '<figure>' + img(x[0], x[1]) + '<figcaption>' + x[1] + '</figcaption></figure>').join('');
+    }
     if (m[4]) { const u = $('#lp-urgent'); u.textContent = m[4]; u.hidden = false; }
     $('#lp-lead').textContent = m[2] + ' Et si votre chantier demande d’autres travaux, la même entreprise s’en charge.';
   } else if (ville) {
