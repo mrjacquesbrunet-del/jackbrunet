@@ -1,7 +1,8 @@
 {%- comment -%}
   Carrousel des avis RHEMA : tous les avis publiés sur le livre, le pack, le carnet et l'e-book,
   avec leur commentaire, qui défilent tout seuls (flèches, points, glisser du doigt).
-  Source : le bloc d'avis que Judge.me enregistre dans chaque produit (metafield judgeme.widget),
+  Source : les avis que Judge.me enregistre dans chaque produit (metafields judgeme.widget, ancien bloc,
+  et judgeme.review_widget_ssr_html, nouveau bloc depuis fin décembre 2026),
   lu dans la page par le script ci-dessous. Rien ne s'affiche s'il n'y a aucun avis.
 {%- endcomment -%}
 {%- assign poignees_ad = 'pack-rhema-livre-carnet,rhema-365-revelations-bibliques-livre,carnet-de-meditation-rhema,rhema-e-book-365-revelations-bibliques' | split: ',' -%}
@@ -13,7 +14,7 @@
     <button type="button" class="ad-fleche" id="ad-suiv" aria-label="Avis suivant"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </div>
-<template id="ad-source">{%- for h in poignees_ad -%}{{ all_products[h].metafields.judgeme.widget }}{%- endfor -%}{%- render 'avis-boutique', mode: 'html' -%}</template>
+<template id="ad-source">{%- for h in poignees_ad -%}{{ all_products[h].metafields.judgeme.widget }}{{ all_products[h].metafields.judgeme.review_widget_ssr_html }}{%- endfor -%}{%- render 'avis-boutique', mode: 'html' -%}</template>
 <script>
 (function () {
   var src = document.getElementById('ad-source'), box = document.getElementById('avis-defilants');
