@@ -202,7 +202,7 @@ for m in METIERS:
     t = remplace(t, '<meta name="robots" content="noindex">\n', '')
     t = remplace(t, '<title>Devis de rénovation gratuit | TFP Rénov</title>', f'<title>{m["titre"]}</title>')
     fiche = json.dumps({'@context': 'https://schema.org', '@type': 'Service', 'serviceType': m['service'], 'url': url,
-                        'provider': {'@type': 'GeneralContractor', '@id': SITE + '#entreprise', 'name': 'TFP Rénov', 'telephone': '+33604094326',
+                        'provider': {'@type': 'GeneralContractor', '@id': SITE + '#entreprise', 'name': 'TFP Rénov', 'telephone': '+33983322122',
                                      'address': {'@type': 'PostalAddress', 'streetAddress': '126 rue Pierre Pascal Fauvelle', 'postalCode': '66000', 'addressLocality': 'Perpignan', 'addressCountry': 'FR'}},
                         'areaServed': [{'@type': 'City', 'name': 'Perpignan'}, {'@type': 'AdministrativeArea', 'name': 'Pyrénées-Orientales'}, {'@type': 'AdministrativeArea', 'name': 'Aude'}]},
                        ensure_ascii=False, separators=(',', ':'))

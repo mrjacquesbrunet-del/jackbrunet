@@ -41,13 +41,13 @@ for adresse, ville, (dept, dans_dept, du_dept), voisines in VILLES:
     titre = f'Rénovation à {ville} : toiture, façade, intérieur | TFP Rénov'
     desc = f'Entreprise de rénovation à {ville} : toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain. Étude et devis gratuits.'
     fiche = json.dumps({'@context': 'https://schema.org', '@type': 'GeneralContractor', '@id': 'https://tfprenov.fr/#entreprise', 'name': 'TFP Rénov', 'url': 'https://tfprenov.fr/',
-                        'telephone': '+33604094326', 'image': 'https://tfprenov.fr/assets/img/accueil-renovation.jpg',
+                        'telephone': '+33983322122', 'image': 'https://tfprenov.fr/assets/img/accueil-facade.jpg',
                         'address': {'@type': 'PostalAddress', 'streetAddress': '126 rue Pierre Pascal Fauvelle', 'postalCode': '66000', 'addressLocality': 'Perpignan', 'addressCountry': 'FR'},
                         'areaServed': {'@type': 'City', 'name': ville}}, ensure_ascii=False, separators=(',', ':'))
     t = re.sub(r'<meta name="description" content="[^"]*">\n',
                f'<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="fr_FR">\n'
                f'<meta property="og:site_name" content="TFP Rénov">\n<meta property="og:title" content="{titre}">\n<meta property="og:description" content="{desc}">\n'
-               f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="https://tfprenov.fr/assets/img/accueil-renovation.jpg">\n'
+               f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="https://tfprenov.fr/assets/img/accueil-facade.jpg">\n'
                f'<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">{fiche}</script>\n', t)
     t = remplace(t, '<span class="logo"><img src="assets/img/logo-tfp-renov.png" alt="TFP Rénov, rénovation intérieure et extérieure" width="512" height="198"></span>',
                  '<a class="logo" href="index.html"><img src="assets/img/logo-tfp-renov.png" alt="TFP Rénov, retour à l’accueil" width="512" height="198"></a>')
