@@ -650,3 +650,5 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
   .trade-shots img{height:auto;aspect-ratio:1;border-radius:var(--r-m)}
   .trade-shots span{position:static;display:block;padding:.35rem 0 0;background:none}
 }
+.house g.on .z{fill:var(--accent)}
+.house g[data-m="4"].on .z,.house g[data-m="5"].on .z,.house g[data-m="6"].on .z,.house g[data-m="7"].on .z{fill:var(--blue)}
