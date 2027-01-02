@@ -5,6 +5,8 @@ Modifier un texte : dans METIERS ci-dessous, puis relancer.
 """
 import json, pathlib, re
 
+import datetime
+JOUR = datetime.date.today().isoformat()
 racine = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://tfprenov.fr/'
 TEL = '09&nbsp;83&nbsp;32&nbsp;21&nbsp;22'
@@ -25,12 +27,12 @@ METIERS = [
             'Nous travaillons sur les couvertures en tuiles, en ardoises et en zinc, en réparation comme en pose neuve. Si le chantier touche aussi la façade, l’isolation ou un plafond abîmé par l’eau, la même entreprise s’en charge&nbsp;: vous n’avez pas à coordonner plusieurs artisans.',
         ],
         prestations=[
-            ('Réparation de fuite', 'Recherche de l’entrée d’eau, remplacement des tuiles cassées ou déplacées, reprise des points singuliers.'),
-            ('Réfection et remplacement de couverture', 'Dépose de l’ancienne couverture et pose neuve, en tuiles, en ardoises ou en zinc.'),
-            ('Charpente', 'Reprise ou remplacement des pièces de bois qui portent la couverture.'),
+            ('Réfection de couverture', 'Réparation de fuite, remplacement de tuiles ou couverture refaite à neuf, en tuiles, en ardoises ou en zinc.'),
+            ('Démoussage et traitement', 'Nettoyage de la couverture, puis traitement contre le retour des mousses.'),
+            ('Charpente', 'Pose, reprise ou remplacement des pièces de bois qui portent la couverture.'),
+            ('Fenêtre de toit', 'Pose ou remplacement, avec le raccord d’étanchéité à la couverture.'),
             ('Zinguerie et étanchéité', 'Gouttières, rives, noues et solins&nbsp;: tout ce qui guide l’eau hors du toit.'),
-            ('Pose de Velux et fenêtres de toit', 'Pose ou remplacement, avec le raccord d’étanchéité à la couverture.'),
-            ('Démoussage et hydrofuge', 'Nettoyage de la couverture, traitement, puis hydrofuge coloré si vous le souhaitez.'),
+            ('Hydrofuge', 'Protection des tuiles contre l’eau, incolore ou colorée.'),
         ],
         questions=[
             ('Pouvez-vous venir pour une fuite&nbsp;?', f'Oui. Appelez-nous au {TEL}, du lundi au samedi de 7&nbsp;h à 19&nbsp;h. Nous venons constater et nous vous disons ce qu’il faut réparer.'),
@@ -51,11 +53,8 @@ METIERS = [
         ],
         prestations=[
             ('Ravalement de façade', 'Le ravalement complet&nbsp;: nettoyage, réparation, traitement et finition, par la même entreprise.'),
-            ('Crépi, toutes finitions', 'Crépi neuf ou repris, dans la finition que vous choisissez.'),
-            ('Nettoyage', 'Retrait des salissures, des traces noires et des mousses pour retrouver un support sain.'),
-            ('Réparation', 'Reprise des parties abîmées de la façade avant toute finition.'),
-            ('Traitement', 'Protection du support contre l’humidité et le retour des mousses.'),
-            ('Finition', 'Peinture de façade, dans la teinte que vous choisissez.'),
+            ('Nettoyage et traitement', 'Retrait des salissures, des traces noires et des mousses, puis protection du support contre l’humidité.'),
+            ('Enduit, toutes finitions', 'Enduit neuf ou repris, dans la finition et la teinte que vous choisissez.'),
         ],
         questions=[
             ('Ma façade a-t-elle besoin d’un ravalement complet&nbsp;?', 'Nous vous le disons après la visite. Selon l’état du support, un nettoyage suivi d’un traitement peut suffire, ou une reprise complète s’impose.'),
@@ -76,7 +75,7 @@ METIERS = [
         ],
         prestations=[
             ('Murs', 'Montage de murs et de murets, reprise de murs existants.'),
-            ('Dalles', 'Dalles et chapes, prêtes à recevoir un carrelage ou un autre revêtement.'),
+            ('Dalles', 'Dalles prêtes à recevoir un carrelage ou un autre revêtement.'),
             ('Escaliers', 'Création d’escaliers maçonnés, en intérieur comme en extérieur.'),
             ('Ouvertures', 'Création ou agrandissement d’une porte, d’une fenêtre ou d’un passage entre deux pièces.'),
         ],
@@ -98,11 +97,10 @@ METIERS = [
             'Nous utilisons des enduits et des bandes de marques reconnues, Toupret et Semin, pour des joints qui ne marquent pas sous la peinture. Et comme nous faisons aussi la peinture et les sols, la pièce est rendue terminée, par la même entreprise.',
         ],
         prestations=[
-            ('Cloisons', 'Création ou déplacement de cloisons pour redistribuer les pièces.'),
-            ('Faux plafonds', 'Plafonds suspendus, pour rattraper une hauteur ou intégrer un éclairage.'),
-            ('Doublages', 'Habillage des murs, avec ou sans isolant.'),
-            ('Isolation thermique et acoustique', 'Isolation des murs et des plafonds, contre le froid, la chaleur et le bruit.'),
+            ('Cloisons et faux plafonds', 'Création ou déplacement de cloisons, plafonds suspendus pour rattraper une hauteur ou intégrer un éclairage.'),
             ('Enduit et joints', 'Bandes, joints et enduit des plaques, pour des murs et des plafonds prêts à peindre.'),
+            ('Doublage', 'Habillage des murs, avec ou sans isolant.'),
+            ('Isolation', 'Isolation des murs et des plafonds, contre le froid, la chaleur et le bruit.'),
         ],
         questions=[
             ('Peut-on isoler sans tout casser&nbsp;?', 'Souvent, oui&nbsp;: un doublage posé contre le mur existant isole sans démolition. Nous vous disons ce qui convient après avoir vu les pièces.'),
@@ -122,10 +120,9 @@ METIERS = [
             'Nous posons en intérieur comme en extérieur, dans une pièce ou dans tout le logement. Si le chantier comprend aussi une salle de bain, des cloisons ou de la peinture, la même entreprise s’en charge, dans le bon ordre.',
         ],
         prestations=[
-            ('Pose de carrelage', 'Pose au sol, avec les coupes et les joints, dans le format que vous avez choisi.'),
+            ('Carrelage', 'Pose au sol, avec les coupes et les joints, dans le format que vous avez choisi.'),
             ('Revêtement de sol', 'Pose d’autres revêtements de sol que le carrelage, selon la pièce et l’usage.'),
             ('Chape', 'Mise à niveau du support avant la pose du revêtement.'),
-            ('Dallage', 'Dallage extérieur, pour une terrasse ou une allée.'),
         ],
         questions=[
             ('Peut-on poser sur l’ancien carrelage&nbsp;?', 'Parfois. Cela dépend de l’état de l’ancien sol et de la hauteur disponible sous les portes&nbsp;: nous le vérifions pendant la visite.'),
@@ -145,12 +142,10 @@ METIERS = [
             'Nous travaillons avec des peintures et des enduits de marques reconnues&nbsp;: Tollens, Nuances Unikalo et Toupret. Nous intervenons chez les particuliers comme chez les professionnels, pour une pièce, un logement entier ou une façade. La visite et le devis sont gratuits.',
         ],
         prestations=[
-            ('Murs et plafonds', 'Peinture intérieure de toutes les pièces, après préparation complète des supports.'),
-            ('Façades', 'Peinture extérieure, sur une façade nettoyée et réparée.'),
-            ('Ferronnerie', 'Peinture des grilles, portails, garde-corps et autres ouvrages en métal.'),
+            ('Peinture intérieure', 'Murs et plafonds de toutes les pièces, après préparation complète des supports.'),
             ('Boiserie', 'Peinture et protection des volets, portes, avant-toits et autres ouvrages en bois.'),
-            ('Peinture décorative', 'Finitions décoratives et effets de matière.'),
-            ('Protection des surfaces', 'Sols, meubles et menuiseries protégés pendant tout le chantier.'),
+            ('Ferronnerie', 'Peinture des grilles, portails, garde-corps et autres ouvrages en métal.'),
+            ('Peinture extérieure', 'Peinture des façades et des murs extérieurs, sur un support nettoyé et réparé.'),
         ],
         questions=[
             ('Faut-il vider les pièces avant votre arrivée&nbsp;?', 'Non. Dégagez ce qui est fragile&nbsp;; nous protégeons les sols et les meubles qui restent.'),
@@ -170,12 +165,12 @@ METIERS = [
             'Nous rénovons des appartements comme des maisons, une pièce ou le logement complet. Nous venons voir les lieux, gratuitement, et le devis écrit détaille chaque poste de travaux et son coût, pour que vous décidiez en toute transparence.',
         ],
         prestations=[
-            ('Aménagement de salle de bain', 'Sanitaires, plomberie, revêtements des murs et du sol.'),
-            ('Installation de cuisine', 'Meubles sur mesure, plomberie, électricité et revêtements.'),
-            ('Cloisons et plafonds', 'Redistribution des pièces, faux plafonds, isolation.'),
-            ('Sols', 'Pose de carrelage, après préparation du support.'),
-            ('Électricité et plomberie', 'Les réseaux sont repris en même temps que le reste du chantier.'),
-            ('Peinture', 'Murs et plafonds, pour rendre les pièces terminées.'),
+            ('Pose de cuisine', 'Pose des meubles et des équipements, avec les raccordements.'),
+            ('Rénovation complète', 'Cuisine ou salle de bain refaite entièrement, de la dépose aux finitions.'),
+            ('Plomberie', 'Alimentations et évacuations reprises en même temps que le reste du chantier.'),
+            ('Électricité', 'Prises, éclairages et circuits adaptés à la nouvelle pièce.'),
+            ('Sanitaires', 'Douche, baignoire, vasque, WC&nbsp;: pose et raccordement.'),
+            ('Revêtement de sol et de mur', 'Carrelage, faïence et autres revêtements, après préparation du support.'),
         ],
         questions=[
             ('Faut-il plusieurs entreprises pour refaire une salle de bain&nbsp;?', 'Non. Plomberie, électricité, cloisons, carrelage et peinture sont réalisés par la même entreprise.'),
@@ -274,8 +269,8 @@ for m in METIERS:
     print(m['adresse'] + '.html', len(re.sub(r'<[^>]+>', ' ', contenu).split()), 'mots propres')
 
 pages = [m['adresse'] + '.html' for m in METIERS] + [f'renovation-{a}.html' for a, _ in VILLES]
-(racine / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>' + SITE + '</loc></url>\n'
-                                    + ''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in pages) + '</urlset>\n', encoding='utf8')
+(racine / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>' + SITE + '</loc><lastmod>' + JOUR + '</lastmod></url>\n'
+                                    + ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{JOUR}</lastmod></url>\n' for p in pages) + '</urlset>\n', encoding='utf8')
 liens = lambda liste: ''.join(f'- [{nom}]({SITE}{adr})\n' for nom, adr in liste)
 (racine / 'llms.txt').write_text(
     '# TFP Rénov\n\n> Entreprise de rénovation tous corps d’état à Perpignan (66). Zone : Pyrénées-Orientales et Aude. '

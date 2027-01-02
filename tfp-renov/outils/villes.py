@@ -57,7 +57,9 @@ for adresse, ville, (dept, dans_dept, du_dept), voisines in VILLES:
     t = remplace(t, '<title>Devis de rénovation gratuit | TFP Rénov</title>', f'<title>Rénovation à {ville} et sa périphérie | TFP Rénov</title>')
     url = f'https://tfprenov.fr/renovation-{adresse}.html'
     titre = f'Rénovation à {ville} et sa périphérie | TFP Rénov'
-    desc = f'Rénovation à {ville} et autour ({", ".join(voisines[:4])}…) : toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain. Devis gratuit.'
+    desc = f'Rénovation à {ville} et alentours ({", ".join(voisines[:2])}…) : toiture, façade, maçonnerie, sols, peinture, salle de bain. Devis gratuit.'
+    if len(desc) > 155:
+        desc = f'Rénovation à {ville} et alentours : toiture, façade, maçonnerie, sols, peinture, salle de bain. Devis gratuit.'
     fiche = json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'Service', 'name': f'Rénovation à {ville} et sa périphérie', 'serviceType': 'Rénovation intérieure et extérieure', 'url': url,
          'provider': {'@id': 'https://tfprenov.fr/#entreprise'}, 'areaServed': [{'@type': 'City', 'name': c} for c in [ville] + voisines]},

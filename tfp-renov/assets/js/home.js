@@ -143,4 +143,21 @@
     io.unobserve(en.target);
   }), { rootMargin: '0px 0px -8% 0px' });
   $$('[data-in], [data-clip]').forEach((el) => io.observe(el));
+
+  /* Méthode : les étapes s'allument l'une après l'autre ; avant/après : le curseur se montre une fois */
+  const once = (el, fn, threshold) => { if (!el) return; new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { o.disconnect(); fn(); } }), { threshold }).observe(el); };
+  once($('.steps'), () => $('.steps').classList.add('go'), .4);
+  const ba = $('.ba'); const range = ba && $('input[type="range"]', ba);
+  if (range && !matchMedia('(prefers-reduced-motion: reduce)').matches) once(ba, () => {
+    let stop = false; const t0 = performance.now();
+    ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => ba.addEventListener(ev, () => { stop = true; }, { once: true, passive: true }));
+    const tick = (now) => {
+      const k = Math.min((now - t0) / 2200, 1);
+      if (stop) return;
+      range.value = 50 - 26 * Math.sin(k * Math.PI * 2);
+      range.dispatchEvent(new Event('input'));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, .6);
 })();
