@@ -691,3 +691,14 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
 @media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.stats > div:last-child{grid-column:1/-1}}
 .steps::before,.steps::after{right:calc((100% - 3rem) / 4 - 2.8rem)}
 .method + .faq{margin-top:clamp(2.5rem,6vw,5rem)}
+/* Chiffres clés sur fond bleu, entrée en cascade */
+.stats > div{background:var(--blue);box-shadow:0 10px 24px rgba(0,52,128,.18)}
+.stats dd{color:#fff}
+.stats dt{color:#d6e2f6}
+.stats > div:hover{background:var(--accent)}
+.about{padding-bottom:clamp(1.25rem,3vw,2.5rem)}
+.about + .reviews{padding-top:clamp(1.25rem,3vw,2.5rem)}
+.js.anim .stats:not(.is-in){transform:none;opacity:1}
+.js.anim .stats > div{transition:opacity .6s var(--out),transform .7s var(--out),background .35s}
+.js.anim .stats:not(.is-in) > div{opacity:0;transform:translateY(34px) scale(.88)}
+.js.anim .stats > div:nth-child(2){transition-delay:.12s}.js.anim .stats > div:nth-child(3){transition-delay:.24s}.js.anim .stats > div:nth-child(4){transition-delay:.36s}.js.anim .stats > div:nth-child(5){transition-delay:.48s}
