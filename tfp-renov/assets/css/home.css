@@ -724,3 +724,6 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
   .revs{overflow-y:hidden;overscroll-behavior-x:contain;align-items:stretch;-webkit-overflow-scrolling:touch}
   .js.anim .revs blockquote,.revs blockquote{transform:none!important;opacity:1!important;transition:none}
 }
+.lp-card .tels{margin:1.1rem 0 .3rem}
+.lp-urgent{display:inline-block;margin-top:1rem;padding:.55rem .95rem;border-radius:var(--r-m);background:var(--accent);color:#fff;font-weight:600;font-size:.95rem}
+@media (max-width:860px){.lp-card .tels{order:2;margin:0}.lp-urgent{order:2;margin:0}}

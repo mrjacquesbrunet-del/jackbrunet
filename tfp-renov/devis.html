@@ -41,6 +41,8 @@
     <div>
       <h1 id="lp-title">Vos travaux de rénovation : étude et devis gratuits.</h1>
       <p class="lp-lead" id="lp-lead">Toiture, façade, maçonnerie, plâtrerie, sols, peinture, cuisine et salle de bain&nbsp;: une seule entreprise pour tout votre chantier.</p>
+      <p class="lp-urgent" id="lp-urgent" hidden></p>
+      <span class="tels"><a class="btn btn-light btn-tel" href="tel:+33983322122"><span>09 83 32 21 22</span><i aria-hidden="true"></i></a><a class="btn btn-light btn-tel" href="tel:+33604094326"><span>06 04 09 43 26</span><i aria-hidden="true"></i></a></span>
       <ul class="lp-points">
         <li>Un artisan de TFP Rénov vient voir votre projet sur place</li>
         <li>Un devis détaillé, poste par poste, sans engagement</li>
@@ -271,13 +273,13 @@
 
   /* Le titre reprend le métier et la ville de l'annonce : devis.html?metier=facade&ville=narbonne */
   const metiers = {
-    toiture: ['Toiture et charpente', 'Toiture à réparer ou à refaire', 'Réfection de couverture, charpente, zinguerie, fenêtre de toit, démoussage et hydrofuge.'],
-    facade: ['Façade', 'Façade à rénover', 'Ravalement, nettoyage, traitement et enduit toutes finitions.'],
-    maconnerie: ['Maçonnerie', 'Travaux de maçonnerie', 'Murs, dalles, escaliers et ouvertures.'],
-    platrerie: ['Plâtrerie et isolation', 'Cloisons, plafonds, isolation', 'Cloisons, faux plafonds, enduit et joints, doublage, isolation.'],
-    sols: ['Sols et carrelage', 'Sols et carrelage', 'Carrelage, revêtement de sol et chape.'],
-    peinture: ['Peinture', 'Travaux de peinture', 'Peinture intérieure et extérieure, boiserie, ferronnerie.'],
-    interieur: ['Cuisine ou salle de bain', 'Cuisine ou salle de bain à rénover', 'Pose de cuisine, rénovation complète, plomberie, électricité, sanitaires et revêtements.'],
+    toiture: ['Toiture et charpente', 'Toiture à réparer ou à refaire', 'Réfection de couverture, charpente, zinguerie, fenêtre de toit, démoussage et hydrofuge.', 'r-couverture.jpg', 'Une fuite ? Appelez le 09 83 32 21 22 : nous venons constater.'],
+    facade: ['Façade', 'Façade à rénover', 'Ravalement, nettoyage, traitement et enduit toutes finitions.', '', ''],
+    maconnerie: ['Maçonnerie', 'Travaux de maçonnerie', 'Murs, dalles, escaliers et ouvertures.', 'r-maconnerie.jpg', ''],
+    platrerie: ['Plâtrerie et isolation', 'Cloisons, plafonds, isolation', 'Cloisons, faux plafonds, enduit et joints, doublage, isolation.', 'duo-interieur.jpg', ''],
+    sols: ['Sols et carrelage', 'Sols et carrelage', 'Carrelage, revêtement de sol et chape.', 'r-sols.jpg', ''],
+    peinture: ['Peinture', 'Travaux de peinture', 'Peinture intérieure et extérieure, boiserie, ferronnerie.', 'r-peinture.jpg', ''],
+    interieur: ['Cuisine ou salle de bain', 'Cuisine ou salle de bain à rénover', 'Pose de cuisine, rénovation complète, plomberie, électricité, sanitaires et revêtements.', 'r-sdb.jpg', ''],
   };
   const villes = { perpignan: 'Perpignan', 'canet-en-roussillon': 'Canet-en-Roussillon', 'saint-esteve': 'Saint-Estève', 'argeles-sur-mer': 'Argelès-sur-Mer',
     'saint-cyprien': 'Saint-Cyprien', rivesaltes: 'Rivesaltes', thuir: 'Thuir', ceret: 'Céret', prades: 'Prades', narbonne: 'Narbonne', carcassonne: 'Carcassonne', castelnaudary: 'Castelnaudary',
@@ -290,10 +292,12 @@
   if (m) {
     const r = document.querySelector('input[name="projet"][value="' + m[0] + '"]');
     if (r) r.checked = true;
-    $('#lp-title').textContent = m[1] + lieu + ' : devis gratuit.';
+    $('#lp-title').textContent = m[1] + lieu + '\u00a0: devis gratuit.';
+    if (m[3]) { const im = document.querySelector('.lp-card > img'); im.removeAttribute('srcset'); im.src = 'assets/img/' + m[3]; }
+    if (m[4]) { const u = $('#lp-urgent'); u.textContent = m[4]; u.hidden = false; }
     $('#lp-lead').textContent = m[2] + ' Et si votre chantier demande d’autres travaux, la même entreprise s’en charge.';
   } else if (ville) {
-    $('#lp-title').textContent = 'Vos travaux de rénovation' + lieu + ' : étude et devis gratuits.';
+    $('#lp-title').textContent = 'Vos travaux de rénovation' + lieu + '\u00a0: étude et devis gratuits.';
   }
   if (ville) {
     /* La ville de l'annonce donne aussi le département : deux questions de moins à poser. */
