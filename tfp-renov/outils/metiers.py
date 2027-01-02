@@ -26,10 +26,10 @@ METIERS = [
         ],
         prestations=[
             ('Réparation de fuite', 'Recherche de l’entrée d’eau, remplacement des tuiles cassées ou déplacées, reprise des points singuliers.'),
-            ('Réfection de couverture', 'Dépose de l’ancienne couverture et pose neuve, en tuiles, en ardoises ou en zinc.'),
+            ('Réfection et remplacement de couverture', 'Dépose de l’ancienne couverture et pose neuve, en tuiles, en ardoises ou en zinc.'),
             ('Charpente', 'Reprise ou remplacement des pièces de bois qui portent la couverture.'),
             ('Zinguerie et étanchéité', 'Gouttières, rives, noues et solins&nbsp;: tout ce qui guide l’eau hors du toit.'),
-            ('Fenêtres de toit', 'Pose ou remplacement, avec le raccord d’étanchéité à la couverture.'),
+            ('Pose de Velux et fenêtres de toit', 'Pose ou remplacement, avec le raccord d’étanchéité à la couverture.'),
             ('Démoussage et hydrofuge', 'Nettoyage de la couverture, traitement, puis hydrofuge coloré si vous le souhaitez.'),
         ],
         questions=[
@@ -50,6 +50,8 @@ METIERS = [
             'Le travail se fait toujours dans le même ordre&nbsp;: nettoyer, réparer ce qui est abîmé, traiter, puis finir. Une peinture posée sur un support mal préparé ne tient pas, c’est pourquoi la préparation compte autant que la finition. Et si la toiture ou les menuiseries demandent aussi une intervention, la même entreprise s’en occupe.',
         ],
         prestations=[
+            ('Ravalement de façade', 'Le ravalement complet&nbsp;: nettoyage, réparation, traitement et finition, par la même entreprise.'),
+            ('Crépi, toutes finitions', 'Crépi neuf ou repris, dans la finition que vous choisissez.'),
             ('Nettoyage', 'Retrait des salissures, des traces noires et des mousses pour retrouver un support sain.'),
             ('Réparation', 'Reprise des parties abîmées de la façade avant toute finition.'),
             ('Traitement', 'Protection du support contre l’humidité et le retour des mousses.'),
@@ -100,6 +102,7 @@ METIERS = [
             ('Faux plafonds', 'Plafonds suspendus, pour rattraper une hauteur ou intégrer un éclairage.'),
             ('Doublages', 'Habillage des murs, avec ou sans isolant.'),
             ('Isolation thermique et acoustique', 'Isolation des murs et des plafonds, contre le froid, la chaleur et le bruit.'),
+            ('Enduit et joints', 'Bandes, joints et enduit des plaques, pour des murs et des plafonds prêts à peindre.'),
         ],
         questions=[
             ('Peut-on isoler sans tout casser&nbsp;?', 'Souvent, oui&nbsp;: un doublage posé contre le mur existant isole sans démolition. Nous vous disons ce qui convient après avoir vu les pièces.'),
@@ -120,6 +123,7 @@ METIERS = [
         ],
         prestations=[
             ('Pose de carrelage', 'Pose au sol, avec les coupes et les joints, dans le format que vous avez choisi.'),
+            ('Revêtement de sol', 'Pose d’autres revêtements de sol que le carrelage, selon la pièce et l’usage.'),
             ('Chape', 'Mise à niveau du support avant la pose du revêtement.'),
             ('Dallage', 'Dallage extérieur, pour une terrasse ou une allée.'),
         ],
@@ -143,6 +147,8 @@ METIERS = [
         prestations=[
             ('Murs et plafonds', 'Peinture intérieure de toutes les pièces, après préparation complète des supports.'),
             ('Façades', 'Peinture extérieure, sur une façade nettoyée et réparée.'),
+            ('Ferronnerie', 'Peinture des grilles, portails, garde-corps et autres ouvrages en métal.'),
+            ('Boiserie', 'Peinture et protection des volets, portes, avant-toits et autres ouvrages en bois.'),
             ('Peinture décorative', 'Finitions décoratives et effets de matière.'),
             ('Protection des surfaces', 'Sols, meubles et menuiseries protégés pendant tout le chantier.'),
         ],
@@ -164,8 +170,8 @@ METIERS = [
             'Nous rénovons des appartements comme des maisons, une pièce ou le logement complet. Nous venons voir les lieux, gratuitement, et le devis écrit détaille chaque poste de travaux et son coût, pour que vous décidiez en toute transparence.',
         ],
         prestations=[
-            ('Salle de bain', 'Sanitaires, plomberie, revêtements des murs et du sol.'),
-            ('Cuisine', 'Meubles sur mesure, plomberie, électricité et revêtements.'),
+            ('Aménagement de salle de bain', 'Sanitaires, plomberie, revêtements des murs et du sol.'),
+            ('Installation de cuisine', 'Meubles sur mesure, plomberie, électricité et revêtements.'),
             ('Cloisons et plafonds', 'Redistribution des pièces, faux plafonds, isolation.'),
             ('Sols', 'Pose de carrelage, après préparation du support.'),
             ('Électricité et plomberie', 'Les réseaux sont repris en même temps que le reste du chantier.'),
