@@ -147,6 +147,13 @@
   /* Méthode : les étapes s'allument l'une après l'autre ; avant/après : le curseur se montre une fois */
   const once = (el, fn, threshold) => { if (!el) return; new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { o.disconnect(); fn(); } }), { threshold }).observe(el); };
   once($('.steps'), () => $('.steps').classList.add('go'), .4);
+  /* Chiffres clés : le rouge gagne chaque carte à mesure qu'on défile */
+  const keys = $$('.stats > div');
+  const paint = () => keys.forEach((c) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--p', Math.max(0, Math.min(1, (innerHeight * .78 - r.top) / (innerHeight * .5))).toFixed(3));
+  });
+  if (keys.length) { addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); paint(); }
   const ba = $('.ba'); const range = ba && $('input[type="range"]', ba);
   if (range && !matchMedia('(prefers-reduced-motion: reduce)').matches) once(ba, () => {
     let stop = false; const t0 = performance.now();

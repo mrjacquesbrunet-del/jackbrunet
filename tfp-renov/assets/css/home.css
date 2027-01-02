@@ -717,3 +717,6 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
   .reviews{padding-bottom:1.75rem}
   .reviews + .services{padding-top:2.25rem}
 }
+.js.anim .stats.is-in > div{animation:none}
+.js .stats > div{--p:0;background:linear-gradient(115deg,var(--accent) calc(var(--p) * 140% - 40%),var(--blue) calc(var(--p) * 140%))}
+.js .stats > div:hover,.js .stats > div:active,.js.anim .stats.is-in > div:hover,.js.anim .stats.is-in > div:active{background:var(--accent)}
