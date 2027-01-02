@@ -689,3 +689,5 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
 .stats dd{font-size:clamp(2.2rem,3.6vw,3.2rem)}
 @media (max-width:1040px){.stats{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.stats > div:last-child{grid-column:1/-1}}
+.steps::before,.steps::after{right:calc((100% - 3rem) / 4 - 2.8rem)}
+.method + .faq{margin-top:clamp(2.5rem,6vw,5rem)}
