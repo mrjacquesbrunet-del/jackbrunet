@@ -711,3 +711,9 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
 .js.anim .stats.is-in > div{animation:stat-flash 1.5s var(--out) both}
 .js.anim .stats.is-in > div:nth-child(2){animation-delay:.12s}.js.anim .stats.is-in > div:nth-child(3){animation-delay:.24s}.js.anim .stats.is-in > div:nth-child(4){animation-delay:.36s}.js.anim .stats.is-in > div:nth-child(5){animation-delay:.48s}
 .js.anim .stats.is-in > div:hover,.js.anim .stats.is-in > div:active{animation:none;background:var(--accent)}
+@media (max-width:860px){
+  .revs{padding-bottom:0}
+  .revs blockquote,.revs blockquote:hover{box-shadow:none;transform:none;border:1px solid var(--line)}
+  .reviews{padding-bottom:1.75rem}
+  .reviews + .services{padding-top:2.25rem}
+}
