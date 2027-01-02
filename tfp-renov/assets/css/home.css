@@ -704,3 +704,10 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
 .js.anim .stats > div:nth-child(2){transition-delay:.12s}.js.anim .stats > div:nth-child(3){transition-delay:.24s}.js.anim .stats > div:nth-child(4){transition-delay:.36s}.js.anim .stats > div:nth-child(5){transition-delay:.48s}
 .stats dd{align-self:flex-start;padding:.1em .35em .05em;border-radius:.35em;background:#fff;color:var(--accent)}
 .stats > div:hover dd{color:var(--accent)}
+.stats dd{align-self:auto;padding:0;border-radius:0;background:none;color:#fff}
+.stats > div:hover dd{color:#fff}
+.stats > div:active{background:var(--accent)}
+@keyframes stat-flash{0%,35%{background:var(--accent)}100%{background:var(--blue)}}
+.js.anim .stats.is-in > div{animation:stat-flash 1.5s var(--out) both}
+.js.anim .stats.is-in > div:nth-child(2){animation-delay:.12s}.js.anim .stats.is-in > div:nth-child(3){animation-delay:.24s}.js.anim .stats.is-in > div:nth-child(4){animation-delay:.36s}.js.anim .stats.is-in > div:nth-child(5){animation-delay:.48s}
+.js.anim .stats.is-in > div:hover,.js.anim .stats.is-in > div:active{animation:none;background:var(--accent)}
