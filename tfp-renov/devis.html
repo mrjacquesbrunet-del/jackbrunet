@@ -274,7 +274,7 @@
 
   /* Le titre reprend le métier et la ville de l'annonce : devis.html?metier=facade&ville=narbonne */
   const metiers = {
-    toiture: ['Toiture et charpente', 'Toiture à réparer ou à refaire', 'Réfection de couverture, charpente, zinguerie, fenêtre de toit, démoussage et hydrofuge.', 'r-couverture.jpg', 'Une fuite ? Appelez le 09 83 32 21 22 : nous venons constater.'],
+    toiture: ['Toiture et charpente', 'Toiture à réparer ou à refaire', 'Réfection de couverture, charpente, zinguerie, fenêtre de toit, démoussage et hydrofuge.', 'r-couverture.jpg', 'Une fuite\u00a0? Appelez-nous.<br>Nous venons constater.'],
     facade: ['Façade', 'Façade à rénover', 'Ravalement, nettoyage, traitement et enduit toutes finitions.', '', ''],
     maconnerie: ['Maçonnerie', 'Travaux de maçonnerie', 'Murs, dalles, escaliers et ouvertures.', 'r-maconnerie.jpg', ''],
     platrerie: ['Plâtrerie et isolation', 'Cloisons, plafonds, isolation', 'Cloisons, faux plafonds, enduit et joints, doublage, isolation.', 'duo-interieur.jpg', ''],
@@ -325,7 +325,7 @@
       } else $('#lp-pairs').innerHTML = d.paires.map((x) => '<figure>' + img(x[0], x[1]) + '<figcaption>' + x[1] + '</figcaption></figure>').join('');
       if (d.puces) d.puces.forEach((x, n) => { $('#lp-points').children[n].textContent = x; });
     }
-    if (m[4]) { const u = $('#lp-urgent'); u.textContent = m[4]; u.hidden = false; }
+    if (m[4]) { const u = $('#lp-urgent'); u.innerHTML = m[4]; u.hidden = false; }
     $('#lp-lead').textContent = d && d.texte ? d.texte : m[2] + ' Et si votre chantier demande d’autres travaux, la même entreprise s’en charge.';
     document.documentElement.classList.add('is-ad');
     document.querySelector('.wizard').dataset.court = '1';

@@ -771,3 +771,5 @@ a.lp-urgent{text-decoration:none}
 .lp-ba .ba-stage{aspect-ratio:1/1;border-radius:var(--r-l)}
 .lp-ba figcaption{margin-top:.6rem;font-size:.9rem;color:var(--muted)}
 @media (max-width:860px){.lp-ba{grid-template-columns:1fr}.lp-ba .ba-stage{aspect-ratio:4/3.4}}
+.lp-urgent{text-align:center;line-height:1.35}
+@media (max-width:860px){.lp-urgent{display:block}}
