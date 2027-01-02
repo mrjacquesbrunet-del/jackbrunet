@@ -780,3 +780,4 @@ a.lp-urgent{text-decoration:none}
 .ba-sq figcaption{max-width:50rem;margin-inline:auto}
 .lp-ba:has(.ba:only-child){grid-template-columns:minmax(0,34rem)}
 @media (max-width:860px){.ba-tabs{flex-wrap:wrap}}
+.ads .lp-nav .btn{display:none}

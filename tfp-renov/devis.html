@@ -271,6 +271,8 @@
 (() => {
   const $ = (s) => document.querySelector(s);
   const q = new URLSearchParams(location.search);
+  /* Page publicités : le numéro est déjà en boutons juste dessous, pas de doublon dans l'en-tête */
+  if (/devis(\.html)?$/.test(location.pathname)) document.documentElement.classList.add('ads');
 
   /* Le titre reprend le métier et la ville de l'annonce : devis.html?metier=facade&ville=narbonne */
   const metiers = {
