@@ -239,7 +239,7 @@
         <p>Du lundi au samedi, de 7&nbsp;h à 19&nbsp;h. L’étude et le devis sont gratuits.</p>
         <div class="row">
           <a class="btn btn-accent" href="#devis"><span>Demander mon devis gratuit</span><i aria-hidden="true"></i></a>
-          <a class="btn btn-light" href="tel:+33983322122"><span>09 83 32 21 22</span><i aria-hidden="true"></i></a>
+          <span class="tels"><a class="btn btn-light btn-tel" href="tel:+33983322122"><span>09 83 32 21 22</span><i aria-hidden="true"></i></a><a class="btn btn-light btn-tel" href="tel:+33604094326"><span>06 04 09 43 26</span><i aria-hidden="true"></i></a></span>
         </div>
       </div>
       <dl>
@@ -315,7 +315,7 @@
     if (d) {
       const img = (f, a) => '<img src="assets/img/' + f + '" alt="' + a + '" loading="lazy">';
       $('#lp-tiles-h').innerHTML = d.titre;
-      $('#lp-tiles-p').textContent = 'Touchez une prestation : la demande de devis démarre avec.';
+      $('#lp-tiles-p').textContent = 'Touchez une prestation pour demander votre devis.';
       $('#lp-tiles').innerHTML = d.tuiles.map((x) => '<a href="#devis">' + img(x[0], x[1]) + '<span>' + x[1] + '</span></a>').join('');
       $('#lp-pairs').innerHTML = d.paires.map((x) => '<figure>' + img(x[0], x[1]) + '<figcaption>' + x[1] + '</figcaption></figure>').join('');
     }
