@@ -659,3 +659,11 @@ h2::before{content:"";display:block;width:3rem;height:.3rem;margin-bottom:1rem;b
 .btn-tel i{width:2.1rem;height:2.1rem;background-size:1rem}
 .btn-tel::before{right:.3rem;width:2.1rem;height:2.1rem;margin-top:-1.05rem}
 @media (max-width:400px){.btn-tel{font-size:.74rem;padding-left:.7rem;gap:.4rem}.btn-tel i,.btn-tel::before{width:1.85rem;height:1.85rem}.btn-tel::before{margin-top:-.925rem}.tels{gap:.35rem}}
+.hero-proof > svg{display:none}
+.rate{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .75rem;border-radius:99px;background:#fff;color:var(--ink)}
+.rate b{font-size:1.05rem}
+.rate i,.rate-big i{font-style:normal;color:#f5a800;letter-spacing:.06em}
+.rate-big{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:.1rem .7rem;color:var(--muted)}
+.rate-big b{font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1;color:var(--accent)}
+.rate-big i{font-size:1.5rem}
+.rate-big span{grid-column:1/-1;font-size:.9rem}
