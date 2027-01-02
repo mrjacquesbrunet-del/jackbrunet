@@ -13,13 +13,13 @@
 
   const track = (event, data = {}) => (window.dataLayer = window.dataLayer || []).push({ event, ...data });
 
-  /* ---------- Contact : « ouvert » du lundi au samedi, de 7 h à 19 h (heure de Paris), hors jours fériés fixes ---------- */
+  /* ---------- Contact : point vert du lundi au samedi, de 7 h à 19 h (heure de Paris), hors jours fériés fixes ; aucune heure de fermeture affichée ---------- */
   try {
     const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', weekday: 'short', hour: 'numeric', hour12: false, day: 'numeric', month: 'numeric' }).formatToParts(new Date());
     const get = (type) => parts.find((x) => x.type === type).value;
     const holiday = ['1/1', '1/5', '8/5', '14/7', '15/8', '1/11', '11/11', '25/12'].includes(+get('day') + '/' + +get('month'));
     if (!holiday && get('weekday') !== 'Sun' && +get('hour') >= 7 && +get('hour') < 19) {
-      $$('[data-open]').forEach((el) => { el.textContent = 'Ouvert jusqu’à 19 h'; el.classList.add('is-open'); });
+      $$('[data-open]').forEach((el) => { el.classList.add('is-open'); });
       $$('[data-open-dot]').forEach((el) => el.classList.add('is-open'));
     }
   } catch (e) { /* le libellé par défaut reste affiché */ }
