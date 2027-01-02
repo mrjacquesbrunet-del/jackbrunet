@@ -78,7 +78,7 @@ for adresse, ville, (dept, dans_dept, du_dept), voisines in VILLES:
                  '<a class="logo" href="index.html"><img src="assets/img/logo-tfp-renov.png" alt="TFP Rénov, retour à l’accueil" width="512" height="198"></a>')
     t = remplace(t, 'Vos travaux de rénovation : étude et devis gratuits.', f'Votre rénovation à {ville} et sa périphérie, du toit au sol.')
     t = remplace(t, 'une seule entreprise pour tout votre chantier.', f'TFP Rénov intervient à {ville}, {voisines[0]}, {voisines[1]}, {voisines[2]} et dans tout le secteur.')
-    t = remplace(t, '<li>Pyrénées-Orientales et Aude</li>', f'<li>Intervention à {ville} et dans les communes voisines</li>')
+    t = remplace(t, '<li id="lp-zone">Pyrénées-Orientales et Aude</li>', f'<li id="lp-zone">Intervention à {ville} et dans les communes voisines</li>')
     t = remplace(t, 'Vos coordonnées servent uniquement à traiter votre demande de devis.</p>', 'Vos coordonnées servent uniquement à traiter votre demande de devis. <a href="index.html">Voir tout le site</a></p>')
     t = re.sub(r'<script>\n\(\(\) => \{.*?</script>\n', '', t, flags=re.S)
     t = remplace(t, 'data-lead="devis-pub"', 'data-lead="devis-ville"')
