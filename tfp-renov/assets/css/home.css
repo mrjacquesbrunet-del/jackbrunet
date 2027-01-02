@@ -781,3 +781,11 @@ a.lp-urgent{text-decoration:none}
 .lp-ba:has(.ba:only-child){grid-template-columns:minmax(0,34rem)}
 @media (max-width:860px){.ba-tabs{flex-wrap:wrap}}
 .ads .lp-nav .btn{display:none}
+/* Boutons fixe + mobile : la taille du numéro suit la largeur disponible, l'icône ne déborde jamais */
+.tels{container-type:inline-size;width:100%}
+@media (max-width:480px){
+  .tels{gap:.35rem}
+  .tels .btn-tel,.lp-card .tels .btn-tel{flex:1 1 0;min-width:0;justify-content:space-between;font-size:clamp(.58rem,3.7cqw,.82rem);padding-left:.65rem;gap:.2rem}
+  .tels .btn-tel i{flex:none}
+}
+@media (max-width:400px){.band-card .btn-accent{font-size:clamp(.64rem,calc(6.8vw - 11.6px),.92rem);padding-left:1.1rem;gap:.5rem;max-width:100%}}
